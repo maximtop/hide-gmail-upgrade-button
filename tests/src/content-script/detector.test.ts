@@ -10,7 +10,15 @@ import {
     vi,
 } from 'vitest';
 
-import { findGeminiButton, findHideTarget, findUpgradeButton } from '../../../src/content-script/detector';
+import {
+    findDriveFileMovesChip,
+    findDriveGeminiChip,
+    findGeminiButton,
+    findHideTarget,
+    findToolbarDivider,
+    findToolbarHideTarget,
+    findUpgradeButton,
+} from '../../../src/content-script/detector';
 
 /**
  * Minimal anonymized fixture of the Gmail chrome: a banner with regular
@@ -319,5 +327,136 @@ describe('prehide selector alignment', () => {
 
         expect(detected).not.toBeNull();
         expect(bySelector).toBe(detected);
+    });
+});
+
+const FILE_MOVES_ICON = 'M160-640v400-480 80ZM700-40l-56-56 63-64H560v-80h147l-63-64 56-56 160 160L700-40Z';
+
+/**
+ * My Drive toolbar reduced to the semantics the chip detectors read.
+ *
+ * @param chipsHtml Chip markup placed before the divider and filters.
+ * @param outsideHtml Markup placed outside the toolbar.
+ */
+const renderToolbar = (chipsHtml: string, outsideHtml = ''): void => {
+    document.body.innerHTML = `
+        <div role="toolbar" id="toolbar">
+            <div id="chips">${chipsHtml}</div>
+            <div id="divider"></div>
+            <div id="filters"><button id="type" data-is-primary="false">Type</button></div>
+        </div>
+        ${outsideHtml}
+    `;
+};
+
+const geminiChip = (id: string): string => {
+    return `<span id="${id}-wrap" data-onramp="1459">`
+        + `<button id="${id}" data-is-primary="true">Ask Gemini</button></span>`;
+};
+
+const fileMovesChip = (id: string, label = 'Suggest file moves', icon = FILE_MOVES_ICON): string => {
+    return `<span id="${id}-wrap"><button id="${id}" data-is-primary="true">`
+        + `<svg><path d="${icon}"></path></svg>${label}</button></span>`;
+};
+
+describe('findDriveGeminiChip', () => {
+    it('finds the single primary chip inside the Gemini onramp of the toolbar', () => {
+        renderToolbar(geminiChip('target') + fileMovesChip('moves'));
+
+        expect(findDriveGeminiChip(document)?.id).toBe('target');
+    });
+
+    it('returns null when two chips match (ambiguity is a safe no-op)', () => {
+        renderToolbar(geminiChip('first') + geminiChip('second'));
+
+        expect(findDriveGeminiChip(document)).toBeNull();
+    });
+
+    it('ignores the onramp outside a toolbar and non-primary buttons', () => {
+        renderToolbar(
+            '<span data-onramp="1459"><button data-is-primary="false">Ask Gemini</button></span>',
+            geminiChip('outside'),
+        );
+
+        expect(findDriveGeminiChip(document)).toBeNull();
+    });
+
+    it('ignores a chip that is not displayed, so a hidden copy causes no ambiguity', () => {
+        renderToolbar(`${geminiChip('target')}<div style="display: none;">${geminiChip('stale')}</div>`);
+
+        expect(findDriveGeminiChip(document)?.id).toBe('target');
+    });
+});
+
+describe('findDriveFileMovesChip', () => {
+    it('finds the primary chip drawn with the file-moves icon, whatever its label', () => {
+        renderToolbar(geminiChip('gemini') + fileMovesChip('target', 'Suggérer des déplacements'));
+
+        expect(findDriveFileMovesChip(document)?.id).toBe('target');
+    });
+
+    it('ignores primary chips with another icon and filters', () => {
+        renderToolbar(fileMovesChip('other', 'Suggest file moves', 'M480-80q0-83-31.5-156T363-363'));
+
+        expect(findDriveFileMovesChip(document)).toBeNull();
+    });
+
+    it('returns null when two chips match', () => {
+        renderToolbar(fileMovesChip('first') + fileMovesChip('second'));
+
+        expect(findDriveFileMovesChip(document)).toBeNull();
+    });
+});
+
+describe('findToolbarHideTarget', () => {
+    it('climbs to the chip wrapper and stops before a wrapper shared with another chip', () => {
+        renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
+
+        expect(findToolbarHideTarget(document.getElementById('gemini') as HTMLElement).id).toBe('gemini-wrap');
+    });
+
+    it('never climbs to the toolbar itself', () => {
+        document.body.innerHTML = '<div role="toolbar" id="toolbar"><span id="wrap">'
+            + '<button id="chip" data-is-primary="true"></button></span></div>';
+
+        expect(findToolbarHideTarget(document.getElementById('chip') as HTMLElement).id).toBe('wrap');
+    });
+});
+
+describe('findToolbarDivider', () => {
+    const byId = (id: string): HTMLElement => {
+        return document.getElementById(id) as HTMLElement;
+    };
+
+    it('finds the single empty element between the chips and the next control', () => {
+        renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
+
+        expect(findToolbarDivider([byId('gemini-wrap'), byId('moves-wrap')])?.id).toBe('divider');
+    });
+
+    it('treats a chip wrapper holding the other chip as one chip', () => {
+        renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
+
+        expect(findToolbarDivider([byId('gemini-wrap'), byId('chips')])?.id).toBe('divider');
+    });
+
+    it('returns null when several empty elements could be the divider', () => {
+        renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
+        byId('divider').insertAdjacentHTML('afterend', '<span></span>');
+
+        expect(findToolbarDivider([byId('gemini-wrap'), byId('moves-wrap')])).toBeNull();
+    });
+
+    it('returns null when nothing follows the chips', () => {
+        document.body.innerHTML = `<div role="toolbar">${geminiChip('gemini')}<div></div></div>`;
+
+        expect(findToolbarDivider([byId('gemini-wrap')])).toBeNull();
+    });
+
+    it('returns null for chips in different toolbars', () => {
+        document.body.innerHTML = `<div role="toolbar">${geminiChip('gemini')}<i></i><button>Type</button></div>`
+            + `<div role="toolbar">${fileMovesChip('moves')}<i></i><button>Type</button></div>`;
+
+        expect(findToolbarDivider([byId('gemini-wrap'), byId('moves-wrap')])).toBeNull();
     });
 });

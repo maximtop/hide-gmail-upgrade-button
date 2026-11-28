@@ -1,26 +1,49 @@
 /**
- * @file Mutation watcher that keeps the enabled header buttons hidden across
- * Gmail's dynamic re-renders and SPA navigation.
+ * @file Mutation watcher that keeps the enabled buttons hidden across
+ * dynamic re-renders and SPA navigation.
  *
- * The buttons are rendered into the header asynchronously after load
- * (verified on live Gmail), and navigation re-renders can recreate them, so
- * a one-shot pass is not enough. Design decisions:
+ * The buttons are rendered asynchronously after load (verified on live
+ * Gmail), and navigation re-renders can recreate them, so a one-shot pass is
+ * not enough. Design decisions:
  *
- * - The whole document is observed (childList only): Gmail can replace the
- *   header wholesale, and an observer scoped to a detached header would go
- *   silent forever. Cost stays bounded — mutation bursts are coalesced into
- *   one check per microtask, and while a button stays hidden its check
- *   short-circuits without scanning the DOM.
+ * - The whole document is observed for `childList` changes: Gmail can
+ *   replace the header wholesale, and an observer scoped to a detached
+ *   header would go silent forever. Cost stays bounded — mutation bursts are
+ *   coalesced into one check per microtask, and while a header button stays
+ *   hidden its check short-circuits without scanning the DOM.
  * - Checks run in the same frame as the mutation (microtask, before paint),
  *   so a late-inserted button's reserved space collapses before it ever
  *   renders — a timer-based debounce would let the empty gap flash.
- * - Only `childList` mutations are observed, never attributes, so the
- *   watcher's own style/attribute writes cannot re-trigger it — no loops by
- *   construction.
+ * - The watcher never observes the attributes it writes itself (`style` and
+ *   its own markers), so its writes cannot re-trigger it.
+ *
+ * The My Drive toolbar chips work differently from the header buttons:
+ *
+ * - They apply only on the My Drive route, and Drive changes routes with
+ *   `history.pushState` while keeping the same toolbar, so the watcher
+ *   follows the route itself (Navigation API, `popstate`, and a poll where
+ *   the Navigation API is missing).
+ * - Drive reuses chip elements, so on every toolbar change, matching
+ *   attribute change or route change the watcher restores what it hid in the
+ *   toolbar and detects again, all in one synchronous pass. The previously
+ *   hidden chip counts as a candidate again, a duplicate makes the match
+ *   ambiguous and leaves both visible, and a reused element is released.
+ * - Mutations outside the toolbar (the file list) never run the toolbar
+ *   detectors, and the toolbar's matching attributes are observed on Drive
+ *   only.
  */
 
+import {
+    DRIVE_CHIP_DIVIDER_ID,
+    DRIVE_HOSTNAME,
+    DRIVE_TOOLBAR_MATCHING_ATTRIBUTES,
+    DRIVE_TOOLBAR_SELECTOR,
+    MY_DRIVE_PATH_PATTERN,
+    ROUTE_POLL_INTERVAL_MS,
+} from '../common/constants';
 import { DEFAULT_SETTINGS } from '../common/settings';
 
+import { findToolbarDivider } from './detector';
 import { HIDE_FEATURES } from './features';
 import { syncPrehideOverrides } from './prehide';
 import {
@@ -30,6 +53,7 @@ import {
     restoreAllHidden,
 } from './visibility';
 
+import type { HideFeature } from './features';
 import type { Settings } from '../common/settings';
 
 /**
@@ -43,8 +67,8 @@ export interface HidingWatcher {
     start(): void;
 
     /**
-     * Stops observing and cancels any pending check. Idempotent; hidden
-     * elements are left as is.
+     * Stops observing and following the route, and cancels any pending
+     * check. Idempotent; hidden elements are left as is.
      */
     stop(): void;
 
@@ -57,9 +81,62 @@ export interface HidingWatcher {
     applySettings(next: Settings): void;
 }
 
+const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.myDriveToolbar);
+
+const TOOLBAR_FEATURES = HIDE_FEATURES.filter((feature) => feature.myDriveToolbar);
+
 /**
- * Creates a watcher that hides the enabled header buttons and re-applies
- * hiding after DOM changes.
+ * Checks whether the page is the My Drive route, where the toolbar chips
+ * are hidden.
+ *
+ * @returns Whether the current location is My Drive.
+ */
+const isMyDriveRoute = (): boolean => {
+    return window.location.hostname === DRIVE_HOSTNAME && MY_DRIVE_PATH_PATTERN.test(window.location.pathname);
+};
+
+/**
+ * Checks whether a node is a toolbar or contains one.
+ *
+ * @param node Added or removed node.
+ *
+ * @returns Whether the node carries a toolbar.
+ */
+const carriesToolbar = (node: Node): boolean => {
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+        return false;
+    }
+    const element = node as Element;
+    return element.matches(DRIVE_TOOLBAR_SELECTOR) || element.querySelector(DRIVE_TOOLBAR_SELECTOR) !== null;
+};
+
+/**
+ * Checks whether a mutation can change what the toolbar detectors see: it
+ * happened inside a toolbar, added or removed one, or changed a role.
+ *
+ * @param record Mutation record.
+ *
+ * @returns Whether the toolbar needs a new pass.
+ */
+const touchesToolbar = (record: MutationRecord): boolean => {
+    if (record.type === 'attributes' && record.attributeName === 'role') {
+        return true;
+    }
+    const target = record.target.nodeType === Node.ELEMENT_NODE
+        ? record.target as Element
+        : record.target.parentElement;
+    if (target?.closest(DRIVE_TOOLBAR_SELECTOR)) {
+        return true;
+    }
+    if (record.type !== 'childList') {
+        return false;
+    }
+    return Array.from(record.addedNodes).some(carriesToolbar) || Array.from(record.removedNodes).some(carriesToolbar);
+};
+
+/**
+ * Creates a watcher that hides the enabled buttons and re-applies hiding
+ * after DOM and route changes.
  *
  * @param doc Document to watch.
  *
@@ -68,17 +145,22 @@ export interface HidingWatcher {
 export const createHidingWatcher = (doc: Document): HidingWatcher => {
     let observer: MutationObserver | null = null;
     let checkQueued = false;
+    let headerDirty = false;
+    let toolbarDirty = false;
     let stopped = true;
     let settings: Settings = DEFAULT_SETTINGS;
+    let onMyDrive = false;
+    let stopFollowingRoute: (() => void) | null = null;
     const hiddenByFeature = new Map<string, HTMLElement>();
+    const watchesDrive = window.location.hostname === DRIVE_HOSTNAME;
 
     /**
-     * Runs one hiding pass over the enabled features: cheap short-circuit
-     * while a previously hidden element is still in place, full detector
-     * scan otherwise.
+     * Runs one hiding pass over the enabled header features: cheap
+     * short-circuit while a previously hidden element is still in place,
+     * full detector scan otherwise.
      */
-    const check = (): void => {
-        for (const feature of HIDE_FEATURES) {
+    const checkHeader = (): void => {
+        for (const feature of HEADER_FEATURES) {
             if (settings[feature.settingKey]) {
                 const tracked = hiddenByFeature.get(feature.id);
                 if (tracked && tracked.isConnected && isHiddenByExtension(tracked)) {
@@ -97,8 +179,124 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     };
 
     /**
-     * Coalesces mutation bursts into a single check per microtask — still
-     * within the current frame, so hiding lands before the next paint.
+     * Restores everything a toolbar feature hid.
+     *
+     * @param id Feature id.
+     */
+    const releaseToolbarFeature = (id: string): void => {
+        restoreAllHidden(doc, id);
+        hiddenByFeature.delete(id);
+    };
+
+    /**
+     * Detects a toolbar feature from scratch and hides its chip when the
+     * match is unique.
+     *
+     * @param feature Toolbar feature, already released.
+     */
+    const detectToolbarFeature = (feature: HideFeature): void => {
+        const chip = feature.findButton(doc);
+        if (chip) {
+            const target = feature.findTarget(chip);
+            hideElement(target, feature.id);
+            hiddenByFeature.set(feature.id, target);
+        }
+    };
+
+    /**
+     * Runs one synchronous pass over the toolbar: restores every chip and the
+     * divider it hid, so the earlier candidates count again, then detects
+     * each enabled chip and hides the divider while all chips are hidden.
+     * Nothing paints in between, so a chip that stays hidden never flashes.
+     */
+    const checkToolbar = (): void => {
+        if (!watchesDrive) {
+            return;
+        }
+        releaseToolbarFeature(DRIVE_CHIP_DIVIDER_ID);
+        for (const feature of TOOLBAR_FEATURES) {
+            releaseToolbarFeature(feature.id);
+        }
+        if (!onMyDrive) {
+            return;
+        }
+
+        for (const feature of TOOLBAR_FEATURES) {
+            if (settings[feature.settingKey]) {
+                detectToolbarFeature(feature);
+            }
+        }
+
+        const chipTargets = TOOLBAR_FEATURES.flatMap((feature) => {
+            const target = hiddenByFeature.get(feature.id);
+            return target ? [target] : [];
+        });
+        if (chipTargets.length === TOOLBAR_FEATURES.length) {
+            const divider = findToolbarDivider(chipTargets);
+            if (divider) {
+                hideElement(divider, DRIVE_CHIP_DIVIDER_ID);
+                hiddenByFeature.set(DRIVE_CHIP_DIVIDER_ID, divider);
+            }
+        }
+    };
+
+    /**
+     * Lists what the toolbar pass currently keeps hidden.
+     *
+     * @returns Hidden chips and divider.
+     */
+    const getToolbarHidden = (): HTMLElement[] => {
+        return [DRIVE_CHIP_DIVIDER_ID, ...TOOLBAR_FEATURES.map((feature) => feature.id)].flatMap((id) => {
+            const element = hiddenByFeature.get(id);
+            return element ? [element] : [];
+        });
+    };
+
+    /**
+     * Checks whether anything the toolbar pass hid has been detached or
+     * moved out of the toolbar.
+     *
+     * @returns Whether a toolbar element went stale.
+     */
+    const hasStaleToolbarElement = (): boolean => {
+        return getToolbarHidden().some((element) => {
+            return !element.isConnected || element.closest(DRIVE_TOOLBAR_SELECTOR) === null;
+        });
+    };
+
+    /**
+     * Checks whether the toolbar pass has anything to do: chips to find on
+     * My Drive, or chips to release.
+     *
+     * @returns Whether toolbar changes matter right now.
+     */
+    const caresAboutToolbar = (): boolean => {
+        return (onMyDrive && TOOLBAR_FEATURES.some((feature) => settings[feature.settingKey]))
+            || TOOLBAR_FEATURES.some((feature) => hiddenByFeature.has(feature.id));
+    };
+
+    /**
+     * Runs the passes requested since the last check.
+     */
+    const runPendingChecks = (): void => {
+        if (headerDirty) {
+            headerDirty = false;
+            checkHeader();
+            if (!toolbarDirty) {
+                // A re-render may have rewritten the inline style of a
+                // hidden chip without touching the toolbar's children.
+                getToolbarHidden().forEach(ensureHidden);
+            }
+        }
+        if (toolbarDirty) {
+            toolbarDirty = false;
+            checkToolbar();
+        }
+    };
+
+    /**
+     * Coalesces bursts into a single check per microtask — still within the
+     * current frame, so hiding lands before the next paint.
      */
     const scheduleCheck = (): void => {
         if (checkQueued) {
@@ -108,9 +306,63 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
         queueMicrotask(() => {
             checkQueued = false;
             if (!stopped) {
-                check();
+                runPendingChecks();
             }
         });
+    };
+
+    /**
+     * Requests a toolbar pass when the page entered or left My Drive.
+     */
+    const followRoute = (): void => {
+        const next = isMyDriveRoute();
+        if (next !== onMyDrive) {
+            onMyDrive = next;
+            toolbarDirty = true;
+            scheduleCheck();
+        }
+    };
+
+    /**
+     * Sorts a mutation batch into header and toolbar work.
+     *
+     * @param records Mutation records of the batch.
+     */
+    const handleMutations = (records: MutationRecord[]): void => {
+        if (records.some((record) => record.type === 'childList')) {
+            headerDirty = true;
+        }
+        if (watchesDrive) {
+            followRoute();
+            if (caresAboutToolbar() && (records.some(touchesToolbar) || hasStaleToolbarElement())) {
+                toolbarDirty = true;
+            }
+        }
+        if (headerDirty || toolbarDirty) {
+            scheduleCheck();
+        }
+    };
+
+    /**
+     * Starts following same-document navigation on Drive.
+     *
+     * @returns Function that stops following it.
+     */
+    const startFollowingRoute = (): (() => void) => {
+        window.addEventListener('popstate', followRoute);
+        const navigationApi = 'navigation' in window ? window.navigation : undefined;
+        let pollTimer: ReturnType<typeof setInterval> | undefined;
+        if (navigationApi) {
+            navigationApi.addEventListener('currententrychange', followRoute);
+        } else {
+            pollTimer = setInterval(followRoute, ROUTE_POLL_INTERVAL_MS);
+        }
+
+        return () => {
+            window.removeEventListener('popstate', followRoute);
+            navigationApi?.removeEventListener('currententrychange', followRoute);
+            clearInterval(pollTimer);
+        };
     };
 
     return {
@@ -119,9 +371,18 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
                 return;
             }
             stopped = false;
-            check();
-            observer = new MutationObserver(scheduleCheck);
-            observer.observe(doc.documentElement ?? doc, { childList: true, subtree: true });
+            onMyDrive = isMyDriveRoute();
+            checkHeader();
+            checkToolbar();
+            observer = new MutationObserver(handleMutations);
+            observer.observe(doc.documentElement ?? doc, {
+                childList: true,
+                subtree: true,
+                ...(watchesDrive ? { attributes: true, attributeFilter: [...DRIVE_TOOLBAR_MATCHING_ATTRIBUTES] } : {}),
+            });
+            if (watchesDrive) {
+                stopFollowingRoute = startFollowingRoute();
+            }
         },
 
         stop: (): void => {
@@ -130,10 +391,12 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
                 observer.disconnect();
                 observer = null;
             }
+            stopFollowingRoute?.();
+            stopFollowingRoute = null;
         },
 
         applySettings: (next: Settings): void => {
-            for (const feature of HIDE_FEATURES) {
+            for (const feature of HEADER_FEATURES) {
                 if (settings[feature.settingKey] && !next[feature.settingKey]) {
                     restoreAllHidden(doc, feature.id);
                     hiddenByFeature.delete(feature.id);
@@ -141,7 +404,8 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             }
             settings = next;
             syncPrehideOverrides(doc, next);
-            check();
+            checkHeader();
+            checkToolbar();
         },
     };
 };

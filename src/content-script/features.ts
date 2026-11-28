@@ -1,20 +1,23 @@
 /**
- * @file Registry of hideable header features: one entry per button the
- * extension can hide, wiring a settings key to its detector.
+ * @file Registry of hideable features: one entry per button the extension
+ * can hide, wiring a settings key to its detector.
  */
 
 import {
     findBannerHideTarget,
+    findDriveFileMovesChip,
+    findDriveGeminiChip,
     findGeminiButton,
     findHideTarget,
     findSubscriptionPromoBanner,
+    findToolbarHideTarget,
     findUpgradeButton,
 } from './detector';
 
 import type { Settings } from '../common/settings';
 
 /**
- * A hideable header feature.
+ * A hideable feature.
  */
 export interface HideFeature {
     /**
@@ -45,8 +48,18 @@ export interface HideFeature {
      * Omitted for features whose pages cannot be told apart in CSS.
      */
     prehideSelector?: string;
+
+    /**
+     * Set for chips of the My Drive toolbar. They apply only on the My Drive
+     * route, and the watcher detects them again on every toolbar change
+     * instead of trusting the element it hid before.
+     */
+    myDriveToolbar?: true;
 }
 
+/**
+ * Every feature the extension can hide.
+ */
 export const HIDE_FEATURES: readonly HideFeature[] = [
     {
         id: 'upgrade',
@@ -68,5 +81,19 @@ export const HIDE_FEATURES: readonly HideFeature[] = [
         settingKey: 'hideUpgrade',
         findButton: findSubscriptionPromoBanner,
         findTarget: findBannerHideTarget,
+    },
+    {
+        id: 'gemini-drive-toolbar',
+        settingKey: 'hideGemini',
+        findButton: findDriveGeminiChip,
+        findTarget: findToolbarHideTarget,
+        myDriveToolbar: true,
+    },
+    {
+        id: 'drive-file-moves',
+        settingKey: 'hideFileMoves',
+        findButton: findDriveFileMovesChip,
+        findTarget: findToolbarHideTarget,
+        myDriveToolbar: true,
     },
 ];

@@ -105,7 +105,7 @@
             content: "";
             position: absolute;
             top: 3px;
-            left: 3px;
+            inset-inline-start: 3px;
             width: 16px;
             height: 16px;
             border-radius: 50%;
@@ -143,6 +143,10 @@
             transform: translateX(16px);
         }
 
+        [dir="rtl"] .toggle-row input:checked::before {
+            transform: translateX(-16px);
+        }
+
         .toggle-row input:hover {
             filter: brightness(1.05);
         }
@@ -154,6 +158,140 @@
 
         .calendar-access-row {
             margin-top: 4px;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            background: transparent;
+            border: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        .choice input:focus-visible {
+            outline: 2px solid var(--accent-strong);
+            outline-offset: 2px;
+        }
+
+        .chevron {
+            flex: none;
+            width: 7px;
+            height: 7px;
+            border: solid var(--accent);
+            border-width: 0 1.7px 1.7px 0;
+            transform: rotate(-45deg);
+            margin-inline: 3px 4px;
+        }
+
+        [dir="rtl"] .chevron,
+        .back .chevron {
+            transform: rotate(135deg);
+        }
+
+        [dir="rtl"] .back .chevron {
+            transform: rotate(-45deg);
+        }
+
+        .nav-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 8px;
+            border-radius: 9px;
+            text-align: start;
+        }
+
+        .nav-row:hover,
+        .back:hover,
+        .choice:hover {
+            background: var(--hover);
+        }
+
+        .nav-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 2px 8px;
+        }
+
+        .nav-title {
+            font-weight: 600;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 11.5px;
+        }
+
+        .nav-preview,
+        .choice-scope,
+        .detail-hint {
+            display: block;
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .calendar-divider {
+            border-top: 1px solid var(--divider);
+            margin-top: 6px;
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 28px;
+            padding: 4px 8px;
+            border-radius: 7px;
+            color: var(--accent);
+        }
+
+        .detail-heading {
+            padding: 6px 8px 10px;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .detail-heading h2 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .choice {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 8px;
+            border-bottom: 1px solid var(--divider);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .choice:last-child {
+            border-bottom: 0;
+        }
+
+        .choice-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .choice input {
+            flex: none;
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
         }
 
         .calendar-access-row input:disabled {
@@ -207,26 +345,65 @@
             </svg>
             <h1 id="title"></h1>
         </header>
-        <label class="toggle-row">
-            <span id="hide-upgrade-label"></span>
-            <input type="checkbox" id="hide-upgrade" checked>
-        </label>
-        <label class="toggle-row">
-            <span id="hide-gemini-label"></span>
-            <input type="checkbox" id="hide-gemini" checked>
-        </label>
-        <label class="toggle-row calendar-access-row" id="calendar-access-row" data-pending>
-            <span id="calendar-access-label"></span>
-            <input type="checkbox" id="calendar-access" disabled>
-        </label>
-        <footer>
-            <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Calendar</div>
-            <p class="note" id="markup-note"></p>
-            <div class="links">
-                <a id="onboarding-link" target="_blank"></a>
-                <a id="report-link" target="_blank" rel="noreferrer"></a>
+        <div id="main-view">
+            <button type="button" class="nav-row" id="buttons-open">
+                <span class="nav-body">
+                    <span class="nav-top">
+                        <span class="nav-title" id="buttons-open-label"></span>
+                        <span class="muted" id="buttons-count"></span>
+                    </span>
+                    <span class="muted nav-preview" id="buttons-preview"></span>
+                </span>
+                <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <div class="calendar-divider">
+                <label class="toggle-row calendar-access-row" id="calendar-access-row" data-pending>
+                    <span id="calendar-access-label"></span>
+                    <input type="checkbox" id="calendar-access" disabled>
+                </label>
             </div>
-        </footer>
+            <footer>
+                <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Calendar</div>
+                <p class="note" id="markup-note"></p>
+                <div class="links">
+                    <a id="onboarding-link" target="_blank"></a>
+                    <a id="report-link" target="_blank" rel="noreferrer"></a>
+                </div>
+            </footer>
+        </div>
+        <div id="buttons-view" hidden>
+            <button type="button" class="back" id="buttons-back">
+                <span class="chevron" aria-hidden="true"></span>
+                <span id="buttons-back-label"></span>
+            </button>
+            <div class="detail-heading">
+                <h2 id="buttons-title"></h2>
+                <span class="muted detail-hint" id="buttons-hint"></span>
+            </div>
+            <div role="group" aria-labelledby="buttons-title">
+                <label class="choice">
+                    <span class="choice-text">
+                        <span id="hide-upgrade-label"></span>
+                        <span class="muted choice-scope" id="hide-upgrade-scope"></span>
+                    </span>
+                    <input type="checkbox" id="hide-upgrade" aria-describedby="hide-upgrade-scope" checked>
+                </label>
+                <label class="choice">
+                    <span class="choice-text">
+                        <span id="hide-gemini-label"></span>
+                        <span class="muted choice-scope" id="hide-gemini-scope"></span>
+                    </span>
+                    <input type="checkbox" id="hide-gemini" aria-describedby="hide-gemini-scope" checked>
+                </label>
+                <label class="choice">
+                    <span class="choice-text">
+                        <span id="hide-file-moves-label"></span>
+                        <span class="muted choice-scope" id="hide-file-moves-scope"></span>
+                    </span>
+                    <input type="checkbox" id="hide-file-moves" aria-describedby="hide-file-moves-scope" checked>
+                </label>
+            </div>
+        </div>
     </main>
 </body>
 </html>

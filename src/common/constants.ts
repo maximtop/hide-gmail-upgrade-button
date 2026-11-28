@@ -41,6 +41,65 @@ export const DOCS_HOSTNAME = 'docs.google.com';
 export const SUBSCRIPTION_PROMO_IMAGE_SELECTOR = 'img[src*="gstatic.com/subscriptions/"]';
 
 /**
+ * Google Drive hostname: the My Drive toolbar chips are hidden only there.
+ */
+export const DRIVE_HOSTNAME = 'drive.google.com';
+
+/**
+ * Path of the My Drive page, with or without the account index segment
+ * (`/drive/my-drive`, `/drive/u/1/my-drive`). The toolbar chips are hidden
+ * only on this route; other Drive pages reuse the same toolbar.
+ */
+export const MY_DRIVE_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?my-drive\/?$/;
+
+/**
+ * Container of the My Drive chips and filters (Type, People, Modified).
+ */
+export const DRIVE_TOOLBAR_SELECTOR = '[role="toolbar"]';
+
+/**
+ * Ask Gemini chip in the My Drive toolbar. Verified on live My Drive: one
+ * match each in English, French, Spanish and German.
+ */
+export const DRIVE_GEMINI_CHIP_SELECTOR = '[role="toolbar"] [data-onramp="1459"] button[data-is-primary="true"]';
+
+/**
+ * Primary chips of the My Drive toolbar; the filters are not primary.
+ */
+export const DRIVE_PRIMARY_CHIP_SELECTOR = '[role="toolbar"] button[data-is-primary="true"]';
+
+/**
+ * Icon path that tells the Suggest file moves chip apart from the other
+ * primary chips without relying on its translated label (verified in
+ * English; the chip was absent in three other locales).
+ */
+export const DRIVE_FILE_MOVES_ICON_SELECTOR = 'svg path[d^="M160-640v400-480 80ZM700-40"]';
+
+/**
+ * Attributes the My Drive toolbar detectors match on. A change to any of
+ * them re-runs detection; the extension itself never writes them, so
+ * observing them cannot loop.
+ */
+export const DRIVE_TOOLBAR_MATCHING_ATTRIBUTES: readonly string[] = [
+    'role',
+    'data-onramp',
+    'data-is-primary',
+    'd',
+];
+
+/**
+ * Feature id of the divider between the My Drive chips and the filters.
+ */
+export const DRIVE_CHIP_DIVIDER_ID = 'drive-chip-divider';
+
+/**
+ * How often the route is polled where the Navigation API is missing: the
+ * page's `history.pushState` calls are invisible to the content script's
+ * isolated world otherwise.
+ */
+export const ROUTE_POLL_INTERVAL_MS = 500;
+
+/**
  * How much wider than the target button an ancestor may be while still
  * counting as its layout wrapper (accounts for wrapper padding/margins).
  */

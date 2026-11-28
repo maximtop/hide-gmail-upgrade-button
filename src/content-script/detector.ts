@@ -16,6 +16,10 @@
  * - Docs subscription promo banner: a `role="complementary"` region whose
  *   graphic comes from gstatic's subscriptions path, on docs.google.com only.
  *   Ordinary informational and error banners have no such graphic.
+ * - My Drive toolbar chips (Ask Gemini, Suggest file moves): primary chip
+ *   buttons in the toolbar next to the filters, told apart by a data
+ *   attribute and an icon path rather than by translated labels. The watcher
+ *   limits them to the My Drive route.
  *
  * When a signal is ambiguous — no candidate or several unrelated candidates
  * — a detector returns null and the extension safely does nothing.
@@ -29,6 +33,10 @@
 import {
     GEMINI_BUTTON_LABELS,
     DOCS_HOSTNAME,
+    DRIVE_FILE_MOVES_ICON_SELECTOR,
+    DRIVE_GEMINI_CHIP_SELECTOR,
+    DRIVE_PRIMARY_CHIP_SELECTOR,
+    DRIVE_TOOLBAR_SELECTOR,
     GEMINI_NAME_FRAGMENT,
     HIDDEN_MARKER_ATTRIBUTE,
     SUBSCRIPTION_PROMO_IMAGE_SELECTOR,
@@ -254,21 +262,17 @@ const containsForeignClickable = (node: HTMLElement, button: HTMLElement): boole
 };
 
 /**
- * Resolves the element to actually hide for a detected button: the highest
- * single-purpose layout wrapper of the button, so the header row collapses
- * and neighboring controls shift instead of leaving a gap.
- *
- * A wrapper qualifies while it is no wider than the button itself (within a
- * small tolerance; zero-width inline wrappers qualify too) and contains no
- * clickable elements other than the button. The climb never crosses the
- * header (banner) element.
+ * Climbs from a button to its highest single-purpose layout wrapper below
+ * the boundary: ancestors qualify while they are no wider than the button
+ * (within a small tolerance; zero-width inline wrappers qualify too) and
+ * contain no displayed clickable other than the button.
  *
  * @param button Detected button.
+ * @param boundary Ancestor the climb never reaches, or null for none.
  *
  * @returns The wrapper to hide; the button itself when it has no wrapper.
  */
-export const findHideTarget = (button: HTMLElement): HTMLElement => {
-    const boundary = button.closest(HEADER_SELECTOR);
+const climbToSinglePurposeWrapper = (button: HTMLElement, boundary: Element | null): HTMLElement => {
     // A hidden pre-mount duplicate reports zero width; the foreign-clickable
     // guard alone bounds the climb then.
     const buttonWidth = button.getBoundingClientRect().width;
@@ -291,6 +295,75 @@ export const findHideTarget = (button: HTMLElement): HTMLElement => {
     }
 
     return target;
+};
+
+/**
+ * Resolves the element to actually hide for a detected button: the highest
+ * single-purpose layout wrapper of the button, so the header row collapses
+ * and neighboring controls shift instead of leaving a gap.
+ *
+ * A wrapper qualifies while it is no wider than the button itself (within a
+ * small tolerance; zero-width inline wrappers qualify too) and contains no
+ * clickable elements other than the button. The climb never crosses the
+ * header (banner) element.
+ *
+ * @param button Detected button.
+ *
+ * @returns The wrapper to hide; the button itself when it has no wrapper.
+ */
+export const findHideTarget = (button: HTMLElement): HTMLElement => {
+    return climbToSinglePurposeWrapper(button, button.closest(HEADER_SELECTOR));
+};
+
+/**
+ * Resolves the element to hide for a detected My Drive toolbar chip: its
+ * single-purpose layout wrapper, so the neighboring chips and filters close
+ * the gap. The climb never reaches the toolbar itself.
+ *
+ * @param chip Detected chip button.
+ *
+ * @returns The wrapper to hide; the chip itself when it has no wrapper.
+ */
+export const findToolbarHideTarget = (chip: HTMLElement): HTMLElement => {
+    return climbToSinglePurposeWrapper(chip, chip.closest(DRIVE_TOOLBAR_SELECTOR));
+};
+
+/**
+ * Keeps the displayed elements that are not inside anything this extension
+ * hid, and returns the only one left.
+ *
+ * @param candidates Elements matching a detector's signals.
+ *
+ * @returns The single displayed candidate, or null when none or several.
+ */
+const singleDisplayedOrNull = (candidates: HTMLElement[]): HTMLElement | null => {
+    return singleOrNull(keepOutermost(candidates.filter((candidate) => {
+        return candidate.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(candidate);
+    })));
+};
+
+/**
+ * Finds the Ask Gemini chip in the My Drive toolbar.
+ *
+ * @param root Document or element to search in.
+ *
+ * @returns The single displayed chip, or null when absent or ambiguous.
+ */
+export const findDriveGeminiChip = (root: Document | HTMLElement): HTMLElement | null => {
+    return singleDisplayedOrNull(Array.from(root.querySelectorAll<HTMLElement>(DRIVE_GEMINI_CHIP_SELECTOR)));
+};
+
+/**
+ * Finds the Suggest file moves chip in the My Drive toolbar: the primary
+ * chip drawn with the file-moves icon.
+ *
+ * @param root Document or element to search in.
+ *
+ * @returns The single displayed chip, or null when absent or ambiguous.
+ */
+export const findDriveFileMovesChip = (root: Document | HTMLElement): HTMLElement | null => {
+    const chips = Array.from(root.querySelectorAll<HTMLElement>(DRIVE_PRIMARY_CHIP_SELECTOR));
+    return singleDisplayedOrNull(chips.filter((chip) => chip.querySelector(DRIVE_FILE_MOVES_ICON_SELECTOR) !== null));
 };
 
 const BANNER_REGION_SELECTOR = '[role="complementary"]';
@@ -361,4 +434,51 @@ export const findBannerHideTarget = (banner: HTMLElement): HTMLElement => {
     }
 
     return target;
+};
+
+/**
+ * Finds the divider between hidden My Drive chips and the filters that
+ * follow them: the one displayed, visually empty element of the toolbar
+ * after the last hidden chip and before the next displayed control.
+ * Several such elements, or none, make it ambiguous.
+ *
+ * @param chipTargets Hidden chip elements, all in one toolbar.
+ *
+ * @returns The divider, or null when it cannot be identified uniquely.
+ */
+export const findToolbarDivider = (chipTargets: readonly HTMLElement[]): HTMLElement | null => {
+    const toolbar = chipTargets[0]?.closest<HTMLElement>(DRIVE_TOOLBAR_SELECTOR);
+    if (!toolbar || chipTargets.some((target) => target.closest(DRIVE_TOOLBAR_SELECTOR) !== toolbar)) {
+        return null;
+    }
+
+    // Descendants in document order: an element's position tells whether it
+    // comes after another one.
+    const ordered = Array.from(toolbar.querySelectorAll<HTMLElement>('*'));
+    const position = new Map(ordered.map((element, index) => [element, index]));
+    const follows = (element: HTMLElement, reference: HTMLElement): boolean => {
+        return (position.get(element) ?? -1) > (position.get(reference) ?? Number.POSITIVE_INFINITY)
+            && !reference.contains(element);
+    };
+
+    // One chip's wrapper may contain the other's once that one is hidden.
+    const lastChip = keepOutermost([...chipTargets]).reduce((last, target) => (follows(target, last) ? target : last));
+    const isVisibleOwnElement = (element: HTMLElement): boolean => {
+        return element.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(element);
+    };
+
+    const nextControl = ordered.find((element) => {
+        return element.matches(CLICKABLE_SELECTOR) && follows(element, lastChip) && isVisibleOwnElement(element);
+    });
+    if (!nextControl) {
+        return null;
+    }
+
+    const between = ordered.filter((element) => {
+        return follows(element, lastChip)
+            && follows(nextControl, element)
+            && isEmptyDecoration(element)
+            && isVisibleOwnElement(element);
+    });
+    return singleOrNull(keepOutermost(between));
 };
