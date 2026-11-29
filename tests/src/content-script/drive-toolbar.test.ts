@@ -632,4 +632,36 @@ describe('My Drive toolbar chips', () => {
         });
         expect(isHidden('type')).toBe(false);
     });
+
+    it('tracks a class change on the selection panel alone and preserves its other actions', async () => {
+        const panel = document.createElement('section');
+        panel.className = 'inactive';
+        panel.innerHTML = `
+            <div role="toolbar" jscontroller="pMM9Xc">
+                <div>
+                    <div id="ask" role="button" aria-describedby="-18-ai-mode-badge">
+                        <svg><path d="${GEMINI_ICON}"></path></svg>
+                    </div>
+                    <button id="share" style="display:none">Share</button>
+                </div>
+            </div>`;
+        const css = document.createElement('style');
+        css.textContent = '.inactive {display: none}';
+        document.body.append(css, panel);
+        watcher.start();
+        expect(isHidden('ask')).toBe(false);
+
+        panel.classList.remove('inactive');
+        await vi.waitFor(() => {
+            expect(isHidden('ask')).toBe(true);
+        });
+        const share = panel.querySelector<HTMLButtonElement>('#share')!;
+        share.style.display = '';
+        expect(isHidden('share')).toBe(false);
+
+        panel.classList.add('inactive');
+        await vi.waitFor(() => {
+            expect(isHidden('ask')).toBe(false);
+        });
+    });
 });

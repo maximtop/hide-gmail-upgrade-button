@@ -1,10 +1,9 @@
 /**
- * @file Detectors of the Gmail header buttons this extension can hide.
+ * @file Detectors for header buttons, the Docs promo banner and My Drive controls.
  *
  * Gmail's CSS classes are obfuscated and unstable, and (verified on live
  * Gmail, July 2026) the header buttons carry no href and no semantic data
- * attributes, so the detectors rely on semantic signals only and never on
- * class names:
+ * attributes, so the header detectors use these semantic signals:
  *
  * - Upgrade: exact accessible label, with a locale-independent structural
  *   fallback — the only `<button role="link">` in the banner (a button that
@@ -20,6 +19,8 @@
  *   buttons in the toolbar next to the filters, told apart by a data
  *   attribute and an icon path rather than by translated labels. The watcher
  *   limits them to the My Drive route.
+ * - My Drive selection action: the selection toolbar controller, AI badge
+ *   reference and Gemini icon identify the action when a folder is selected.
  *
  * When a signal is ambiguous — no candidate or several unrelated candidates
  * — a detector returns null and the extension safely does nothing.

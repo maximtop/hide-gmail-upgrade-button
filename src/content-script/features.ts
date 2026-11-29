@@ -51,9 +51,8 @@ export interface HideFeature {
     prehideSelector?: string;
 
     /**
-     * Set for chips of the My Drive toolbar. They apply only on the My Drive
-     * route, and the watcher detects them again on every toolbar change
-     * instead of trusting the element it hid before.
+     * My Drive surface that owns the control. Filter chips can share a
+     * divider and a layout cell. The selection action uses its own toolbar.
      */
     myDriveToolbar?: 'filters' | 'selection';
 }
@@ -94,6 +93,7 @@ export const HIDE_FEATURES: readonly HideFeature[] = [
         id: 'gemini-drive-selection',
         settingKey: 'hideGemini',
         findButton: findDriveSelectionGemini,
+        // Its layout cell collapses naturally and may contain another action.
         findTarget: (action) => action,
         myDriveToolbar: 'selection',
     },

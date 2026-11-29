@@ -98,9 +98,9 @@ export const DRIVE_PRIMARY_CHIP_SELECTOR = '[role="toolbar"] button[data-is-prim
 export const DRIVE_FILE_MOVES_ICON_SELECTOR = 'svg path[d^="M160-640v400-480 80ZM700-40"]';
 
 /**
- * Attributes the My Drive toolbar detectors match on. A change to any of
- * them re-runs detection; the extension itself never writes them, so
- * observing them cannot loop.
+ * Attributes observed on Drive. The watcher checks the mutation target
+ * before it runs the toolbar detectors. Class and aria-hidden changes can
+ * signal a panel switch. Other attributes identify controls and toolbars.
  */
 export const DRIVE_TOOLBAR_MATCHING_ATTRIBUTES: readonly string[] = [
     'role',

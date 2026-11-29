@@ -28,11 +28,10 @@
  *   toolbar and detects again, all in one synchronous pass. The previously
  *   hidden chip counts as a candidate again, a duplicate makes the match
  *   ambiguous and leaves both visible, and a reused element is released.
- * - File-list mutations never run the toolbar
- *   detectors, and the toolbar's matching attributes are observed on Drive
- *   only. Drive also switches the filter panel by changing an ancestor class.
- *   Only class and aria-hidden changes on candidate buttons and their ancestors
- *   can change which of those buttons is displayed.
+ * - Drive switches panels by changing an ancestor class. The watcher tracks
+ *   class and aria-hidden changes on candidates and their ancestors, plus
+ *   changes to the separate prompt toolbar's children. Ordinary file-list
+ *   changes do not require a toolbar scan.
  */
 
 import {
@@ -119,9 +118,10 @@ const carriesToolbar = (node: Node): boolean => {
 };
 
 /**
- * Checks whether a mutation can change what the toolbar detectors see: it
- * happened inside a toolbar, added or removed one, or changed the role of a
- * node that is, contains or just stopped being a toolbar.
+ * Checks for toolbar mounts, removals, child changes and matching attributes.
+ * Panel visibility can change on an ancestor outside the toolbar. For class
+ * and aria-hidden, check candidate ancestors and the prompt toolbar's direct
+ * children. A sibling inserted in the prompt cell also affects its layout.
  *
  * @param record Mutation record.
  * @param hidden Elements the toolbar pass currently keeps hidden. A toolbar
