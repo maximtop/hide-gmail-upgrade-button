@@ -16,7 +16,7 @@ import {
     findDriveSelectionGemini,
     findGeminiButton,
     findHideTarget,
-    findToolbarDivider,
+    findToolbarLeftovers,
     findToolbarHideTarget,
     findUpgradeButton,
 } from '../../../src/content-script/detector';
@@ -402,10 +402,10 @@ describe('findDriveSelectionGemini', () => {
                 ${action.replace('-9-ai-mode-badge', 'unrelated')}
                 ${action.replace('M480-80', 'M0-80')}
             </div>
-            <div role="toolbar">${action}</div>`);
+            <div role="toolbar" aria-hidden="true">${action}</div>`);
 
         expect(findDriveSelectionGemini(document)?.parentElement?.id).toBe('selected');
-        document.getElementById('selected')?.insertAdjacentHTML('beforeend', action);
+        document.body.insertAdjacentHTML('beforeend', `<div role="toolbar">${action}</div>`);
         expect(findDriveSelectionGemini(document)).toBeNull();
         expect(findDriveGeminiChip(document)?.id).toBe('filter');
     });
@@ -452,9 +452,9 @@ describe('findToolbarHideTarget', () => {
     });
 });
 
-describe('findToolbarDivider', () => {
+describe('findToolbarLeftovers', () => {
     const byId = (id: string): HTMLElement => {
-        return document.getElementById(id) as HTMLElement;
+        return (id === 'divider' ? document.querySelector('#chips + div') : document.getElementById(id)) as HTMLElement;
     };
 
     /**
@@ -479,7 +479,7 @@ describe('findToolbarDivider', () => {
                 <div id="cell" class="z39Ete">
                     <div id="toolbar" role="toolbar" jscontroller="U0qJ6">
                         <div id="chips">${geminiChip('gemini')}${fileMovesChip('moves')}</div>
-                        <div id="divider" class="ubU3wd"></div>
+                        <div class="ubU3wd"></div>
                     </div>
                 </div>
                 <button>Type</button>`;
@@ -487,17 +487,17 @@ describe('findToolbarDivider', () => {
         });
 
         it('returns the entire cell when only hidden chips and their divider remain', () => {
-            expect(findToolbarDivider(targets)).toBe(byId('cell'));
+            expect(findToolbarLeftovers(targets).hide).toEqual([byId('cell')]);
         });
 
-        it.each(['cell', 'toolbar', 'chips'])('returns null for text directly in %s', (id) => {
+        it.each(['cell', 'toolbar', 'chips'])('keeps the cell for text directly in %s', (id) => {
             byId(id).append('Drive label');
-            expect(findToolbarDivider(targets)).toBeNull();
+            expect(findToolbarLeftovers(targets).hide).not.toContain(byId('cell'));
         });
 
-        it.each(['cell', 'toolbar', 'chips', 'divider'])('returns null for extra content in %s', (id) => {
+        it.each(['cell', 'toolbar', 'chips', 'divider'])('keeps the cell for extra content in %s', (id) => {
             byId(id).insertAdjacentHTML('beforeend', '<span role="status">Loading</span>');
-            expect(findToolbarDivider(targets)).toBeNull();
+            expect(findToolbarLeftovers(targets).hide).not.toContain(byId('cell'));
         });
 
         it.each([
@@ -505,65 +505,64 @@ describe('findToolbarDivider', () => {
             ['toolbar', 'jscontroller', 'other'],
             ['divider', 'class', 'other'],
             ['divider', 'role', 'separator'],
-            ['divider', 'tabindex', '-1'],
-        ])('returns null when %s has %s="%s"', (id, attribute, value) => {
+        ])('collapses the cell when %s has %s="%s"', (id, attribute, value) => {
             byId(id).setAttribute(attribute, value);
-            expect(findToolbarDivider(targets)).toBeNull();
+            expect(findToolbarLeftovers(targets).hide).toEqual([byId('cell')]);
         });
 
-        it('returns only the divider when a toolbar button follows it', () => {
+        it('collapses the spent group and divider while preserving the following button', () => {
             byId('toolbar').insertAdjacentHTML('beforeend', '<button>More</button>');
-            expect(findToolbarDivider(targets)).toBe(byId('divider'));
+            expect(findToolbarLeftovers(targets).hide).toEqual([byId('chips'), byId('divider')]);
         });
     });
 
     it('finds the single empty element between the chips and the next control', () => {
         renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
 
-        expect(findToolbarDivider(hide('gemini-wrap', 'moves-wrap'))?.id).toBe('divider');
+        expect(findToolbarLeftovers(hide('gemini-wrap', 'moves-wrap')).hide).toContain(byId('divider'));
     });
 
     it('finds the divider after the only chip a locale has', () => {
         renderToolbar(geminiChip('gemini'));
 
-        expect(findToolbarDivider(hide('gemini-wrap'))?.id).toBe('divider');
+        expect(findToolbarLeftovers(hide('gemini-wrap')).hide).toContain(byId('divider'));
     });
 
     it('treats a chip wrapper holding the other chip as one chip', () => {
         renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
 
-        expect(findToolbarDivider(hide('gemini-wrap', 'chips'))?.id).toBe('divider');
+        expect(findToolbarLeftovers(hide('gemini-wrap', 'chips')).hide).toContain(byId('divider'));
     });
 
     it('returns null while a primary chip stays visible', () => {
         renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
 
-        expect(findToolbarDivider(hide('gemini-wrap'))).toBeNull();
+        expect(findToolbarLeftovers(hide('gemini-wrap')).hide).not.toContain(byId('divider'));
     });
 
     it('ignores a primary chip that is not displayed', () => {
         renderToolbar(`${geminiChip('gemini')}<div style="display: none;">${fileMovesChip('moves')}</div>`);
 
-        expect(findToolbarDivider(hide('gemini-wrap'))?.id).toBe('divider');
+        expect(findToolbarLeftovers(hide('gemini-wrap')).hide).toContain(byId('divider'));
     });
 
     it('returns null when several empty elements could be the divider', () => {
         renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
         byId('divider').insertAdjacentHTML('afterend', '<span></span>');
 
-        expect(findToolbarDivider(hide('gemini-wrap', 'moves-wrap'))).toBeNull();
+        expect(findToolbarLeftovers(hide('gemini-wrap', 'moves-wrap')).hide).not.toContain(byId('divider'));
     });
 
-    it('returns null when nothing follows the chips', () => {
+    it('collapses the emptied toolbar when nothing follows the chips', () => {
         document.body.innerHTML = `<div role="toolbar">${geminiChip('gemini')}<div></div></div>`;
 
-        expect(findToolbarDivider(hide('gemini-wrap'))).toBeNull();
+        expect(findToolbarLeftovers(hide('gemini-wrap')).hide).toEqual([document.querySelector('[role="toolbar"]')]);
     });
 
     it('returns null for chips in different toolbars', () => {
         document.body.innerHTML = `<div role="toolbar">${geminiChip('gemini')}<i></i><button>Type</button></div>`
             + `<div role="toolbar">${fileMovesChip('moves')}<i></i><button>Type</button></div>`;
 
-        expect(findToolbarDivider(hide('gemini-wrap', 'moves-wrap'))).toBeNull();
+        expect(findToolbarLeftovers(hide('gemini-wrap', 'moves-wrap')).hide).toEqual([]);
     });
 });

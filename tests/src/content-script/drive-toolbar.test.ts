@@ -610,6 +610,7 @@ describe('My Drive toolbar chips', () => {
             wrapper.append(toolbar);
             toolbar.setAttribute('jscontroller', 'U0qJ6');
             divider = document.getElementById('divider') as HTMLElement;
+            divider.removeAttribute('id');
             divider.classList.add('ubU3wd');
             watcher.start();
         });
@@ -621,7 +622,7 @@ describe('My Drive toolbar chips', () => {
             expect(wrapper.style.display).toBe('');
             expect(isHidden('gemini')).toBe(false);
             expect(isHidden('moves')).toBe(true);
-            expect(isHidden('divider')).toBe(false);
+            expect(divider.closest('[data-hgub-hidden]')).toBeNull();
 
             watcher.applySettings(DEFAULT_SETTINGS);
             wrapper.insertAdjacentHTML('beforeend', '<button id="other">More</button>');
@@ -640,27 +641,22 @@ describe('My Drive toolbar chips', () => {
             expect(isHidden('type')).toBe(false);
         });
 
-        it.each<[string, string, string | null]>([
-            ['class', 'other', 'ubU3wd'],
-            ['tabindex', '-1', null],
-        ])('updates the cell when only the divider’s %s changes', async (attribute, value, original) => {
+        it('keeps a renamed divider collapsed', () => {
+            divider.className = 'renamed';
+            watcher.applySettings(DEFAULT_SETTINGS);
             expect(wrapper.style.display).toBe('none');
+        });
 
-            divider.setAttribute(attribute, value);
+        it('restores the cell when the divider becomes focusable', async () => {
+            divider.setAttribute('tabindex', '-1');
             await vi.waitFor(() => {
                 expect(wrapper.style.display).toBe('');
             });
             expect(isHidden('gemini')).toBe(true);
             expect(isHidden('moves')).toBe(true);
-
-            if (original === null) {
-                divider.removeAttribute(attribute);
-            } else {
-                divider.setAttribute(attribute, original);
-            }
-            await vi.waitFor(() => {
-                expect(wrapper.style.display).toBe('none');
-            });
+            divider.removeAttribute('tabindex');
+            watcher.applySettings(DEFAULT_SETTINGS);
+            expect(wrapper.style.display).toBe('none');
         });
     });
 

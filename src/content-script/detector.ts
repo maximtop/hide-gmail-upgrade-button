@@ -19,8 +19,11 @@
  *   buttons in the toolbar next to the filters, told apart by a data
  *   attribute and an icon path rather than by translated labels. The watcher
  *   limits them to the My Drive route.
- * - My Drive selection action: the selection toolbar controller, AI badge
- *   reference and Gemini icon identify the action when a folder is selected.
+ * - My Drive selection action: a toolbar action carrying at least two of
+ *   three Gemini signals (AI badge reference, sparkle icon, brand name in the
+ *   label). No generated class or controller id takes part.
+ * - What the hidden chips leave behind: containers proven to hold nothing
+ *   but hidden chips and bare decoration, found by structure alone.
  *
  * When a signal is ambiguous — no candidate or several unrelated candidates
  * — a detector returns null and the extension safely does nothing.
@@ -36,12 +39,11 @@ import {
     DOCS_HOSTNAME,
     DRIVE_FILE_MOVES_ICON_SELECTOR,
     DRIVE_GEMINI_CHIP_SELECTOR,
+    DRIVE_AI_BADGE_ID_SUFFIX,
     DRIVE_PRIMARY_CHIP_SELECTOR,
-    DRIVE_PROMPT_CELL_SELECTOR,
-    DRIVE_PROMPT_DIVIDER_SELECTOR,
-    DRIVE_PROMPT_TOOLBAR_SELECTOR,
     DRIVE_SELECTION_GEMINI_ICON_SELECTOR,
-    DRIVE_SELECTION_GEMINI_SELECTOR,
+    DRIVE_SELECTION_GEMINI_MIN_SIGNALS,
+    DRIVE_TOOLBAR_ACTION_SELECTOR,
     DRIVE_TOOLBAR_SELECTOR,
     GEMINI_NAME_FRAGMENT,
     HIDDEN_MARKER_ATTRIBUTE,
@@ -351,6 +353,20 @@ export const findToolbarHideTarget = (chip: HTMLElement): HTMLElement => {
 
 /**
  * Keeps the displayed elements that are not inside anything this extension
+ * hid, outermost only.
+ *
+ * @param candidates Elements matching a detector's signals.
+ *
+ * @returns The displayed candidates.
+ */
+const keepDisplayed = (candidates: HTMLElement[]): HTMLElement[] => {
+    return keepOutermost(candidates.filter((candidate) => {
+        return candidate.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(candidate);
+    }));
+};
+
+/**
+ * Keeps the displayed elements that are not inside anything this extension
  * hid, and returns the only one left.
  *
  * @param candidates Elements matching a detector's signals.
@@ -358,9 +374,7 @@ export const findToolbarHideTarget = (chip: HTMLElement): HTMLElement => {
  * @returns The single displayed candidate, or null when none or several.
  */
 const singleDisplayedOrNull = (candidates: HTMLElement[]): HTMLElement | null => {
-    return singleOrNull(keepOutermost(candidates.filter((candidate) => {
-        return candidate.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(candidate);
-    })));
+    return singleOrNull(keepDisplayed(candidates));
 };
 
 /**
@@ -374,18 +388,63 @@ export const findDriveGeminiChip = (root: Document | HTMLElement): HTMLElement |
     return singleDisplayedOrNull(Array.from(root.querySelectorAll<HTMLElement>(DRIVE_GEMINI_CHIP_SELECTOR)));
 };
 
+const GEMINI_SIGNAL_COUNT = 3;
+
 /**
- * Finds the single displayed Gemini action in the My Drive selection toolbar.
+ * Counts the independent Gemini signals a toolbar action carries: a
+ * description reference to the AI badge, the sparkle icon, and the brand
+ * name in its accessible label. `aria-describedby` is an id list, so the
+ * badge id may sit anywhere in it.
+ *
+ * @param action Toolbar action.
+ *
+ * @returns Number of signals, 0 to 3.
+ */
+const countGeminiSignals = (action: HTMLElement): number => {
+    const referencesBadge = (action.getAttribute('aria-describedby') ?? '')
+        .split(/\s+/)
+        .some((id) => id.endsWith(DRIVE_AI_BADGE_ID_SUFFIX));
+    const hasSparkle = action.querySelector(DRIVE_SELECTION_GEMINI_ICON_SELECTOR) !== null;
+    const namesGemini = getAccessibleLabel(action).includes(GEMINI_NAME_FRAGMENT);
+    return Number(referencesBadge) + Number(hasSparkle) + Number(namesGemini);
+};
+
+/**
+ * Lists the toolbar actions outside the header that carry any Gemini signal,
+ * displayed or not. Drive keeps the selection action mounted, disabled and
+ * relabeled, while nothing is selected; the watcher follows its ancestors.
+ *
+ * @param root Document or element to search in.
+ *
+ * @returns Actions with at least one signal.
+ */
+export const findDriveSelectionGeminiCandidates = (root: Document | HTMLElement): HTMLElement[] => {
+    return Array.from(root.querySelectorAll<HTMLElement>(DRIVE_TOOLBAR_ACTION_SELECTOR)).filter((action) => {
+        return action.closest(HEADER_SELECTOR) === null && countGeminiSignals(action) > 0;
+    });
+};
+
+/**
+ * Finds the Gemini action of a My Drive toolbar, as the selection toolbar
+ * shows it. Actions are ranked by how many signals they carry: the strongest
+ * rank that has a displayed action decides, so a weaker look-alike neither
+ * replaces nor blocks a full match.
  *
  * @param root Document or element to search in.
  *
  * @returns The action itself, or null when absent or ambiguous.
  */
 export const findDriveSelectionGemini = (root: Document | HTMLElement): HTMLElement | null => {
-    const actions = Array.from(root.querySelectorAll<HTMLElement>(DRIVE_SELECTION_GEMINI_SELECTOR));
-    return singleDisplayedOrNull(actions.filter((action) => {
-        return !action.closest('[aria-hidden="true"]') && action.querySelector(DRIVE_SELECTION_GEMINI_ICON_SELECTOR);
+    const displayed = keepDisplayed(findDriveSelectionGeminiCandidates(root).filter((action) => {
+        return action.closest('[aria-hidden="true"]') === null;
     }));
+    for (let signals = GEMINI_SIGNAL_COUNT; signals >= DRIVE_SELECTION_GEMINI_MIN_SIGNALS; signals -= 1) {
+        const rank = displayed.filter((action) => countGeminiSignals(action) === signals);
+        if (rank.length > 0) {
+            return singleOrNull(rank);
+        }
+    }
+    return null;
 };
 
 /**
@@ -471,64 +530,141 @@ export const findBannerHideTarget = (banner: HTMLElement): HTMLElement => {
     return target;
 };
 
+const DECORATION_TAGS: readonly string[] = ['div', 'span', 'hr'];
+
+const DECORATION_ATTRIBUTES: readonly string[] = ['class', 'style', 'aria-hidden'];
+
+const DECORATION_ROLES: readonly string[] = ['separator', 'presentation', 'none'];
+
 /**
- * The separate prompt toolbar has its own margin-bearing cell. Collapse it
- * only when it contains exactly the hidden chip group and the empty divider.
+ * Checks whether an element holds text of its own, outside its children.
  *
- * @param toolbar Toolbar containing the hidden chips.
- * @param chipTargets Elements hidden by the two filter-chip detectors.
+ * @param element Element to check.
  *
- * @returns The single-purpose cell, or null when its contents differ.
+ * @returns Whether a non-whitespace text node is a direct child.
  */
-const findEmptyPromptCell = (toolbar: HTMLElement, chipTargets: readonly HTMLElement[]): HTMLElement | null => {
-    const cell = toolbar.parentElement;
-    if (!cell?.matches(DRIVE_PROMPT_CELL_SELECTOR) || !toolbar.matches(DRIVE_PROMPT_TOOLBAR_SELECTOR)) {
-        return null;
-    }
-    const [group, divider] = toolbar.children;
-    if (!group || cell.children.length !== 1 || toolbar.children.length !== 2
-        || !divider?.matches(DRIVE_PROMPT_DIVIDER_SELECTOR)) {
-        return null;
-    }
-    // Drive can add a label directly to a container without adding a control.
-    const hasLabel = [cell, toolbar, group].some((element) => Array.from(element.childNodes)
-        .some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()));
-    if (hasLabel) {
-        return null;
-    }
-    const targets = new Set<Element>(chipTargets);
-    const emptyGroup = targets.has(group) || Array.from(group.children).every((child) => targets.has(child));
-    return emptyGroup ? cell : null;
+const hasOwnText = (element: Element): boolean => {
+    return Array.from(element.childNodes).some((node) => {
+        return node.nodeType === Node.TEXT_NODE && (node.textContent ?? '').trim() !== '';
+    });
 };
 
 /**
- * Finds the layout element to hide when no primary chip remains visible.
- * In the separate prompt toolbar, the whole cell can collapse if it contains
- * only the hidden chip group and its empty divider. Otherwise, look for a
- * single empty divider between the last hidden chip and the next visible control.
+ * Checks whether an element is a bare box: a generic tag with no text, no
+ * attribute beyond styling and decoration semantics, and only bare boxes
+ * inside. Any other attribute (an id, a controller, a live region, a
+ * tabindex) may make the element a mount point or a control, so it does not
+ * qualify.
  *
- * @param chipTargets Hidden chip elements, all in one toolbar.
+ * @param element Element to check.
  *
- * @returns The divider or its empty prompt cell, or null when ambiguous or
- * a primary chip remains visible.
+ * @returns Whether the element is bare decoration.
  */
-export const findToolbarDivider = (chipTargets: readonly HTMLElement[]): HTMLElement | null => {
-    const toolbar = chipTargets[0]?.closest<HTMLElement>(DRIVE_TOOLBAR_SELECTOR);
-    if (!toolbar || chipTargets.some((target) => target.closest(DRIVE_TOOLBAR_SELECTOR) !== toolbar)) {
-        return null;
+const isBareDecoration = (element: Element): boolean => {
+    const bareAttributes = element.getAttributeNames().every((name) => {
+        return DECORATION_ATTRIBUTES.includes(name)
+            || (name === 'role' && DECORATION_ROLES.includes(element.getAttribute('role') ?? ''));
+    });
+    return DECORATION_TAGS.includes(element.localName)
+        && bareAttributes
+        && !hasOwnText(element)
+        && Array.from(element.children).every(isBareDecoration);
+};
+
+/**
+ * Checks whether a container holds nothing but spent content.
+ *
+ * @param container Container to check.
+ * @param targets Elements the chip detectors hid.
+ *
+ * @returns Whether every child is a hidden chip, a container of hidden
+ * chips only, or bare decoration, and the container has no text of its own.
+ */
+const holdsOnlySpent = (container: Element, targets: ReadonlySet<Element>): boolean => {
+    const isSpent = (element: Element): boolean => {
+        if (targets.has(element) || isBareDecoration(element)) {
+            return true;
+        }
+        return Array.from(targets).some((target) => element.contains(target)) && holdsOnlySpent(element, targets);
+    };
+    return !container.matches(CLICKABLE_SELECTOR)
+        && !hasOwnText(container)
+        && Array.from(container.children).every(isSpent);
+};
+
+/**
+ * What the hidden chips leave behind in the layout.
+ */
+export interface ToolbarLeftovers {
+    /**
+     * Elements to hide: the outermost container emptied by the hidden chips,
+     * and the divider orphaned between them and the next control.
+     */
+    hide: HTMLElement[];
+
+    /**
+     * Containers the decision depends on. A child added to or removed from
+     * one of them can change it.
+     */
+    watch: Element[];
+}
+
+/**
+ * Climbs from the hidden chips to the outermost container they emptied.
+ *
+ * Up to and including the toolbar, a container qualifies while every child
+ * is a hidden chip, a container of hidden chips only, or bare decoration
+ * (the divider). Above the toolbar only a generic box with that single child
+ * qualifies: a sibling there may be a region that has not rendered yet.
+ *
+ * @param toolbar Toolbar holding every hidden chip.
+ * @param chipTargets Elements the chip detectors hid.
+ *
+ * @returns The container, or null when the chips emptied nothing, and the
+ * containers examined on the way.
+ */
+const findEmptiedContainer = (
+    toolbar: HTMLElement,
+    chipTargets: readonly HTMLElement[],
+): { container: HTMLElement | null; examined: Element[] } => {
+    const targets = new Set<Element>(chipTargets);
+    const examined: Element[] = [];
+    let current = chipTargets[0] as HTMLElement;
+
+    for (let parent = current.parentElement; parent; parent = parent.parentElement) {
+        examined.push(parent);
+        const insideToolbar = toolbar.contains(parent);
+        const qualifies = insideToolbar
+            ? holdsOnlySpent(parent, targets)
+            : parent.children.length === 1
+                && DECORATION_TAGS.includes(parent.localName)
+                && !parent.hasAttribute('role')
+                && !hasOwnText(parent);
+        if (!qualifies) {
+            break;
+        }
+        current = parent;
     }
 
-    const visibleChipRemains = Array.from(toolbar.querySelectorAll<HTMLElement>(DRIVE_PRIMARY_CHIP_SELECTOR))
-        .some((chip) => chip.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(chip));
-    if (visibleChipRemains) {
-        return null;
-    }
+    const emptied = !targets.has(current) && chipTargets.every((target) => current.contains(target));
+    return { container: emptied ? current : null, examined };
+};
 
-    const cell = findEmptyPromptCell(toolbar, chipTargets);
-    if (cell) {
-        return cell;
-    }
-
+/**
+ * Finds the single empty divider between the last hidden chip and the next
+ * visible control of the same toolbar.
+ *
+ * @param toolbar Toolbar holding every hidden chip.
+ * @param chipTargets Elements the chip detectors hid.
+ * @param emptied Container the chips emptied, hidden along with them, or null.
+ *
+ * @returns The divider, or null when absent or ambiguous.
+ */
+const findOrphanedDivider = (
+    toolbar: HTMLElement,
+    chipTargets: readonly HTMLElement[],
+    emptied: HTMLElement | null,
+): HTMLElement | null => {
     // Descendants in document order: an element's position tells whether it
     // comes after another one.
     const ordered = Array.from(toolbar.querySelectorAll<HTMLElement>('*'));
@@ -541,7 +677,9 @@ export const findToolbarDivider = (chipTargets: readonly HTMLElement[]): HTMLEle
     // One chip's wrapper may contain the other's once that one is hidden.
     const lastChip = keepOutermost([...chipTargets]).reduce((last, target) => (follows(target, last) ? target : last));
     const isVisibleOwnElement = (element: HTMLElement): boolean => {
-        return element.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(element);
+        return element.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null
+            && !emptied?.contains(element)
+            && isDisplayed(element);
     };
 
     const nextControl = ordered.find((element) => {
@@ -558,4 +696,37 @@ export const findToolbarDivider = (chipTargets: readonly HTMLElement[]): HTMLEle
             && isVisibleOwnElement(element);
     });
     return singleOrNull(keepOutermost(between));
+};
+
+/**
+ * Finds what the hidden chips leave behind: the outermost container they
+ * emptied (the chip group, the prompt toolbar, its layout cell) and, where
+ * the chips share a toolbar with other controls, the divider orphaned before
+ * the next visible control. Nothing here depends on a class or a controller
+ * id: a container is hidden only on proof that nothing else is inside.
+ *
+ * @param chipTargets Hidden chip elements.
+ *
+ * @returns Elements to hide and containers to watch; both empty when the
+ * chips sit in different toolbars.
+ */
+export const findToolbarLeftovers = (chipTargets: readonly HTMLElement[]): ToolbarLeftovers => {
+    const toolbar = chipTargets[0]?.closest<HTMLElement>(DRIVE_TOOLBAR_SELECTOR);
+    if (!toolbar || chipTargets.some((target) => target.closest(DRIVE_TOOLBAR_SELECTOR) !== toolbar)) {
+        return { hide: [], watch: [] };
+    }
+
+    const { container, examined } = findEmptiedContainer(toolbar, chipTargets);
+    if (container?.contains(toolbar)) {
+        // The divider goes with the toolbar.
+        return { hide: [container], watch: examined };
+    }
+
+    const visibleChipRemains = Array.from(toolbar.querySelectorAll<HTMLElement>(DRIVE_PRIMARY_CHIP_SELECTOR))
+        .some((chip) => chip.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(chip));
+    const divider = visibleChipRemains ? null : findOrphanedDivider(toolbar, chipTargets, container);
+    return {
+        hide: [container, divider].filter((element) => element !== null),
+        watch: examined,
+    };
 };

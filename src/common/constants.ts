@@ -58,35 +58,29 @@ export const MY_DRIVE_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?my-drive\/?$/;
 export const DRIVE_TOOLBAR_SELECTOR = '[role="toolbar"]';
 
 /**
- * Layout cell around the prompt toolbar. This obfuscated class was verified on live My Drive.
- * If Drive renames it, the empty cell keeps its gap.
- */
-export const DRIVE_PROMPT_CELL_SELECTOR = 'div.z39Ete';
-
-/**
- * Prompt toolbar before the separate filter row. This obfuscated controller was verified on live My Drive.
- * If Drive renames it, the empty cell keeps its gap.
- */
-export const DRIVE_PROMPT_TOOLBAR_SELECTOR = '[role="toolbar"][jscontroller="U0qJ6"]';
-
-/**
- * Empty divider in the prompt toolbar. This obfuscated class was verified on live My Drive.
- * If Drive renames it, the empty cell keeps its gap.
- */
-export const DRIVE_PROMPT_DIVIDER_SELECTOR = 'div.ubU3wd:empty:not([role]):not([tabindex])';
-
-/**
  * Ask Gemini chip in the My Drive toolbar. Verified on live My Drive: one
  * match each in English, French, Spanish and German.
  */
 export const DRIVE_GEMINI_CHIP_SELECTOR = '[role="toolbar"] [data-onramp="1459"] button[data-is-primary="true"]';
 
 /**
- * The My Drive selection toolbar uses a role button with a Gemini badge
- * description and the sparkle icon. The description ID has a generated prefix.
+ * Actions of a Drive toolbar that are not native buttons: the selection
+ * toolbar draws Share, Download and its Gemini action this way. Native
+ * `<button>` chips do not match.
  */
-export const DRIVE_SELECTION_GEMINI_SELECTOR = '[role="toolbar"][jscontroller="pMM9Xc"] '
-    + '[role="button"][aria-describedby$="-ai-mode-badge"]';
+export const DRIVE_TOOLBAR_ACTION_SELECTOR = '[role="toolbar"] [role="button"]';
+
+/**
+ * Ending of the id a Gemini action refers to in `aria-describedby`. The id
+ * has a generated prefix, and the attribute is an id list.
+ */
+export const DRIVE_AI_BADGE_ID_SUFFIX = '-ai-mode-badge';
+
+/**
+ * How many of the three Gemini signals (badge reference, sparkle icon, brand
+ * name in the label) a toolbar action needs to be hidden.
+ */
+export const DRIVE_SELECTION_GEMINI_MIN_SIGNALS = 2;
 
 /**
  * Sparkle path on the selection action, independent of the Drive locale.
@@ -112,18 +106,18 @@ export const DRIVE_FILE_MOVES_ICON_SELECTOR = 'svg path[d^="M160-640v400-480 80Z
  */
 export const DRIVE_TOOLBAR_MATCHING_ATTRIBUTES: readonly string[] = [
     'role',
-    'tabindex',
     'class',
     'aria-hidden',
     'aria-describedby',
-    'jscontroller',
+    'aria-label',
     'data-onramp',
     'data-is-primary',
     'd',
 ];
 
 /**
- * Feature id used to hide the My Drive chip divider or its empty prompt cell.
+ * Feature id used to hide what the hidden My Drive chips leave behind: their
+ * emptied containers and the divider.
  */
 export const DRIVE_CHIP_DIVIDER_ID = 'drive-chip-divider';
 

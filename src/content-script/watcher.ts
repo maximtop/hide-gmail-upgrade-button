@@ -29,26 +29,27 @@
  *   hidden chip counts as a candidate again, a duplicate makes the match
  *   ambiguous and leaves both visible, and a reused element is released.
  * - Drive switches panels by changing an ancestor class. The watcher tracks
- *   class and aria-hidden changes on candidates and their ancestors, plus
- *   changes to the separate prompt toolbar's children. Ordinary file-list
- *   changes do not require a toolbar scan.
+ *   class and aria-hidden changes on candidates and their ancestors.
+ *   Ordinary file-list changes do not require a toolbar scan.
+ * - A container the hidden chips emptied is hidden with them. A second
+ *   observer follows everything inside such a container, so any change there
+ *   makes the watcher restore it and decide again.
  */
 
 import {
     DRIVE_CHIP_DIVIDER_ID,
     DRIVE_HOSTNAME,
     DRIVE_PRIMARY_CHIP_SELECTOR,
-    DRIVE_PROMPT_CELL_SELECTOR,
-    DRIVE_PROMPT_TOOLBAR_SELECTOR,
-    DRIVE_SELECTION_GEMINI_SELECTOR,
     DRIVE_TOOLBAR_MATCHING_ATTRIBUTES,
     DRIVE_TOOLBAR_SELECTOR,
+    HIDDEN_MARKER_ATTRIBUTE,
     MY_DRIVE_PATH_PATTERN,
+    ORIGINAL_DISPLAY_ATTRIBUTE,
     ROUTE_POLL_INTERVAL_MS,
 } from '../common/constants';
 import { DEFAULT_SETTINGS } from '../common/settings';
 
-import { findToolbarDivider } from './detector';
+import { findDriveSelectionGeminiCandidates, findToolbarLeftovers } from './detector';
 import { HIDE_FEATURES } from './features';
 import { syncPrehideOverrides } from './prehide';
 import {
@@ -118,15 +119,23 @@ const carriesToolbar = (node: Node): boolean => {
 };
 
 /**
+ * Attributes this extension writes itself. The leftovers observer ignores
+ * them, so the watcher's own writes cannot re-trigger it.
+ */
+const OWN_ATTRIBUTES: readonly string[] = ['style', HIDDEN_MARKER_ATTRIBUTE, ORIGINAL_DISPLAY_ATTRIBUTE];
+
+/**
  * Checks for toolbar mounts, removals, child changes and matching attributes.
- * Panel visibility can change on an ancestor outside the toolbar. For class
- * and aria-hidden, check candidate ancestors and the prompt toolbar's direct
- * children. A sibling inserted in the prompt cell also affects its layout.
+ * Panel visibility can change on an ancestor outside the toolbar, so class
+ * and aria-hidden count on candidates and their ancestors only. A child
+ * added to or removed from a container the leftovers decision examined
+ * changes that decision.
  *
  * @param record Mutation record.
  * @param hidden Elements the toolbar pass currently keeps hidden. A toolbar
  * that lost its role no longer matches the selector, but still holds them.
  * @param ancestors Elements that can change candidate visibility, including the candidates themselves.
+ * @param layoutWatch Containers the leftovers decision depends on.
  *
  * @returns Whether the toolbar needs a new pass.
  */
@@ -134,6 +143,7 @@ const touchesToolbar = (
     record: MutationRecord,
     hidden: readonly HTMLElement[],
     ancestors: ReadonlySet<Element>,
+    layoutWatch: ReadonlySet<Element>,
 ): boolean => {
     const target = record.target.nodeType === Node.ELEMENT_NODE
         ? record.target as Element
@@ -143,14 +153,11 @@ const touchesToolbar = (
             || target.closest(DRIVE_TOOLBAR_SELECTOR) !== null
             || hidden.some((element) => target.contains(element)));
     }
-    const visibilityChanged = record.attributeName === 'class' || record.attributeName === 'aria-hidden';
-    if (record.type === 'childList' && target && ancestors.has(target) && target.matches(DRIVE_PROMPT_CELL_SELECTOR)) {
-        // Drive can insert a sibling beside the toolbar while its cell is hidden.
+    if (record.type === 'childList' && target && layoutWatch.has(target)) {
         return true;
     }
-    if (visibilityChanged) {
-        return target !== null && (ancestors.has(target)
-            || Boolean(target.parentElement?.matches(DRIVE_PROMPT_TOOLBAR_SELECTOR)));
+    if (record.attributeName === 'class' || record.attributeName === 'aria-hidden') {
+        return target !== null && ancestors.has(target);
     }
     if (target?.closest(DRIVE_TOOLBAR_SELECTOR)) {
         return true;
@@ -180,6 +187,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     let stopFollowingRoute: (() => void) | null = null;
     const hiddenByFeature = new Map<string, HTMLElement>();
     const visibilityAncestors = new Set<Element>();
+    const layoutWatch = new Set<Element>();
+    let leftovers: HTMLElement[] = [];
+    let leftoversObserver: MutationObserver | null = null;
     const watchesDrive = window.location.hostname === DRIVE_HOSTNAME;
 
     /**
@@ -238,15 +248,27 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     };
 
     /**
-     * Restores hidden controls and their divider or prompt cell before checking
-     * each enabled feature. The same pass hides unique matches and collapses
-     * the empty prompt cell or orphaned divider before the next paint.
+     * Restores the containers and divider hidden along with the chips.
+     */
+    const releaseLeftovers = (): void => {
+        leftoversObserver?.disconnect();
+        restoreAllHidden(doc, DRIVE_CHIP_DIVIDER_ID);
+        // Detached ones are missed by the query above, yet Drive may insert them again.
+        leftovers.forEach(restoreElement);
+        leftovers = [];
+        layoutWatch.clear();
+    };
+
+    /**
+     * Restores hidden controls and what they left behind before checking
+     * each enabled feature. The same pass hides unique matches, then the
+     * containers they emptied and the orphaned divider, before the next paint.
      */
     const checkToolbar = (): void => {
         if (!watchesDrive) {
             return;
         }
-        releaseToolbarFeature(DRIVE_CHIP_DIVIDER_ID);
+        releaseLeftovers();
         for (const feature of TOOLBAR_FEATURES) {
             releaseToolbarFeature(feature.id);
         }
@@ -256,7 +278,10 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
         }
 
         // Keep watching the panels even while Drive hides every chip in them.
-        const candidates = doc.querySelectorAll(`${DRIVE_PRIMARY_CHIP_SELECTOR}, ${DRIVE_SELECTION_GEMINI_SELECTOR}`);
+        const candidates = [
+            ...doc.querySelectorAll(DRIVE_PRIMARY_CHIP_SELECTOR),
+            ...findDriveSelectionGeminiCandidates(doc),
+        ];
         for (const candidate of candidates) {
             let node: Element | null = candidate;
             while (node && !visibilityAncestors.has(node)) {
@@ -274,25 +299,34 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             const target = hiddenByFeature.get(feature.id);
             return target ? [target] : [];
         });
-        if (chipTargets.length > 0) {
-            const layoutTarget = findToolbarDivider(chipTargets);
-            if (layoutTarget) {
-                hideElement(layoutTarget, DRIVE_CHIP_DIVIDER_ID);
-                hiddenByFeature.set(DRIVE_CHIP_DIVIDER_ID, layoutTarget);
-            }
+        if (chipTargets.length === 0) {
+            return;
+        }
+        const found = findToolbarLeftovers(chipTargets);
+        found.watch.forEach((element) => layoutWatch.add(element));
+        leftovers = found.hide;
+        for (const element of leftovers) {
+            hideElement(element, DRIVE_CHIP_DIVIDER_ID);
+            // Whatever changes inside a hidden container voids the proof that it is empty.
+            leftoversObserver?.observe(element, {
+                subtree: true,
+                childList: true,
+                characterData: true,
+                attributes: true,
+            });
         }
     };
 
     /**
      * Lists what the toolbar pass currently keeps hidden.
      *
-     * @returns Hidden controls and any divider or prompt cell hidden with them.
+     * @returns Hidden controls and the leftovers hidden with them.
      */
     const getToolbarHidden = (): HTMLElement[] => {
-        return [DRIVE_CHIP_DIVIDER_ID, ...TOOLBAR_FEATURES.map((feature) => feature.id)].flatMap((id) => {
-            const element = hiddenByFeature.get(id);
+        return [...leftovers, ...TOOLBAR_FEATURES.flatMap((feature) => {
+            const element = hiddenByFeature.get(feature.id);
             return element ? [element] : [];
-        });
+        })];
     };
 
     /**
@@ -367,10 +401,28 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             followRoute();
             if (caresAboutToolbar()) {
                 const hidden = getToolbarHidden();
-                toolbarDirty ||= records.some((record) => touchesToolbar(record, hidden, visibilityAncestors));
+                toolbarDirty ||= records.some((record) => {
+                    return touchesToolbar(record, hidden, visibilityAncestors, layoutWatch);
+                });
             }
         }
         if (headerDirty || toolbarDirty) {
+            scheduleCheck();
+        }
+    };
+
+    /**
+     * Requests a toolbar pass when something changed inside a hidden
+     * container, other than this extension's own writes.
+     *
+     * @param records Mutation records of the batch.
+     */
+    const handleLeftoverMutations = (records: MutationRecord[]): void => {
+        const foreign = records.some((record) => {
+            return record.type !== 'attributes' || !OWN_ATTRIBUTES.includes(record.attributeName ?? '');
+        });
+        if (foreign) {
+            toolbarDirty = true;
             scheduleCheck();
         }
     };
@@ -404,6 +456,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             }
             stopped = false;
             onMyDrive = isMyDriveRoute();
+            if (watchesDrive) {
+                leftoversObserver = new MutationObserver(handleLeftoverMutations);
+            }
             checkHeader();
             checkToolbar();
             observer = new MutationObserver(handleMutations);
@@ -423,6 +478,8 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
                 observer.disconnect();
                 observer = null;
             }
+            leftoversObserver?.disconnect();
+            leftoversObserver = null;
             stopFollowingRoute?.();
             stopFollowingRoute = null;
         },
