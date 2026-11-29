@@ -16,6 +16,7 @@ import {
 import { DEFAULT_SETTINGS } from '../../../src/common/settings';
 import { createHidingWatcher } from '../../../src/content-script/watcher';
 
+import { sleep, stubDrivePage } from './drive-page';
 import {
     BYSTANDERS,
     clearSelection,
@@ -32,41 +33,42 @@ import {
 import type { Variant } from './my-drive-fixture';
 import type { HidingWatcher } from '../../../src/content-script/watcher';
 
-const WAIT_MS = 15;
-
-const sleep = (ms: number) => {
-    return new Promise((resolve) => {
-        setTimeout(resolve, ms);
-    });
-};
-
-/**
- * happy-dom keeps each MutationObserver listener behind a WeakRef, so a
- * garbage collection in the middle of a test silences the observer. A strong
- * stand-in keeps the listener alive.
- */
-class StrongRef<T> {
-    readonly #value: T;
-
-    constructor(value: T) {
-        this.#value = value;
-    }
-
-    deref(): T {
-        return this.#value;
-    }
-}
-
-const settle = async (): Promise<void> => {
-    await sleep(WAIT_MS);
-};
-
 const lookalike = (id: string, attributes: string, icon: string): string => {
     return `<div><div id="${id}" role="button" tabindex="0"${attributes}>`
         + `<svg><path d="${icon}"></path></svg></div></div>`;
 };
 
-const VARIANTS: Variant[] = [
+/**
+ * What a variant must end up with. Omitted fields take the live outcome:
+ * the selection action hidden, the whole cell collapsed with the divider,
+ * and any extra `other` element left visible.
+ */
+interface Outcome {
+    /**
+     * Whether the selection action is hidden while a folder is selected.
+     */
+    ask?: boolean;
+
+    /**
+     * Outermost container hidden once the selection is cleared, or null.
+     */
+    emptied?: 'cell' | 'prompt-toolbar' | 'group' | null;
+
+    /**
+     * Whether the divider is hidden once the selection is cleared.
+     */
+    divider?: boolean;
+
+    /**
+     * Whether the extra `other` element is hidden once the selection is
+     * cleared. It always stays visible while a folder is selected.
+     */
+    other?: boolean;
+}
+
+type Case = Variant & { expected?: Outcome };
+
+const VARIANTS: Case[] = [
     { name: 'live shape' },
     { name: 'classes renamed', classes: 'renamed' },
     { name: 'classes removed', classes: 'none' },
@@ -85,7 +87,7 @@ const VARIANTS: Variant[] = [
     { name: 'brand transliterated', labels: NO_BRAND },
     { name: 'only Ask Gemini chip', chips: ['gemini'] },
     { name: 'only Suggest file moves chip', chips: ['moves'] },
-    { name: 'no chips', chips: [] },
+    { name: 'no chips', chips: [], expected: { emptied: null, divider: false } },
     { name: 'wrapper between cell and toolbar', cellWrapper: true },
     { name: 'wrapper between toolbar and group', groupWrapper: true },
     { name: 'divider is a semantic separator', dividerAttributes: ' role="separator" aria-hidden="true"' },
@@ -95,30 +97,66 @@ const VARIANTS: Variant[] = [
     { name: 'badge id prefix changed', badge: 'c7-ai-mode-badge' },
     { name: 'badge reference removed', badge: null },
     { name: 'selection icon redesigned', selectionIcon: 'M12 2 9 9 2 12l7 3 3 7 3-7 7-3-7-3z' },
-    { name: 'badge removed and brand transliterated', badge: null, labels: NO_BRAND },
-    { name: 'combined toolbar (first PR fixture)', combinedToolbar: true },
+    {
+
+        name: 'badge removed and brand transliterated',
+        badge: null,
+        labels: NO_BRAND,
+        expected: { ask: false },
+    },
+    { name: 'combined toolbar (first PR fixture)', combinedToolbar: true, expected: { emptied: 'group' } },
 ];
 
 /**
  * Variants that must refuse to collapse the cell or to hide a look-alike.
  */
-const NEGATIVES: Variant[] = [
-    { name: 'NEG text label in cell', extra: { cell: 'Suggestions' } },
-    { name: 'NEG button in cell', extra: { cell: '<button id="other">More</button>' } },
-    { name: 'NEG third control in prompt toolbar', extra: { 'prompt-toolbar': '<button id="other">More</button>' } },
-    { name: 'NEG label element in group', extra: { group: '<span id="other">Try</span>' } },
-    { name: 'NEG unknown empty mount point in cell', extra: { cell: '<div id="other" jscontroller="Xy1"></div>' } },
+const NEGATIVES: Case[] = [
+    {
+        name: 'NEG text label in cell',
+        extra: { cell: 'Suggestions' },
+        expected: { emptied: 'prompt-toolbar' },
+    },
+    {
+        name: 'NEG button in cell',
+        extra: { cell: '<button id="other">More</button>' },
+        expected: { emptied: 'prompt-toolbar' },
+    },
+    {
+        name: 'NEG third control in prompt toolbar',
+        extra: { 'prompt-toolbar': '<button id="other">More</button>' },
+        expected: { emptied: 'group' },
+    },
+    {
+        name: 'NEG label element in group',
+        extra: { group: '<span id="other">Try</span>' },
+        expected: { emptied: null, divider: false },
+    },
+    {
+        name: 'NEG unknown empty mount point in cell',
+        extra: { cell: '<div id="other" jscontroller="Xy1"></div>' },
+        expected: { emptied: 'prompt-toolbar' },
+    },
     {
         name: 'NEG empty live region in prompt toolbar',
         extra: { 'prompt-toolbar': '<div id="other" aria-live="polite"></div>' },
+        expected: { emptied: 'group', divider: false },
     },
-    { name: 'NEG focusable divider', dividerAttributes: ' tabindex="0"' },
-    { name: 'NEG divider with an icon', dividerContent: '<svg id="other"><path d="M0 0"></path></svg>' },
+    {
+        name: 'NEG focusable divider',
+        dividerAttributes: ' tabindex="0"',
+        expected: { emptied: 'group', divider: false },
+    },
+    {
+        name: 'NEG divider with an icon',
+        dividerContent: '<svg id="other"><path d="M0 0"></path></svg>',
+        expected: { emptied: 'group', divider: false },
+    },
     {
         name: 'NEG sparkle-only action (no badge, no brand)',
         badge: null,
         labels: NO_BRAND,
         extra: { 'selection-actions': lookalike('other', ' aria-label="Summarize"', SPARKLE_ICON) },
+        expected: { ask: false },
     },
     {
         name: 'NEG second action with badge and sparkle',
@@ -135,7 +173,9 @@ const NEGATIVES: Variant[] = [
         extra: { 'selection-actions': lookalike('other', ' aria-label="Gemini settings"', SHARE_ICON) },
     },
     {
+        // Ambiguous only while the real toolbar is displayed too.
         name: 'NEG displayed duplicate selection toolbar',
+        expected: { ask: false, other: true },
         extra: {
             body: '<div role="toolbar" jscontroller="pMM9Xc"><div id="other" role="button" tabindex="0" '
                 + `aria-label="Ask Gemini" aria-describedby="-44-ai-mode-badge"><svg><path d="${SPARKLE_ICON}"></path>`
@@ -156,9 +196,7 @@ describe('My Drive toolbar variants', () => {
     let watcher: HidingWatcher;
 
     beforeEach(() => {
-        vi.stubGlobal('location', { hostname: 'drive.google.com', pathname: '/drive/u/0/my-drive' });
-        vi.stubGlobal('navigation', new EventTarget());
-        vi.stubGlobal('WeakRef', StrongRef);
+        stubDrivePage();
     });
 
     afterEach(() => {
@@ -173,19 +211,31 @@ describe('My Drive toolbar variants', () => {
         watcher.applySettings(DEFAULT_SETTINGS);
 
         const chips = variant.chips ?? ['gemini', 'moves'];
+        const expected = {
+
+            ask: true,
+            emptied: 'cell',
+            divider: true,
+            other: false,
+            ...variant.expected,
+        };
         const assertBystanders = (): void => {
             expect(BYSTANDERS.filter(isHidden)).toEqual([]);
         };
         for (let cycle = 0; cycle < 2; cycle += 1) {
             selectFolder(variant);
-            await settle();
+            await sleep();
             assertBystanders();
-            if (!variant.name.includes('duplicate selection')) {
-                expect(isHidden('other')).toBe(false);
-            }
+            expect(isHidden('ask')).toBe(expected.ask);
+            expect(isHidden('other')).toBe(false);
+
             clearSelection(variant);
-            await settle();
+            await sleep();
             expect(chips.filter(isHidden)).toEqual(chips);
+            // Containers nest in this order, so the first hidden one is the outermost.
+            expect(['cell', 'prompt-toolbar', 'group'].find(isHidden) ?? null).toBe(expected.emptied);
+            expect(isHidden('divider')).toBe(expected.divider);
+            expect(isHidden('other')).toBe(expected.other);
             assertBystanders();
         }
 
@@ -195,10 +245,10 @@ describe('My Drive toolbar variants', () => {
 
         watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini: false });
         selectFolder(variant);
-        await settle();
+        await sleep();
         expect(isHidden('ask')).toBe(false);
         clearSelection(variant);
-        await settle();
+        await sleep();
         expect(isHidden('gemini')).toBe(false);
         expect(isHidden('moves')).toBe(chips.includes('moves'));
         watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini: false, hideFileMoves: false });

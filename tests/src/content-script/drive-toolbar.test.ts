@@ -20,19 +20,16 @@ import {
     DRIVE_PRIMARY_CHIP_SELECTOR,
 } from '../../../src/common/constants';
 import { DEFAULT_SETTINGS } from '../../../src/common/settings';
+import { createDriveToolbarPass, touchesToolbar } from '../../../src/content-script/drive-toolbar';
 import { createHidingWatcher } from '../../../src/content-script/watcher';
 
+import { sleep, stubDrivePage, WAIT_MS } from './drive-page';
+import { FILE_MOVES_ICON, isHidden, SPARKLE_ICON } from './my-drive-fixture';
+
+import type { DrivePage } from './drive-page';
 import type { HidingWatcher } from '../../../src/content-script/watcher';
 
-const WAIT_MS = 20;
-
 const MY_DRIVE_PATH = '/drive/u/0/my-drive';
-
-const sleep = (ms: number) => {
-    return new Promise((resolve) => {
-        setTimeout(resolve, ms);
-    });
-};
 
 /**
  * A primary chip of the toolbar, reduced to what the detectors read.
@@ -48,12 +45,8 @@ const chipHtml = (id: string, iconPath: string, label: string): string => {
         + `<span>${label}</span></button>`;
 };
 
-const GEMINI_ICON = 'M480-80q0-83-31.5-156T363-363';
-
-const FILE_MOVES_ICON = 'M160-640v400-480 80ZM700-40l-56-56 63-64H560v-80h147l-63-64 56-56 160 160L700-40Z';
-
 const geminiChipHtml = (id: string): string => {
-    return `<span id="${id}-wrap" data-onramp="1459">${chipHtml(id, GEMINI_ICON, 'Ask Gemini')}</span>`;
+    return `<span id="${id}-wrap" data-onramp="1459">${chipHtml(id, SPARKLE_ICON, 'Ask Gemini')}</span>`;
 };
 
 /**
@@ -70,7 +63,7 @@ const renderMyDrive = (): void => {
                 ${geminiChipHtml('gemini')}
                 <span id="moves-wrap">${chipHtml('moves', FILE_MOVES_ICON, 'Suggest file moves')}</span>
             </div>
-            <div id="divider"></div>
+            <div></div>
             <div id="filters">
                 <button id="type" data-is-primary="false">Type</button>
                 <button id="people" data-is-primary="false">People</button>
@@ -83,38 +76,14 @@ const renderMyDrive = (): void => {
     `;
 };
 
-/**
- * Checks whether the extension hid the element or one of its ancestors.
- *
- * @param id Element id.
- *
- * @returns Whether the element is hidden by the extension.
- */
-const isHidden = (id: string): boolean => {
-    return Boolean(document.getElementById(id)?.closest('[data-hgub-hidden]'));
-};
-
 describe('My Drive toolbar chips', () => {
     let watcher: HidingWatcher;
-    let location: { hostname: string; pathname: string };
+    let location: DrivePage['location'];
     let navigation: EventTarget;
-
-    /**
-     * Moves the page to another route the way Drive does: history only, no
-     * DOM change.
-     *
-     * @param pathname New path.
-     */
-    const navigate = (pathname: string): void => {
-        location.pathname = pathname;
-        navigation.dispatchEvent(new Event('currententrychange'));
-    };
+    let navigate: DrivePage['navigate'];
 
     beforeEach(() => {
-        location = { hostname: 'drive.google.com', pathname: MY_DRIVE_PATH };
-        navigation = new EventTarget();
-        vi.stubGlobal('location', location);
-        vi.stubGlobal('navigation', navigation);
+        ({ location, navigation, navigate } = stubDrivePage(MY_DRIVE_PATH));
         renderMyDrive();
         watcher = createHidingWatcher(document);
     });
@@ -149,7 +118,7 @@ describe('My Drive toolbar chips', () => {
             <div role="toolbar" jscontroller="pMM9Xc">
                 <button id="clear">Clear selection</button><span id="count">1 selected</span>
                 <div id="ask" role="button" aria-describedby="-18-ai-mode-badge">
-                    <svg><path d="${GEMINI_ICON}"></path></svg>Demander à Gemini
+                    <svg><path d="${SPARKLE_ICON}"></path></svg>Demander à Gemini
                 </div>
                 <button id="share">Share</button>
             </div>`;
@@ -268,7 +237,7 @@ describe('My Drive toolbar chips', () => {
     });
 
     it('hides only a uniquely identified divider', () => {
-        document.getElementById('divider')?.insertAdjacentHTML('afterend', '<div id="spacer"></div>');
+        document.querySelector('#chips + div')?.insertAdjacentHTML('afterend', '<div class="spacer"></div>');
 
         watcher.start();
 
@@ -361,7 +330,7 @@ describe('My Drive toolbar chips', () => {
     it('releases a chip whose icon changes to another purpose', async () => {
         watcher.start();
 
-        document.querySelector('#moves path')?.setAttribute('d', GEMINI_ICON);
+        document.querySelector('#moves path')?.setAttribute('d', SPARKLE_ICON);
 
         await vi.waitFor(() => {
             expect(isHidden('moves')).toBe(false);
@@ -458,6 +427,30 @@ describe('My Drive toolbar chips', () => {
         expect(isHidden('gemini')).toBe(true);
         expect(isHidden('moves')).toBe(false);
         expect(isHidden('group')).toBe(false);
+    });
+
+    it.each<[string, (element: HTMLElement) => void, (element: HTMLElement) => void]>([
+        ['an inline style', (element) => element.style.setProperty('display', 'none'), (element) => {
+            element.style.removeProperty('display');
+        }],
+        ['the hidden attribute', (element) => {
+            // happy-dom has no user-agent stylesheet to hide [hidden].
+            document.body.insertAdjacentHTML('afterbegin', '<style>[hidden] { display: none; }</style>');
+            element.toggleAttribute('hidden', true);
+        }, (element) => {
+            element.removeAttribute('hidden');
+        }],
+    ])('hides a chip that Drive reveals by clearing %s', async (_, conceal, reveal) => {
+        const moves = document.getElementById('moves-wrap') as HTMLElement;
+        conceal(moves);
+        watcher.start();
+        expect(isHidden('moves')).toBe(false);
+
+        reveal(moves);
+        await sleep(WAIT_MS);
+
+        expect(isHidden('gemini')).toBe(true);
+        expect(isHidden('moves')).toBe(true);
     });
 
     it('ignores role changes elsewhere in the page', async () => {
@@ -609,8 +602,7 @@ describe('My Drive toolbar chips', () => {
             toolbar.replaceWith(wrapper, filters);
             wrapper.append(toolbar);
             toolbar.setAttribute('jscontroller', 'U0qJ6');
-            divider = document.getElementById('divider') as HTMLElement;
-            divider.removeAttribute('id');
+            divider = document.querySelector('#chips + div') as HTMLElement;
             divider.classList.add('ubU3wd');
             watcher.start();
         });
@@ -667,7 +659,7 @@ describe('My Drive toolbar chips', () => {
             <div role="toolbar" jscontroller="pMM9Xc">
                 <div>
                     <div id="ask" role="button" aria-describedby="-18-ai-mode-badge">
-                        <svg><path d="${GEMINI_ICON}"></path></svg>
+                        <svg><path d="${SPARKLE_ICON}"></path></svg>
                     </div>
                     <button id="share" style="display:none">Share</button>
                 </div>
@@ -690,5 +682,186 @@ describe('My Drive toolbar chips', () => {
         await vi.waitFor(() => {
             expect(isHidden('ask')).toBe(false);
         });
+    });
+});
+
+describe('touchesToolbar', () => {
+    const NONE: readonly HTMLElement[] = [];
+    const EMPTY = new Set<Element>();
+
+    const byId = (id: string): HTMLElement => {
+        return document.getElementById(id) as HTMLElement;
+    };
+
+    /**
+     * Builds a plain mutation record.
+     *
+     * @param init Record fields that differ from an empty child-list record.
+     *
+     * @returns The record.
+     */
+    const record = (init: Partial<MutationRecord>): MutationRecord => {
+        return {
+            type: 'childList',
+            target: document.body,
+            attributeName: null,
+            attributeNamespace: null,
+            oldValue: null,
+            addedNodes: [] as unknown as NodeList,
+            removedNodes: [] as unknown as NodeList,
+            previousSibling: null,
+            nextSibling: null,
+            ...init,
+        };
+    };
+
+    const attribute = (id: string, attributeName: string, oldValue: string | null): MutationRecord => {
+        return record({
+
+            type: 'attributes',
+            target: byId(id),
+            attributeName,
+            oldValue,
+        });
+    };
+
+    beforeEach(() => {
+        document.body.innerHTML = `
+            <section id="panel" class="shown">
+                <div id="toolbar" role="toolbar">
+                    <span id="wrap"><button id="chip" data-is-primary="true">Ask Gemini</button></span>
+                    <div id="sort" role="button" aria-label="Sort"></div>
+                </div>
+            </section>
+            <div id="tb-host" role="presentation"><div id="lost-role"><span id="hidden-chip"></span></div></div>
+            <main id="files"><div id="row" role="row" class="row" aria-label="Doc"></div></main>`;
+    });
+
+    it.each<[string, string, boolean]>([
+        ['inside a toolbar', 'sort', true],
+        ['on an element that became a toolbar', 'toolbar', true],
+        ['elsewhere in the page', 'row', false],
+    ])('counts a role change %s: %s', (_, id, expected) => {
+        expect(touchesToolbar(attribute(id, 'role', 'gridcell'), NONE, EMPTY, EMPTY)).toBe(expected);
+    });
+
+    it('counts a role change on an element that still holds hidden controls', () => {
+        const hidden = [byId('hidden-chip')];
+
+        expect(touchesToolbar(attribute('lost-role', 'role', 'toolbar'), hidden, EMPTY, EMPTY)).toBe(true);
+    });
+
+    it.each(['class', 'style', 'hidden', 'aria-hidden'])(
+        'counts a %s change on a candidate ancestor only',
+        (name) => {
+            const ancestors = new Set<Element>([byId('panel'), byId('toolbar'), byId('wrap'), byId('chip')]);
+            byId('panel').setAttribute(name, 'new');
+            byId('sort').setAttribute(name, 'new');
+
+            expect(touchesToolbar(attribute('panel', name, 'old'), NONE, ancestors, EMPTY)).toBe(true);
+            expect(touchesToolbar(attribute('sort', name, 'old'), NONE, ancestors, EMPTY)).toBe(false);
+        },
+    );
+
+    it('leaves a style rewrite of an element the pass hid to the repair', () => {
+        const ancestors = new Set<Element>([byId('panel'), byId('toolbar'), byId('wrap'), byId('chip')]);
+        byId('wrap').setAttribute('style', 'color: red;');
+
+        const hidden = [byId('wrap')];
+
+        expect(touchesToolbar(attribute('wrap', 'style', 'display: none;'), hidden, ancestors, EMPTY)).toBe(false);
+        expect(touchesToolbar(attribute('wrap', 'class', 'old'), hidden, ancestors, EMPTY)).toBe(true);
+    });
+
+    it('ignores an attribute rewritten with the same value, and counts one without an old value', () => {
+        const ancestors = new Set<Element>([byId('panel')]);
+
+        expect(touchesToolbar(attribute('panel', 'class', 'shown'), NONE, ancestors, EMPTY)).toBe(false);
+        expect(touchesToolbar(attribute('panel', 'class', null), NONE, ancestors, EMPTY)).toBe(true);
+    });
+
+    it('counts a matching attribute inside a toolbar only', () => {
+        expect(touchesToolbar(attribute('sort', 'aria-label', 'Sort by name'), NONE, EMPTY, EMPTY)).toBe(true);
+        expect(touchesToolbar(attribute('row', 'aria-label', 'Photo'), NONE, EMPTY, EMPTY)).toBe(false);
+    });
+
+    it('counts child changes inside a toolbar or a watched container, and toolbars coming or going', () => {
+        const toolbarNode = document.createElement('div');
+        toolbarNode.innerHTML = '<div role="toolbar"></div>';
+        const added = [toolbarNode] as unknown as NodeList;
+
+        expect(touchesToolbar(record({ target: byId('wrap') }), NONE, EMPTY, EMPTY)).toBe(true);
+        expect(touchesToolbar(record({ target: byId('panel') }), NONE, EMPTY, new Set([byId('panel')]))).toBe(true);
+        expect(touchesToolbar(record({ target: byId('files'), addedNodes: added }), NONE, EMPTY, EMPTY)).toBe(true);
+        expect(touchesToolbar(record({ target: byId('files'), removedNodes: added }), NONE, EMPTY, EMPTY)).toBe(true);
+        expect(touchesToolbar(record({ target: byId('files') }), NONE, EMPTY, EMPTY)).toBe(false);
+    });
+});
+
+describe('createDriveToolbarPass', () => {
+    let page: DrivePage;
+
+    beforeEach(() => {
+        page = stubDrivePage(MY_DRIVE_PATH);
+        renderMyDrive();
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it('hides the enabled controls on My Drive and restores them elsewhere', () => {
+        const pass = createDriveToolbarPass(document, vi.fn());
+        pass.start();
+
+        pass.check({ ...DEFAULT_SETTINGS, hideFileMoves: false });
+        expect(isHidden('gemini')).toBe(true);
+        expect(isHidden('moves')).toBe(false);
+        expect(pass.getHidden()).toEqual([document.getElementById('gemini-wrap')]);
+
+        page.navigate('/drive/u/0/shared-with-me');
+        pass.check(DEFAULT_SETTINGS);
+        expect(document.querySelector('[data-hgub-hidden]')).toBeNull();
+        expect(pass.getHidden()).toEqual([]);
+        pass.stop();
+    });
+
+    it('requests a check on route changes until stopped', () => {
+        const requestCheck = vi.fn();
+        const pass = createDriveToolbarPass(document, requestCheck);
+        pass.start();
+
+        page.navigate('/drive/u/0/recent');
+        expect(requestCheck).toHaveBeenCalledTimes(1);
+
+        pass.stop();
+        page.navigate(MY_DRIVE_PATH);
+        expect(requestCheck).toHaveBeenCalledTimes(1);
+    });
+
+    it('reports a route change found while sorting mutations', () => {
+        const pass = createDriveToolbarPass(document, vi.fn());
+        pass.start();
+        page.location.pathname = '/drive/u/0/recent';
+
+        expect(pass.needsCheck([], DEFAULT_SETTINGS)).toBe(true);
+        expect(pass.needsCheck([], DEFAULT_SETTINGS)).toBe(false);
+        pass.stop();
+    });
+
+    it('ignores toolbar changes while every feature is off', () => {
+        const pass = createDriveToolbarPass(document, vi.fn());
+        pass.start();
+        const settings = { ...DEFAULT_SETTINGS, hideGemini: false, hideFileMoves: false };
+        const records = [{
+            type: 'childList',
+            target: document.getElementById('chips'),
+            addedNodes: [],
+            removedNodes: [],
+        }] as unknown as MutationRecord[];
+
+        expect(pass.needsCheck(records, settings)).toBe(false);
+        expect(pass.needsCheck(records, DEFAULT_SETTINGS)).toBe(true);
+        pass.stop();
     });
 });

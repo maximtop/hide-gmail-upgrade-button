@@ -56,6 +56,8 @@ const CLICKABLE_SELECTOR = 'a, button, [role="button"], [role="link"]';
 
 const HEADER_SELECTOR = 'header, [role="banner"]';
 
+const ARIA_HIDDEN_SELECTOR = '[aria-hidden="true"]';
+
 /**
  * Normalizes a label for comparison: trims and collapses whitespace,
  * lowercases.
@@ -388,8 +390,6 @@ export const findDriveGeminiChip = (root: Document | HTMLElement): HTMLElement |
     return singleDisplayedOrNull(Array.from(root.querySelectorAll<HTMLElement>(DRIVE_GEMINI_CHIP_SELECTOR)));
 };
 
-const GEMINI_SIGNAL_COUNT = 3;
-
 /**
  * Counts the independent Gemini signals a toolbar action carries: a
  * description reference to the AI badge, the sparkle icon, and the brand
@@ -426,25 +426,24 @@ export const findDriveSelectionGeminiCandidates = (root: Document | HTMLElement)
 
 /**
  * Finds the Gemini action of a My Drive toolbar, as the selection toolbar
- * shows it. Actions are ranked by how many signals they carry: the strongest
- * rank that has a displayed action decides, so a weaker look-alike neither
- * replaces nor blocks a full match.
+ * shows it. Only the displayed actions with the most signals compete, so a
+ * weaker look-alike neither replaces nor blocks a full match.
  *
  * @param root Document or element to search in.
  *
- * @returns The action itself, or null when absent or ambiguous.
+ * @returns The action itself, or null when absent, ambiguous or carrying
+ * fewer than {@link DRIVE_SELECTION_GEMINI_MIN_SIGNALS} signals.
  */
 export const findDriveSelectionGemini = (root: Document | HTMLElement): HTMLElement | null => {
     const displayed = keepDisplayed(findDriveSelectionGeminiCandidates(root).filter((action) => {
-        return action.closest('[aria-hidden="true"]') === null;
+        return action.closest(ARIA_HIDDEN_SELECTOR) === null;
     }));
-    for (let signals = GEMINI_SIGNAL_COUNT; signals >= DRIVE_SELECTION_GEMINI_MIN_SIGNALS; signals -= 1) {
-        const rank = displayed.filter((action) => countGeminiSignals(action) === signals);
-        if (rank.length > 0) {
-            return singleOrNull(rank);
-        }
+    const signals = displayed.map(countGeminiSignals);
+    const strongest = Math.max(0, ...signals);
+    if (strongest < DRIVE_SELECTION_GEMINI_MIN_SIGNALS) {
+        return null;
     }
-    return null;
+    return singleOrNull(displayed.filter((_, index) => signals[index] === strongest));
 };
 
 /**
@@ -651,6 +650,34 @@ const findEmptiedContainer = (
 };
 
 /**
+ * Checks whether an element comes after another one in document order and
+ * is not inside it.
+ *
+ * @param element Element to place.
+ * @param reference Element to compare with.
+ *
+ * @returns Whether the element follows the reference.
+ */
+const follows = (element: Element, reference: Element): boolean => {
+    // Exactly "following": a descendant would add "contained by".
+    return reference.compareDocumentPosition(element) === Node.DOCUMENT_POSITION_FOLLOWING;
+};
+
+/**
+ * Checks whether an element is displayed and outside the given hidden
+ * elements. The leftovers decision works from the chip targets it is given,
+ * not from what is marked hidden right now.
+ *
+ * @param element Element to check.
+ * @param hidden Elements that are or will be hidden.
+ *
+ * @returns Whether the element stays visible.
+ */
+const isShownOutside = (element: HTMLElement, hidden: readonly Element[]): boolean => {
+    return !hidden.some((container) => container.contains(element)) && isDisplayed(element);
+};
+
+/**
  * Finds the single empty divider between the last hidden chip and the next
  * visible control of the same toolbar.
  *
@@ -665,25 +692,13 @@ const findOrphanedDivider = (
     chipTargets: readonly HTMLElement[],
     emptied: HTMLElement | null,
 ): HTMLElement | null => {
-    // Descendants in document order: an element's position tells whether it
-    // comes after another one.
+    const hidden = emptied ? [...chipTargets, emptied] : chipTargets;
+    const lastChip = chipTargets.reduce((last, target) => (follows(target, last) ? target : last));
+    // Descendants in document order.
     const ordered = Array.from(toolbar.querySelectorAll<HTMLElement>('*'));
-    const position = new Map(ordered.map((element, index) => [element, index]));
-    const follows = (element: HTMLElement, reference: HTMLElement): boolean => {
-        return (position.get(element) ?? -1) > (position.get(reference) ?? Number.POSITIVE_INFINITY)
-            && !reference.contains(element);
-    };
-
-    // One chip's wrapper may contain the other's once that one is hidden.
-    const lastChip = keepOutermost([...chipTargets]).reduce((last, target) => (follows(target, last) ? target : last));
-    const isVisibleOwnElement = (element: HTMLElement): boolean => {
-        return element.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null
-            && !emptied?.contains(element)
-            && isDisplayed(element);
-    };
 
     const nextControl = ordered.find((element) => {
-        return element.matches(CLICKABLE_SELECTOR) && follows(element, lastChip) && isVisibleOwnElement(element);
+        return element.matches(CLICKABLE_SELECTOR) && follows(element, lastChip) && isShownOutside(element, hidden);
     });
     if (!nextControl) {
         return null;
@@ -692,8 +707,8 @@ const findOrphanedDivider = (
     const between = ordered.filter((element) => {
         return follows(element, lastChip)
             && follows(nextControl, element)
-            && isEmptyDecoration(element)
-            && isVisibleOwnElement(element);
+            && isBareDecoration(element)
+            && isShownOutside(element, hidden);
     });
     return singleOrNull(keepOutermost(between));
 };
@@ -723,7 +738,7 @@ export const findToolbarLeftovers = (chipTargets: readonly HTMLElement[]): Toolb
     }
 
     const visibleChipRemains = Array.from(toolbar.querySelectorAll<HTMLElement>(DRIVE_PRIMARY_CHIP_SELECTOR))
-        .some((chip) => chip.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(chip));
+        .some((chip) => isShownOutside(chip, chipTargets));
     const divider = visibleChipRemains ? null : findOrphanedDivider(toolbar, chipTargets, container);
     return {
         hide: [container, divider].filter((element) => element !== null),

@@ -14,9 +14,10 @@ import {
 } from 'vitest';
 
 import { DEFAULT_SETTINGS } from '../../../src/common/settings';
-import { findDriveSelectionGemini, findToolbarLeftovers } from '../../../src/content-script/detector';
+import { findDriveSelectionGemini } from '../../../src/content-script/detector';
 import { createHidingWatcher } from '../../../src/content-script/watcher';
 
+import { sleep, stubDrivePage, WAIT_MS } from './drive-page';
 import {
     BYSTANDERS,
     clearSelection,
@@ -28,32 +29,9 @@ import {
     SPARKLE_ICON,
 } from './my-drive-fixture';
 
+import type { DrivePage } from './drive-page';
 import type { Variant } from './my-drive-fixture';
 import type { HidingWatcher } from '../../../src/content-script/watcher';
-
-const WAIT_MS = 15;
-
-const sleep = (ms: number) => {
-    return new Promise((resolve) => {
-        setTimeout(resolve, ms);
-    });
-};
-
-/**
- * happy-dom keeps each MutationObserver listener behind a WeakRef, so a
- * garbage collection in the middle of a test silences the observer.
- */
-class StrongRef<T> {
-    readonly #value: T;
-
-    constructor(value: T) {
-        this.#value = value;
-    }
-
-    deref(): T {
-        return this.#value;
-    }
-}
 
 const el = (id: string): HTMLElement => {
     return document.getElementById(id) as HTMLElement;
@@ -69,8 +47,7 @@ const expectBystandersVisible = (): void => {
 
 describe('My Drive toolbar updates', () => {
     let watcher: HidingWatcher;
-    let location: { hostname: string; pathname: string };
-    let navigation: EventTarget;
+    let page: DrivePage;
 
     const start = (variant: Variant = { name: 'live' }): void => {
         renderLiveMyDrive(variant);
@@ -79,11 +56,7 @@ describe('My Drive toolbar updates', () => {
     };
 
     beforeEach(() => {
-        location = { hostname: 'drive.google.com', pathname: '/drive/u/0/my-drive' };
-        navigation = new EventTarget();
-        vi.stubGlobal('location', location);
-        vi.stubGlobal('navigation', navigation);
-        vi.stubGlobal('WeakRef', StrongRef);
+        page = stubDrivePage();
     });
 
     afterEach(() => {
@@ -244,13 +217,13 @@ describe('My Drive toolbar updates', () => {
         it('restores everything on leaving My Drive and hides again on return', async () => {
             start();
 
-            location.pathname = '/drive/u/0/shared-with-me';
-            navigation.dispatchEvent(new Event('currententrychange'));
+            page.location.pathname = '/drive/u/0/shared-with-me';
+            page.navigation.dispatchEvent(new Event('currententrychange'));
             await sleep(WAIT_MS);
             expect(document.querySelectorAll('[data-hgub-hidden]').length).toBe(0);
 
-            location.pathname = '/drive/u/1/my-drive';
-            navigation.dispatchEvent(new Event('currententrychange'));
+            page.location.pathname = '/drive/u/1/my-drive';
+            page.navigation.dispatchEvent(new Event('currententrychange'));
             await sleep(WAIT_MS);
             expect(el('cell').style.display).toBe('none');
         });
@@ -378,36 +351,6 @@ describe('My Drive toolbar updates', () => {
                 expect(isHidden('gemini')).toBe(true);
                 expect(el('cell').style.display).toBe('none');
             }
-        });
-    });
-
-    describe('findToolbarLeftovers', () => {
-        it('returns nothing for chips of different toolbars', () => {
-            document.body.innerHTML = '<div role="toolbar"><span id="a"></span></div>'
-                + '<div role="toolbar"><span id="b"></span></div>';
-
-            expect(findToolbarLeftovers([el('a'), el('b')]).hide).toEqual([]);
-        });
-
-        it('stops at a wrapper with a second child above the toolbar, even an empty one', () => {
-            document.body.innerHTML = '<div id="row"><div id="cell"><div id="tb" role="toolbar">'
-                + '<div id="group"><span id="a"></span></div><div></div></div></div><div></div></div>';
-
-            expect(findToolbarLeftovers([el('a')]).hide).toEqual([el('cell')]);
-        });
-
-        it('stops below a landmark or a custom element that holds only the toolbar', () => {
-            document.body.innerHTML = '<main><drive-box><div id="tb" role="toolbar">'
-                + '<div id="group"><span id="a"></span></div></div></drive-box></main>';
-
-            expect(findToolbarLeftovers([el('a')]).hide).toEqual([el('tb')]);
-        });
-
-        it('hides the group and the orphaned divider where filters share the toolbar', () => {
-            document.body.innerHTML = '<div id="tb" role="toolbar"><div id="group"><span id="a"></span></div>'
-                + '<div id="line"></div><button id="type">Type</button></div>';
-
-            expect(findToolbarLeftovers([el('a')]).hide).toEqual([el('group'), el('line')]);
         });
     });
 });

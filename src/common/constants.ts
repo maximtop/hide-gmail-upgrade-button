@@ -61,14 +61,15 @@ export const DRIVE_TOOLBAR_SELECTOR = '[role="toolbar"]';
  * Ask Gemini chip in the My Drive toolbar. Verified on live My Drive: one
  * match each in English, French, Spanish and German.
  */
-export const DRIVE_GEMINI_CHIP_SELECTOR = '[role="toolbar"] [data-onramp="1459"] button[data-is-primary="true"]';
+export const DRIVE_GEMINI_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} [data-onramp="1459"] `
+    + 'button[data-is-primary="true"]';
 
 /**
  * Actions of a Drive toolbar that are not native buttons: the selection
  * toolbar draws Share, Download and its Gemini action this way. Native
  * `<button>` chips do not match.
  */
-export const DRIVE_TOOLBAR_ACTION_SELECTOR = '[role="toolbar"] [role="button"]';
+export const DRIVE_TOOLBAR_ACTION_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} [role="button"]`;
 
 /**
  * Ending of the id a Gemini action refers to in `aria-describedby`. The id
@@ -90,7 +91,7 @@ export const DRIVE_SELECTION_GEMINI_ICON_SELECTOR = 'svg path[d^="M480-80q0-83-3
 /**
  * Primary chips of the My Drive toolbar; the filters are not primary.
  */
-export const DRIVE_PRIMARY_CHIP_SELECTOR = '[role="toolbar"] button[data-is-primary="true"]';
+export const DRIVE_PRIMARY_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} button[data-is-primary="true"]`;
 
 /**
  * Icon path that tells the Suggest file moves chip apart from the other
@@ -100,14 +101,19 @@ export const DRIVE_PRIMARY_CHIP_SELECTOR = '[role="toolbar"] button[data-is-prim
 export const DRIVE_FILE_MOVES_ICON_SELECTOR = 'svg path[d^="M160-640v400-480 80ZM700-40"]';
 
 /**
+ * Attributes that show or hide a Drive panel or control: a change on a
+ * candidate or one of its ancestors can reveal a chip.
+ */
+export const DRIVE_VISIBILITY_ATTRIBUTES: readonly string[] = ['class', 'style', 'hidden', 'aria-hidden'];
+
+/**
  * Attributes observed on Drive. The watcher checks the mutation target
- * before it runs the toolbar detectors. Class and aria-hidden changes can
- * signal a panel switch. Other attributes identify controls and toolbars.
+ * before it runs the toolbar detectors. Visibility attributes can signal a
+ * panel switch. Other attributes identify controls and toolbars.
  */
 export const DRIVE_TOOLBAR_MATCHING_ATTRIBUTES: readonly string[] = [
     'role',
-    'class',
-    'aria-hidden',
+    ...DRIVE_VISIBILITY_ATTRIBUTES,
     'aria-describedby',
     'aria-label',
     'data-onramp',

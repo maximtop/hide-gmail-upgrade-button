@@ -3,11 +3,14 @@
  * can hide, wiring a settings key to its detector.
  */
 
+import { DRIVE_PRIMARY_CHIP_SELECTOR } from '../common/constants';
+
 import {
     findBannerHideTarget,
     findDriveFileMovesChip,
     findDriveGeminiChip,
     findDriveSelectionGemini,
+    findDriveSelectionGeminiCandidates,
     findGeminiButton,
     findHideTarget,
     findSubscriptionPromoBanner,
@@ -51,11 +54,31 @@ export interface HideFeature {
     prehideSelector?: string;
 
     /**
-     * My Drive surface that owns the control. Filter chips can share a
+     * My Drive surface that owns the control. The prompt chips can share a
      * divider and a layout cell. The selection action uses its own toolbar.
      */
-    myDriveToolbar?: 'filters' | 'selection';
+    myDriveToolbar?: 'prompts' | 'selection';
+
+    /**
+     * Lists every element that may become the control, displayed or not, for
+     * a My Drive feature. The watcher follows changes that show or hide them
+     * or their ancestors.
+     */
+    findCandidates?: (root: Document | HTMLElement) => HTMLElement[];
 }
+
+/**
+ * Lists the primary chips of the My Drive toolbars, displayed or not. Both
+ * prompt chips share this pool, so a panel stays watched while Drive hides
+ * every chip in it.
+ *
+ * @param root Document or element to search in.
+ *
+ * @returns Primary chips.
+ */
+const findPrimaryChips = (root: Document | HTMLElement): HTMLElement[] => {
+    return Array.from(root.querySelectorAll<HTMLElement>(DRIVE_PRIMARY_CHIP_SELECTOR));
+};
 
 /**
  * Every feature the extension can hide.
@@ -87,7 +110,8 @@ export const HIDE_FEATURES: readonly HideFeature[] = [
         settingKey: 'hideGemini',
         findButton: findDriveGeminiChip,
         findTarget: findToolbarHideTarget,
-        myDriveToolbar: 'filters',
+        myDriveToolbar: 'prompts',
+        findCandidates: findPrimaryChips,
     },
     {
         id: 'gemini-drive-selection',
@@ -96,12 +120,14 @@ export const HIDE_FEATURES: readonly HideFeature[] = [
         // Its layout cell collapses naturally and may contain another action.
         findTarget: (action) => action,
         myDriveToolbar: 'selection',
+        findCandidates: findDriveSelectionGeminiCandidates,
     },
     {
         id: 'drive-file-moves',
         settingKey: 'hideFileMoves',
         findButton: findDriveFileMovesChip,
         findTarget: findToolbarHideTarget,
-        myDriveToolbar: 'filters',
+        myDriveToolbar: 'prompts',
+        findCandidates: findPrimaryChips,
     },
 ];

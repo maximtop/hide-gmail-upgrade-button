@@ -308,7 +308,7 @@ export const clearSelection = (variant: Variant): void => {
  */
 export const isHidden = (id: string): boolean => {
     const element = id === 'divider'
-        ? document.querySelector('#group + div, #group-wrapper + div')
+        ? document.querySelector('#group + div, #group-wrapper + div, #chips + div')
         : document.getElementById(id);
     return Boolean(element?.closest('[data-hgub-hidden]'));
 };
