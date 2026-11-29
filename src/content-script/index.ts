@@ -1,5 +1,5 @@
 /**
- * @file Content script entrypoint: hides the enabled header buttons and
+ * @file Content script entrypoint: hides the enabled buttons and
  * keeps them hidden across re-renders via the mutation watcher.
  *
  * Runs at document_start and starts watching immediately with the default
@@ -25,6 +25,7 @@ import type { Settings } from '../common/settings';
 const SHOW_ALL_SETTINGS: Settings = {
     hideUpgrade: false,
     hideGemini: false,
+    hideFileMoves: false,
 };
 
 declare global {

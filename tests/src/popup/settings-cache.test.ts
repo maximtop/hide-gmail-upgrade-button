@@ -22,7 +22,7 @@ describe('settings cache', () => {
     });
 
     it('round-trips settings', () => {
-        const settings = { hideUpgrade: false, hideGemini: true };
+        const settings = { hideUpgrade: false, hideGemini: true, hideFileMoves: false };
 
         writeCachedSettings(settings);
 

@@ -41,6 +41,100 @@ export const DOCS_HOSTNAME = 'docs.google.com';
 export const SUBSCRIPTION_PROMO_IMAGE_SELECTOR = 'img[src*="gstatic.com/subscriptions/"]';
 
 /**
+ * Google Drive hostname: the My Drive toolbar chips are hidden only there.
+ */
+export const DRIVE_HOSTNAME = 'drive.google.com';
+
+/**
+ * Path of the My Drive page, with or without the account index segment
+ * (`/drive/my-drive`, `/drive/u/1/my-drive`). The toolbar chips are hidden
+ * only on this route; other Drive pages reuse the same toolbar.
+ */
+export const MY_DRIVE_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?my-drive\/?$/;
+
+/**
+ * Container of the My Drive chips and filters (Type, People, Modified).
+ */
+export const DRIVE_TOOLBAR_SELECTOR = '[role="toolbar"]';
+
+/**
+ * Ask Gemini chip in the My Drive toolbar. Verified on live My Drive: one
+ * match each in English, French, Spanish and German.
+ */
+export const DRIVE_GEMINI_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} [data-onramp="1459"] `
+    + 'button[data-is-primary="true"]';
+
+/**
+ * Actions of a Drive toolbar that are not native buttons: the selection
+ * toolbar draws Share, Download and its Gemini action this way. Native
+ * `<button>` chips do not match.
+ */
+export const DRIVE_TOOLBAR_ACTION_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} [role="button"]`;
+
+/**
+ * Ending of the id a Gemini action refers to in `aria-describedby`. The id
+ * has a generated prefix, and the attribute is an id list.
+ */
+export const DRIVE_AI_BADGE_ID_SUFFIX = '-ai-mode-badge';
+
+/**
+ * How many of the three Gemini signals (badge reference, sparkle icon, brand
+ * name in the label) a toolbar action needs to be hidden.
+ */
+export const DRIVE_SELECTION_GEMINI_MIN_SIGNALS = 2;
+
+/**
+ * Sparkle path on the selection action, independent of the Drive locale.
+ */
+export const DRIVE_SELECTION_GEMINI_ICON_SELECTOR = 'svg path[d^="M480-80q0-83-31.5-156T363-363"]';
+
+/**
+ * Primary chips of the My Drive toolbar; the filters are not primary.
+ */
+export const DRIVE_PRIMARY_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} button[data-is-primary="true"]`;
+
+/**
+ * Icon path that tells the Suggest file moves chip apart from the other
+ * primary chips without relying on its translated label (verified in
+ * English; the chip was absent in three other locales).
+ */
+export const DRIVE_FILE_MOVES_ICON_SELECTOR = 'svg path[d^="M160-640v400-480 80ZM700-40"]';
+
+/**
+ * Attributes that show or hide a Drive panel or control: a change on a
+ * candidate or one of its ancestors can reveal a chip.
+ */
+export const DRIVE_VISIBILITY_ATTRIBUTES: readonly string[] = ['class', 'style', 'hidden', 'aria-hidden'];
+
+/**
+ * Attributes observed on Drive. The watcher checks the mutation target
+ * before it runs the toolbar detectors. Visibility attributes can signal a
+ * panel switch. Other attributes identify controls and toolbars.
+ */
+export const DRIVE_TOOLBAR_MATCHING_ATTRIBUTES: readonly string[] = [
+    'role',
+    ...DRIVE_VISIBILITY_ATTRIBUTES,
+    'aria-describedby',
+    'aria-label',
+    'data-onramp',
+    'data-is-primary',
+    'd',
+];
+
+/**
+ * Feature id used to hide what the hidden My Drive chips leave behind: their
+ * emptied containers and the divider.
+ */
+export const DRIVE_CHIP_DIVIDER_ID = 'drive-chip-divider';
+
+/**
+ * How often the route is polled where the Navigation API is missing: the
+ * page's `history.pushState` calls are invisible to the content script's
+ * isolated world otherwise.
+ */
+export const ROUTE_POLL_INTERVAL_MS = 500;
+
+/**
  * How much wider than the target button an ancestor may be while still
  * counting as its layout wrapper (accounts for wrapper padding/margins).
  */

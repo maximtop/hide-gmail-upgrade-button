@@ -19,6 +19,56 @@
         "message": "Skjul Ask Gemini-knappen",
         "description": "Label of the Ask Gemini toggle."
     },
+    "popup_buttons_label": {
+        "message": "Knapper som skjules",
+        "description": "Popup row that opens the list of buttons the extension can hide; also the heading of that list."
+    },
+    "popup_buttons_count": {
+        "message": "$HIDDEN$ av $TOTAL$ skjult",
+        "description": "Popup count next to \"Buttons to hide\": how many of the listed buttons are hidden. Must read correctly for any number from 0 to the total.",
+        "placeholders": {
+            "hidden": {
+                "content": "$1",
+                "example": "2"
+            },
+            "total": {
+                "content": "$2",
+                "example": "3"
+            }
+        }
+    },
+    "popup_buttons_hint": {
+        "message": "Skjul hver knapp du velger.",
+        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
+    },
+    "popup_back": {
+        "message": "Tilbake",
+        "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
+    },
+    "popup_button_upgrade": {
+        "message": "Upgrade",
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
+    },
+    "popup_button_upgrade_scope": {
+        "message": "Gmail, Disk, Dokumenter · Kalender med tilgang",
+        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
+    },
+    "popup_button_gemini": {
+        "message": "Ask Gemini",
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
+    },
+    "popup_button_gemini_scope": {
+        "message": "Gmail, Disk og Dokumenter",
+        "description": "Popup: where the Ask Gemini button is hidden."
+    },
+    "popup_button_file_moves": {
+        "message": "Suggest file moves",
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Verktøylinjen i Min disk",
+        "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
+    },
     "popup_calendar_access_label": {
         "message": "Aktiver i Google Kalender",
         "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
@@ -40,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Knappene Upgrade og Ask Gemini er nå skjult i Gmail, Google Disk, Dokumenter, Regneark og Presentasjoner. Du trenger ikke å laste inn åpne faner på nytt.",
+        "message": "Knappene Upgrade og Ask Gemini er nå skjult i Gmail, Google Disk, Dokumenter, Regneark og Presentasjoner. I Min disk er Suggest file moves også skjult. Du trenger ikke å laste inn åpne faner på nytt.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

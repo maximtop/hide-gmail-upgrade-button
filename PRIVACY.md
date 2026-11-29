@@ -2,25 +2,26 @@
 
 **Hide Upgrade Button for Gmail, Drive & Docs**
 
-Effective date: August 21, 2026
+Effective date: November 29, 2026
 
 ## Summary
 
 Hide Upgrade Button for Gmail, Drive & Docs does not collect, transmit, sell or share any
-data. It makes no network requests. The only thing it stores is your two
-on/off preferences, locally in your own browser.
+data. It makes no network requests. The only thing it stores is your on/off
+preference for each button, locally in your own browser.
 
 ## What the extension processes
 
-- **Your two settings** — "Hide the Upgrade button" and "Hide the Ask Gemini
-  button" (each a single on/off value). They are stored in
+- **Your button choices** — one checkbox per button in the popup's "Buttons to
+  hide" list: Upgrade, Ask Gemini and Suggest file moves (each a single on/off
+  value). They are stored in
   `chrome.storage.local`, private to this extension inside your browser
   profile, plus a copy in the extension's own local cache so the popup can
-  open instantly. Neither ever leaves your device.
-- **Header markup of supported pages, in memory only.** To find the buttons,
-  the content script inspects the header area of Gmail, Google Drive,
-  Google Docs and, when you grant optional access, Google Calendar pages
-  while they are open. Nothing it sees is recorded,
+  open instantly. None of them ever leaves your device.
+- **Header and toolbar markup of supported pages, in memory only.** To find
+  the buttons, the content script inspects the header area of Gmail, Google
+  Drive, Google Docs and, when you grant optional access, Google Calendar
+  pages, and the toolbar above the file list in My Drive, while they are open. Nothing it sees is recorded,
   persisted or transmitted — it never reads your email, files or documents,
   only the toolbar controls it exists to hide.
 
@@ -40,7 +41,7 @@ any server — there is no server.
 
 | Permission | Why it is required |
 | --- | --- |
-| `storage` | Keep your two toggle values on your device |
+| `storage` | Keep your button choices on your device |
 | `scripting` | Apply the extension to supported tabs that were already open when access was granted |
 | `mail.google.com`, `drive.google.com`, `docs.google.com` | Required access for the extension's original supported sites |
 | `calendar.google.com` (optional) | Works automatically after you enable Calendar once on the onboarding page or in the popup |

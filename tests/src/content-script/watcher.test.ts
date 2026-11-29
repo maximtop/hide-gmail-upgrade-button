@@ -125,8 +125,8 @@ describe('createHidingWatcher', () => {
         expect(document.querySelector('style[data-hgub-prehide-override="upgrade"]')).toBeNull();
     });
 
-    it('does not hide anything while both features are off, even after mutations', async () => {
-        watcher.applySettings({ hideUpgrade: false, hideGemini: false });
+    it('does not hide anything while every feature is off, even after mutations', async () => {
+        watcher.applySettings({ hideUpgrade: false, hideGemini: false, hideFileMoves: false });
         watcher.start();
 
         banner.insertAdjacentHTML('beforeend', upgradeButtonHtml('upgrade') + geminiButtonHtml('gemini'));

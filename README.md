@@ -1,12 +1,12 @@
 # Hide Upgrade Button for Gmail, Drive & Docs
 
-A tiny browser extension (Manifest V3) that hides the **Upgrade** and **Ask Gemini** buttons in the headers of Gmail, Google Drive, and Google Docs, plus the **Upgrade** button in Google Calendar. No analytics, no network requests, no data collection — it does one thing.
+A tiny browser extension (Manifest V3) that hides the **Upgrade** and **Ask Gemini** buttons in the headers of Gmail, Google Drive, and Google Docs, the **Ask Gemini** and **Suggest file moves** chips in the My Drive toolbar and the **Ask Gemini** action that appears there when files are selected, plus the **Upgrade** button in Google Calendar. No analytics, no network requests, no data collection — it does one thing.
 
 ![Gmail header before and after](assets/screenshots/before-after.png)
 
 ## What it does
 
-- Hides the **Upgrade** upsell button and the **Ask Gemini** button — each behind its own toggle in the popup, both on by default.
+- Hides the **Upgrade** upsell button, the **Ask Gemini** button and the **Suggest file moves** chip in My Drive — each behind its own checkbox under **Buttons to hide** in the popup, all on by default.
 - Works across **Gmail, Google Drive and Google Docs** (Docs/Sheets/Slides editors and their home screens), with optional access to **Google Calendar**.
 - Hides **before the first paint**: a stylesheet applied at `document_start` plus a mutation watcher keep the buttons from ever flashing, and keep them hidden through Google's dynamic re-renders and SPA navigation.
 - Neighboring header icons **shift to fill the space** — no empty gap is left behind.
@@ -16,7 +16,11 @@ A tiny browser extension (Manifest V3) that hides the **Upgrade** and **Ask Gemi
 
 ## How it stays safe
 
-Google's markup is obfuscated and changes often, so the extension never relies on CSS class names. It identifies the buttons by stable semantics (accessible labels, roles, header scope) and by locale-independent structural signals. When a match is ambiguous, it **does nothing** rather than hide the wrong thing. If Google changes the markup beyond recognition, the worst case is that the buttons come back — nothing breaks. When that happens, hiding will be restored by an extension update; the popup links to the [issue tracker](https://github.com/maximtop/hide-gmail-upgrade-button/issues) so reappearing buttons get noticed quickly.
+The extension finds buttons without CSS class names. It uses accessible labels, roles, header scope and structural signals that work across languages.
+
+In My Drive, the extension also hides the layout cell around the hidden chips, but only when its structure shows nothing inside except those chips and empty decoration. If anything else appears there, the cell stays and a gap can remain before the filters.
+
+When a match is ambiguous, it **does nothing** rather than hide the wrong thing. If Google changes the markup beyond recognition, the worst case is that the buttons come back — nothing breaks. When that happens, hiding will be restored by an extension update; the popup links to the [issue tracker](https://github.com/maximtop/hide-gmail-upgrade-button/issues) so reappearing buttons get noticed quickly.
 
 ## Install
 
@@ -35,7 +39,7 @@ Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacke
 
 | Permission | Why |
 | --- | --- |
-| `storage` | Persist the two toggles locally |
+| `storage` | Persist your button choices locally |
 | `scripting` | Apply the extension to supported tabs that were already open when access was granted |
 | `mail.google.com`, `drive.google.com`, `docs.google.com` | Required access for the extension's original supported sites |
 | `calendar.google.com` (optional) | Works automatically after you enable Calendar once on the onboarding page or in the popup |
@@ -44,7 +48,7 @@ Nothing else. The extension makes no network requests and collects no data of an
 
 ## Remove
 
-`chrome://extensions` (or `edge://extensions` in Edge, `about:addons` in Firefox) → find *Hide Upgrade Button for Gmail, Drive & Docs* → **Remove**. The extension stores only its two toggle values, which are deleted together with it. Reload open supported tabs to bring the hidden buttons back instantly (they also reappear on the next natural page re-render).
+`chrome://extensions` (or `edge://extensions` in Edge, `about:addons` in Firefox) → find *Hide Upgrade Button for Gmail, Drive & Docs* → **Remove**. The extension stores only its three checkbox values, which are deleted together with it. Reload open supported tabs to bring the hidden buttons back instantly (they also reappear on the next natural page re-render).
 
 ## Support & contributing
 
