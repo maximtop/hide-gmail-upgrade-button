@@ -30,7 +30,9 @@
  *   ambiguous and leaves both visible, and a reused element is released.
  * - Mutations outside the toolbar (the file list) never run the toolbar
  *   detectors, and the toolbar's matching attributes are observed on Drive
- *   only.
+ *   only. A `role` change counts only when it makes or unmakes a toolbar:
+ *   on a node that is or contains a toolbar, or on an ancestor of something
+ *   the watcher hid.
  */
 
 import {
@@ -51,6 +53,7 @@ import {
     hideElement,
     isHiddenByExtension,
     restoreAllHidden,
+    restoreElement,
 } from './visibility';
 
 import type { HideFeature } from './features';
@@ -112,19 +115,22 @@ const carriesToolbar = (node: Node): boolean => {
 
 /**
  * Checks whether a mutation can change what the toolbar detectors see: it
- * happened inside a toolbar, added or removed one, or changed a role.
+ * happened inside a toolbar, added or removed one, or changed the role of a
+ * node that is, contains or just stopped being a toolbar.
  *
  * @param record Mutation record.
+ * @param hidden Elements the toolbar pass currently keeps hidden. A toolbar
+ * that lost its role no longer matches the selector, but still holds them.
  *
  * @returns Whether the toolbar needs a new pass.
  */
-const touchesToolbar = (record: MutationRecord): boolean => {
-    if (record.type === 'attributes' && record.attributeName === 'role') {
-        return true;
-    }
+const touchesToolbar = (record: MutationRecord, hidden: readonly HTMLElement[]): boolean => {
     const target = record.target.nodeType === Node.ELEMENT_NODE
         ? record.target as Element
         : record.target.parentElement;
+    if (record.type === 'attributes' && record.attributeName === 'role') {
+        return target !== null && (carriesToolbar(target) || hidden.some((element) => target.contains(element)));
+    }
     if (target?.closest(DRIVE_TOOLBAR_SELECTOR)) {
         return true;
     }
@@ -185,6 +191,12 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
      */
     const releaseToolbarFeature = (id: string): void => {
         restoreAllHidden(doc, id);
+        const tracked = hiddenByFeature.get(id);
+        if (tracked) {
+            // Detached from the document, so the query above missed it, yet
+            // Drive may insert the same node again.
+            restoreElement(tracked);
+        }
         hiddenByFeature.delete(id);
     };
 
@@ -206,8 +218,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     /**
      * Runs one synchronous pass over the toolbar: restores every chip and the
      * divider it hid, so the earlier candidates count again, then detects
-     * each enabled chip and hides the divider while all chips are hidden.
-     * Nothing paints in between, so a chip that stays hidden never flashes.
+     * each enabled chip and hides the divider once chips are hidden and none
+     * is left visible. Nothing paints in between, so a chip that stays hidden
+     * never flashes.
      */
     const checkToolbar = (): void => {
         if (!watchesDrive) {
@@ -231,7 +244,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             const target = hiddenByFeature.get(feature.id);
             return target ? [target] : [];
         });
-        if (chipTargets.length === TOOLBAR_FEATURES.length) {
+        if (chipTargets.length > 0) {
             const divider = findToolbarDivider(chipTargets);
             if (divider) {
                 hideElement(divider, DRIVE_CHIP_DIVIDER_ID);
@@ -249,18 +262,6 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
         return [DRIVE_CHIP_DIVIDER_ID, ...TOOLBAR_FEATURES.map((feature) => feature.id)].flatMap((id) => {
             const element = hiddenByFeature.get(id);
             return element ? [element] : [];
-        });
-    };
-
-    /**
-     * Checks whether anything the toolbar pass hid has been detached or
-     * moved out of the toolbar.
-     *
-     * @returns Whether a toolbar element went stale.
-     */
-    const hasStaleToolbarElement = (): boolean => {
-        return getToolbarHidden().some((element) => {
-            return !element.isConnected || element.closest(DRIVE_TOOLBAR_SELECTOR) === null;
         });
     };
 
@@ -334,7 +335,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
         }
         if (watchesDrive) {
             followRoute();
-            if (caresAboutToolbar() && (records.some(touchesToolbar) || hasStaleToolbarElement())) {
+            if (caresAboutToolbar() && records.some((record) => touchesToolbar(record, getToolbarHidden()))) {
                 toolbarDirty = true;
             }
         }

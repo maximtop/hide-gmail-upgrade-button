@@ -249,15 +249,21 @@ export const findGeminiButton = (root: Document | HTMLElement): HTMLElement | nu
  *
  * @param node Candidate wrapper.
  * @param button The button being hidden.
+ * @param alwaysForeignSelector Clickables matching it count even when not
+ * displayed, or null for none.
  *
- * @returns Whether an unrelated displayed clickable exists inside the node.
+ * @returns Whether an unrelated clickable exists inside the node.
  */
-const containsForeignClickable = (node: HTMLElement, button: HTMLElement): boolean => {
+const containsForeignClickable = (
+    node: HTMLElement,
+    button: HTMLElement,
+    alwaysForeignSelector: string | null,
+): boolean => {
     return Array.from(node.querySelectorAll<HTMLElement>(CLICKABLE_SELECTOR)).some((clickable) => {
         return clickable !== button
             && !clickable.contains(button)
             && !button.contains(clickable)
-            && isDisplayed(clickable);
+            && (isDisplayed(clickable) || (alwaysForeignSelector !== null && clickable.matches(alwaysForeignSelector)));
     });
 };
 
@@ -269,10 +275,16 @@ const containsForeignClickable = (node: HTMLElement, button: HTMLElement): boole
  *
  * @param button Detected button.
  * @param boundary Ancestor the climb never reaches, or null for none.
+ * @param alwaysForeignSelector Clickables matching it stop the climb even
+ * when not displayed, or null for none.
  *
  * @returns The wrapper to hide; the button itself when it has no wrapper.
  */
-const climbToSinglePurposeWrapper = (button: HTMLElement, boundary: Element | null): HTMLElement => {
+const climbToSinglePurposeWrapper = (
+    button: HTMLElement,
+    boundary: Element | null,
+    alwaysForeignSelector: string | null,
+): HTMLElement => {
     // A hidden pre-mount duplicate reports zero width; the foreign-clickable
     // guard alone bounds the climb then.
     const buttonWidth = button.getBoundingClientRect().width;
@@ -287,7 +299,7 @@ const climbToSinglePurposeWrapper = (button: HTMLElement, boundary: Element | nu
         if (ancestor.getBoundingClientRect().width > widthLimit) {
             break;
         }
-        if (containsForeignClickable(ancestor, button)) {
+        if (containsForeignClickable(ancestor, button, alwaysForeignSelector)) {
             break;
         }
         target = ancestor;
@@ -312,20 +324,23 @@ const climbToSinglePurposeWrapper = (button: HTMLElement, boundary: Element | nu
  * @returns The wrapper to hide; the button itself when it has no wrapper.
  */
 export const findHideTarget = (button: HTMLElement): HTMLElement => {
-    return climbToSinglePurposeWrapper(button, button.closest(HEADER_SELECTOR));
+    return climbToSinglePurposeWrapper(button, button.closest(HEADER_SELECTOR), null);
 };
 
 /**
  * Resolves the element to hide for a detected My Drive toolbar chip: its
  * single-purpose layout wrapper, so the neighboring chips and filters close
- * the gap. The climb never reaches the toolbar itself.
+ * the gap. The climb never reaches the toolbar itself and stops below a
+ * wrapper holding another primary chip even when Drive does not display that
+ * chip right now: it may show it later, and it must not end up inside the
+ * hidden wrapper.
  *
  * @param chip Detected chip button.
  *
  * @returns The wrapper to hide; the chip itself when it has no wrapper.
  */
 export const findToolbarHideTarget = (chip: HTMLElement): HTMLElement => {
-    return climbToSinglePurposeWrapper(chip, chip.closest(DRIVE_TOOLBAR_SELECTOR));
+    return climbToSinglePurposeWrapper(chip, chip.closest(DRIVE_TOOLBAR_SELECTOR), DRIVE_PRIMARY_CHIP_SELECTOR);
 };
 
 /**
@@ -437,18 +452,27 @@ export const findBannerHideTarget = (banner: HTMLElement): HTMLElement => {
 };
 
 /**
- * Finds the divider between hidden My Drive chips and the filters that
- * follow them: the one displayed, visually empty element of the toolbar
- * after the last hidden chip and before the next displayed control.
- * Several such elements, or none, make it ambiguous.
+ * Finds the divider that stays orphaned once the My Drive chips are hidden:
+ * the one displayed, visually empty element of the toolbar after the last
+ * hidden chip and before the next displayed control. Several such elements,
+ * or none, make it ambiguous. A displayed primary chip left in the toolbar
+ * (a chip the user keeps, a duplicate, or one Google added) means the
+ * divider still separates chips from filters, so it is not reported.
  *
  * @param chipTargets Hidden chip elements, all in one toolbar.
  *
- * @returns The divider, or null when it cannot be identified uniquely.
+ * @returns The divider, or null when it cannot be identified uniquely or
+ * a primary chip remains visible.
  */
 export const findToolbarDivider = (chipTargets: readonly HTMLElement[]): HTMLElement | null => {
     const toolbar = chipTargets[0]?.closest<HTMLElement>(DRIVE_TOOLBAR_SELECTOR);
     if (!toolbar || chipTargets.some((target) => target.closest(DRIVE_TOOLBAR_SELECTOR) !== toolbar)) {
+        return null;
+    }
+
+    const visibleChipRemains = Array.from(toolbar.querySelectorAll<HTMLElement>(DRIVE_PRIMARY_CHIP_SELECTOR))
+        .some((chip) => chip.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(chip));
+    if (visibleChipRemains) {
         return null;
     }
 

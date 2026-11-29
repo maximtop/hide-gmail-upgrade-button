@@ -1,5 +1,5 @@
 name: A button came back
-description: Report an Upgrade or Ask Gemini button that reappeared.
+description: Report an Upgrade, Ask Gemini or Suggest file moves button that reappeared.
 body:
   - type: dropdown
     id: service
@@ -21,7 +21,8 @@ body:
       options:
         - Upgrade
         - Ask Gemini
-        - Both
+        - Suggest file moves
+        - Several
     validations:
       required: true
   - type: input
@@ -45,6 +46,6 @@ body:
   - type: textarea
     id: screenshot
     attributes:
-      label: Screenshot of the header (paste or drag it here)
+      label: Screenshot of the button and its surroundings (paste or drag it here)
     validations:
       required: false

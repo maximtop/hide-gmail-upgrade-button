@@ -19,6 +19,7 @@ import {
     findToolbarHideTarget,
     findUpgradeButton,
 } from '../../../src/content-script/detector';
+import { hideElement } from '../../../src/content-script/visibility';
 
 /**
  * Minimal anonymized fixture of the Gmail chrome: a banner with regular
@@ -415,6 +416,12 @@ describe('findToolbarHideTarget', () => {
         expect(findToolbarHideTarget(document.getElementById('gemini') as HTMLElement).id).toBe('gemini-wrap');
     });
 
+    it('stops below a wrapper that holds a chip Drive does not display right now', () => {
+        renderToolbar(`${geminiChip('gemini')}<div style="display: none;">${fileMovesChip('moves')}</div>`);
+
+        expect(findToolbarHideTarget(document.getElementById('gemini') as HTMLElement).id).toBe('gemini-wrap');
+    });
+
     it('never climbs to the toolbar itself', () => {
         document.body.innerHTML = '<div role="toolbar" id="toolbar"><span id="wrap">'
             + '<button id="chip" data-is-primary="true"></button></span></div>';
@@ -428,35 +435,67 @@ describe('findToolbarDivider', () => {
         return document.getElementById(id) as HTMLElement;
     };
 
+    /**
+     * Hides elements the way the watcher does and returns them.
+     *
+     * @param ids Element ids.
+     *
+     * @returns The hidden elements.
+     */
+    const hide = (...ids: string[]): HTMLElement[] => {
+        return ids.map((id) => {
+            hideElement(byId(id), 'chip');
+            return byId(id);
+        });
+    };
+
     it('finds the single empty element between the chips and the next control', () => {
         renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
 
-        expect(findToolbarDivider([byId('gemini-wrap'), byId('moves-wrap')])?.id).toBe('divider');
+        expect(findToolbarDivider(hide('gemini-wrap', 'moves-wrap'))?.id).toBe('divider');
+    });
+
+    it('finds the divider after the only chip a locale has', () => {
+        renderToolbar(geminiChip('gemini'));
+
+        expect(findToolbarDivider(hide('gemini-wrap'))?.id).toBe('divider');
     });
 
     it('treats a chip wrapper holding the other chip as one chip', () => {
         renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
 
-        expect(findToolbarDivider([byId('gemini-wrap'), byId('chips')])?.id).toBe('divider');
+        expect(findToolbarDivider(hide('gemini-wrap', 'chips'))?.id).toBe('divider');
+    });
+
+    it('returns null while a primary chip stays visible', () => {
+        renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
+
+        expect(findToolbarDivider(hide('gemini-wrap'))).toBeNull();
+    });
+
+    it('ignores a primary chip that is not displayed', () => {
+        renderToolbar(`${geminiChip('gemini')}<div style="display: none;">${fileMovesChip('moves')}</div>`);
+
+        expect(findToolbarDivider(hide('gemini-wrap'))?.id).toBe('divider');
     });
 
     it('returns null when several empty elements could be the divider', () => {
         renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
         byId('divider').insertAdjacentHTML('afterend', '<span></span>');
 
-        expect(findToolbarDivider([byId('gemini-wrap'), byId('moves-wrap')])).toBeNull();
+        expect(findToolbarDivider(hide('gemini-wrap', 'moves-wrap'))).toBeNull();
     });
 
     it('returns null when nothing follows the chips', () => {
         document.body.innerHTML = `<div role="toolbar">${geminiChip('gemini')}<div></div></div>`;
 
-        expect(findToolbarDivider([byId('gemini-wrap')])).toBeNull();
+        expect(findToolbarDivider(hide('gemini-wrap'))).toBeNull();
     });
 
     it('returns null for chips in different toolbars', () => {
         document.body.innerHTML = `<div role="toolbar">${geminiChip('gemini')}<i></i><button>Type</button></div>`
             + `<div role="toolbar">${fileMovesChip('moves')}<i></i><button>Type</button></div>`;
 
-        expect(findToolbarDivider([byId('gemini-wrap'), byId('moves-wrap')])).toBeNull();
+        expect(findToolbarDivider(hide('gemini-wrap', 'moves-wrap'))).toBeNull();
     });
 });

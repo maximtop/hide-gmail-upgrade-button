@@ -35,7 +35,7 @@ Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacke
 
 | Permission | Why |
 | --- | --- |
-| `storage` | Persist the two toggles locally |
+| `storage` | Persist your button choices locally |
 | `scripting` | Apply the extension to supported tabs that were already open when access was granted |
 | `mail.google.com`, `drive.google.com`, `docs.google.com` | Required access for the extension's original supported sites |
 | `calendar.google.com` (optional) | Works automatically after you enable Calendar once on the onboarding page or in the popup |

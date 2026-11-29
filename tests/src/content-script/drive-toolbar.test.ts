@@ -187,6 +187,33 @@ describe('My Drive toolbar chips', () => {
         expect(isHidden('divider')).toBe(false);
     });
 
+    it('hides the divider after the only chip a locale has', () => {
+        document.getElementById('moves-wrap')?.remove();
+
+        watcher.start();
+
+        expect(isHidden('gemini')).toBe(true);
+        expect(isHidden('divider')).toBe(true);
+    });
+
+    it('keeps the divider while a duplicate leaves the chips visible, and hides it again afterwards', async () => {
+        watcher.applySettings({ ...DEFAULT_SETTINGS, hideFileMoves: false });
+        document.getElementById('moves-wrap')?.remove();
+        watcher.start();
+        expect(isHidden('divider')).toBe(true);
+
+        document.getElementById('chips')?.insertAdjacentHTML('beforeend', geminiChipHtml('duplicate'));
+        await vi.waitFor(() => {
+            expect(isHidden('gemini')).toBe(false);
+        });
+        expect(isHidden('divider')).toBe(false);
+
+        document.getElementById('duplicate-wrap')?.remove();
+        await vi.waitFor(() => {
+            expect(isHidden('divider')).toBe(true);
+        });
+    });
+
     it('hides only a uniquely identified divider', () => {
         document.getElementById('divider')?.insertAdjacentHTML('afterend', '<div id="spacer"></div>');
 
@@ -342,6 +369,69 @@ describe('My Drive toolbar chips', () => {
         expect(selectors).not.toContain(DRIVE_GEMINI_CHIP_SELECTOR);
         expect(selectors).not.toContain(DRIVE_PRIMARY_CHIP_SELECTOR);
         expect(isHidden('gemini')).toBe(true);
+    });
+
+    it('restores a detached chip when the route changes, so Drive can insert it again', async () => {
+        watcher.start();
+        const wrap = document.getElementById('gemini-wrap') as HTMLElement;
+        wrap.remove();
+        await sleep(WAIT_MS);
+
+        navigate('/drive/u/0/shared-with-me');
+        await sleep(WAIT_MS);
+        document.getElementById('chips')?.append(wrap);
+
+        expect(isHidden('gemini')).toBe(false);
+        expect(wrap.hasAttribute('style')).toBe(false);
+    });
+
+    it('keeps a sibling chip visible when Drive reveals it later', async () => {
+        const chips = document.getElementById('chips') as HTMLElement;
+        const moves = document.getElementById('moves-wrap') as HTMLElement;
+        chips.removeChild(moves);
+        const group = document.createElement('div');
+        group.id = 'group';
+        group.append(document.getElementById('gemini-wrap') as HTMLElement, moves);
+        chips.append(group);
+        moves.style.display = 'none';
+        watcher.applySettings({ ...DEFAULT_SETTINGS, hideFileMoves: false });
+        watcher.start();
+
+        moves.style.display = '';
+        await sleep(WAIT_MS);
+
+        expect(isHidden('gemini')).toBe(true);
+        expect(isHidden('moves')).toBe(false);
+        expect(isHidden('group')).toBe(false);
+    });
+
+    it('ignores role changes elsewhere in the page', async () => {
+        watcher.start();
+        const querySpy = vi.spyOn(document, 'querySelectorAll');
+        querySpy.mockClear();
+
+        document.querySelector('[role="row"]')?.setAttribute('role', 'presentation');
+        await sleep(WAIT_MS);
+
+        const selectors = querySpy.mock.calls.map(([selector]) => selector);
+        expect(selectors).not.toContain(DRIVE_GEMINI_CHIP_SELECTOR);
+        expect(selectors).not.toContain(DRIVE_PRIMARY_CHIP_SELECTOR);
+    });
+
+    it('releases the chips when the toolbar loses its role and hides them again when it gets it back', async () => {
+        watcher.start();
+        const toolbar = document.getElementById('toolbar') as HTMLElement;
+
+        toolbar.removeAttribute('role');
+        await vi.waitFor(() => {
+            expect(isHidden('gemini')).toBe(false);
+        });
+        expect(document.querySelectorAll('[data-hgub-hidden]').length).toBe(0);
+
+        toolbar.setAttribute('role', 'toolbar');
+        await vi.waitFor(() => {
+            expect(isHidden('gemini')).toBe(true);
+        });
     });
 
     it('stops following the toolbar and the route after stop', async () => {

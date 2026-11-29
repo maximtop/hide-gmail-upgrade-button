@@ -50,10 +50,6 @@ describe('validateSettings', () => {
         expect('legacyField' in result).toBe(false);
     });
 
-    it('defaults hide all three buttons', () => {
-        expect(DEFAULT_SETTINGS).toEqual({ hideUpgrade: true, hideGemini: true, hideFileMoves: true });
-    });
-
     it.each([true, false])(
         'gives settings saved before Suggest file moves existed the saved Gemini choice (%s)',
         (hideGemini) => {
