@@ -135,6 +135,59 @@ describe('My Drive toolbar chips', () => {
         }
     });
 
+    it.each([
+        { hideGemini: true, hideFileMoves: true },
+        { hideGemini: true, hideFileMoves: false },
+        { hideGemini: false, hideFileMoves: true },
+    ])('keeps preferences across two folder selections and clears: %o', async (preferences) => {
+        const filterPanel = document.createElement('section');
+        const toolbar = document.getElementById('toolbar') as HTMLElement;
+        toolbar.replaceWith(filterPanel);
+        filterPanel.append(toolbar);
+        const selection = document.createElement('section');
+        selection.innerHTML = `
+            <div role="toolbar" jscontroller="pMM9Xc">
+                <button id="clear">Clear selection</button><span id="count">1 selected</span>
+                <div id="ask" role="button" aria-describedby="-18-ai-mode-badge">
+                    <svg><path d="${GEMINI_ICON}"></path></svg>Demander à Gemini
+                </div>
+                <button id="share">Share</button>
+            </div>`;
+        selection.className = 'inactive';
+        const css = document.createElement('style');
+        css.textContent = '.inactive {display: none}';
+        document.body.append(css, selection);
+        document.getElementById('filters')?.insertAdjacentHTML('beforeend', '<button id="source">Source</button>');
+        watcher.start();
+        watcher.applySettings({ ...DEFAULT_SETTINGS, ...preferences });
+
+        for (let cycle = 0; cycle < 2; cycle += 1) {
+            filterPanel.classList.add('inactive');
+            selection.classList.remove('inactive');
+            selection.querySelector('[role="toolbar"]')?.setAttribute('aria-hidden', 'false');
+            await sleep(WAIT_MS);
+            expect.soft(isHidden('ask')).toBe(preferences.hideGemini);
+            for (const id of ['clear', 'count', 'share']) {
+                expect(isHidden(id)).toBe(false);
+            }
+
+            selection.classList.add('inactive');
+            selection.querySelector('[role="toolbar"]')?.setAttribute('aria-hidden', 'true');
+            // A child change while the filter bar is hidden makes the old detector release its chips.
+            document.getElementById('count')?.replaceChildren('0 selected');
+            await sleep(WAIT_MS);
+            filterPanel.classList.remove('inactive');
+            await sleep(WAIT_MS);
+            expect.soft(isHidden('gemini')).toBe(preferences.hideGemini);
+            expect.soft(isHidden('moves')).toBe(preferences.hideFileMoves);
+            expect.soft(isHidden('divider')).toBe(preferences.hideGemini && preferences.hideFileMoves);
+            for (const id of ['type', 'people', 'modified', 'source', 'search', 'open-photo']) {
+                expect(isHidden(id)).toBe(false);
+            }
+            document.getElementById('count')?.replaceChildren('1 selected');
+        }
+    });
+
     it('hides the chips by their single-purpose wrappers so no gap is left', () => {
         watcher.start();
 
@@ -355,12 +408,14 @@ describe('My Drive toolbar chips', () => {
 
     it('does not run the toolbar detectors for file-list churn', async () => {
         watcher.start();
-        const querySpy = vi.spyOn(document, 'querySelectorAll');
-
         const files = document.getElementById('files') as HTMLElement;
+        files.insertAdjacentHTML('beforeend', '<div role="toolbar"><button>Sort files</button></div>');
+        await sleep(WAIT_MS);
+        const querySpy = vi.spyOn(document, 'querySelectorAll');
         for (let row = 0; row < 5; row += 1) {
             files.insertAdjacentHTML('beforeend', `<div role="row"><button>File ${row}</button></div>`);
-            files.firstElementChild?.remove();
+            files.classList.toggle('selected');
+            files.lastElementChild?.remove();
             await sleep(1);
         }
         await sleep(WAIT_MS);

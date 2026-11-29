@@ -13,6 +13,7 @@ import {
 import {
     findDriveFileMovesChip,
     findDriveGeminiChip,
+    findDriveSelectionGemini,
     findGeminiButton,
     findHideTarget,
     findToolbarDivider,
@@ -386,6 +387,27 @@ describe('findDriveGeminiChip', () => {
         renderToolbar(`${geminiChip('target')}<div style="display: none;">${geminiChip('stale')}</div>`);
 
         expect(findDriveGeminiChip(document)?.id).toBe('target');
+    });
+});
+
+describe('findDriveSelectionGemini', () => {
+    const action = '<div role="button" aria-describedby="-9-ai-mode-badge">'
+        + '<svg><path d="M480-80q0-83-31.5-156T363-363"></path></svg></div>';
+
+    it('matches the selection action independently of native copies, labels and filter chips', () => {
+        renderToolbar(geminiChip('filter'), `
+            <div role="toolbar" jscontroller="pMM9Xc">
+                <div aria-hidden="true">${action}</div><div style="display:none">${action}</div>
+                <div id="selected">${action}</div>
+                ${action.replace('-9-ai-mode-badge', 'unrelated')}
+                ${action.replace('M480-80', 'M0-80')}
+            </div>
+            <div role="toolbar">${action}</div>`);
+
+        expect(findDriveSelectionGemini(document)?.parentElement?.id).toBe('selected');
+        document.getElementById('selected')?.insertAdjacentHTML('beforeend', action);
+        expect(findDriveSelectionGemini(document)).toBeNull();
+        expect(findDriveGeminiChip(document)?.id).toBe('filter');
     });
 });
 

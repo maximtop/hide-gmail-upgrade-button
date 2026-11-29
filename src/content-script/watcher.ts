@@ -28,16 +28,18 @@
  *   toolbar and detects again, all in one synchronous pass. The previously
  *   hidden chip counts as a candidate again, a duplicate makes the match
  *   ambiguous and leaves both visible, and a reused element is released.
- * - Mutations outside the toolbar (the file list) never run the toolbar
+ * - File-list mutations never run the toolbar
  *   detectors, and the toolbar's matching attributes are observed on Drive
- *   only. A `role` change counts only when it makes or unmakes a toolbar:
- *   on a node that is or contains a toolbar, or on an ancestor of something
- *   the watcher hid.
+ *   only. Drive also switches the filter panel by changing an ancestor class.
+ *   Only class and aria-hidden changes on candidate buttons and their ancestors
+ *   can change which of those buttons is displayed.
  */
 
 import {
     DRIVE_CHIP_DIVIDER_ID,
     DRIVE_HOSTNAME,
+    DRIVE_PRIMARY_CHIP_SELECTOR,
+    DRIVE_SELECTION_GEMINI_SELECTOR,
     DRIVE_TOOLBAR_MATCHING_ATTRIBUTES,
     DRIVE_TOOLBAR_SELECTOR,
     MY_DRIVE_PATH_PATTERN,
@@ -87,6 +89,7 @@ export interface HidingWatcher {
 const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.myDriveToolbar);
 
 const TOOLBAR_FEATURES = HIDE_FEATURES.filter((feature) => feature.myDriveToolbar);
+const FILTER_CHIPS = TOOLBAR_FEATURES.filter((feature) => feature.myDriveToolbar === 'filters');
 
 /**
  * Checks whether the page is the My Drive route, where the toolbar chips
@@ -121,15 +124,26 @@ const carriesToolbar = (node: Node): boolean => {
  * @param record Mutation record.
  * @param hidden Elements the toolbar pass currently keeps hidden. A toolbar
  * that lost its role no longer matches the selector, but still holds them.
+ * @param ancestors Elements that can change candidate visibility, including the candidates themselves.
  *
  * @returns Whether the toolbar needs a new pass.
  */
-const touchesToolbar = (record: MutationRecord, hidden: readonly HTMLElement[]): boolean => {
+const touchesToolbar = (
+    record: MutationRecord,
+    hidden: readonly HTMLElement[],
+    ancestors: ReadonlySet<Element>,
+): boolean => {
     const target = record.target.nodeType === Node.ELEMENT_NODE
         ? record.target as Element
         : record.target.parentElement;
     if (record.type === 'attributes' && record.attributeName === 'role') {
-        return target !== null && (carriesToolbar(target) || hidden.some((element) => target.contains(element)));
+        return target !== null && (carriesToolbar(target)
+            || target.closest(DRIVE_TOOLBAR_SELECTOR) !== null
+            || hidden.some((element) => target.contains(element)));
+    }
+    const visibilityChanged = record.attributeName === 'class' || record.attributeName === 'aria-hidden';
+    if (visibilityChanged) {
+        return target !== null && ancestors.has(target);
     }
     if (target?.closest(DRIVE_TOOLBAR_SELECTOR)) {
         return true;
@@ -158,6 +172,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     let onMyDrive = false;
     let stopFollowingRoute: (() => void) | null = null;
     const hiddenByFeature = new Map<string, HTMLElement>();
+    const visibilityAncestors = new Set<Element>();
     const watchesDrive = window.location.hostname === DRIVE_HOSTNAME;
 
     /**
@@ -230,17 +245,27 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
         for (const feature of TOOLBAR_FEATURES) {
             releaseToolbarFeature(feature.id);
         }
+        visibilityAncestors.clear();
         if (!onMyDrive) {
             return;
         }
 
+        // Keep watching the panels even while Drive hides every chip in them.
+        const candidates = doc.querySelectorAll(`${DRIVE_PRIMARY_CHIP_SELECTOR}, ${DRIVE_SELECTION_GEMINI_SELECTOR}`);
+        for (const candidate of candidates) {
+            let node: Element | null = candidate;
+            while (node && !visibilityAncestors.has(node)) {
+                visibilityAncestors.add(node);
+                node = node.parentElement;
+            }
+        }
         for (const feature of TOOLBAR_FEATURES) {
             if (settings[feature.settingKey]) {
                 detectToolbarFeature(feature);
             }
         }
 
-        const chipTargets = TOOLBAR_FEATURES.flatMap((feature) => {
+        const chipTargets = FILTER_CHIPS.flatMap((feature) => {
             const target = hiddenByFeature.get(feature.id);
             return target ? [target] : [];
         });
@@ -335,8 +360,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
         }
         if (watchesDrive) {
             followRoute();
-            if (caresAboutToolbar() && records.some((record) => touchesToolbar(record, getToolbarHidden()))) {
-                toolbarDirty = true;
+            if (caresAboutToolbar()) {
+                const hidden = getToolbarHidden();
+                toolbarDirty ||= records.some((record) => touchesToolbar(record, hidden, visibilityAncestors));
             }
         }
         if (headerDirty || toolbarDirty) {

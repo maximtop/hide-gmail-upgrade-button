@@ -36,6 +36,8 @@ import {
     DRIVE_FILE_MOVES_ICON_SELECTOR,
     DRIVE_GEMINI_CHIP_SELECTOR,
     DRIVE_PRIMARY_CHIP_SELECTOR,
+    DRIVE_SELECTION_GEMINI_ICON_SELECTOR,
+    DRIVE_SELECTION_GEMINI_SELECTOR,
     DRIVE_TOOLBAR_SELECTOR,
     GEMINI_NAME_FRAGMENT,
     HIDDEN_MARKER_ATTRIBUTE,
@@ -366,6 +368,20 @@ const singleDisplayedOrNull = (candidates: HTMLElement[]): HTMLElement | null =>
  */
 export const findDriveGeminiChip = (root: Document | HTMLElement): HTMLElement | null => {
     return singleDisplayedOrNull(Array.from(root.querySelectorAll<HTMLElement>(DRIVE_GEMINI_CHIP_SELECTOR)));
+};
+
+/**
+ * Finds the single displayed Gemini action in the My Drive selection toolbar.
+ *
+ * @param root Document or element to search in.
+ *
+ * @returns The action itself, or null when absent or ambiguous.
+ */
+export const findDriveSelectionGemini = (root: Document | HTMLElement): HTMLElement | null => {
+    const actions = Array.from(root.querySelectorAll<HTMLElement>(DRIVE_SELECTION_GEMINI_SELECTOR));
+    return singleDisplayedOrNull(actions.filter((action) => {
+        return !action.closest('[aria-hidden="true"]') && action.querySelector(DRIVE_SELECTION_GEMINI_ICON_SELECTOR);
+    }));
 };
 
 /**

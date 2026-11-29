@@ -7,6 +7,7 @@ import {
     findBannerHideTarget,
     findDriveFileMovesChip,
     findDriveGeminiChip,
+    findDriveSelectionGemini,
     findGeminiButton,
     findHideTarget,
     findSubscriptionPromoBanner,
@@ -54,7 +55,7 @@ export interface HideFeature {
      * route, and the watcher detects them again on every toolbar change
      * instead of trusting the element it hid before.
      */
-    myDriveToolbar?: true;
+    myDriveToolbar?: 'filters' | 'selection';
 }
 
 /**
@@ -87,13 +88,20 @@ export const HIDE_FEATURES: readonly HideFeature[] = [
         settingKey: 'hideGemini',
         findButton: findDriveGeminiChip,
         findTarget: findToolbarHideTarget,
-        myDriveToolbar: true,
+        myDriveToolbar: 'filters',
+    },
+    {
+        id: 'gemini-drive-selection',
+        settingKey: 'hideGemini',
+        findButton: findDriveSelectionGemini,
+        findTarget: (action) => action,
+        myDriveToolbar: 'selection',
     },
     {
         id: 'drive-file-moves',
         settingKey: 'hideFileMoves',
         findButton: findDriveFileMovesChip,
         findTarget: findToolbarHideTarget,
-        myDriveToolbar: true,
+        myDriveToolbar: 'filters',
     },
 ];
