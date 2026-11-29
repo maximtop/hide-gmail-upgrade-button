@@ -36,6 +36,8 @@ import {
     DRIVE_FILE_MOVES_ICON_SELECTOR,
     DRIVE_GEMINI_CHIP_SELECTOR,
     DRIVE_PRIMARY_CHIP_SELECTOR,
+    DRIVE_PROMPT_CELL_SELECTOR,
+    DRIVE_PROMPT_TOOLBAR_SELECTOR,
     DRIVE_SELECTION_GEMINI_ICON_SELECTOR,
     DRIVE_SELECTION_GEMINI_SELECTOR,
     DRIVE_TOOLBAR_SELECTOR,
@@ -468,6 +470,36 @@ export const findBannerHideTarget = (banner: HTMLElement): HTMLElement => {
 };
 
 /**
+ * The separate prompt toolbar has its own margin-bearing cell. Collapse it
+ * only when it contains exactly the hidden chip group and the empty divider.
+ *
+ * @param toolbar Toolbar containing the hidden chips.
+ * @param chipTargets Elements hidden by the two filter-chip detectors.
+ *
+ * @returns The single-purpose cell, or null when its contents differ.
+ */
+const findEmptyPromptCell = (toolbar: HTMLElement, chipTargets: readonly HTMLElement[]): HTMLElement | null => {
+    const cell = toolbar.parentElement;
+    if (!cell?.matches(DRIVE_PROMPT_CELL_SELECTOR) || !toolbar.matches(DRIVE_PROMPT_TOOLBAR_SELECTOR)) {
+        return null;
+    }
+    const [group, divider] = toolbar.children;
+    if (!group || cell.children.length !== 1 || toolbar.children.length !== 2
+        || !divider?.matches('div.ubU3wd:empty:not([role]):not([tabindex])')) {
+        return null;
+    }
+    // Drive can add a label directly to a container without adding a control.
+    const hasLabel = [cell, toolbar, group].some((element) => Array.from(element.childNodes)
+        .some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()));
+    if (hasLabel) {
+        return null;
+    }
+    const targets = new Set<Element>(chipTargets);
+    const emptyGroup = targets.has(group) || Array.from(group.children).every((child) => targets.has(child));
+    return emptyGroup ? cell : null;
+};
+
+/**
  * Finds the divider that stays orphaned once the My Drive chips are hidden:
  * the one displayed, visually empty element of the toolbar after the last
  * hidden chip and before the next displayed control. Several such elements,
@@ -477,7 +509,7 @@ export const findBannerHideTarget = (banner: HTMLElement): HTMLElement => {
  *
  * @param chipTargets Hidden chip elements, all in one toolbar.
  *
- * @returns The divider, or null when it cannot be identified uniquely or
+ * @returns The divider or its empty prompt cell, or null when ambiguous or
  * a primary chip remains visible.
  */
 export const findToolbarDivider = (chipTargets: readonly HTMLElement[]): HTMLElement | null => {
@@ -490,6 +522,11 @@ export const findToolbarDivider = (chipTargets: readonly HTMLElement[]): HTMLEle
         .some((chip) => chip.closest(`[${HIDDEN_MARKER_ATTRIBUTE}]`) === null && isDisplayed(chip));
     if (visibleChipRemains) {
         return null;
+    }
+
+    const cell = findEmptyPromptCell(toolbar, chipTargets);
+    if (cell) {
+        return cell;
     }
 
     // Descendants in document order: an element's position tells whether it

@@ -58,6 +58,16 @@ export const MY_DRIVE_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?my-drive\/?$/;
 export const DRIVE_TOOLBAR_SELECTOR = '[role="toolbar"]';
 
 /**
+ * Layout cell around Drive's separate toolbar for the two prompts.
+ */
+export const DRIVE_PROMPT_CELL_SELECTOR = 'div.z39Ete';
+
+/**
+ * Drive controller for the toolbar before the separate filter row.
+ */
+export const DRIVE_PROMPT_TOOLBAR_SELECTOR = '[role="toolbar"][jscontroller="U0qJ6"]';
+
+/**
  * Ask Gemini chip in the My Drive toolbar. Verified on live My Drive: one
  * match each in English, French, Spanish and German.
  */
@@ -94,6 +104,7 @@ export const DRIVE_FILE_MOVES_ICON_SELECTOR = 'svg path[d^="M160-640v400-480 80Z
  */
 export const DRIVE_TOOLBAR_MATCHING_ATTRIBUTES: readonly string[] = [
     'role',
+    'tabindex',
     'class',
     'aria-hidden',
     'aria-describedby',

@@ -596,4 +596,40 @@ describe('My Drive toolbar chips', () => {
             expect(isHidden('header-gemini')).toBe(true);
         });
     });
+
+    it('collapses the separate prompt toolbar and restores it for other controls', async () => {
+        const toolbar = document.getElementById('toolbar') as HTMLElement;
+        const filters = document.getElementById('filters') as HTMLElement;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'z39Ete';
+        toolbar.replaceWith(wrapper, filters);
+        wrapper.append(toolbar);
+        toolbar.setAttribute('jscontroller', 'U0qJ6');
+        document.getElementById('divider')?.classList.add('ubU3wd');
+        watcher.start();
+
+        expect(wrapper.style.display).toBe('none');
+        expect(isHidden('type')).toBe(false);
+        watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini: false });
+        expect(wrapper.style.display).toBe('');
+        expect(isHidden('gemini')).toBe(false);
+        expect(isHidden('moves')).toBe(true);
+        expect(isHidden('divider')).toBe(false);
+
+        watcher.applySettings(DEFAULT_SETTINGS);
+        wrapper.insertAdjacentHTML('beforeend', '<button id="other">More</button>');
+        await vi.waitFor(() => {
+            expect(isHidden('other')).toBe(false);
+        });
+        document.getElementById('other')?.remove();
+        await vi.waitFor(() => {
+            expect(wrapper.style.display).toBe('none');
+        });
+
+        document.getElementById('chips')?.insertAdjacentHTML('beforeend', '<button id="extra">Other action</button>');
+        await vi.waitFor(() => {
+            expect(isHidden('extra')).toBe(false);
+        });
+        expect(isHidden('type')).toBe(false);
+    });
 });

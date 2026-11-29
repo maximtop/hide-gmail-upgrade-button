@@ -39,6 +39,8 @@ import {
     DRIVE_CHIP_DIVIDER_ID,
     DRIVE_HOSTNAME,
     DRIVE_PRIMARY_CHIP_SELECTOR,
+    DRIVE_PROMPT_CELL_SELECTOR,
+    DRIVE_PROMPT_TOOLBAR_SELECTOR,
     DRIVE_SELECTION_GEMINI_SELECTOR,
     DRIVE_TOOLBAR_MATCHING_ATTRIBUTES,
     DRIVE_TOOLBAR_SELECTOR,
@@ -142,8 +144,13 @@ const touchesToolbar = (
             || hidden.some((element) => target.contains(element)));
     }
     const visibilityChanged = record.attributeName === 'class' || record.attributeName === 'aria-hidden';
+    if (record.type === 'childList' && target && ancestors.has(target) && target.matches(DRIVE_PROMPT_CELL_SELECTOR)) {
+        // Drive can insert a sibling beside the toolbar while its cell is hidden.
+        return true;
+    }
     if (visibilityChanged) {
-        return target !== null && ancestors.has(target);
+        return target !== null && (ancestors.has(target)
+            || Boolean(target.parentElement?.matches(DRIVE_PROMPT_TOOLBAR_SELECTOR)));
     }
     if (target?.closest(DRIVE_TOOLBAR_SELECTOR)) {
         return true;
