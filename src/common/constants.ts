@@ -58,14 +58,22 @@ export const MY_DRIVE_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?my-drive\/?$/;
 export const DRIVE_TOOLBAR_SELECTOR = '[role="toolbar"]';
 
 /**
- * Layout cell around Drive's separate toolbar for the two prompts.
+ * Layout cell around the prompt toolbar. This obfuscated class was verified on live My Drive.
+ * If Drive renames it, the empty cell keeps its gap.
  */
 export const DRIVE_PROMPT_CELL_SELECTOR = 'div.z39Ete';
 
 /**
- * Drive controller for the toolbar before the separate filter row.
+ * Prompt toolbar before the separate filter row. This obfuscated controller was verified on live My Drive.
+ * If Drive renames it, the empty cell keeps its gap.
  */
 export const DRIVE_PROMPT_TOOLBAR_SELECTOR = '[role="toolbar"][jscontroller="U0qJ6"]';
+
+/**
+ * Empty divider in the prompt toolbar. This obfuscated class was verified on live My Drive.
+ * If Drive renames it, the empty cell keeps its gap.
+ */
+export const DRIVE_PROMPT_DIVIDER_SELECTOR = 'div.ubU3wd:empty:not([role]):not([tabindex])';
 
 /**
  * Ask Gemini chip in the My Drive toolbar. Verified on live My Drive: one
@@ -115,7 +123,7 @@ export const DRIVE_TOOLBAR_MATCHING_ATTRIBUTES: readonly string[] = [
 ];
 
 /**
- * Feature id of the divider between the My Drive chips and the filters.
+ * Feature id used to hide the My Drive chip divider or its empty prompt cell.
  */
 export const DRIVE_CHIP_DIVIDER_ID = 'drive-chip-divider';
 

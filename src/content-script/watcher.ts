@@ -238,11 +238,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     };
 
     /**
-     * Runs one synchronous pass over the toolbar: restores every chip and the
-     * divider it hid, so the earlier candidates count again, then detects
-     * each enabled chip and hides the divider once chips are hidden and none
-     * is left visible. Nothing paints in between, so a chip that stays hidden
-     * never flashes.
+     * Restores hidden controls and their divider or prompt cell before checking
+     * each enabled feature. The same pass hides unique matches and collapses
+     * the empty prompt cell or orphaned divider before the next paint.
      */
     const checkToolbar = (): void => {
         if (!watchesDrive) {
@@ -277,10 +275,10 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             return target ? [target] : [];
         });
         if (chipTargets.length > 0) {
-            const divider = findToolbarDivider(chipTargets);
-            if (divider) {
-                hideElement(divider, DRIVE_CHIP_DIVIDER_ID);
-                hiddenByFeature.set(DRIVE_CHIP_DIVIDER_ID, divider);
+            const layoutTarget = findToolbarDivider(chipTargets);
+            if (layoutTarget) {
+                hideElement(layoutTarget, DRIVE_CHIP_DIVIDER_ID);
+                hiddenByFeature.set(DRIVE_CHIP_DIVIDER_ID, layoutTarget);
             }
         }
     };
@@ -288,7 +286,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     /**
      * Lists what the toolbar pass currently keeps hidden.
      *
-     * @returns Hidden chips and divider.
+     * @returns Hidden controls and any divider or prompt cell hidden with them.
      */
     const getToolbarHidden = (): HTMLElement[] => {
         return [DRIVE_CHIP_DIVIDER_ID, ...TOOLBAR_FEATURES.map((feature) => feature.id)].flatMap((id) => {

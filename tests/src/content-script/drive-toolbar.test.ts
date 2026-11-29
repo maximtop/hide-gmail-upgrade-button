@@ -597,40 +597,71 @@ describe('My Drive toolbar chips', () => {
         });
     });
 
-    it('collapses the separate prompt toolbar and restores it for other controls', async () => {
-        const toolbar = document.getElementById('toolbar') as HTMLElement;
-        const filters = document.getElementById('filters') as HTMLElement;
-        const wrapper = document.createElement('div');
-        wrapper.className = 'z39Ete';
-        toolbar.replaceWith(wrapper, filters);
-        wrapper.append(toolbar);
-        toolbar.setAttribute('jscontroller', 'U0qJ6');
-        document.getElementById('divider')?.classList.add('ubU3wd');
-        watcher.start();
+    describe('separate prompt toolbar', () => {
+        let wrapper: HTMLElement;
+        let divider: HTMLElement;
 
-        expect(wrapper.style.display).toBe('none');
-        expect(isHidden('type')).toBe(false);
-        watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini: false });
-        expect(wrapper.style.display).toBe('');
-        expect(isHidden('gemini')).toBe(false);
-        expect(isHidden('moves')).toBe(true);
-        expect(isHidden('divider')).toBe(false);
-
-        watcher.applySettings(DEFAULT_SETTINGS);
-        wrapper.insertAdjacentHTML('beforeend', '<button id="other">More</button>');
-        await vi.waitFor(() => {
-            expect(isHidden('other')).toBe(false);
+        beforeEach(() => {
+            const toolbar = document.getElementById('toolbar') as HTMLElement;
+            const filters = document.getElementById('filters') as HTMLElement;
+            wrapper = document.createElement('div');
+            wrapper.className = 'z39Ete';
+            toolbar.replaceWith(wrapper, filters);
+            wrapper.append(toolbar);
+            toolbar.setAttribute('jscontroller', 'U0qJ6');
+            divider = document.getElementById('divider') as HTMLElement;
+            divider.classList.add('ubU3wd');
+            watcher.start();
         });
-        document.getElementById('other')?.remove();
-        await vi.waitFor(() => {
+
+        it('collapses the prompt cell and restores it for other controls', async () => {
             expect(wrapper.style.display).toBe('none');
+            expect(isHidden('type')).toBe(false);
+            watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini: false });
+            expect(wrapper.style.display).toBe('');
+            expect(isHidden('gemini')).toBe(false);
+            expect(isHidden('moves')).toBe(true);
+            expect(isHidden('divider')).toBe(false);
+
+            watcher.applySettings(DEFAULT_SETTINGS);
+            wrapper.insertAdjacentHTML('beforeend', '<button id="other">More</button>');
+            await vi.waitFor(() => {
+                expect(isHidden('other')).toBe(false);
+            });
+            document.getElementById('other')?.remove();
+            await vi.waitFor(() => {
+                expect(wrapper.style.display).toBe('none');
+            });
+
+            document.getElementById('chips')?.insertAdjacentHTML('beforeend', '<button id="extra">More</button>');
+            await vi.waitFor(() => {
+                expect(isHidden('extra')).toBe(false);
+            });
+            expect(isHidden('type')).toBe(false);
         });
 
-        document.getElementById('chips')?.insertAdjacentHTML('beforeend', '<button id="extra">Other action</button>');
-        await vi.waitFor(() => {
-            expect(isHidden('extra')).toBe(false);
+        it.each<[string, string, string | null]>([
+            ['class', 'other', 'ubU3wd'],
+            ['tabindex', '-1', null],
+        ])('updates the cell when only the divider’s %s changes', async (attribute, value, original) => {
+            expect(wrapper.style.display).toBe('none');
+
+            divider.setAttribute(attribute, value);
+            await vi.waitFor(() => {
+                expect(wrapper.style.display).toBe('');
+            });
+            expect(isHidden('gemini')).toBe(true);
+            expect(isHidden('moves')).toBe(true);
+
+            if (original === null) {
+                divider.removeAttribute(attribute);
+            } else {
+                divider.setAttribute(attribute, original);
+            }
+            await vi.waitFor(() => {
+                expect(wrapper.style.display).toBe('none');
+            });
         });
-        expect(isHidden('type')).toBe(false);
     });
 
     it('tracks a class change on the selection panel alone and preserves its other actions', async () => {

@@ -471,6 +471,52 @@ describe('findToolbarDivider', () => {
         });
     };
 
+    describe('separate prompt cell', () => {
+        let targets: HTMLElement[];
+
+        beforeEach(() => {
+            document.body.innerHTML = `
+                <div id="cell" class="z39Ete">
+                    <div id="toolbar" role="toolbar" jscontroller="U0qJ6">
+                        <div id="chips">${geminiChip('gemini')}${fileMovesChip('moves')}</div>
+                        <div id="divider" class="ubU3wd"></div>
+                    </div>
+                </div>
+                <button>Type</button>`;
+            targets = hide('gemini-wrap', 'moves-wrap');
+        });
+
+        it('returns the entire cell when only hidden chips and their divider remain', () => {
+            expect(findToolbarDivider(targets)).toBe(byId('cell'));
+        });
+
+        it.each(['cell', 'toolbar', 'chips'])('returns null for text directly in %s', (id) => {
+            byId(id).append('Drive label');
+            expect(findToolbarDivider(targets)).toBeNull();
+        });
+
+        it.each(['cell', 'toolbar', 'chips', 'divider'])('returns null for extra content in %s', (id) => {
+            byId(id).insertAdjacentHTML('beforeend', '<span role="status">Loading</span>');
+            expect(findToolbarDivider(targets)).toBeNull();
+        });
+
+        it.each([
+            ['cell', 'class', 'other'],
+            ['toolbar', 'jscontroller', 'other'],
+            ['divider', 'class', 'other'],
+            ['divider', 'role', 'separator'],
+            ['divider', 'tabindex', '-1'],
+        ])('returns null when %s has %s="%s"', (id, attribute, value) => {
+            byId(id).setAttribute(attribute, value);
+            expect(findToolbarDivider(targets)).toBeNull();
+        });
+
+        it('returns only the divider when a toolbar button follows it', () => {
+            byId('toolbar').insertAdjacentHTML('beforeend', '<button>More</button>');
+            expect(findToolbarDivider(targets)).toBe(byId('divider'));
+        });
+    });
+
     it('finds the single empty element between the chips and the next control', () => {
         renderToolbar(geminiChip('gemini') + fileMovesChip('moves'));
 

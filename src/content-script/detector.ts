@@ -38,6 +38,7 @@ import {
     DRIVE_GEMINI_CHIP_SELECTOR,
     DRIVE_PRIMARY_CHIP_SELECTOR,
     DRIVE_PROMPT_CELL_SELECTOR,
+    DRIVE_PROMPT_DIVIDER_SELECTOR,
     DRIVE_PROMPT_TOOLBAR_SELECTOR,
     DRIVE_SELECTION_GEMINI_ICON_SELECTOR,
     DRIVE_SELECTION_GEMINI_SELECTOR,
@@ -486,7 +487,7 @@ const findEmptyPromptCell = (toolbar: HTMLElement, chipTargets: readonly HTMLEle
     }
     const [group, divider] = toolbar.children;
     if (!group || cell.children.length !== 1 || toolbar.children.length !== 2
-        || !divider?.matches('div.ubU3wd:empty:not([role]):not([tabindex])')) {
+        || !divider?.matches(DRIVE_PROMPT_DIVIDER_SELECTOR)) {
         return null;
     }
     // Drive can add a label directly to a container without adding a control.
@@ -501,12 +502,10 @@ const findEmptyPromptCell = (toolbar: HTMLElement, chipTargets: readonly HTMLEle
 };
 
 /**
- * Finds the divider that stays orphaned once the My Drive chips are hidden:
- * the one displayed, visually empty element of the toolbar after the last
- * hidden chip and before the next displayed control. Several such elements,
- * or none, make it ambiguous. A displayed primary chip left in the toolbar
- * (a chip the user keeps, a duplicate, or one Google added) means the
- * divider still separates chips from filters, so it is not reported.
+ * Finds the layout element to hide when no primary chip remains visible.
+ * In the separate prompt toolbar, the whole cell can collapse if it contains
+ * only the hidden chip group and its empty divider. Otherwise, look for a
+ * single empty divider between the last hidden chip and the next visible control.
  *
  * @param chipTargets Hidden chip elements, all in one toolbar.
  *
