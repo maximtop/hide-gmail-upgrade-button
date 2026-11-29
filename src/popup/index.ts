@@ -95,9 +95,21 @@ const BUTTONS_VIEW_ID = 'buttons-view';
 
 const BUTTONS_OPEN_ID = 'buttons-open';
 
+const BUTTONS_OPEN_LABEL_ID = 'buttons-open-label';
+
+const BUTTONS_COUNT_ID = 'buttons-count';
+
+const BUTTONS_PREVIEW_ID = 'buttons-preview';
+
 const BUTTONS_BACK_ID = 'buttons-back';
 
-let currentSettings: Settings = DEFAULT_SETTINGS;
+const BUTTONS_BACK_LABEL_ID = 'buttons-back-label';
+
+const BUTTONS_TITLE_ID = 'buttons-title';
+
+const BUTTONS_HINT_ID = 'buttons-hint';
+
+const BUTTONS_CHOICES_ID = 'buttons-choices';
 
 const CALENDAR_ACCESS_TOGGLE_ID = 'calendar-access';
 
@@ -147,17 +159,46 @@ const updateCalendarAccess = async (toggle: HTMLInputElement): Promise<void> => 
 };
 
 /**
- * Renders the "N of 3 hidden" count of the Buttons to hide row.
- *
- * @param settings Settings to count.
+ * Builds a checkbox row per button in the Buttons to hide view: the button
+ * name labels the checkbox, and where it appears describes it.
  */
-const renderHiddenCount = (settings: Settings): void => {
-    const count = document.getElementById('buttons-count');
+const renderChoices = (): void => {
+    const group = document.getElementById(BUTTONS_CHOICES_ID);
+    if (!group) {
+        return;
+    }
+    for (const { elementId } of BUTTON_CHOICES) {
+        const row = document.createElement('label');
+        row.className = 'choice';
+        const text = document.createElement('span');
+        text.className = 'choice-text';
+        const name = document.createElement('span');
+        name.id = `${elementId}-label`;
+        const scope = document.createElement('span');
+        scope.className = 'muted choice-scope';
+        scope.id = `${elementId}-scope`;
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.id = elementId;
+        input.setAttribute('aria-labelledby', name.id);
+        input.setAttribute('aria-describedby', scope.id);
+        text.append(name, scope);
+        row.append(text, input);
+        group.append(row);
+    }
+};
+
+/**
+ * Renders the "N of M hidden" count of the Buttons to hide row from the
+ * checkboxes.
+ */
+const renderHiddenCount = (): void => {
+    const count = document.getElementById(BUTTONS_COUNT_ID);
     if (!count) {
         return;
     }
     const numbers = new Intl.NumberFormat(chrome.i18n.getMessage('locale_code'));
-    const hidden = BUTTON_CHOICES.filter(({ settingKey }) => settings[settingKey]).length;
+    const hidden = BUTTON_CHOICES.filter(({ elementId }) => getToggle(elementId)?.checked === true).length;
     count.textContent = chrome.i18n.getMessage('popup_buttons_count', [
         numbers.format(hidden),
         numbers.format(BUTTON_CHOICES.length),
@@ -170,14 +211,13 @@ const renderHiddenCount = (settings: Settings): void => {
  * @param settings Settings to render.
  */
 const renderSettings = (settings: Settings): void => {
-    currentSettings = settings;
     for (const { elementId, settingKey } of BUTTON_CHOICES) {
         const toggle = getToggle(elementId);
         if (toggle) {
             toggle.checked = settings[settingKey];
         }
     }
-    renderHiddenCount(settings);
+    renderHiddenCount();
 };
 
 /**
@@ -188,8 +228,7 @@ const renderSettings = (settings: Settings): void => {
  * @param checked Whether the button is now hidden.
  */
 const saveChoice = (settingKey: keyof Settings, checked: boolean): void => {
-    currentSettings = { ...currentSettings, [settingKey]: checked };
-    renderHiddenCount(currentSettings);
+    renderHiddenCount();
     void saveSettings({ [settingKey]: checked }).then(writeCachedSettings);
 };
 
@@ -219,19 +258,22 @@ const isButtonsViewOpen = (): boolean => {
  * name as a localized list.
  */
 const localizeButtons = (): void => {
-    localize('buttons-open-label', 'popup_buttons_label');
-    localize('buttons-title', 'popup_buttons_label');
-    localize('buttons-hint', 'popup_buttons_hint');
-    localize('buttons-back-label', 'popup_back');
+    localize(BUTTONS_OPEN_LABEL_ID, 'popup_buttons_label');
+    localize(BUTTONS_TITLE_ID, 'popup_buttons_label');
+    localize(BUTTONS_HINT_ID, 'popup_buttons_hint');
+    localize(BUTTONS_BACK_LABEL_ID, 'popup_back');
 
     const names = BUTTON_CHOICES.map(({ nameKey }) => chrome.i18n.getMessage(nameKey));
     for (const { elementId, nameKey, scopeKey } of BUTTON_CHOICES) {
         localize(`${elementId}-label`, nameKey);
         localize(`${elementId}-scope`, scopeKey);
     }
-    const preview = document.getElementById('buttons-preview');
+    const preview = document.getElementById(BUTTONS_PREVIEW_ID);
     if (preview) {
-        const list = new Intl.ListFormat(chrome.i18n.getMessage('locale_code'), { style: 'short', type: 'unit' });
+        // A conjunction list has a visible separator in every locale; the
+        // unit list joins names with nothing or a plain space in some.
+        const locale = chrome.i18n.getMessage('locale_code');
+        const list = new Intl.ListFormat(locale, { style: 'narrow', type: 'conjunction' });
         preview.textContent = list.format(names);
     }
 };
@@ -245,6 +287,7 @@ const initSync = (): void => {
     document.documentElement.dir = chrome.i18n.getMessage('locale_dir');
     document.title = chrome.i18n.getMessage('popup_title');
     localize('title', 'popup_title');
+    renderChoices();
     localizeButtons();
     localize('calendar-access-label', 'popup_calendar_access_label');
     localize('markup-note', 'popup_markup_note');

@@ -94,15 +94,7 @@ const renderPopupFixture = (): void => {
                 <button type="button" id="buttons-back"><span id="buttons-back-label"></span></button>
                 <h2 id="buttons-title"></h2>
                 <span id="buttons-hint"></span>
-                <span id="hide-upgrade-label"></span>
-                <span id="hide-upgrade-scope"></span>
-                <input type="checkbox" id="hide-upgrade">
-                <span id="hide-gemini-label"></span>
-                <span id="hide-gemini-scope"></span>
-                <input type="checkbox" id="hide-gemini">
-                <span id="hide-file-moves-label"></span>
-                <span id="hide-file-moves-scope"></span>
-                <input type="checkbox" id="hide-file-moves">
+                <div role="group" id="buttons-choices"></div>
             </div>
         </main>
     `;
@@ -181,6 +173,43 @@ describe('popup Calendar access', () => {
             expect(document.getElementById('hide-file-moves-label')?.textContent).toBe('Suggest file moves');
             expect(document.getElementById('hide-file-moves-scope')?.textContent)
                 .toBe('popup_button_file_moves_scope');
+        });
+
+        it('builds one checkbox per button, named by the button and described by where it appears', async () => {
+            await loadPopup();
+
+            const rows = Array.from(document.querySelectorAll<HTMLInputElement>('#buttons-choices input'));
+            const described = rows.map((input) => {
+                const name = document.getElementById(input.getAttribute('aria-labelledby') ?? '');
+                return {
+                    id: input.id,
+                    type: input.type,
+                    name: name?.textContent,
+                    nameInRow: input.closest('label')?.contains(name ?? null),
+                    description: document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent,
+                };
+            });
+            expect(described).toEqual([
+                ['hide-upgrade', 'Upgrade', 'popup_button_upgrade_scope'],
+                ['hide-gemini', 'Ask Gemini', 'popup_button_gemini_scope'],
+                ['hide-file-moves', 'Suggest file moves', 'popup_button_file_moves_scope'],
+            ].map(([id, name, description]) => ({
+
+                id,
+                type: 'checkbox',
+                name,
+                nameInRow: true,
+                description,
+            })));
+        });
+
+        it('separates the previewed names in a locale whose unit list would join them', async () => {
+            messages = { ...messages, locale_code: 'zh-CN' };
+
+            await loadPopup();
+
+            expect(document.getElementById('buttons-preview')?.textContent)
+                .toBe('Upgrade、Ask Gemini、Suggest file moves');
         });
 
         it('renders the authoritative stored settings once loaded, overriding the cache', async () => {
