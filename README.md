@@ -1,6 +1,6 @@
 # Hide Upgrade Button for Gmail, Drive & Docs
 
-A tiny browser extension (Manifest V3) that hides the **Upgrade** and **Ask Gemini** buttons in the headers of Gmail, Google Drive, and Google Docs, the **Ask Gemini** and **Suggest file moves** chips in the My Drive toolbar, plus the **Upgrade** button in Google Calendar. No analytics, no network requests, no data collection — it does one thing.
+A tiny browser extension (Manifest V3) that hides the **Upgrade** and **Ask Gemini** buttons in the headers of Gmail, Google Drive, and Google Docs, the **Ask Gemini** and **Suggest file moves** chips in the My Drive toolbar and the **Ask Gemini** action that appears there when files are selected, plus the **Upgrade** button in Google Calendar. No analytics, no network requests, no data collection — it does one thing.
 
 ![Gmail header before and after](assets/screenshots/before-after.png)
 
@@ -18,7 +18,7 @@ A tiny browser extension (Manifest V3) that hides the **Upgrade** and **Ask Gemi
 
 The extension finds buttons without CSS class names. It uses accessible labels, roles, header scope and structural signals that work across languages.
 
-In My Drive, the extension checks Drive’s CSS classes and the toolbar contents before hiding the layout cell around the prompts. If Drive renames those classes, a gap can remain before the filters.
+In My Drive, the extension also hides the layout cell around the hidden chips, but only when its structure shows nothing inside except those chips and empty decoration. If anything else appears there, the cell stays and a gap can remain before the filters.
 
 When a match is ambiguous, it **does nothing** rather than hide the wrong thing. If Google changes the markup beyond recognition, the worst case is that the buttons come back — nothing breaks. When that happens, hiding will be restored by an extension update; the popup links to the [issue tracker](https://github.com/maximtop/hide-gmail-upgrade-button/issues) so reappearing buttons get noticed quickly.
 

@@ -47,5 +47,6 @@ body:
     id: screenshot
     attributes:
       label: Screenshot of the button and its surroundings (paste or drag it here)
+      description: Crop it to the toolbar or header, or cover file names, email subjects and other private details.
     validations:
       required: false

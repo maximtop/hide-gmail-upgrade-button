@@ -13,13 +13,15 @@
  */
 export interface Settings {
     /**
-     * Whether the Gmail Upgrade button is hidden.
+     * Whether the Upgrade button is hidden: in the Gmail, Drive, Docs and
+     * Calendar headers, plus the subscription promo banner in Docs.
      */
     hideUpgrade: boolean;
 
     /**
      * Whether the Ask Gemini buttons are hidden: the header button in Gmail,
-     * Drive and Docs and the chip in the My Drive toolbar.
+     * Drive and Docs, the chip in the My Drive toolbar and the action of the
+     * My Drive selection toolbar.
      */
     hideGemini: boolean;
 
@@ -46,9 +48,9 @@ const STORAGE_KEY = 'settings';
  * shapes and missing or non-boolean fields fall back to defaults, extra
  * fields are dropped.
  *
- * `hideFileMoves` arrived after `hideGemini` and used to be covered by it, so
- * settings saved before it existed take it from the saved Gemini choice. The
- * next save persists the field, so that inheritance happens once.
+ * `hideFileMoves` arrived after `hideGemini`, so settings saved before it
+ * existed start it from the saved Gemini choice. The next save persists the
+ * field, so that happens once.
  *
  * @param raw Value read from storage, of unknown shape.
  *
@@ -96,7 +98,7 @@ export const saveSettings = (patch: Partial<Settings>): Promise<Settings> => {
         return next;
     };
 
-    const result = pendingSave.then(write, write);
+    const result = pendingSave.then(write);
     pendingSave = result.catch(() => undefined);
     return result;
 };

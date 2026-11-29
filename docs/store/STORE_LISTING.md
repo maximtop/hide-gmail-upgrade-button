@@ -31,9 +31,10 @@ fields; keep them identical to the localized package strings.
 ## Review-form answers
 
 - **Single purpose:** hides promotional buttons (Upgrade, Ask Gemini) in the
-  headers of Gmail, Google Drive and Google Docs, with optional Upgrade
-  hiding in Google Calendar.
-- **Permission justifications:** `storage` — persist the two toggles;
+  headers of Gmail, Google Drive and Google Docs, and the Ask Gemini and
+  Suggest file moves controls in the Google Drive toolbars of My Drive, with
+  optional Upgrade hiding in Google Calendar.
+- **Permission justifications:** `storage` — persist the three checkboxes;
   `scripting` — inject into already open Gmail/Drive/Docs tabs on install;
   host permissions for the three Google domains — the only sites the
   extension operates on by default. Calendar host access is optional and
@@ -111,17 +112,18 @@ The Edge "Submit for certification" form asks **"Do reviewers need credentials t
 Single purpose:
 
 > Hides the promotional "Upgrade" and "Ask Gemini" buttons in the headers of
-> Gmail, Google Drive and Google Docs, and — only after the user grants
-> optional access on the onboarding page or in the popup — the "Upgrade"
-> button in Google Calendar.
-> Each button has its own local on/off toggle.
+> Gmail, Google Drive and Google Docs, the "Ask Gemini" and "Suggest file
+> moves" controls in the Google Drive toolbars of My Drive, and — only after
+> the user grants optional access on the onboarding page or in the popup —
+> the "Upgrade" button in Google Calendar.
+> Each button has its own local on/off checkbox.
 
 **Before every Edge or CWS submission, compare this text with the single-purpose statement in the Partner Center dashboard and the Chrome Web Store developer listing. If they differ, update the dashboard to match the text above.**
 
 `storage`:
 
-> Stores the user's two on/off preferences (hide Upgrade, hide Ask Gemini)
-> locally in the browser. They are never transmitted.
+> Stores the user's three on/off preferences (hide Upgrade, hide Ask Gemini,
+> hide Suggest file moves) locally in the browser. They are never transmitted.
 
 `scripting`:
 
@@ -134,9 +136,10 @@ Single purpose:
 Host permissions — use for each of `mail.google.com`, `drive.google.com`
 and `docs.google.com`:
 
-> Needed only to identify and hide the two promotional header controls on
-> this supported Google site. The extension does not read email, file or
-> document contents, does not run on other sites and makes no network
+> Needed only to identify and hide the promotional header controls on this
+> supported Google site, and on Google Drive the Ask Gemini and Suggest file
+> moves controls of the My Drive toolbars. The extension does not read email,
+> file or document contents, does not run on other sites and makes no network
 > requests.
 
 Optional host permission `calendar.google.com` (if listed):
@@ -149,11 +152,11 @@ Optional host permission `calendar.google.com` (if listed):
 Remote code: **No, I am not using remote code.**
 
 Data usage: select no data category — nothing is collected, transmitted or
-sold; the two toggles stay on the device. If the older combined question
+sold; the three checkboxes stay on the device. If the older combined question
 "accesses, collects, or transmits personal information" is shown, answer Yes
 conservatively because of the host access to Gmail/Drive/Docs pages, give
-the privacy policy URL and explain that only header markup is processed
-locally and nothing leaves the browser.
+the privacy policy URL and explain that only header and toolbar markup is
+processed locally and nothing leaves the browser.
 
 ### Notes for certification (copy-ready)
 
@@ -162,14 +165,14 @@ No extension account, payment or paid feature is required. Any consumer Google a
 
 Test steps:
 1. Open Gmail, Google Drive and Google Docs, then install the extension. Tabs that were already open are handled without a reload. A local onboarding page opens in a new tab once, after installation only; it is packaged with the extension and loads nothing remote. It can be reopened from "How it works" in the popup.
-2. Where Google shows the Upgrade or Ask Gemini controls in the header, confirm they are hidden and the neighbouring icons close the gap.
-3. Open the extension popup and turn either toggle off: the corresponding control returns immediately. Turn it on again: the control is hidden immediately.
+2. Where Google shows the Upgrade or Ask Gemini controls in the header, confirm they are hidden and the neighbouring icons close the gap. In Google Drive, open My Drive: where Drive shows the Ask Gemini and Suggest file moves chips above the file list, they are hidden; select a file and the Ask Gemini action of the selection toolbar is hidden too.
+3. Open the extension popup, open "Buttons to hide" and uncheck a button: the corresponding control returns immediately. Check it again: the control is hidden immediately.
 4. Reload or navigate inside a Google app: the settings persist and re-rendered controls stay hidden.
 5. Google Calendar is optional. Before access is granted, nothing changes there. Click "Enable in Google Calendar" on the onboarding page (or turn on the same switch in the popup) and accept the browser prompt: the Upgrade button in the Calendar header is hidden without a reload, and the popup switch shows it as on. Click "Turn off" on the page or turn the popup switch off: the button returns and the optional access is removed.
 
 Google varies promotional controls by account, region and rollout, so their absence is expected. When a match is ambiguous, the extension deliberately does nothing.
 
-The extension uses no remote code, analytics, telemetry or network requests. It stores only two on/off preferences locally in the browser. Source: https://github.com/maximtop/hide-gmail-upgrade-button (MIT). Support: me@maximtop.dev
+The extension uses no remote code, analytics, telemetry or network requests. It stores only three on/off preferences locally in the browser. Source: https://github.com/maximtop/hide-gmail-upgrade-button (MIT). Support: me@maximtop.dev
 ```
 
 ## Release notes (v0.1.0)

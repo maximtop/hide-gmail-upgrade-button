@@ -2,7 +2,7 @@
 
 **Hide Upgrade Button for Gmail, Drive & Docs**
 
-Effective date: August 21, 2026
+Effective date: November 29, 2026
 
 ## Summary
 
