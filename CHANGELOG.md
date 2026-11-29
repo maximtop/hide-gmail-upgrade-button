@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.4.1...v0.5.0) (2026-11-29)
+
+
+### Features
+
+* hide the My Drive Ask Gemini and Suggest file moves chips ([#5](https://github.com/maximtop/hide-gmail-upgrade-button/issues/5)) ([#42](https://github.com/maximtop/hide-gmail-upgrade-button/issues/42)) ([51e2836](https://github.com/maximtop/hide-gmail-upgrade-button/commit/51e283630b6fbb5e798f816a509834588bf6d61d))
+
 ## [0.4.1](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.4.0...v0.4.1) (2026-11-27)
 
 
