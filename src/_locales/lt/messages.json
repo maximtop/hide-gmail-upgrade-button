@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "„Gmail“, „Google“ diskas, dokumentai · Kalendorius su prieiga",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "„Gmail“, „Google“ diskas ir dokumentai",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Mano disko įrankių juosta",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Mygtukai „Upgrade“ ir „Ask Gemini“ dabar paslėpti „Gmail“, „Google“ diske, dokumentuose, skaičiuoklėse ir skaidrėse. Atidarytų skirtukų iš naujo įkelti nereikia.",
+        "message": "Mygtukai „Upgrade“ ir „Ask Gemini“ dabar paslėpti „Gmail“, „Google“ diske, dokumentuose, skaičiuoklėse ir skaidrėse. Mano diske taip pat paslėptas „Suggest file moves“. Atidarytų skirtukų iš naujo įkelti nereikia.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

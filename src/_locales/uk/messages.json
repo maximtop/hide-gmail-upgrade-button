@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Диск, Документи · Календар з доступом",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Диск і Документи",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Панель інструментів «Мій диск»",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Кнопки Upgrade і Ask Gemini тепер приховано в Gmail, Google Диску, Документах, Таблицях і Презентаціях. Відкриті вкладки не потрібно перезавантажувати.",
+        "message": "Кнопки Upgrade і Ask Gemini тепер приховано в Gmail, Google Диску, Документах, Таблицях і Презентаціях. У «Моєму диску» приховано й кнопку Suggest file moves. Відкриті вкладки не потрібно перезавантажувати.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

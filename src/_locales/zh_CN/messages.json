@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail、云端硬盘、文档 · 已授权的日历",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail、云端硬盘和文档",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "“我的云端硬盘”工具栏",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Upgrade 和 Ask Gemini 按钮现已在 Gmail、Google 云端硬盘、文档、表格和幻灯片中隐藏。无需重新加载已打开的标签页。",
+        "message": "Upgrade 和 Ask Gemini 按钮现已在 Gmail、Google 云端硬盘、文档、表格和幻灯片中隐藏。“我的云端硬盘”中的 Suggest file moves 也已隐藏。无需重新加载已打开的标签页。",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

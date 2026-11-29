@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Documenten · Agenda met toegang",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive en Documenten",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Werkbalk van Mijn Drive",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "De knoppen Upgrade en Ask Gemini zijn nu verborgen in Gmail, Google Drive, Documenten, Spreadsheets en Presentaties. Open tabbladen hoef je niet opnieuw te laden.",
+        "message": "De knoppen Upgrade en Ask Gemini zijn nu verborgen in Gmail, Google Drive, Documenten, Spreadsheets en Presentaties. In Mijn Drive is Suggest file moves ook verborgen. Open tabbladen hoef je niet opnieuw te laden.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

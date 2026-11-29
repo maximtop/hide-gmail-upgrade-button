@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Dokumenti · Koledar z dostopom",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive in Dokumenti",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Orodna vrstica v Mojem disku",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Gumba Upgrade in Ask Gemini sta zdaj skrita v Gmailu, Googlovem Drivu, Dokumentih, Preglednicah in Predstavitvah. Odprtih zavihkov ni treba znova naložiti.",
+        "message": "Gumba Upgrade in Ask Gemini sta zdaj skrita v Gmailu, Googlovem Drivu, Dokumentih, Preglednicah in Predstavitvah. V Mojem disku je skrit tudi Suggest file moves. Odprtih zavihkov ni treba znova naložiti.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

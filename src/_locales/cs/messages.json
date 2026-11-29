@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Disk Google, Dokumenty · Kalendář s přístupem",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Disk Google a Dokumenty",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Panel nástrojů Mého disku",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Tlačítka Upgrade a Ask Gemini jsou nyní skrytá v Gmailu, na Disku Google, v Dokumentech, Tabulkách a Prezentacích Google. Otevřené karty není třeba znovu načítat.",
+        "message": "Tlačítka Upgrade a Ask Gemini jsou nyní skrytá v Gmailu, na Disku Google, v Dokumentech, Tabulkách a Prezentacích Google. V Mém disku je skryté i tlačítko Suggest file moves. Otevřené karty není třeba znovu načítat.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

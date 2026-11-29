@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Docs · Календар с достъп",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive и Docs",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Лента с инструменти на „Моят диск“",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Бутоните Upgrade и Ask Gemini вече са скрити в Gmail, Google Drive, Docs, Sheets и Slides. Не е нужно да презареждате отворените раздели.",
+        "message": "Бутоните Upgrade и Ask Gemini вече са скрити в Gmail, Google Drive, Docs, Sheets и Slides. В „Моят диск“ е скрит и Suggest file moves. Не е нужно да презареждате отворените раздели.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Docs · 액세스 허용 시 Calendar",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive, Docs",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "내 드라이브 도구 모음",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "이제 Gmail, Google Drive, Docs, Sheets, Slides에서 Upgrade 및 Ask Gemini 버튼이 숨겨집니다. 열려 있는 탭을 새로고침할 필요가 없습니다.",
+        "message": "이제 Gmail, Google Drive, Docs, Sheets, Slides에서 Upgrade 및 Ask Gemini 버튼이 숨겨집니다. 내 드라이브에서는 Suggest file moves도 숨겨집니다. 열려 있는 탭을 새로고침할 필요가 없습니다.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

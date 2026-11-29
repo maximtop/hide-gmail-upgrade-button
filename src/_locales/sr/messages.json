@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, диск, документи · Календар са приступом",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, диск и документи",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Трака са алаткама у Мом диску",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Дугмад Upgrade и Ask Gemini су сада сакривена у Gmail-у, Google диску, документима, табелама и презентацијама. Нема потребе да поново учитавате отворене картице.",
+        "message": "Дугмад Upgrade и Ask Gemini су сада сакривена у Gmail-у, Google диску, документима, табелама и презентацијама. У Мом диску је сакривено и Suggest file moves. Нема потребе да поново учитавате отворене картице.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

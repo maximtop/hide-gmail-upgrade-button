@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Docs · Ημερολόγιο με πρόσβαση",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive και Docs",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Γραμμή εργαλείων στον Δίσκο μου",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Τα κουμπιά Upgrade και Ask Gemini είναι πλέον κρυφά στο Gmail, στο Google Drive και στα Docs, Sheets και Slides. Δεν χρειάζεται να επαναφορτώσετε τις ανοιχτές καρτέλες.",
+        "message": "Τα κουμπιά Upgrade και Ask Gemini είναι πλέον κρυφά στο Gmail, στο Google Drive και στα Docs, Sheets και Slides. Στον Δίσκο μου κρύβεται επίσης το Suggest file moves. Δεν χρειάζεται να επαναφορτώσετε τις ανοιχτές καρτέλες.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

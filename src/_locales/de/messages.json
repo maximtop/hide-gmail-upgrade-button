@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Docs · Kalender mit Zugriff",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive und Docs",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Symbolleiste in „Meine Ablage“",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Die Schaltflächen „Upgrade“ und „Ask Gemini“ sind jetzt in Gmail, Google Drive, Docs, Tabellen und Präsentationen ausgeblendet. Offene Tabs müssen nicht neu geladen werden.",
+        "message": "Die Schaltflächen „Upgrade“ und „Ask Gemini“ sind jetzt in Gmail, Google Drive, Docs, Tabellen und Präsentationen ausgeblendet. In „Meine Ablage“ ist auch „Suggest file moves“ ausgeblendet. Offene Tabs müssen nicht neu geladen werden.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

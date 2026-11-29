@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Dokümanlar · Erişimli Takvim",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive ve Dokümanlar",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Drive’ım araç çubuğu",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Upgrade ve Ask Gemini düğmeleri artık Gmail, Google Drive, Dokümanlar, E-Tablolar ve Slaytlar’da gizli. Açık sekmeleri yeniden yüklemenize gerek yok.",
+        "message": "Upgrade ve Ask Gemini düğmeleri artık Gmail, Google Drive, Dokümanlar, E-Tablolar ve Slaytlar’da gizli. Drive’ım’da Suggest file moves da gizli. Açık sekmeleri yeniden yüklemenize gerek yok.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

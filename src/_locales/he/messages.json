@@ -24,7 +24,7 @@
         "description": "Popup row that opens the list of buttons the extension can hide; also the heading of that list."
     },
     "popup_buttons_count": {
-        "message": "$HIDDEN$ מתוך $TOTAL$ מוסתרים",
+        "message": "מוסתרים: $HIDDEN$ מתוך $TOTAL$",
         "description": "Popup count next to \"Buttons to hide\": how many of the listed buttons are hidden. Must read correctly for any number from 0 to the total.",
         "placeholders": {
             "hidden": {
@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Docs · יומן עם גישה",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive ו‑Docs",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "סרגל הכלים של האחסון שלי",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "הכפתורים Upgrade ו‑Ask Gemini מוסתרים עכשיו ב‑Gmail, ב‑Google Drive, ב‑Docs, ב‑Sheets וב‑Slides. אין צורך לטעון מחדש כרטיסיות פתוחות.",
+        "message": "הכפתורים Upgrade ו‑Ask Gemini מוסתרים עכשיו ב‑Gmail, ב‑Google Drive, ב‑Docs, ב‑Sheets וב‑Slides. באחסון שלי מוסתר גם Suggest file moves. אין צורך לטעון מחדש כרטיסיות פתוחות.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

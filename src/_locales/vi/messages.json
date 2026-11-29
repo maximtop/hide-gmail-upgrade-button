@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Tài liệu · Lịch khi có quyền truy cập",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive và Tài liệu",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Thanh công cụ của Drive của tôi",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Các nút Upgrade và Ask Gemini giờ đã được ẩn trong Gmail, Google Drive, Tài liệu, Trang tính và Trang trình bày. Không cần tải lại các thẻ đang mở.",
+        "message": "Các nút Upgrade và Ask Gemini giờ đã được ẩn trong Gmail, Google Drive, Tài liệu, Trang tính và Trang trình bày. Trong Drive của tôi, Suggest file moves cũng được ẩn. Không cần tải lại các thẻ đang mở.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

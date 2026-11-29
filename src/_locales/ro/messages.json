@@ -24,7 +24,7 @@
         "description": "Popup row that opens the list of buttons the extension can hide; also the heading of that list."
     },
     "popup_buttons_count": {
-        "message": "$HIDDEN$ din $TOTAL$ ascunse",
+        "message": "Ascunse: $HIDDEN$ din $TOTAL$",
         "description": "Popup count next to \"Buttons to hide\": how many of the listed buttons are hidden. Must read correctly for any number from 0 to the total.",
         "placeholders": {
             "hidden": {
@@ -47,7 +47,7 @@
     },
     "popup_button_upgrade": {
         "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's name as Google shows it."
+        "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
         "message": "Gmail, Drive, Docs · Calendar cu acces",
@@ -55,7 +55,7 @@
     },
     "popup_button_gemini": {
         "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's name as Google shows it."
+        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
     },
     "popup_button_gemini_scope": {
         "message": "Gmail, Drive și Docs",
@@ -63,7 +63,7 @@
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's name as Google Drive shows it."
+        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
         "message": "Bara de instrumente din Drive-ul meu",
@@ -90,7 +90,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Butoanele Upgrade și Ask Gemini sunt acum ascunse în Gmail, Google Drive, Docs, Sheets și Slides. Nu e nevoie să reîncarci filele deschise.",
+        "message": "Butoanele Upgrade și Ask Gemini sunt acum ascunse în Gmail, Google Drive, Docs, Sheets și Slides. În Drive-ul meu este ascuns și Suggest file moves. Nu e nevoie să reîncarci filele deschise.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {
