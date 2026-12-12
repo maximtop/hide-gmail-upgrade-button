@@ -22,6 +22,7 @@ import {
 import {
     AMO_APPROVAL_NOTES_FILENAME,
     AMO_APPROVAL_NOTES_OWN_LIMIT,
+    AMO_APPROVAL_NOTES_SUMMARY,
     AMO_REVIEW_NOTES_PATH,
     GECKO_ID,
     RELEASE_ASSET_PREFIX,
@@ -264,7 +265,7 @@ describe('Firefox approval notes', () => {
         prepare(envFor(Store.Firefox, DeployMode.Submit));
         const notes = writtenNotes() ?? '';
         expect(notes).toContain(`https://github.com/fixture/repository/blob/v1.2.3/${AMO_REVIEW_NOTES_PATH}`);
-        expect(notes).toContain('no remote code');
+        expect(notes).toContain(AMO_APPROVAL_NOTES_SUMMARY);
         expect(notes).not.toContain(REVIEW_INSTRUCTIONS);
         expect(amoNotesLength(notes)).toBeLessThanOrEqual(AMO_APPROVAL_NOTES_OWN_LIMIT);
     });

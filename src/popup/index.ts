@@ -1,18 +1,22 @@
 /**
  * @file Popup: a "Buttons to hide" row that opens a checkbox per button,
- * plus optional Google Calendar access.
+ * optional Google Calendar access and the one-time YouTube announcement.
  *
- * Rendering avoids visible initialization transitions: the popup stays hidden
- * while its one authoritative async snapshot is loaded, then reveals the
- * resolved controls without transitions. Animations are armed only after the
- * first visible frame. Each checkbox saves on its own as soon as it changes;
- * open supported tabs pick setting changes up live via storage subscription.
+ * The popup reveals resolved controls without initialization transitions.
+ * The YouTube row stays pending until access and preference are confirmed,
+ * independently of the cache for the other hiding preferences.
  */
 
 import { getButtonReportUrl } from '../common/button-report';
-import { changeCalendarAccess, readCalendarAccess, subscribeToCalendarAccess } from '../common/calendar-access';
 import { ONBOARDING_PAGE_FILE } from '../common/constants';
+import { createCalendarAccess } from '../common/optional-site-access';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../common/settings';
+import {
+    finishYouTubeAnnouncement,
+    openYouTubeAnnouncement,
+    subscribeToYouTubeAnnouncementFinished,
+} from '../common/youtube-access';
+import { createYouTubeViewState } from '../common/youtube-view-state';
 
 import { readCachedSettings, writeCachedSettings } from './settings-cache';
 
@@ -53,11 +57,6 @@ interface ButtonChoice {
     elementId: string;
 
     /**
-     * Settings field the checkbox controls.
-     */
-    settingKey: keyof Settings;
-
-    /**
      * Message key of the button name.
      */
     nameKey: string;
@@ -68,7 +67,9 @@ interface ButtonChoice {
     scopeKey: string;
 }
 
-const BUTTON_CHOICES: readonly ButtonChoice[] = [
+const YOUTUBE_TOGGLE_ID = 'hide-ask-youtube';
+
+const CACHED_CHOICES = [
     {
         elementId: 'hide-upgrade',
         settingKey: 'hideUpgrade',
@@ -86,6 +87,15 @@ const BUTTON_CHOICES: readonly ButtonChoice[] = [
         settingKey: 'hideFileMoves',
         nameKey: 'popup_button_file_moves',
         scopeKey: 'popup_button_file_moves_scope',
+    },
+] as const;
+
+const BUTTON_CHOICES: readonly ButtonChoice[] = [
+    ...CACHED_CHOICES,
+    {
+        elementId: YOUTUBE_TOGGLE_ID,
+        nameKey: 'popup_button_ask_youtube',
+        scopeKey: 'popup_button_ask_youtube_scope',
     },
 ];
 
@@ -146,17 +156,7 @@ const renderCalendarAccess = (enabled: boolean): void => {
     row.removeAttribute('data-pending');
 };
 
-/**
- * Requests or removes Calendar host access after a direct checkbox gesture,
- * then re-renders from the browser's authoritative permission state.
- *
- * @param toggle Calendar permission checkbox.
- */
-const updateCalendarAccess = async (toggle: HTMLInputElement): Promise<void> => {
-    const requestedEnabled = toggle.checked;
-    toggle.toggleAttribute('disabled', true);
-    renderCalendarAccess(await changeCalendarAccess(requestedEnabled));
-};
+const calendarAccess = createCalendarAccess(renderCalendarAccess);
 
 /**
  * Builds a checkbox row per button in the Buttons to hide view: the button
@@ -180,6 +180,10 @@ const renderChoices = (): void => {
         const input = document.createElement('input');
         input.type = 'checkbox';
         input.id = elementId;
+        if (elementId === YOUTUBE_TOGGLE_ID) {
+            row.setAttribute('data-pending', '');
+            input.disabled = true;
+        }
         input.setAttribute('aria-labelledby', name.id);
         input.setAttribute('aria-describedby', scope.id);
         text.append(name, scope);
@@ -211,25 +215,13 @@ const renderHiddenCount = (): void => {
  * @param settings Settings to render.
  */
 const renderSettings = (settings: Settings): void => {
-    for (const { elementId, settingKey } of BUTTON_CHOICES) {
+    for (const { elementId, settingKey } of CACHED_CHOICES) {
         const toggle = getToggle(elementId);
         if (toggle) {
             toggle.checked = settings[settingKey];
         }
     }
     renderHiddenCount();
-};
-
-/**
- * Saves one checkbox on its own and counts it right away; saves queue up in
- * {@link saveSettings}, so quick edits of several checkboxes all persist.
- *
- * @param settingKey Field the checkbox controls.
- * @param checked Whether the button is now hidden.
- */
-const saveChoice = (settingKey: keyof Settings, checked: boolean): void => {
-    renderHiddenCount();
-    void saveSettings({ [settingKey]: checked }).then(writeCachedSettings);
 };
 
 /**
@@ -279,6 +271,120 @@ const localizeButtons = (): void => {
 };
 
 /**
+ * Connects the row and one-time announcement to the same confirmed YouTube state.
+ *
+ * @param openedAtMs Time this popup instance opened.
+ */
+const initYouTube = async (openedAtMs: number): Promise<void> => {
+    const toggle = getToggle(YOUTUBE_TOGGLE_ID) as HTMLInputElement;
+    const row = toggle.closest('label') as HTMLLabelElement;
+    const scope = document.getElementById(`${YOUTUBE_TOGGLE_ID}-scope`) as HTMLElement;
+    const detailStatus = document.getElementById(`${YOUTUBE_TOGGLE_ID}-status`) as HTMLElement;
+    const detailRetry = document.getElementById(`${YOUTUBE_TOGGLE_ID}-retry`) as HTMLButtonElement;
+    const announcement = document.getElementById('youtube-announcement') as HTMLElement;
+    const enable = document.getElementById('youtube-announcement-enable') as HTMLButtonElement;
+    const dismiss = document.getElementById('youtube-announcement-dismiss') as HTMLButtonElement;
+    const announcementRetry = document.getElementById('youtube-announcement-retry') as HTMLButtonElement;
+    const announcementStatus = document.getElementById('youtube-announcement-status') as HTMLElement;
+    const count = document.getElementById(BUTTONS_COUNT_ID) as HTMLElement;
+    const navigation = document.getElementById(BUTTONS_OPEN_ID) as HTMLButtonElement;
+    let finished = false;
+
+    const hideAnnouncement = (): void => {
+        finished = true;
+        if (!announcement.hidden) {
+            announcement.hidden = true;
+            if (!isButtonsViewOpen()) {
+                navigation.focus();
+            }
+        }
+    };
+
+    subscribeToYouTubeAnnouncementFinished(hideAnnouncement);
+    const opened = openYouTubeAnnouncement(openedAtMs).catch(() => false);
+
+    localize('youtube-announcement-title', 'youtube_announcement_title');
+    localize('youtube-announcement-badge', 'youtube_announcement_badge');
+    localize('youtube-announcement-explanation', 'youtube_explanation');
+    localize(enable.id, 'youtube_enable');
+    localize(detailRetry.id, 'youtube_retry');
+    localize(announcementRetry.id, 'youtube_retry');
+    dismiss.setAttribute('aria-label', chrome.i18n.getMessage('youtube_announcement_dismiss'));
+
+    const controls = createYouTubeViewState((state) => {
+        const unresolved = state.enabled === undefined;
+        toggle.checked = state.enabled === true;
+        toggle.disabled = unresolved || state.pending;
+        scope.textContent = chrome.i18n.getMessage(state.hasAccess
+            ? 'popup_button_ask_youtube_scope'
+            : 'popup_button_ask_youtube_permission');
+        renderHiddenCount();
+        row.toggleAttribute('data-pending', unresolved);
+        count.toggleAttribute('data-pending', unresolved);
+
+        enable.disabled = unresolved || state.pending || state.enabled === true;
+        detailRetry.hidden = !state.retryAvailable;
+        detailRetry.disabled = state.pending;
+        announcementRetry.hidden = !state.retryAvailable;
+        announcementRetry.disabled = state.pending;
+        const message = state.feedback ? chrome.i18n.getMessage(state.feedback) : '';
+        if (detailStatus.textContent !== message) {
+            detailStatus.textContent = message;
+        }
+        if (announcementStatus.textContent !== message) {
+            announcementStatus.textContent = message;
+        }
+    });
+
+    const runAction = async (
+        control: HTMLElement,
+        action: () => Promise<void>,
+        fallback: HTMLElement,
+    ): Promise<void> => {
+        const hadFocus = document.activeElement === control;
+        await action();
+        if (hadFocus && (document.activeElement === control || document.activeElement === document.body)) {
+            const target = control.hidden ? fallback : control;
+            if (!target.closest('[hidden]')) {
+                target.focus();
+            }
+        }
+    };
+
+    toggle.addEventListener('change', () => {
+        const next = toggle.checked;
+        void runAction(toggle, () => controls.setEnabled(next), toggle);
+    });
+    enable.addEventListener('click', () => {
+        void runAction(enable, () => controls.setEnabled(true), navigation);
+    });
+    detailRetry.addEventListener('click', () => {
+        void runAction(detailRetry, controls.retry, toggle);
+    });
+    announcementRetry.addEventListener('click', () => {
+        void runAction(announcementRetry, controls.retry, enable.disabled ? navigation : enable);
+    });
+    dismiss.addEventListener('click', () => {
+        dismiss.disabled = true;
+        void finishYouTubeAnnouncement().catch(() => false).then((ok) => {
+            dismiss.disabled = false;
+            if (ok) {
+                hideAnnouncement();
+            } else if (!finished) {
+                announcementStatus.textContent = chrome.i18n.getMessage('youtube_access_failed');
+                if (document.activeElement === document.body) {
+                    dismiss.focus();
+                }
+            }
+        });
+    });
+
+    if (await opened && !finished) {
+        announcement.hidden = false;
+    }
+};
+
+/**
  * Synchronous part of startup: localized texts, cached state and listeners.
  * The popup remains hidden until asynchronous authoritative state resolves.
  */
@@ -298,9 +404,11 @@ const initSync = (): void => {
 
     renderSettings(readCachedSettings() ?? DEFAULT_SETTINGS);
 
-    for (const { elementId, settingKey } of BUTTON_CHOICES) {
+    for (const { elementId, settingKey } of CACHED_CHOICES) {
         getToggle(elementId)?.addEventListener('change', (event) => {
-            saveChoice(settingKey, (event.target as HTMLInputElement).checked);
+            const { checked } = event.target as HTMLInputElement;
+            renderHiddenCount();
+            void saveSettings({ [settingKey]: checked }).then(writeCachedSettings);
         });
     }
 
@@ -319,35 +427,34 @@ const initSync = (): void => {
     });
 
     getToggle(CALENDAR_ACCESS_TOGGLE_ID)?.addEventListener('change', (event) => {
-        void updateCalendarAccess(event.target as HTMLInputElement);
+        const toggle = event.target as HTMLInputElement;
+        toggle.disabled = true;
+        void calendarAccess.change(toggle.checked);
     });
-
-    // Access may also change on the onboarding page while the popup is open.
-    subscribeToCalendarAccess(renderCalendarAccess);
 };
 
 /**
  * Reconciles the rendered state with the authoritative storage and
  * refreshes the synchronous cache.
+ *
+ * @param openedAtMs Time this popup instance opened.
  */
-const reconcile = async (): Promise<void> => {
-    const [settingsResult, calendarAccessResult] = await Promise.allSettled([
+const reconcile = async (openedAtMs: number): Promise<void> => {
+    const [settingsResult] = await Promise.allSettled([
         loadSettings(),
-        readCalendarAccess(),
+        initYouTube(openedAtMs),
+        calendarAccess.refresh(),
     ]);
 
     if (settingsResult.status === 'fulfilled') {
         renderSettings(settingsResult.value);
         writeCachedSettings(settingsResult.value);
     }
-
-    if (calendarAccessResult.status === 'fulfilled') {
-        renderCalendarAccess(calendarAccessResult.value);
-    }
 };
 
+const openedAtMs = Date.now();
 initSync();
-reconcile()
+reconcile(openedAtMs)
     .catch(() => {
         // Promise.allSettled itself cannot reject. If a non-standard runtime
         // does, keep asynchronous controls pending instead of guessing.

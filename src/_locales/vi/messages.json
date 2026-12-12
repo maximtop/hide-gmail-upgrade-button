@@ -1,10 +1,10 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Ẩn các nút Upgrade và Ask Gemini trong Gmail, Google Drive và Google Tài liệu, cùng nút Upgrade trong Lịch Google",
+        "message": "Ẩn Ask YouTube cạnh ô tìm kiếm, Ask bên dưới video và các nút Upgrade, Ask Gemini trong Gmail, Drive và Tài liệu.",
         "description": "Extension short description."
     },
     "popup_title": {
@@ -33,7 +33,7 @@
             },
             "total": {
                 "content": "$2",
-                "example": "3"
+                "example": "4"
             }
         }
     },
@@ -69,6 +69,18 @@
         "message": "Thanh công cụ của Drive của tôi",
         "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
     },
+    "popup_button_ask_youtube": {
+        "message": "Ask YouTube",
+        "description": "Do not translate: the Ask YouTube button's English name in YouTube."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Bên cạnh ô tìm kiếm và bên dưới video",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_button_ask_youtube_permission": {
+        "message": "Chọn để cho phép truy cập YouTube.",
+        "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
     "popup_calendar_access_label": {
         "message": "Bật trong Lịch Google",
         "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
@@ -84,6 +96,46 @@
     "popup_onboarding_link": {
         "message": "Cách hoạt động",
         "description": "Popup link that opens the onboarding page."
+    },
+    "youtube_access_declined": {
+        "message": "Quyền truy cập chưa được cho phép. Bạn có thể thử lại sau.",
+        "description": "Status hint after the user declines or closes the YouTube access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Không thể cập nhật chế độ ẩn các nút trên YouTube. Hãy thử lại.",
+        "description": "Status hint when the YouTube hiding setting could not be applied."
+    },
+    "youtube_retry": {
+        "message": "Thử lại",
+        "description": "Button that retries a failed change to the YouTube hiding setting."
+    },
+    "youtube_enable": {
+        "message": "Bật trên YouTube",
+        "description": "Button that enables hiding on YouTube."
+    },
+    "youtube_enabled": {
+        "message": "Đã bật",
+        "description": "Onboarding status shown while YouTube hiding is enabled."
+    },
+    "youtube_explanation": {
+        "message": "Cho phép truy cập YouTube để ẩn nút Ask YouTube bên cạnh ô tìm kiếm và nút Ask bên dưới video.",
+        "description": "Explanation on onboarding and in the popup announcement. Keep the button names 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "onboarding_youtube_text_on": {
+        "message": "Nút Ask YouTube bên cạnh ô tìm kiếm và nút Ask bên dưới video đã được ẩn.",
+        "description": "Onboarding explanation shown while YouTube hiding is enabled. Keep 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "youtube_announcement_title": {
+        "message": "Ẩn Ask YouTube",
+        "description": "Heading of the announcement for YouTube hiding. Keep 'Ask YouTube' untranslated."
+    },
+    "youtube_announcement_badge": {
+        "message": "MỚI",
+        "description": "Short badge that marks the announced feature as new."
+    },
+    "youtube_announcement_dismiss": {
+        "message": "Đóng thông báo",
+        "description": "Accessible label of the button that dismisses the YouTube announcement."
     },
     "onboarding_title": {
         "message": "Đã cài đặt Hide Upgrade Button",

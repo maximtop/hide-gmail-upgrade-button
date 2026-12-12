@@ -1,10 +1,10 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Скрива бутоните Upgrade и Ask Gemini в Gmail, Google Drive и Google Docs, както и бутона Upgrade в Google Календар",
+        "message": "Скрийте Ask YouTube до полето за търсене и Ask под видеоклиповете. Скрийте Upgrade и Ask Gemini в Gmail, Drive и Docs.",
         "description": "Extension short description."
     },
     "popup_title": {
@@ -33,7 +33,7 @@
             },
             "total": {
                 "content": "$2",
-                "example": "3"
+                "example": "4"
             }
         }
     },
@@ -69,6 +69,18 @@
         "message": "Лента с инструменти на „Моят диск“",
         "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
     },
+    "popup_button_ask_youtube": {
+        "message": "Ask YouTube",
+        "description": "Do not translate: the Ask YouTube button's English name in YouTube."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "До полето за търсене и под видеоклиповете",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_button_ask_youtube_permission": {
+        "message": "Изберете, за да разрешите достъп до YouTube.",
+        "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
     "popup_calendar_access_label": {
         "message": "Включване в Google Календар",
         "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
@@ -84,6 +96,46 @@
     "popup_onboarding_link": {
         "message": "Как работи",
         "description": "Popup link that opens the onboarding page."
+    },
+    "youtube_access_declined": {
+        "message": "Достъпът не е разрешен. Можете да опитате отново по-късно.",
+        "description": "Status hint after the user declines or closes the YouTube access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Настройката за скриване на бутони в YouTube не можа да се обнови. Опитайте отново.",
+        "description": "Status hint when the YouTube hiding setting could not be applied."
+    },
+    "youtube_retry": {
+        "message": "Опитайте отново",
+        "description": "Button that retries a failed change to the YouTube hiding setting."
+    },
+    "youtube_enable": {
+        "message": "Включване в YouTube",
+        "description": "Button that enables hiding on YouTube."
+    },
+    "youtube_enabled": {
+        "message": "Включено",
+        "description": "Onboarding status shown while YouTube hiding is enabled."
+    },
+    "youtube_explanation": {
+        "message": "Разрешете достъп до YouTube, за да скриете „Ask YouTube“ до полето за търсене и „Ask“ под видеоклиповете.",
+        "description": "Explanation on onboarding and in the popup announcement. Keep the button names 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "onboarding_youtube_text_on": {
+        "message": "Бутонът „Ask YouTube“ до полето за търсене и бутонът „Ask“ под видеоклиповете са скрити.",
+        "description": "Onboarding explanation shown while YouTube hiding is enabled. Keep 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "youtube_announcement_title": {
+        "message": "Скриване на Ask YouTube",
+        "description": "Heading of the announcement for YouTube hiding. Keep 'Ask YouTube' untranslated."
+    },
+    "youtube_announcement_badge": {
+        "message": "НОВО",
+        "description": "Short badge that marks the announced feature as new."
+    },
+    "youtube_announcement_dismiss": {
+        "message": "Затваряне на съобщението",
+        "description": "Accessible label of the button that dismisses the YouTube announcement."
     },
     "onboarding_title": {
         "message": "Разширението Hide Upgrade Button е инсталирано",

@@ -60,8 +60,10 @@ export const AMO_APPROVAL_NOTES_FILENAME = 'approval-notes.txt';
  * The full reviewer instructions are linked after it, so the notes stay short.
  */
 export const AMO_APPROVAL_NOTES_SUMMARY = 'Hides the Upgrade and Ask Gemini promotional controls in '
-    + 'Gmail, Google Drive and Google Docs, and Upgrade in Google Calendar once the user grants '
-    + 'optional access. No extension account, no remote code, no network requests.';
+    + 'Gmail, Google Drive and Google Docs, plus the Ask Gemini and Suggest file moves controls in My Drive. '
+    + 'After the user grants optional Calendar access, it hides Upgrade in Google Calendar. '
+    + 'After the user grants optional YouTube access, it hides Ask YouTube next to search and Ask below videos. '
+    + 'No extension account, no remote code, no network requests.';
 
 /**
  * Our own limit for the length of AMO `approval_notes`, in Unicode code points after trimming.

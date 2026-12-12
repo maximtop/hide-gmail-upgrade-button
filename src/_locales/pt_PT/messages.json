@@ -1,10 +1,10 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Oculta os botões Upgrade e Ask Gemini no Gmail, Google Drive e Google Docs, além do botão Upgrade no Calendário Google",
+        "message": "Oculte Ask YouTube junto à pesquisa e Ask por baixo dos vídeos. Oculte Upgrade e Ask Gemini no Gmail, Drive e Docs.",
         "description": "Extension short description."
     },
     "popup_title": {
@@ -33,7 +33,7 @@
             },
             "total": {
                 "content": "$2",
-                "example": "3"
+                "example": "4"
             }
         }
     },
@@ -69,6 +69,18 @@
         "message": "Barra de ferramentas de O meu Drive",
         "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
     },
+    "popup_button_ask_youtube": {
+        "message": "Ask YouTube",
+        "description": "Do not translate: the Ask YouTube button's English name in YouTube."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Junto à pesquisa e por baixo dos vídeos",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_button_ask_youtube_permission": {
+        "message": "Selecione esta opção para permitir o acesso ao YouTube.",
+        "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
     "popup_calendar_access_label": {
         "message": "Ativar no Calendário Google",
         "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
@@ -84,6 +96,46 @@
     "popup_onboarding_link": {
         "message": "Como funciona",
         "description": "Popup link that opens the onboarding page."
+    },
+    "youtube_access_declined": {
+        "message": "O acesso não foi permitido. Pode tentar novamente mais tarde.",
+        "description": "Status hint after the user declines or closes the YouTube access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Não foi possível atualizar a opção de ocultar botões no YouTube. Tente novamente.",
+        "description": "Status hint when the YouTube hiding setting could not be applied."
+    },
+    "youtube_retry": {
+        "message": "Tentar novamente",
+        "description": "Button that retries a failed change to the YouTube hiding setting."
+    },
+    "youtube_enable": {
+        "message": "Ativar no YouTube",
+        "description": "Button that enables hiding on YouTube."
+    },
+    "youtube_enabled": {
+        "message": "Ativado",
+        "description": "Onboarding status shown while YouTube hiding is enabled."
+    },
+    "youtube_explanation": {
+        "message": "Permita o acesso ao YouTube para ocultar «Ask YouTube» junto à pesquisa e «Ask» por baixo dos vídeos.",
+        "description": "Explanation on onboarding and in the popup announcement. Keep the button names 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "onboarding_youtube_text_on": {
+        "message": "O botão «Ask YouTube» junto à barra de pesquisa e o botão «Ask» por baixo dos vídeos estão ocultos.",
+        "description": "Onboarding explanation shown while YouTube hiding is enabled. Keep 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "youtube_announcement_title": {
+        "message": "Ocultar Ask YouTube",
+        "description": "Heading of the announcement for YouTube hiding. Keep 'Ask YouTube' untranslated."
+    },
+    "youtube_announcement_badge": {
+        "message": "NOVO",
+        "description": "Short badge that marks the announced feature as new."
+    },
+    "youtube_announcement_dismiss": {
+        "message": "Fechar aviso",
+        "description": "Accessible label of the button that dismisses the YouTube announcement."
     },
     "onboarding_title": {
         "message": "A extensão Hide Upgrade Button foi instalada",

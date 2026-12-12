@@ -126,7 +126,13 @@ describe('createHidingWatcher', () => {
     });
 
     it('does not hide anything while every feature is off, even after mutations', async () => {
-        watcher.applySettings({ hideUpgrade: false, hideGemini: false, hideFileMoves: false });
+        watcher.applySettings({
+
+            hideUpgrade: false,
+            hideGemini: false,
+            hideFileMoves: false,
+            hideAskYouTube: false,
+        });
         watcher.start();
 
         banner.insertAdjacentHTML('beforeend', upgradeButtonHtml('upgrade') + geminiButtonHtml('gemini'));

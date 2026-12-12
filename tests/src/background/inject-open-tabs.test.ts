@@ -57,6 +57,24 @@ describe('injectIntoOpenTabs', () => {
         expect(queryMock).toHaveBeenCalledWith({ url: ['https://calendar.google.com/*'] });
     });
 
+    it('injects the requested script for an optional site', async () => {
+        queryMock.mockResolvedValue([{ id: 7 }]);
+        await injectIntoOpenTabs(['https://www.youtube.com/*'], 'youtube-content-script.js');
+
+        expect(queryMock).toHaveBeenCalledWith({ url: ['https://www.youtube.com/*'] });
+        expect(executeScriptMock).toHaveBeenCalledWith({
+            target: { tabId: 7 },
+            files: ['youtube-content-script.js'],
+        });
+    });
+
+    it('leaves a failed bulk tab query unresolved', async () => {
+        queryMock.mockRejectedValue(new Error('query failed'));
+
+        await expect(injectIntoOpenTabs()).rejects.toThrow('query failed');
+        expect(executeScriptMock).not.toHaveBeenCalled();
+    });
+
     it('skips tabs without an id', async () => {
         queryMock.mockResolvedValue([{ id: undefined }, { id: 3 }]);
 

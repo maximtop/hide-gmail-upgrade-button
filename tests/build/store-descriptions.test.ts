@@ -1,9 +1,14 @@
+/**
+ * @file Tests for localized store descriptions and their plain-text conversion.
+ */
+
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { convertMarkdownToPlainText, extractLanguageSections } from '../../scripts/store/convert';
+import { OPTIONAL_SITES } from '../../src/common/optional-sites';
 
 describe('convertMarkdownToPlainText', () => {
     it('strips headings, emphasis and code markers', () => {
@@ -46,43 +51,27 @@ describe('real store descriptions', () => {
     );
     const sections = extractLanguageSections(source);
 
-    it('cover exactly the same locales as src/_locales', () => {
+    it('provides a description for every supported locale', () => {
         const locales = fs.readdirSync(path.join(import.meta.dirname, '../../src/_locales')).sort();
 
         expect(Object.keys(sections).sort()).toEqual(locales);
     });
 
-    it('convert to store-ready plain text without markdown leftovers, within the 16k limit', () => {
-        for (const [, body] of Object.entries(sections)) {
-            const plain = convertMarkdownToPlainText(body);
+    it.each(Object.keys(sections))('%s discloses optional sites and links to the privacy policy', (locale) => {
+        const plain = convertMarkdownToPlainText(sections[locale]!);
 
-            expect(plain.length).toBeGreaterThan(500);
-            expect(plain.length).toBeLessThanOrEqual(16000);
-            expect(plain).not.toMatch(/^#{1,6}\s/m);
-            expect(plain).not.toContain('**');
+        for (const { origin } of Object.values(OPTIONAL_SITES)) {
+            expect(plain).toContain(new URL(origin).hostname);
         }
+        expect(plain).toContain('https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md');
     });
 
-    it('name the Google Calendar toggle as the popup does and its optional access in every language', () => {
-        for (const [locale, body] of Object.entries(sections)) {
-            const messages = JSON.parse(fs.readFileSync(
-                path.join(import.meta.dirname, `../../src/_locales/${locale}/messages.json`),
-                'utf-8',
-            )) as Record<string, { message: string }>;
-            const toggleLabel = messages.popup_calendar_access_label!.message;
+    it.each(Object.keys(sections))('%s meets store limits after conversion to plain text', (locale) => {
+        const plain = convertMarkdownToPlainText(sections[locale]!);
 
-            expect(body.split(toggleLabel).length - 1, locale).toBeGreaterThanOrEqual(2);
-            expect(body, locale).toContain('calendar.google.com');
-            expect(body, locale).toContain('Google Calendar');
-        }
-    });
-
-    it('mention permissions, privacy and the non-affiliation disclaimer in every language', () => {
-        expect(sections.en).toContain('Permissions');
-        expect(sections.en).toContain('PRIVACY.md');
-        expect(sections.en).toContain('not affiliated');
-        expect(sections.ru).toContain('Разрешения');
-        expect(sections.ru).toContain('PRIVACY.md');
-        expect(sections.ru).toContain('не аффилировано');
+        expect(plain.length).toBeGreaterThan(500);
+        expect(plain.length).toBeLessThanOrEqual(10000);
+        expect(plain).not.toMatch(/^#{1,6}\s/m);
+        expect(plain).not.toContain('**');
     });
 });

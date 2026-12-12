@@ -172,10 +172,43 @@ export const CALENDAR_HOSTNAME = 'calendar.google.com';
 export const CALENDAR_CONTENT_SCRIPT_ID = 'google-calendar';
 
 /**
- * Runtime message sent before optional Calendar access is removed so an
- * already-running content script can restore the page immediately.
+ * Site identifiers shared by permission checks, registrations and cleanup messages.
  */
-export const CALENDAR_DISABLE_MESSAGE_TYPE = 'disable-google-calendar';
+export const OPTIONAL_SITE = {
+    CALENDAR: 'calendar',
+    YOUTUBE: 'youtube',
+} as const;
+
+/**
+ * Outcomes of optional host requests and the preference changes they enable.
+ */
+export const SITE_RESULT = {
+    GRANTED: 'granted',
+    DECLINED: 'declined',
+    FAILED: 'failed',
+    APPLIED: 'applied',
+    SUPERSEDED: 'superseded',
+} as const;
+
+/**
+ * Message identifiers shared by extension views, the worker and content scripts.
+ */
+export const MESSAGE_TYPE = {
+    SAVE_SETTINGS: 'save-settings',
+    DISABLE_OPTIONAL_SITE: 'disable-optional-site',
+    RECONCILE_OPTIONAL_SITE: 'reconcile-optional-site',
+    REQUEST_YOUTUBE_ENABLE: 'request-youtube-enable',
+    SAVE_YOUTUBE_PREFERENCE: 'save-youtube-preference',
+    READ_YOUTUBE_PREFERENCE_FAILURE: 'read-youtube-preference-failure',
+    OPEN_YOUTUBE_ANNOUNCEMENT: 'open-youtube-announcement',
+    FINISH_YOUTUBE_ANNOUNCEMENT: 'finish-youtube-announcement',
+    YOUTUBE_ANNOUNCEMENT_FINISHED: 'youtube-announcement-finished',
+} as const;
+
+/**
+ * Popup page file name, as emitted by the build.
+ */
+export const POPUP_PAGE_FILE = 'popup.html';
 
 /**
  * Onboarding page file name, as emitted by the build.
@@ -210,3 +243,51 @@ export const HIDDEN_MARKER_ATTRIBUTE = 'data-hgub-hidden';
  * restoring returns the element to its exact pre-hide state.
  */
 export const ORIGINAL_DISPLAY_ATTRIBUTE = 'data-hgub-original-display';
+
+/**
+ * Desktop YouTube hostname eligible for the optional script.
+ */
+export const YOUTUBE_HOSTNAME = 'www.youtube.com';
+
+/**
+ * Optional desktop YouTube origin declared in the manifest.
+ */
+export const YOUTUBE_URL_PATTERN = 'https://www.youtube.com/*';
+
+/**
+ * Persistent registration ID for the optional desktop YouTube script.
+ */
+export const YOUTUBE_CONTENT_SCRIPT_ID = 'youtube-ask';
+
+/**
+ * Bundled optional YouTube content script.
+ */
+export const YOUTUBE_CONTENT_SCRIPT_FILE = 'youtube-content-script.js';
+
+/**
+ * Generated prehide stylesheet used by the optional YouTube content script.
+ */
+export const YOUTUBE_PREHIDE_STYLESHEET_FILE = 'youtube-prehide.css';
+
+/**
+ * Persisted markers before and after the timed YouTube announcement.
+ */
+export const YOUTUBE_ANNOUNCEMENT_STATE = {
+    PENDING: 'pending',
+    FINISHED: 'finished',
+} as const;
+
+/**
+ * Local storage entry for the pending or last timed YouTube announcement.
+ */
+export const YOUTUBE_ANNOUNCEMENT_STORAGE_KEY = 'youtubeAnnouncement';
+
+/**
+ * Maximum interval between the first announcement opening and a later popup opening.
+ */
+export const YOUTUBE_ANNOUNCEMENT_DURATION_MS = 30_000;
+
+/**
+ * Local storage entry for an unresolved attempt to set the YouTube preference.
+ */
+export const YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY = 'youtubePreferenceFailure';

@@ -4,7 +4,20 @@ Build commands, structure and environment setup live in [DEVELOPMENT.md](DEVELOP
 
 ## Scope boundary
 
-The content script hides the header buttons Upgrade and Ask Gemini on Gmail, Google Drive and Google Docs, and the Ask Gemini and Suggest file moves chips of the My Drive toolbar plus the Ask Gemini action of its selection toolbar (My Drive route only), behind popup checkboxes stored in `chrome.storage.local`, plus Upgrade in Google Calendar after an optional runtime host grant. The mutation watcher keeps them hidden across re-renders, and the background re-injects into tabs already open when access is granted. A static onboarding page opens once after a fresh install (never on updates) and is linked from the popup: it shows what is hidden, offers the same optional Calendar grant as the popup, shows how to pin the extension (reading the pinned state via `action.getUserSettings`) and links to support, the privacy policy and the store listing of the build target. Still separate tasks — do not add them "while you are here": icons and store assets.
+The extension hides Upgrade and Ask Gemini in the headers of Gmail, Google Drive
+and Google Docs. In My Drive it also hides Ask Gemini and Suggest file moves
+in the toolbar and Ask Gemini in the selection toolbar. After separate optional
+host grants it can hide Upgrade in Google Calendar and both desktop YouTube
+controls, Ask YouTube next to search and Ask below videos. Unchecking Ask YouTube
+restores the controls while the browser retains the host grant. The background is the only writer
+of button choices in `chrome.storage.local`. The popup keeps a separate display cache.
+
+The mutation watchers keep controls hidden across re-renders. The background
+applies the relevant packaged assets to already-open tabs after a grant. The
+onboarding page opens once after a fresh install and can be reopened from the
+popup. It explains the feature, offers the two optional grants and uses
+`action.getUserSettings` to show the pinned state. It links to support, the privacy
+policy and the target store. Icons and store assets are separate tasks.
 
 ## Code style
 
@@ -35,7 +48,7 @@ Every dependency must have a clear, explainable need for this small extension. N
 ## Safety
 
 - Never commit secrets, store credentials or extension store IDs.
-- Keep manifest permissions minimal (`storage`, `scripting`, required Gmail/Drive/Docs hosts and optional Calendar access) — any addition must be justified.
+- Keep manifest permissions minimal. Use `storage`, `scripting`, required Gmail/Drive/Docs hosts and separate optional Calendar and desktop YouTube access. Any addition must be justified.
 - No analytics or data collection of any kind.
 
 ## Testing

@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Hide Upgrade Button for Gmail, Drive & Docs</title>
+    <title>Hide Upgrade Button</title>
     <style>
         :root {
             --bg: #ffffff;
@@ -10,6 +10,7 @@
             --muted: #6b7280;
             --accent: #0f766e;
             --accent-strong: #0d675f;
+            --on-accent: #ffffff;
             --hover: rgba(15, 118, 110, 0.08);
             --track-off: #d1d5db;
             --thumb: #ffffff;
@@ -23,6 +24,7 @@
                 --muted: #9ca3af;
                 --accent: #14b8a6;
                 --accent-strong: #2dd4bf;
+                --on-accent: #0b1f1d;
                 --hover: rgba(45, 212, 191, 0.1);
                 --track-off: #4b5563;
                 --thumb: #f3f4f6;
@@ -42,9 +44,8 @@
             width: 300px;
             padding: 14px 14px 10px;
             box-sizing: border-box;
-            /* Content appears only after all authoritative initial state is
-               applied. Visibility preserves layout, so the popup window does
-               not resize while that state resolves. */
+            /* Keep the initial layout reserved until the popup has its settings
+               and knows whether to show the announcement. */
             visibility: hidden;
         }
 
@@ -169,10 +170,114 @@
             cursor: pointer;
         }
 
+        button:disabled {
+            cursor: wait;
+            opacity: 0.65;
+        }
+
         button:focus-visible,
         .choice input:focus-visible {
             outline: 2px solid var(--accent-strong);
             outline-offset: 2px;
+        }
+
+        .youtube-announcement {
+            margin-block: 8px;
+            padding: 10px;
+            border: 1px solid var(--accent);
+            border-radius: 9px;
+            background: var(--hover);
+        }
+
+        .announcement-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .announcement-heading h2 {
+            margin: 0;
+            font-size: 13.5px;
+            overflow-wrap: anywhere;
+        }
+
+        .new-badge {
+            margin-inline-start: 5px;
+            padding-inline: 4px;
+            border-radius: 4px;
+            font-size: 10px;
+            color: var(--on-accent);
+            background: var(--accent);
+        }
+
+        .announcement-dismiss {
+            flex: none;
+            font-size: 18px;
+            line-height: 1;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .announcement-dismiss:hover,
+        .youtube-retry:hover {
+            background: var(--hover);
+        }
+
+        .announcement-explanation {
+            overflow-wrap: anywhere;
+            margin-block: 6px 8px;
+            line-height: 1.4;
+        }
+
+        .announcement-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .announcement-enable,
+        .youtube-retry {
+            padding: 5px 8px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .announcement-enable {
+            color: var(--on-accent);
+            background: var(--accent);
+        }
+
+        .announcement-enable:hover:not(:disabled) {
+            background: var(--accent-strong);
+        }
+
+        .youtube-retry {
+            color: var(--accent-strong);
+        }
+
+        .youtube-feedback {
+            margin: 0;
+            color: var(--fg);
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .youtube-feedback:not(:empty) {
+            margin-block: 6px;
+        }
+
+        .detail-feedback {
+            padding-inline: 8px;
+        }
+
+        .choice[data-pending],
+        #buttons-count[data-pending] {
+            visibility: hidden;
+            pointer-events: none;
         }
 
         .chevron {
@@ -211,6 +316,7 @@
         }
 
         .nav-body {
+            overflow-wrap: anywhere;
             flex: 1;
             min-width: 0;
         }
@@ -281,6 +387,7 @@
         }
 
         .choice-text {
+            overflow-wrap: anywhere;
             flex: 1;
             min-width: 0;
         }
@@ -294,7 +401,8 @@
             cursor: pointer;
         }
 
-        .calendar-access-row input:disabled {
+        .calendar-access-row input:disabled,
+        .choice input:disabled {
             cursor: wait;
             opacity: 0.65;
         }
@@ -346,11 +454,25 @@
             <h1 id="title"></h1>
         </header>
         <div id="main-view">
+            <section class="youtube-announcement" id="youtube-announcement" aria-labelledby="youtube-announcement-title" hidden>
+                <div class="announcement-heading">
+                    <h2>
+                        <span id="youtube-announcement-title"></span><span class="new-badge" id="youtube-announcement-badge"></span>
+                    </h2>
+                    <button type="button" class="announcement-dismiss" id="youtube-announcement-dismiss">×</button>
+                </div>
+                <p class="announcement-explanation" id="youtube-announcement-explanation"></p>
+                <div class="announcement-actions">
+                    <button type="button" class="announcement-enable" id="youtube-announcement-enable" disabled></button>
+                    <button type="button" class="youtube-retry" id="youtube-announcement-retry" hidden disabled></button>
+                </div>
+                <p class="youtube-feedback" id="youtube-announcement-status" role="status"></p>
+            </section>
             <button type="button" class="nav-row" id="buttons-open">
                 <span class="nav-body">
                     <span class="nav-top">
                         <span class="nav-title" id="buttons-open-label"></span>
-                        <span class="muted" id="buttons-count"></span>
+                        <span class="muted" id="buttons-count" data-pending></span>
                     </span>
                     <span class="muted nav-preview" id="buttons-preview"></span>
                 </span>
@@ -363,7 +485,7 @@
                 </label>
             </div>
             <footer>
-                <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Calendar</div>
+                <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Calendar &middot; YouTube</div>
                 <p class="note" id="markup-note"></p>
                 <div class="links">
                     <a id="onboarding-link" target="_blank"></a>
@@ -381,6 +503,10 @@
                 <span class="muted detail-hint" id="buttons-hint"></span>
             </div>
             <div role="group" aria-labelledby="buttons-title" id="buttons-choices"></div>
+            <div class="detail-feedback">
+                <p class="youtube-feedback" id="hide-ask-youtube-status" role="status"></p>
+                <button type="button" class="youtube-retry" id="hide-ask-youtube-retry" hidden disabled></button>
+            </div>
         </div>
     </main>
 </body>

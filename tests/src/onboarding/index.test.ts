@@ -17,7 +17,7 @@ import {
     vi,
 } from 'vitest';
 
-import { CALENDAR_URL_PATTERN } from '../../../src/common/constants';
+import { CALENDAR_URL_PATTERN, MESSAGE_TYPE, YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
 
 type PermissionsListener = (permissions: chrome.permissions.Permissions) => void;
 
@@ -25,7 +25,20 @@ const CATALOG_METADATA: Record<string, string> = { locale_code: 'he', locale_dir
 
 const PAGE_HTML = fs.readFileSync(path.join(import.meta.dirname, '../../../src/onboarding/index.html'), 'utf-8');
 
+const deferred = <T>(): { promise: Promise<T>; resolve: (value: T) => void } => {
+    let resolve!: (value: T) => void;
+    const promise = new Promise<T>((complete) => {
+        resolve = complete;
+    });
+    return { promise, resolve };
+};
+
 const containsMock = vi.fn();
+const containsYouTubeMock = vi.fn();
+const sendMessageMock = vi.fn();
+const readPreferenceFailureMock = vi.fn();
+const storageGetMock = vi.fn();
+const storageOnChanged = vi.fn();
 const requestMock = vi.fn();
 const removeMock = vi.fn();
 const getUserSettingsMock = vi.fn();
@@ -115,9 +128,25 @@ const stubChrome = (action: object): void => {
         i18n: {
             getMessage: (key: string) => CATALOG_METADATA[key] ?? `msg:${key}`,
         },
-        runtime: { getManifest: () => ({ version: '1.2.3' }) },
+        runtime: {
+            getManifest: () => ({ version: '1.2.3' }),
+            getURL: (file: string) => `chrome-extension://test-id/${file}`,
+            sendMessage: (message: { type: string }) => {
+                return message.type === MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE
+                    ? readPreferenceFailureMock()
+                    : sendMessageMock(message);
+            },
+        },
+        storage: {
+            local: { get: storageGetMock },
+            onChanged: { addListener: storageOnChanged, removeListener: vi.fn() },
+        },
         permissions: {
-            contains: containsMock,
+            contains: (permissions: chrome.permissions.Permissions) => {
+                return permissions.origins?.includes(YOUTUBE_URL_PATTERN)
+                    ? containsYouTubeMock(permissions)
+                    : containsMock(permissions);
+            },
             request: requestMock,
             remove: removeMock,
             onAdded: { addListener: (listener: PermissionsListener) => addedListeners.push(listener) },
@@ -135,6 +164,11 @@ describe('onboarding page', () => {
         removedListeners = [];
         userSettingsListeners = [];
         containsMock.mockReset().mockResolvedValue(false);
+        containsYouTubeMock.mockReset().mockResolvedValue(false);
+        sendMessageMock.mockReset().mockResolvedValue(null);
+        storageGetMock.mockReset().mockResolvedValue({});
+        readPreferenceFailureMock.mockReset().mockResolvedValue({ ok: true, failure: null });
+        storageOnChanged.mockReset();
         requestMock.mockReset().mockResolvedValue(false);
         removeMock.mockReset().mockResolvedValue(false);
         getUserSettingsMock.mockReset().mockResolvedValue({ isOnToolbar: false });
@@ -155,7 +189,7 @@ describe('onboarding page', () => {
         expect(calendar().enableButton.textContent).toBe('msg:popup_calendar_access_label');
         expect(document.querySelector('figure')?.getAttribute('aria-label')).toBe('msg:onboarding_how_image_alt');
         for (const element of document.querySelectorAll('[data-i18n]')) {
-            expect(element.textContent).toMatch(/^msg:(onboarding|popup)_/);
+            expect(element.textContent).toMatch(/^msg:(onboarding|popup|youtube)_/);
         }
     });
 
@@ -276,15 +310,191 @@ describe('onboarding page', () => {
             }
             expectCalendarState(false);
 
+            containsMock.mockResolvedValue(true);
             for (const listener of addedListeners) {
                 listener({ origins: [CALENDAR_URL_PATTERN] });
             }
-            expectCalendarState(true);
+            await vi.waitFor(() => {
+                expectCalendarState(true);
+            });
 
+            containsMock.mockResolvedValue(false);
             for (const listener of removedListeners) {
                 listener({ origins: [CALENDAR_URL_PATTERN] });
             }
-            expectCalendarState(false);
+            await vi.waitFor(() => {
+                expectCalendarState(false);
+            });
+        });
+    });
+
+    describe('YouTube card', () => {
+        const enable = () => {
+            return byId<HTMLButtonElement>('youtube-enable');
+        };
+        const status = () => {
+            return byId('youtube-enabled');
+        };
+        const feedback = () => {
+            return byId('youtube-status');
+        };
+        const explanation = () => {
+            const paragraphs = document.querySelectorAll('#youtube-card .card-text:not([hidden])');
+            expect(paragraphs).toHaveLength(1);
+            return paragraphs[0]?.textContent;
+        };
+
+        const expectReady = async (): Promise<void> => {
+            await vi.waitFor(() => {
+                expect(byId('youtube-card').hasAttribute('data-pending')).toBe(false);
+                expect(enable().disabled).toBe(false);
+            });
+        };
+
+        it('waits for the grant, then enables only from a direct user action and restores focus', async () => {
+            const access = deferred<boolean>();
+            const result = deferred<string>();
+            containsYouTubeMock.mockReturnValue(access.promise);
+            sendMessageMock.mockImplementation(async ({ type }) => {
+                return type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE ? result.promise : null;
+            });
+            await loadPage();
+            expect(byId('youtube-card').hasAttribute('data-pending')).toBe(true);
+            expect(enable().disabled).toBe(true);
+            expect(status().hidden).toBe(true);
+            access.resolve(false);
+            await expectReady();
+            expect(explanation()).toBe('msg:youtube_explanation');
+
+            enable().focus();
+            enable().click();
+            enable().click();
+            expect(sendMessageMock.mock.calls.filter(([{ type }]) => type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE))
+                .toHaveLength(1);
+            expect(enable().disabled).toBe(true);
+            expect(status().hidden).toBe(true);
+            expect(calendar().enableButton.disabled).toBe(false);
+
+            containsYouTubeMock.mockResolvedValue(true);
+            result.resolve('applied');
+
+            await expectReady();
+            expect(status().hidden).toBe(false);
+            expect(enable().hidden).toBe(true);
+            expect(document.activeElement).toBe(status());
+            expect(explanation()).toBe('msg:onboarding_youtube_text_on');
+        });
+
+        it('describes the hidden buttons on open and restores the permission copy on revocation', async () => {
+            containsYouTubeMock.mockResolvedValue(true);
+            storageGetMock.mockResolvedValue({ settings: { hideAskYouTube: true } });
+            await loadPage();
+            await expectReady();
+
+            expect(explanation()).toBe('msg:onboarding_youtube_text_on');
+
+            containsYouTubeMock.mockResolvedValue(false);
+            for (const listener of removedListeners) {
+                listener({ origins: [YOUTUBE_URL_PATTERN] });
+            }
+
+            await vi.waitFor(() => {
+                expect(status().hidden).toBe(true);
+                expect(explanation()).toBe('msg:youtube_explanation');
+            });
+        });
+
+        it('announces an unconfirmed request and lets the focused action be retried', async () => {
+            sendMessageMock.mockImplementation(async ({ type }) => {
+                return type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE ? 'failed' : null;
+            });
+            await loadPage();
+            await expectReady();
+
+            enable().focus();
+            enable().click();
+
+            await expectReady();
+            expect(feedback().getAttribute('role')).toBe('status');
+            expect(feedback().textContent).toBe('msg:youtube_access_failed');
+            expect(enable().hidden).toBe(false);
+            expect(status().hidden).toBe(true);
+            expect(document.activeElement).toBe(enable());
+        });
+
+        it('clears a failed enable after the popup applies the choice', async () => {
+            let writeFailed = false;
+            containsYouTubeMock.mockResolvedValue(true);
+            storageGetMock.mockResolvedValue({ settings: { hideAskYouTube: false } });
+            sendMessageMock.mockImplementation(async () => {
+                writeFailed = true;
+                return 'failed';
+            });
+            readPreferenceFailureMock.mockImplementation(async () => {
+                return {
+                    ok: true,
+                    failure: writeFailed ? { enabled: true, previous: false } : null,
+                };
+            });
+            await loadPage();
+            await expectReady();
+
+            enable().click();
+            await expectReady();
+            expect(feedback().textContent).toBe('msg:youtube_access_failed');
+            expect(byId('youtube-retry').hidden).toBe(false);
+
+            writeFailed = false;
+            storageGetMock.mockResolvedValue({ settings: { hideAskYouTube: true } });
+            for (const [listener] of storageOnChanged.mock.calls) {
+                listener({
+                    settings: { oldValue: { hideAskYouTube: false }, newValue: { hideAskYouTube: true } },
+                    youtubePreferenceFailure: { oldValue: { enabled: true, previous: false }, newValue: null },
+                }, 'local');
+            }
+
+            await vi.waitFor(() => {
+                expect(status().hidden).toBe(false);
+                expect(byId('youtube-retry').hidden).toBe(true);
+                expect(feedback().textContent).toBe('');
+            });
+        });
+
+        it('follows a retained grant and explicit preference changed from the popup', async () => {
+            containsYouTubeMock.mockResolvedValue(true);
+            storageGetMock.mockResolvedValue({ settings: { hideAskYouTube: false } });
+            await loadPage();
+            await expectReady();
+            expect(enable().hidden).toBe(false);
+            expect(status().hidden).toBe(true);
+            expect(explanation()).toBe('msg:youtube_explanation');
+
+            storageGetMock.mockResolvedValue({ settings: { hideAskYouTube: true } });
+            for (const [listener] of storageOnChanged.mock.calls) {
+                listener({
+                    settings: { oldValue: { hideAskYouTube: false }, newValue: { hideAskYouTube: true } },
+                }, 'local');
+            }
+
+            await vi.waitFor(() => {
+                expect(status().hidden).toBe(false);
+                expect(enable().hidden).toBe(true);
+                expect(explanation()).toBe('msg:onboarding_youtube_text_on');
+            });
+
+            storageGetMock.mockResolvedValue({ settings: { hideAskYouTube: false } });
+            for (const [listener] of storageOnChanged.mock.calls) {
+                listener({
+                    settings: { oldValue: { hideAskYouTube: true }, newValue: { hideAskYouTube: false } },
+                }, 'local');
+            }
+
+            await vi.waitFor(() => {
+                expect(status().hidden).toBe(true);
+                expect(enable().hidden).toBe(false);
+                expect(explanation()).toBe('msg:youtube_explanation');
+            });
+            expect(document.querySelector('#youtube-card input[type=checkbox]')).toBeNull();
         });
     });
 

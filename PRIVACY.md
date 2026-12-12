@@ -1,32 +1,37 @@
 # Privacy Policy
 
-**Hide Upgrade Button for Gmail, Drive & Docs**
+**Hide Upgrade Button for Gmail, Drive & More**
 
-Effective date: November 29, 2026
+Effective date: December 12, 2026
 
 ## Summary
 
-Hide Upgrade Button for Gmail, Drive & Docs does not collect, transmit, sell or share any
-data. It makes no network requests. The only thing it stores is your on/off
-preference for each button, locally in your own browser.
+Hide Upgrade Button for Gmail, Drive & More makes no network requests.
+It does not collect, transmit, sell or share data. Preferences and the internal
+state described below stay on your device.
 
 ## What the extension processes
 
-- **Your button choices** — one checkbox per button in the popup's "Buttons to
-  hide" list: Upgrade, Ask Gemini and Suggest file moves (each a single on/off
-  value). They are stored in
-  `chrome.storage.local`, private to this extension inside your browser
-  profile, plus a copy in the extension's own local cache so the popup can
-  open instantly. None of them ever leaves your device.
-- **Header and toolbar markup of supported pages, in memory only.** To find
-  the buttons, the content script inspects the header area of Gmail, Google
-  Drive, Google Docs and, when you grant optional access, Google Calendar
-  pages, and the toolbar above the file list in My Drive, while they are open. Nothing it sees is recorded,
-  persisted or transmitted — it never reads your email, files or documents,
-  only the toolbar controls it exists to hide.
+- **Button choices.** Your on/off choices for Upgrade, Ask Gemini, Suggest
+  file moves and Ask YouTube are stored in `chrome.storage.local` in your
+  browser profile. The extension keeps a local copy of your preferences so
+  the popup can display them promptly.
+- **YouTube announcement.** The extension stores whether the announcement is
+  pending or finished, or the time the popup first opened it. This state
+  controls how long the announcement can appear.
+- **Access and settings recovery.** The extension stores local markers for
+  optional-site access failures and pending restoration, plus the unsuccessful
+  on/off choice if saving a YouTube preference fails. The markers help restore
+  the controls or retry the operation.
+- **Page markup in memory.** The extension inspects the header controls in
+  Gmail, Google Drive, Google Docs and, with optional access, Google Calendar,
+  plus the toolbars in My Drive. With optional YouTube access and hiding
+  enabled, it inspects markup around search and the actions below videos to
+  find the two Ask controls. It never stores page HTML, viewed URLs, search
+  queries, video titles or account details.
 
-The extension does not use `chrome.storage.sync` and does not send data to
-any server — there is no server.
+The extension uses device-local storage. It leaves email, file, document and
+calendar contents alone.
 
 ## What is not collected
 
@@ -41,17 +46,17 @@ any server — there is no server.
 
 | Permission | Why it is required |
 | --- | --- |
-| `storage` | Keep your button choices on your device |
+| `storage` | Keep preferences, announcement state and recovery flags on your device |
 | `scripting` | Apply the extension to supported tabs that were already open when access was granted |
 | `mail.google.com`, `drive.google.com`, `docs.google.com` | Required access for the extension's original supported sites |
-| `calendar.google.com` (optional) | Works automatically after you enable Calendar once on the onboarding page or in the popup |
+| `calendar.google.com` (optional) | Hide Upgrade when you grant access on the onboarding page or in the popup. Turning off Calendar support removes this permission. |
+| `www.youtube.com` (optional) | Hide Ask YouTube next to search and Ask below videos when you grant access on the onboarding page or in the popup. Unchecking Ask YouTube restores both controls and keeps the permission. Revoke access in your browser’s extension settings. |
 
 ## Removing your data
 
 Uninstall the extension (`chrome://extensions` → Remove, or `about:addons` in
-Firefox). The browser deletes the extension's storage together with it —
-that is all the data there is. Hidden buttons reappear when the pages are
-next reloaded or re-rendered.
+Firefox). The browser deletes the extension's local storage. Reload
+supported pages to restore any hidden buttons.
 
 ## Changes to this policy
 
@@ -67,5 +72,5 @@ Questions or concerns: open an issue at
 ## Affiliation
 
 This project is independent. It is not affiliated with, endorsed by, or
-sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar and Gemini are
-trademarks of Google LLC and are referenced only to describe compatibility.
+sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini and YouTube
+are trademarks of Google LLC, referenced only to describe compatibility.

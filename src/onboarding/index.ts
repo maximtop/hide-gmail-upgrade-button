@@ -1,17 +1,18 @@
 /**
  * @file Onboarding page opened after installation and from the popup: shows
- * what the extension hides, offers optional Google Calendar access right on
+ * what the extension hides, offers optional Calendar and YouTube access right on
  * the page and tells the user how to pin the extension.
  *
  * All copy is static and localized synchronously before the first paint.
- * The Calendar and Pin cards depend on asynchronous browser state, so their
+ * The Calendar, YouTube and Pin cards depend on asynchronous browser state, so their
  * state-dependent parts stay hidden with their layout preserved until that
  * state is applied, and then follow changes made elsewhere (the popup, the
  * browser's extension settings, the toolbar).
  */
 
 import { getButtonReportUrl } from '../common/button-report';
-import { changeCalendarAccess, readCalendarAccess, subscribeToCalendarAccess } from '../common/calendar-access';
+import { createCalendarAccess } from '../common/optional-site-access';
+import { createYouTubeViewState } from '../common/youtube-view-state';
 
 const calendarCard = document.getElementById('calendar-card') as HTMLElement;
 const calendarTextOff = document.getElementById('calendar-text-off') as HTMLElement;
@@ -70,6 +71,8 @@ const renderCalendarAccess = (enabled: boolean): void => {
     calendarCard.removeAttribute('data-pending');
 };
 
+const calendarAccess = createCalendarAccess(renderCalendarAccess);
+
 /**
  * Requests or removes Calendar access after a click, then renders the
  * browser's authoritative state. A request that ends without access (prompt
@@ -81,15 +84,16 @@ const renderCalendarAccess = (enabled: boolean): void => {
  */
 const updateCalendarAccess = async (enabled: boolean): Promise<void> => {
     const hadFocus = document.activeElement === enableButton || document.activeElement === disableButton;
+    const lastHintHidden = calendarDenied.hidden;
     enableButton.disabled = true;
     disableButton.disabled = true;
     calendarDenied.hidden = true;
 
-    const granted = await changeCalendarAccess(enabled);
-    renderCalendarAccess(granted);
-    calendarDenied.hidden = !enabled || granted;
+    const granted = await calendarAccess.change(enabled);
+    const access = granted ?? !enabled;
+    calendarDenied.hidden = granted === undefined ? lastHintHidden : !enabled || granted;
     if (hadFocus) {
-        (granted ? disableButton : enableButton).focus();
+        (access ? disableButton : enableButton).focus();
     }
 };
 
@@ -121,7 +125,64 @@ const refreshPinned = async (): Promise<void> => {
     }
 };
 
+/**
+ * Initializes the independent YouTube card and restores focus after its action
+ * is replaced by the enabled status or a surviving action.
+ */
+const initYouTubeCard = (): void => {
+    const card = document.getElementById('youtube-card') as HTMLElement;
+    const textOff = document.getElementById('youtube-text-off') as HTMLElement;
+    const textOn = document.getElementById('youtube-text-on') as HTMLElement;
+    const enable = document.getElementById('youtube-enable') as HTMLButtonElement;
+    const retry = document.getElementById('youtube-retry') as HTMLButtonElement;
+    const status = document.getElementById('youtube-enabled') as HTMLElement;
+    const feedback = document.getElementById('youtube-status') as HTMLElement;
+
+    const controls = createYouTubeViewState((state) => {
+        const activeControl = document.activeElement;
+        const enabled = state.enabled === true;
+        textOff.hidden = enabled;
+        textOn.hidden = !enabled;
+        enable.hidden = enabled;
+        enable.disabled = state.enabled === undefined || state.pending;
+        status.hidden = !enabled;
+        retry.hidden = !state.retryAvailable;
+        retry.disabled = state.pending;
+        const message = state.feedback ? chrome.i18n.getMessage(state.feedback) : '';
+        if (feedback.textContent !== message) {
+            feedback.textContent = message;
+        }
+        card.toggleAttribute('data-pending', state.enabled === undefined);
+
+        if (!state.pending && (
+            (activeControl === enable && enable.hidden)
+            || (activeControl === status && status.hidden && !enable.disabled)
+            || (activeControl === retry && retry.hidden)
+        )) {
+            (status.hidden ? enable : status).focus();
+        }
+    });
+
+    const runAction = async (button: HTMLButtonElement, action: () => Promise<void>): Promise<void> => {
+        const hadFocus = document.activeElement === button;
+        await action();
+        if (hadFocus && document.activeElement === document.body) {
+            const survivingAction = status.hidden ? enable : status;
+            const target = button.hidden ? survivingAction : button;
+            target.focus();
+        }
+    };
+
+    enable.addEventListener('click', () => {
+        void runAction(enable, () => controls.setEnabled(true));
+    });
+    retry.addEventListener('click', () => {
+        void runAction(retry, controls.retry);
+    });
+};
+
 localizePage();
+initYouTubeCard();
 document.getElementById('report-link')?.setAttribute('href', getButtonReportUrl());
 
 enableButton.addEventListener('click', () => {
@@ -130,15 +191,8 @@ enableButton.addEventListener('click', () => {
 disableButton.addEventListener('click', () => {
     void updateCalendarAccess(false);
 });
-subscribeToCalendarAccess(renderCalendarAccess);
 
-readCalendarAccess()
-    .then(renderCalendarAccess)
-    .catch(() => {
-        // Without an authoritative state the control stays pending rather
-        // than guessing.
-    });
-
+void calendarAccess.refresh();
 void refreshPinned();
 // `onUserSettingsChanged` exists only in newer browsers (Chrome 130,
 // Firefox 142); returning to the tab re-checks everywhere else.
