@@ -35,7 +35,7 @@ No extension account, analytics, data collection or network requests. Page marku
 
 Free and open source: https://github.com/maximtop/hide-gmail-upgrade-button
 
-This extension is not affiliated with, endorsed by, or sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini and YouTube are trademarks of Google LLC, referenced only to describe compatibility.
+This extension is not affiliated with, endorsed by, or sponsored by Google.
 
 ================================================================================
 
@@ -64,7 +64,7 @@ This extension is not affiliated with, endorsed by, or sponsored by Google. Gmai
 
 Бесплатно, с открытым исходным кодом: https://github.com/maximtop/hide-gmail-upgrade-button
 
-Расширение не аффилировано с Google и не спонсируется им. Gmail, Google Drive, Google Docs, Google Calendar, Gemini и YouTube — товарные знаки Google LLC. Они упомянуты для описания совместимости.
+Расширение не аффилировано с Google и не спонсируется им.
 
 ================================================================================
 
@@ -93,7 +93,7 @@ Kein Erweiterungskonto, keine Analysedienste, keine Datenerhebung und keine Netz
 
 Kostenlos und quelloffen: https://github.com/maximtop/hide-gmail-upgrade-button
 
-Die Erweiterung ist unabhängig von Google und wird weder von Google empfohlen noch gesponsert. Gmail, Google Drive, Google Docs, Google Calendar, Gemini und YouTube sind Marken von Google LLC, die zur Beschreibung der Kompatibilität genannt werden.
+Die Erweiterung ist unabhängig von Google und wird weder von Google empfohlen noch gesponsert.
 
 ================================================================================
 
@@ -122,7 +122,7 @@ Aucun compte d’extension, aucune analyse d’utilisation, aucune collecte de d
 
 Gratuite et libre : https://github.com/maximtop/hide-gmail-upgrade-button
 
-Cette extension est indépendante de Google et n’est ni approuvée ni parrainée par Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini et YouTube sont des marques de Google LLC, citées pour indiquer la compatibilité.
+Cette extension est indépendante de Google et n’est ni approuvée ni parrainée par Google.
 
 ================================================================================
 
@@ -151,7 +151,7 @@ Sin cuenta de la extensión, sin analítica, sin recogida de datos y sin peticio
 
 Gratuita y de código abierto: https://github.com/maximtop/hide-gmail-upgrade-button
 
-Esta extensión es independiente de Google y no cuenta con su respaldo ni patrocinio. Gmail, Google Drive, Google Docs, Google Calendar, Gemini y YouTube son marcas de Google LLC, mencionadas para indicar la compatibilidad.
+Esta extensión es independiente de Google y no cuenta con su respaldo ni patrocinio.
 
 ================================================================================
 
@@ -180,7 +180,7 @@ Sin cuenta de la extensión, análisis de uso, recopilación de datos ni solicit
 
 Gratuita y de código abierto: https://github.com/maximtop/hide-gmail-upgrade-button
 
-Esta extensión es independiente de Google y no cuenta con su respaldo ni patrocinio. Gmail, Google Drive, Google Docs, Google Calendar, Gemini y YouTube son marcas de Google LLC, mencionadas para indicar la compatibilidad.
+Esta extensión es independiente de Google y no cuenta con su respaldo ni patrocinio.
 
 ================================================================================
 
@@ -216,7 +216,7 @@ Informativa sulla privacy — https://github.com/maximtop/hide-gmail-upgrade-but
 
 Gratuita e open source — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Questa estensione è indipendente da Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini e YouTube sono marchi di Google LLC, citati solo per indicare la compatibilità.
+Questa estensione è indipendente da Google.
 
 ================================================================================
 
@@ -252,7 +252,7 @@ Política de privacidade — https://github.com/maximtop/hide-gmail-upgrade-butt
 
 Gratuita e de código aberto — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Esta extensão é independente do Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini e YouTube são marcas da Google LLC, citadas apenas para indicar compatibilidade.
+Esta extensão é independente do Google.
 
 ================================================================================
 
@@ -288,7 +288,7 @@ Política de privacidade — https://github.com/maximtop/hide-gmail-upgrade-butt
 
 Gratuita e de código aberto — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Esta extensão é independente da Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini e YouTube são marcas da Google LLC, referidas apenas para indicar compatibilidade.
+Esta extensão é independente da Google.
 
 ================================================================================
 
@@ -324,7 +324,7 @@ Privacybeleid — https://github.com/maximtop/hide-gmail-upgrade-button/blob/mas
 
 Gratis en open source — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Deze extensie is onafhankelijk van Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini en YouTube zijn handelsmerken van Google LLC en worden alleen genoemd om compatibiliteit aan te geven.
+Deze extensie is onafhankelijk van Google.
 
 ================================================================================
 
@@ -360,7 +360,7 @@ Privatlivspolitik — https://github.com/maximtop/hide-gmail-upgrade-button/blob
 
 Gratis og med åben kildekode — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Udvidelsen er uafhængig af Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini og YouTube er varemærker tilhørende Google LLC og nævnes kun for at angive kompatibilitet.
+Udvidelsen er uafhængig af Google.
 
 ================================================================================
 
@@ -396,7 +396,7 @@ Integritetspolicy — https://github.com/maximtop/hide-gmail-upgrade-button/blob
 
 Gratis och med öppen källkod — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Tillägget är oberoende av Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini och YouTube är varumärken som tillhör Google LLC och nämns endast för att ange kompatibilitet.
+Tillägget är oberoende av Google.
 
 ================================================================================
 
@@ -432,7 +432,7 @@ Personvernerklæring — https://github.com/maximtop/hide-gmail-upgrade-button/b
 
 Gratis og med åpen kildekode — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Utvidelsen er uavhengig av Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini og YouTube er varemerker som tilhører Google LLC, og nevnes bare for å angi kompatibilitet.
+Utvidelsen er uavhengig av Google.
 
 ================================================================================
 
@@ -468,7 +468,7 @@ Tietosuojakäytäntö — https://github.com/maximtop/hide-gmail-upgrade-button/
 
 Maksuton ja avoimen lähdekoodin laajennus — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Laajennus on Googlesta riippumaton. Gmail, Google Drive, Google Docs, Google Calendar, Gemini ja YouTube ovat Google LLC:n tavaramerkkejä, jotka mainitaan vain yhteensopivuuden ilmoittamiseksi.
+Laajennus on Googlesta riippumaton.
 
 ================================================================================
 
@@ -504,7 +504,7 @@ Polityka prywatności — https://github.com/maximtop/hide-gmail-upgrade-button/
 
 Bezpłatne rozszerzenie o otwartym kodzie źródłowym — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Rozszerzenie jest niezależne od Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini i YouTube są znakami towarowymi Google LLC, wymienionymi wyłącznie w celu wskazania zgodności.
+Rozszerzenie jest niezależne od Google.
 
 ================================================================================
 
@@ -540,7 +540,7 @@ Zásady ochrany soukromí — https://github.com/maximtop/hide-gmail-upgrade-but
 
 Zdarma a s otevřeným zdrojovým kódem — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Rozšíření je nezávislé na společnosti Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini a YouTube jsou ochranné známky společnosti Google LLC, uvedené pouze pro označení kompatibility.
+Rozšíření je nezávislé na společnosti Google.
 
 ================================================================================
 
@@ -576,7 +576,7 @@ Pravidlá ochrany súkromia — https://github.com/maximtop/hide-gmail-upgrade-b
 
 Bezplatné rozšírenie s otvoreným zdrojovým kódom — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Rozšírenie je nezávislé od spoločnosti Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini a YouTube sú ochranné známky spoločnosti Google LLC, uvedené iba na označenie kompatibility.
+Rozšírenie je nezávislé od spoločnosti Google.
 
 ================================================================================
 
@@ -612,7 +612,7 @@ Adatvédelmi szabályzat — https://github.com/maximtop/hide-gmail-upgrade-butt
 
 Ingyenes, nyílt forráskódú bővítmény — https://github.com/maximtop/hide-gmail-upgrade-button
 
-A bővítmény független a Google-tól. A Gmail, a Google Drive, a Google Docs, a Google Calendar, a Gemini és a YouTube a Google LLC védjegyei. A nevek csak a kompatibilitást jelzik.
+A bővítmény független a Google-tól.
 
 ================================================================================
 
@@ -648,7 +648,7 @@ Politica de confidențialitate — https://github.com/maximtop/hide-gmail-upgrad
 
 Gratuită și cu sursă deschisă — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Extensia este independentă de Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini și YouTube sunt mărci comerciale ale Google LLC, menționate doar pentru a indica compatibilitatea.
+Extensia este independentă de Google.
 
 ================================================================================
 
@@ -684,7 +684,7 @@ Extensia este independentă de Google. Gmail, Google Drive, Google Docs, Google 
 
 Безплатно и с отворен код — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Разширението е независимо от Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini и YouTube са търговски марки на Google LLC, посочени само за обозначаване на съвместимост.
+Разширението е независимо от Google.
 
 ================================================================================
 
@@ -720,7 +720,7 @@ Extensia este independentă de Google. Gmail, Google Drive, Google Docs, Google 
 
 Δωρεάν και ανοιχτού κώδικα — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Η επέκταση είναι ανεξάρτητη από την Google. Τα Gmail, Google Drive, Google Docs, Google Calendar, Gemini και YouTube είναι εμπορικά σήματα της Google LLC και αναφέρονται μόνο για να δηλώσουν τη συμβατότητα.
+Η επέκταση είναι ανεξάρτητη από την Google.
 
 ================================================================================
 
@@ -756,7 +756,7 @@ Extensia este independentă de Google. Gmail, Google Drive, Google Docs, Google 
 
 Безкоштовне розширення з відкритим кодом — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Це розширення незалежне від Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini та YouTube є торговельними марками Google LLC, згаданими лише для позначення сумісності.
+Це розширення незалежне від Google.
 
 ================================================================================
 
@@ -792,7 +792,7 @@ Pravila privatnosti — https://github.com/maximtop/hide-gmail-upgrade-button/bl
 
 Besplatno proširenje otvorenog koda — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Proširenje je neovisno o Googleu. Gmail, Google Drive, Google Docs, Google Calendar, Gemini i YouTube zaštitni su znakovi tvrtke Google LLC, navedeni samo radi označavanja kompatibilnosti.
+Proširenje je neovisno o Googleu.
 
 ================================================================================
 
@@ -828,7 +828,7 @@ Pravilnik o zasebnosti — https://github.com/maximtop/hide-gmail-upgrade-button
 
 Brezplačno in odprtokodno — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Razširitev je neodvisna in je Google ne podpira ali sponzorira. Gmail, Google Drive, Google Docs, Google Calendar, Gemini in YouTube so blagovne znamke družbe Google LLC. Imena se uporabljajo za opis združljivosti.
+Razširitev je neodvisna in je Google ne podpira ali sponzorira.
 
 ================================================================================
 
@@ -864,7 +864,7 @@ Razširitev je neodvisna in je Google ne podpira ali sponzorira. Gmail, Google D
 
 Бесплатно и отвореног кода — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Проширење је независно. Google га не подржава нити спонзорише. Gmail, Google Drive, Google Docs, Google Calendar, Gemini и YouTube су заштитни знакови компаније Google LLC, наведени ради описа компатибилности.
+Проширење је независно. Google га не подржава нити спонзорише.
 
 ================================================================================
 
@@ -900,7 +900,7 @@ Privatumo politika — https://github.com/maximtop/hide-gmail-upgrade-button/blo
 
 Nemokamas, atvirojo kodo plėtinys — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Tai nepriklausomas plėtinys. „Google“ jo nepatvirtino ir neremia. „Gmail“, „Google Drive“, „Google Docs“, „Google Calendar“, „Gemini“ ir „YouTube“ yra „Google LLC“ prekių ženklai, minimi siekiant apibūdinti suderinamumą.
+Tai nepriklausomas plėtinys. „Google“ jo nepatvirtino ir neremia.
 
 ================================================================================
 
@@ -936,7 +936,7 @@ Gizlilik politikası — https://github.com/maximtop/hide-gmail-upgrade-button/b
 
 Ücretsiz ve açık kaynak — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez. Gmail, Google Drive, Google Docs, Google Calendar, Gemini ve YouTube, Google LLC’nin ticari markalarıdır. Bu adlar uyumluluğu açıklamak için kullanılır.
+Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez.
 
 ================================================================================
 
@@ -972,7 +972,7 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez. Gmail, G
 
 مجانية ومفتوحة المصدر — https://github.com/maximtop/hide-gmail-upgrade-button
 
-هذه الإضافة مستقلة ولا تعتمدها Google أو ترعاها. Gmail وGoogle Drive وGoogle Docs وGoogle Calendar وGemini وYouTube علامات تجارية لشركة Google LLC. تُذكر هذه الأسماء لتوضيح التوافق.
+هذه الإضافة مستقلة ولا تعتمدها Google أو ترعاها.
 
 ================================================================================
 
@@ -1008,7 +1008,7 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez. Gmail, G
 
 חינמי ובקוד פתוח — https://github.com/maximtop/hide-gmail-upgrade-button
 
-זהו תוסף עצמאי. Google אינה מאשרת או מממנת אותו. Gmail, Google Drive, Google Docs, Google Calendar, Gemini ו‑YouTube הם סימנים מסחריים של Google LLC. השמות מופיעים כדי לתאר תאימות.
+זהו תוסף עצמאי. Google אינה מאשרת או מממנת אותו.
 
 ================================================================================
 
@@ -1044,7 +1044,7 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez. Gmail, G
 
 رایگان و متن‌باز — https://github.com/maximtop/hide-gmail-upgrade-button
 
-این افزونه مستقل است و Google آن را تأیید یا حمایت مالی نمی‌کند. Gmail، Google Drive، Google Docs، Google Calendar، Gemini و YouTube علائم تجاری Google LLC هستند که برای توصیف سازگاری نام برده شده‌اند.
+این افزونه مستقل است و Google آن را تأیید یا حمایت مالی نمی‌کند.
 
 ================================================================================
 
@@ -1080,7 +1080,7 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez. Gmail, G
 
 मुफ़्त और ओपन सोर्स — https://github.com/maximtop/hide-gmail-upgrade-button
 
-यह एक स्वतंत्र एक्सटेंशन है। Google ने इसका समर्थन या प्रायोजन नहीं किया है। Gmail, Google Drive, Google Docs, Google Calendar, Gemini और YouTube, Google LLC के ट्रेडमार्क हैं। इनका ज़िक्र यह बताने के लिए है कि एक्सटेंशन किन सेवाओं के साथ काम करता है।
+यह एक स्वतंत्र एक्सटेंशन है। Google ने इसका समर्थन या प्रायोजन नहीं किया है।
 
 ================================================================================
 
@@ -1116,7 +1116,7 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez. Gmail, G
 
 ฟรีและโอเพนซอร์ส — https://github.com/maximtop/hide-gmail-upgrade-button
 
-ส่วนขยายนี้เป็นอิสระและไม่ได้รับการรับรองหรือการสนับสนุนจาก Google ชื่อ Gmail, Google Drive, Google Docs, Google Calendar, Gemini และ YouTube เป็นเครื่องหมายการค้าของ Google LLC ที่กล่าวถึงเพื่อระบุบริการที่รองรับ
+ส่วนขยายนี้เป็นอิสระและไม่ได้รับการรับรองหรือการสนับสนุนจาก Google
 
 ================================================================================
 
@@ -1152,7 +1152,7 @@ Kebijakan privasi — https://github.com/maximtop/hide-gmail-upgrade-button/blob
 
 Gratis dan bersumber terbuka — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Ekstensi ini independen. Google tidak mendukung atau mensponsorinya. Gmail, Google Drive, Google Docs, Google Calendar, Gemini, dan YouTube adalah merek dagang Google LLC yang disebutkan untuk menjelaskan kompatibilitas.
+Ekstensi ini independen. Google tidak mendukung atau mensponsorinya.
 
 ================================================================================
 
@@ -1188,7 +1188,7 @@ Patakaran sa privacy — https://github.com/maximtop/hide-gmail-upgrade-button/b
 
 Libre at open source — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Independent ang extension na ito at hindi ito ineendorso o isini-sponsor ng Google. Mga trademark ng Google LLC ang Gmail, Google Drive, Google Docs, Google Calendar, Gemini, at YouTube. Binanggit ang mga ito para tukuyin ang mga serbisyong gumagana sa extension.
+Independent ang extension na ito at hindi ito ineendorso o isini-sponsor ng Google.
 
 ================================================================================
 
@@ -1224,7 +1224,7 @@ Chính sách quyền riêng tư — https://github.com/maximtop/hide-gmail-upgra
 
 Miễn phí và có mã nguồn mở — https://github.com/maximtop/hide-gmail-upgrade-button
 
-Đây là tiện ích độc lập, không được Google bảo chứng hay tài trợ. Gmail, Google Drive, Google Docs, Google Calendar, Gemini và YouTube là nhãn hiệu của Google LLC. Các tên này được dùng để mô tả khả năng tương thích.
+Đây là tiện ích độc lập, không được Google bảo chứng hay tài trợ.
 
 ================================================================================
 
@@ -1260,7 +1260,7 @@ Google のサービスで、選択したボタンを非表示にする拡張機�
 
 無料のオープンソース拡張機能 — https://github.com/maximtop/hide-gmail-upgrade-button
 
-この拡張機能は独立したプロジェクトであり、Google の承認や支援は受けていません。Gmail、Google Drive、Google Docs、Google Calendar、Gemini、YouTube は Google LLC の商標です。これらの名称は、対応するサービスを示すために用いています。
+この拡張機能は独立したプロジェクトであり、Google の承認や支援は受けていません。
 
 ================================================================================
 
@@ -1296,7 +1296,7 @@ Google のサービスで、選択したボタンを非表示にする拡張機�
 
 무료 오픈 소스 — https://github.com/maximtop/hide-gmail-upgrade-button
 
-이 확장 프로그램은 독립적으로 개발되었으며 Google의 승인이나 후원을 받지 않습니다. Gmail, Google Drive, Google Docs, Google Calendar, Gemini, YouTube는 Google LLC의 상표이며, 이름은 지원되는 서비스를 설명하기 위해 사용했습니다.
+이 확장 프로그램은 독립적으로 개발되었으며 Google의 승인이나 후원을 받지 않습니다.
 
 ================================================================================
 
@@ -1332,7 +1332,7 @@ Google のサービスで、選択したボタンを非表示にする拡張機�
 
 免费开源 — https://github.com/maximtop/hide-gmail-upgrade-button
 
-本扩展为独立项目，未获 Google 认可或赞助。Gmail、Google Drive、Google Docs、Google Calendar、Gemini 和 YouTube 是 Google LLC 的商标。提及这些名称是为了说明支持的服务。
+本扩展为独立项目，未获 Google 认可或赞助。
 
 ================================================================================
 
@@ -1368,7 +1368,7 @@ Google のサービスで、選択したボタンを非表示にする拡張機�
 
 免費且開放原始碼 — https://github.com/maximtop/hide-gmail-upgrade-button
 
-這是獨立專案，未獲 Google 認可或贊助。Gmail、Google Drive、Google Docs、Google Calendar、Gemini 和 YouTube 都是 Google LLC 的商標。文中提及這些名稱是為了說明支援的服務。
+這是獨立專案，未獲 Google 認可或贊助。
 
 ================================================================================
 
@@ -1404,4 +1404,4 @@ Política de privadesa — https://github.com/maximtop/hide-gmail-upgrade-button
 
 Gratuïta i de codi obert — https://github.com/maximtop/hide-gmail-upgrade-button
 
-És una extensió independent que no compta amb el suport ni amb el patrocini de Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini i YouTube són marques de Google LLC. Els noms s’utilitzen per indicar amb quins serveis és compatible l’extensió.
+És una extensió independent que no compta amb el suport ni amb el patrocini de Google.
