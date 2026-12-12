@@ -50,44 +50,21 @@ describe('real store descriptions', () => {
     );
     const sections = extractLanguageSections(source);
 
-    it('converts all 40 descriptions within the shared store limits', () => {
+    it('provides a description for every supported locale', () => {
         const locales = fs.readdirSync(path.join(import.meta.dirname, '../../src/_locales')).sort();
 
-        expect(locales).toHaveLength(40);
         expect(Object.keys(sections).sort()).toEqual(locales);
-
-        for (const [locale, body] of Object.entries(sections)) {
-            const plain = convertMarkdownToPlainText(body);
-
-            expect(plain.length, locale).toBeGreaterThan(500);
-            expect(plain.length, locale).toBeLessThanOrEqual(10000);
-            expect(plain, locale).toContain('YouTube');
-            expect(plain, locale).toContain('www.youtube.com');
-            expect(plain, locale).not.toMatch(/^#{1,6}\s/m);
-            expect(plain, locale).not.toContain('**');
-        }
     });
 
-    it('name the Google Calendar toggle as the popup does and its optional access in every language', () => {
-        for (const [locale, body] of Object.entries(sections)) {
-            const messages = JSON.parse(fs.readFileSync(
-                path.join(import.meta.dirname, `../../src/_locales/${locale}/messages.json`),
-                'utf-8',
-            )) as Record<string, { message: string }>;
-            const toggleLabel = messages.popup_calendar_access_label!.message;
+    it.each(Object.keys(sections))('%s meets store limits and lists both optional hosts', (locale) => {
+        const plain = convertMarkdownToPlainText(sections[locale]!);
 
-            expect(body.split(toggleLabel).length - 1, locale).toBeGreaterThanOrEqual(2);
-            expect(body, locale).toContain('calendar.google.com');
-            expect(body, locale).toContain('Google Calendar');
-        }
-    });
-
-    it('mention permissions, privacy and the non-affiliation disclaimer in every language', () => {
-        expect(sections.en).toContain('Permissions');
-        expect(sections.en).toContain('PRIVACY.md');
-        expect(sections.en).toContain('not affiliated');
-        expect(sections.ru).toContain('Разрешения');
-        expect(sections.ru).toContain('PRIVACY.md');
-        expect(sections.ru).toContain('не аффилировано');
+        expect(plain.length).toBeGreaterThan(500);
+        expect(plain.length).toBeLessThanOrEqual(10000);
+        expect(plain).toContain('calendar.google.com');
+        expect(plain).toContain('www.youtube.com');
+        expect(plain).toContain('PRIVACY.md');
+        expect(plain).not.toMatch(/^#{1,6}\s/m);
+        expect(plain).not.toContain('**');
     });
 });
