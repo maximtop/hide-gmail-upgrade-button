@@ -3,11 +3,20 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import {
 
+    afterAll,
+    describe,
+    expect,
+    it,
+} from 'vitest';
+
+import { STORE_TARGETS, Store } from '../../scripts/deploy/constants';
 import { convertMarkdownToPlainText, extractLanguageSections } from '../../scripts/store/convert';
+import { generateStoreDescriptions } from '../../scripts/store/convert-descriptions';
 import { OPTIONAL_SITES } from '../../src/common/optional-sites';
 
 describe('convertMarkdownToPlainText', () => {
@@ -44,34 +53,81 @@ describe('extractLanguageSections', () => {
     });
 });
 
-describe('real store descriptions', () => {
-    const source = fs.readFileSync(
-        path.join(import.meta.dirname, '../../docs/store/STORE_DESCRIPTIONS.md'),
-        'utf-8',
-    );
-    const sections = extractLanguageSections(source);
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'store-descriptions-'));
+afterAll(() => fs.rmSync(temp, { recursive: true, force: true }));
 
-    it('provides a description for every supported locale', () => {
-        const locales = fs.readdirSync(path.join(import.meta.dirname, '../../src/_locales')).sort();
+describe('generateStoreDescriptions', () => {
+    const source = path.join(temp, 'source');
+    const output = path.join(temp, 'output');
+    const overrides = path.join(source, 'overrides');
 
-        expect(Object.keys(sections).sort()).toEqual(locales);
+    fs.mkdirSync(overrides, { recursive: true });
+    fs.writeFileSync(path.join(source, 'STORE_DESCRIPTIONS.md'), '## English (en)\nShared\n## French (fr)\nPartagé');
+
+    it('replaces only the requested store and locale and restores the default on removal', () => {
+        const file = path.join(overrides, 'firefox.md');
+        fs.writeFileSync(file, '## English (en)\n**Firefox** only');
+        generateStoreDescriptions(source, output);
+
+        const read = (name: string): string => {
+            return fs.readFileSync(path.join(output, name), 'utf8');
+        };
+
+        expect(read('en.txt')).toBe('Shared\n');
+        expect(read('chrome/en.txt')).toBe('Shared\n');
+        expect(read('edge/en.txt')).toBe('Shared\n');
+        expect(read('firefox/en.txt')).toBe('Firefox only\n');
+        expect(read('firefox/fr.txt')).toBe('Partagé\n');
+
+        fs.unlinkSync(file);
+        generateStoreDescriptions(source, output);
+        expect(read('firefox/en.txt')).toBe('Shared\n');
     });
 
-    it.each(Object.keys(sections))('%s discloses optional sites and links to the privacy policy', (locale) => {
-        const plain = convertMarkdownToPlainText(sections[locale]!);
-
-        for (const { origin } of Object.values(OPTIONAL_SITES)) {
-            expect(plain).toContain(new URL(origin).hostname);
+    it.each([
+        ['## English (en)\n', 'Empty description'],
+        ['## Unknown (xx)\nExample', 'Unknown locale xx'],
+        ['Missing heading', 'No language sections'],
+    ])('rejects an invalid override %s', (markdown, message) => {
+        const file = path.join(overrides, 'edge.md');
+        fs.writeFileSync(file, markdown);
+        try {
+            expect(() => generateStoreDescriptions(source, output)).toThrow(message);
+        } finally {
+            fs.unlinkSync(file);
         }
-        expect(plain).toContain('https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md');
+    });
+});
+
+describe('real store descriptions', () => {
+    const output = path.join(temp, 'listings');
+    const locales = fs.readdirSync(path.join(import.meta.dirname, '../../src/_locales')).sort();
+
+    generateStoreDescriptions(path.join(import.meta.dirname, '../../docs/store'), output);
+
+    it.each(STORE_TARGETS)('%s provides a description for every supported locale', (store) => {
+        expect(fs.readdirSync(path.join(output, store)).sort()).toEqual(locales.map((locale) => `${locale}.txt`));
     });
 
-    it.each(Object.keys(sections))('%s meets store limits after conversion to plain text', (locale) => {
-        const plain = convertMarkdownToPlainText(sections[locale]!);
+    it.each(locales)('%s includes the required disclosures and meets the project limits', (locale) => {
+        for (const store of STORE_TARGETS) {
+            const plain = fs.readFileSync(path.join(output, store, `${locale}.txt`), 'utf8').trim();
 
-        expect(plain.length).toBeGreaterThan(500);
-        expect(plain.length).toBeLessThanOrEqual(10000);
-        expect(plain).not.toMatch(/^#{1,6}\s/m);
-        expect(plain).not.toContain('**');
+            for (const { origin } of Object.values(OPTIONAL_SITES)) {
+                expect(plain, store).toContain(new URL(origin).hostname);
+            }
+            expect(plain, store).toContain('https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md');
+            expect(plain.length, store).toBeGreaterThan(500);
+            expect(plain.length, store).toBeLessThanOrEqual(10000);
+            expect(plain, store).not.toMatch(/^#{1,6}\s/m);
+            expect(plain, store).not.toContain('**');
+        }
+    });
+
+    it.each(locales)('Chrome %s omits the six-brand list flagged as Yellow Argon', (locale) => {
+        const plain = fs.readFileSync(path.join(output, Store.Chrome, `${locale}.txt`), 'utf8');
+
+        // Allow for translated conjunctions and punctuation between adjacent product names.
+        expect(plain).not.toMatch(/Gmail.{1,8}Google Drive.{1,8}Google Docs.{1,8}Google Calendar.{1,8}Gemini.{1,8}YouTube/i);
     });
 });

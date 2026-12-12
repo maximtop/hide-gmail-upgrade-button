@@ -118,10 +118,12 @@ staged version expires back to draft, re-run the workflow with the same tag
 to submit it for review again. The store status covers published and submitted state. View
 draft processing in the Developer Dashboard.
 
-Descriptions, screenshots and promo images are not part of the API: the store
-only accepts them through the Developer Dashboard. Sources and sizes live in
-[docs/store/STORE_LISTING.md](store/STORE_LISTING.md); regenerate the
-plain-text descriptions with `pnpm store:descriptions`. **Before every submission, verify the single-purpose / privacy text in the Chrome Web Store developer listing matches STORE_LISTING.md.**
+Update descriptions, screenshots and promotional images in the Developer
+Dashboard. Before every submission, run `pnpm store:descriptions` and follow
+the [Chrome Web Store checklist](store/STORE_LISTING.md#chrome-web-store-checklist).
+Compare each listing with `build/store-descriptions/chrome/<locale>.txt`
+and verify that the single-purpose and privacy answers match
+[STORE_LISTING.md](store/STORE_LISTING.md#privacy-answers-copy-ready).
 
 ### Edge Add-ons
 

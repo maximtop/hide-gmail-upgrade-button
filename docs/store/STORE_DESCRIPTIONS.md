@@ -1,12 +1,14 @@
 # Store descriptions
 
-Source of truth for the full store descriptions (Chrome Web Store, Edge
-Add-ons, Firefox AMO). Stores render no markdown — run
-`pnpm store:descriptions` to produce the plain-text files the description
-fields actually accept (`build/store-descriptions/<locale>.txt`).
+Shared full descriptions for Chrome Web Store, Edge Add-ons and Firefox AMO.
+See [store overrides](STORE_LISTING.md#generate-store-descriptions) and the
+[Chrome checklist](STORE_LISTING.md#chrome-web-store-checklist) before editing.
+Keep the independence statement short. Repeating the brand list in the
+footer triggered a keyword spam rejection.
 
-Titles and short summaries are NOT here: stores take them from the package —
-`name` and `description` in `src/_locales/<locale>/messages.json`.
+Run `pnpm store:descriptions` and use `build/store-descriptions/<store>/<locale>.txt`.
+Titles and summaries come from `name` and `description` in
+`src/_locales/<locale>/messages.json`.
 
 ---
 
