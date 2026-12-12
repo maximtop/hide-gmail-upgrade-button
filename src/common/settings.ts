@@ -3,6 +3,8 @@
  * notifications. All writes go through the background worker.
  */
 
+import { MESSAGE_TYPE } from './constants';
+
 import type { SaveSettingsMessage, SaveSettingsResponse } from './messages';
 
 /**
@@ -97,7 +99,7 @@ export const loadSettings = async (): Promise<Settings> => {
  */
 export const saveSettings = async (patch: Partial<Settings>): Promise<Settings> => {
     const response = await chrome.runtime.sendMessage<SaveSettingsMessage, SaveSettingsResponse | undefined>({
-        type: 'save-settings',
+        type: MESSAGE_TYPE.SAVE_SETTINGS,
         patch,
     });
     if (!response?.ok) {

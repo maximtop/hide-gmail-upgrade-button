@@ -17,7 +17,7 @@ import {
     vi,
 } from 'vitest';
 
-import { CALENDAR_URL_PATTERN, YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
+import { CALENDAR_URL_PATTERN, MESSAGE_TYPE, YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
 
 type PermissionsListener = (permissions: chrome.permissions.Permissions) => void;
 
@@ -132,7 +132,7 @@ const stubChrome = (action: object): void => {
             getManifest: () => ({ version: '1.2.3' }),
             getURL: (file: string) => `chrome-extension://test-id/${file}`,
             sendMessage: (message: { type: string }) => {
-                return message.type === 'read-youtube-preference-failure'
+                return message.type === MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE
                     ? readPreferenceFailureMock()
                     : sendMessageMock(message);
             },
@@ -356,7 +356,7 @@ describe('onboarding page', () => {
             const result = deferred<string>();
             containsYouTubeMock.mockReturnValue(access.promise);
             sendMessageMock.mockImplementation(async ({ type }) => {
-                return type === 'request-youtube-enable' ? result.promise : null;
+                return type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE ? result.promise : null;
             });
             await loadPage();
             expect(byId('youtube-card').hasAttribute('data-pending')).toBe(true);
@@ -369,7 +369,7 @@ describe('onboarding page', () => {
             enable().focus();
             enable().click();
             enable().click();
-            expect(sendMessageMock.mock.calls.filter(([{ type }]) => type === 'request-youtube-enable'))
+            expect(sendMessageMock.mock.calls.filter(([{ type }]) => type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE))
                 .toHaveLength(1);
             expect(enable().disabled).toBe(true);
             expect(status().hidden).toBe(true);
@@ -406,7 +406,7 @@ describe('onboarding page', () => {
 
         it('announces an unconfirmed request and lets the focused action be retried', async () => {
             sendMessageMock.mockImplementation(async ({ type }) => {
-                return type === 'request-youtube-enable' ? 'failed' : null;
+                return type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE ? 'failed' : null;
             });
             await loadPage();
             await expectReady();

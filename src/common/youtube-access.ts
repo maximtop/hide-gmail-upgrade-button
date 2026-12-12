@@ -2,6 +2,7 @@
  * @file Client actions for the optional YouTube grant, preference and discovery.
  */
 
+import { MESSAGE_TYPE } from './constants';
 import { requestOptionalSiteAccess } from './optional-site-access';
 
 import type {
@@ -36,14 +37,14 @@ const sendAction = async (message: YouTubeMessage): Promise<YouTubeActionResult>
 export const setYouTubeHiding = async (enabled: boolean, hasAccess: boolean): Promise<YouTubeActionResult> => {
     if (enabled && !hasAccess) {
         if (!chrome.runtime.getURL('').startsWith('moz-extension://')) {
-            return sendAction({ type: 'request-youtube-enable' });
+            return sendAction({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE });
         }
         const result = await requestOptionalSiteAccess('youtube');
         if (result !== 'granted') {
             return result;
         }
     }
-    return sendAction({ type: 'save-youtube-preference', enabled });
+    return sendAction({ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled });
 };
 
 /**
@@ -55,7 +56,7 @@ export const setYouTubeHiding = async (enabled: boolean, hasAccess: boolean): Pr
  */
 export const readYouTubePreferenceFailure = async (): Promise<YouTubePreferenceFailure | null> => {
     const response = await chrome.runtime.sendMessage<YouTubeMessage, YouTubePreferenceFailureResponse | undefined>({
-        type: 'read-youtube-preference-failure',
+        type: MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE,
     });
     if (!response?.ok) {
         throw new Error('Could not read the YouTube preference failure.');
@@ -71,7 +72,7 @@ export const readYouTubePreferenceFailure = async (): Promise<YouTubePreferenceF
  * @returns The write result or a superseded outcome when the choice is stale.
  */
 export const retryYouTubePreference = (failure: YouTubePreferenceFailure): Promise<YouTubeActionResult> => {
-    return sendAction({ type: 'save-youtube-preference', enabled: failure.enabled, retry: failure });
+    return sendAction({ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled: failure.enabled, retry: failure });
 };
 
 /**
@@ -82,7 +83,10 @@ export const retryYouTubePreference = (failure: YouTubePreferenceFailure): Promi
  * @returns Whether this instance should show the announcement.
  */
 export const openYouTubeAnnouncement = async (openedAtMs: number): Promise<boolean> => {
-    return chrome.runtime.sendMessage<YouTubeMessage, boolean>({ type: 'open-youtube-announcement', openedAtMs });
+    return chrome.runtime.sendMessage<YouTubeMessage, boolean>({
+        type: MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT,
+        openedAtMs,
+    });
 };
 
 /**
@@ -92,7 +96,7 @@ export const openYouTubeAnnouncement = async (openedAtMs: number): Promise<boole
  */
 export const finishYouTubeAnnouncement = async (): Promise<boolean> => {
     const response = await chrome.runtime.sendMessage<YouTubeMessage, { ok: boolean } | undefined>({
-        type: 'finish-youtube-announcement',
+        type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT,
     });
     return response?.ok === true;
 };
@@ -106,7 +110,7 @@ export const finishYouTubeAnnouncement = async (): Promise<boolean> => {
  */
 export const subscribeToYouTubeAnnouncementFinished = (onFinish: () => void): (() => void) => {
     const listener = (message: YouTubeMessage | null | undefined, sender: chrome.runtime.MessageSender): void => {
-        if (message?.type === 'youtube-announcement-finished' && sender.id === chrome.runtime.id) {
+        if (message?.type === MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED && sender.id === chrome.runtime.id) {
             onFinish();
         }
     };

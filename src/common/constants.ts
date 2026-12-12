@@ -172,10 +172,21 @@ export const CALENDAR_HOSTNAME = 'calendar.google.com';
 export const CALENDAR_CONTENT_SCRIPT_ID = 'google-calendar';
 
 /**
- * Legacy cleanup message for Calendar content scripts that predate
- * site-specific cleanup messages.
+ * Message identifiers shared by extension views, the worker and content scripts.
  */
-export const CALENDAR_DISABLE_MESSAGE_TYPE = 'disable-google-calendar';
+export const MESSAGE_TYPE = {
+    // Older Calendar scripts in open tabs still listen for this command.
+    DISABLE_GOOGLE_CALENDAR: 'disable-google-calendar',
+    SAVE_SETTINGS: 'save-settings',
+    DISABLE_OPTIONAL_SITE: 'disable-optional-site',
+    RECONCILE_OPTIONAL_SITE: 'reconcile-optional-site',
+    REQUEST_YOUTUBE_ENABLE: 'request-youtube-enable',
+    SAVE_YOUTUBE_PREFERENCE: 'save-youtube-preference',
+    READ_YOUTUBE_PREFERENCE_FAILURE: 'read-youtube-preference-failure',
+    OPEN_YOUTUBE_ANNOUNCEMENT: 'open-youtube-announcement',
+    FINISH_YOUTUBE_ANNOUNCEMENT: 'finish-youtube-announcement',
+    YOUTUBE_ANNOUNCEMENT_FINISHED: 'youtube-announcement-finished',
+} as const;
 
 /**
  * Popup page file name, as emitted by the build.

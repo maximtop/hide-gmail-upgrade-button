@@ -2,7 +2,7 @@
  * @file Typed contracts for messages exchanged between extension contexts.
  */
 
-import type { CALENDAR_DISABLE_MESSAGE_TYPE } from './constants';
+import type { MESSAGE_TYPE } from './constants';
 import type { Settings } from './settings';
 
 /**
@@ -13,7 +13,7 @@ export interface CalendarDisableMessage {
     /**
      * Identifies the Calendar cleanup command.
      */
-    type: typeof CALENDAR_DISABLE_MESSAGE_TYPE;
+    type: typeof MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR;
 }
 
 /**
@@ -23,7 +23,7 @@ export interface SaveSettingsMessage {
     /**
      * Identifies the settings write command.
      */
-    type: 'save-settings';
+    type: typeof MESSAGE_TYPE.SAVE_SETTINGS;
 
     /**
      * Preferences to update.
@@ -48,7 +48,7 @@ export interface OptionalSiteDisableMessage {
     /**
      * Identifies the optional-site cleanup command.
      */
-    type: 'disable-optional-site';
+    type: typeof MESSAGE_TYPE.DISABLE_OPTIONAL_SITE;
 
     /**
      * The site that must restore its native controls.
@@ -63,7 +63,7 @@ export interface ReconcileOptionalSiteMessage {
     /**
      * Identifies the optional-site reconciliation command.
      */
-    type: 'reconcile-optional-site';
+    type: typeof MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE;
 
     /**
      * Site whose activation state should be reconciled.
@@ -104,17 +104,17 @@ export type YouTubePreferenceFailureResponse = { ok: true; failure: YouTubePrefe
 /**
  * Commands and notifications for YouTube's optional grant, preference and discovery.
  */
-export type YouTubeMessage = | { type: 'request-youtube-enable' }
-    | { type: 'save-youtube-preference'; enabled: boolean; retry?: YouTubePreferenceFailure }
-    | { type: 'read-youtube-preference-failure' }
-    | { type: 'open-youtube-announcement'; openedAtMs: number }
-    | { type: 'finish-youtube-announcement' }
-    | { type: 'youtube-announcement-finished' };
+export type YouTubeMessage = { type: typeof MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE }
+    | { type: typeof MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE; enabled: boolean; retry?: YouTubePreferenceFailure }
+    | { type: typeof MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE }
+    | { type: typeof MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT; openedAtMs: number }
+    | { type: typeof MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT }
+    | { type: typeof MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED };
 
 /**
  * Message payloads exchanged between this extension's trusted contexts.
  */
-export type ExtensionMessage = | CalendarDisableMessage
+export type ExtensionMessage = CalendarDisableMessage
     | OptionalSiteDisableMessage
     | ReconcileOptionalSiteMessage
     | SaveSettingsMessage

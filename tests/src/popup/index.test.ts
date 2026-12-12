@@ -16,7 +16,7 @@ import {
     vi,
 } from 'vitest';
 
-import { CALENDAR_URL_PATTERN, YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
+import { CALENDAR_URL_PATTERN, MESSAGE_TYPE, YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
 
 import type { Settings } from '../../../src/common/settings';
 
@@ -135,7 +135,7 @@ describe('popup Calendar access', () => {
             type,
             patch,
         }: { type: string; patch: Partial<Settings> }) => {
-            if (type === 'open-youtube-announcement') {
+            if (type === MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT) {
                 return false;
             }
             return { ok: true, settings: { ...ALL_ENABLED, ...patch } };
@@ -150,7 +150,7 @@ describe('popup Calendar access', () => {
                 getURL: (file: string) => `chrome-extension://test-id/${file}`,
                 getManifest: () => ({ version: '2.3.4' }),
                 sendMessage: (message: { type: string }) => {
-                    return message.type === 'read-youtube-preference-failure'
+                    return message.type === MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE
                         ? readPreferenceFailureMock()
                         : sendMessageMock(message);
                 },
@@ -273,7 +273,7 @@ describe('popup Calendar access', () => {
 
             await vi.waitFor(() => {
                 expect(sendMessageMock).toHaveBeenCalledWith({
-                    type: 'save-settings',
+                    type: MESSAGE_TYPE.SAVE_SETTINGS,
                     patch: { [settingKey]: false },
                 });
             });
@@ -292,7 +292,7 @@ describe('popup Calendar access', () => {
             let settings = { ...ALL_ENABLED, hideAskYouTube: false };
             storageGetMock.mockResolvedValue({ settings });
             sendMessageMock.mockImplementation(async ({ type, patch }: { type: string; patch: Partial<Settings> }) => {
-                if (type === 'open-youtube-announcement') {
+                if (type === MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT) {
                     return false;
                 }
                 settings = { ...settings, ...patch };
@@ -430,16 +430,19 @@ describe('popup Calendar access', () => {
             const announcement = deferred<boolean>();
             const start = vi.spyOn(Date, 'now').mockReturnValue(10_000);
             sendMessageMock.mockImplementation(async ({ type }) => {
-                if (type === 'open-youtube-announcement') {
+                if (type === MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT) {
                     return announcement.promise;
                 }
-                if (type === 'finish-youtube-announcement') {
+                if (type === MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT) {
                     return { ok: true };
                 }
                 return null;
             });
             await import('../../../src/popup');
-            expect(sendMessageMock).toHaveBeenCalledWith({ type: 'open-youtube-announcement', openedAtMs: 10_000 });
+            expect(sendMessageMock).toHaveBeenCalledWith({
+                type: MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT,
+                openedAtMs: 10_000,
+            });
             start.mockReturnValue(45_000);
             announcement.resolve(true);
             try {
@@ -449,8 +452,10 @@ describe('popup Calendar access', () => {
                 element('buttons-open').click();
                 element('buttons-back').click();
                 expect(element('youtube-announcement').hidden).toBe(false);
-                expect(sendMessageMock.mock.calls.filter(([{ type }]) => type === 'open-youtube-announcement'))
-                    .toHaveLength(1);
+                const openings = sendMessageMock.mock.calls.filter(
+                    ([{ type }]) => type === MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT,
+                );
+                expect(openings).toHaveLength(1);
                 expect(element('youtube-announcement-dismiss').getAttribute('aria-label'))
                     .toBe('youtube_announcement_dismiss');
                 element('youtube-announcement-dismiss').focus();
@@ -467,10 +472,10 @@ describe('popup Calendar access', () => {
         it('holds both controls pending for the same direct request and announces a decline', async () => {
             const result = deferred<string>();
             sendMessageMock.mockImplementation(async ({ type }) => {
-                if (type === 'open-youtube-announcement') {
+                if (type === MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT) {
                     return true;
                 }
-                if (type === 'request-youtube-enable') {
+                if (type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE) {
                     return result.promise;
                 }
                 return null;
@@ -480,7 +485,7 @@ describe('popup Calendar access', () => {
 
             const enable = element('youtube-announcement-enable') as HTMLButtonElement;
             enable.click();
-            expect(sendMessageMock).toHaveBeenCalledWith({ type: 'request-youtube-enable' });
+            expect(sendMessageMock).toHaveBeenCalledWith({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE });
             expect(enable.disabled).toBe(true);
             const toggle = checkbox('hide-ask-youtube');
             expect(toggle.disabled).toBe(true);
@@ -488,7 +493,7 @@ describe('popup Calendar access', () => {
             expect(element('buttons-count').textContent).toBe('popup_buttons_count(3,4)');
             expect(checkbox('calendar-access').disabled).toBe(false);
             enable.click();
-            expect(sendMessageMock.mock.calls.filter(([{ type }]) => type === 'request-youtube-enable'))
+            expect(sendMessageMock.mock.calls.filter(([{ type }]) => type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE))
                 .toHaveLength(1);
 
             result.resolve('declined');
@@ -502,7 +507,7 @@ describe('popup Calendar access', () => {
         it('clears a declined-access hint after a grant when hiding stays off', async () => {
             storageGetMock.mockResolvedValue({ settings: { ...ALL_ENABLED, hideAskYouTube: false } });
             sendMessageMock.mockImplementation(async ({ type }) => {
-                return type === 'request-youtube-enable' ? 'declined' : null;
+                return type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE ? 'declined' : null;
             });
             await loadPopup();
             await expectReady();
@@ -527,10 +532,10 @@ describe('popup Calendar access', () => {
         it('uses the accepted choice from the checkbox and removes the announcement after activation', async () => {
             const result = deferred<string>();
             sendMessageMock.mockImplementation(async ({ type }) => {
-                if (type === 'open-youtube-announcement') {
+                if (type === MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT) {
                     return true;
                 }
-                if (type === 'request-youtube-enable') {
+                if (type === MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE) {
                     return result.promise;
                 }
                 return null;
@@ -543,7 +548,7 @@ describe('popup Calendar access', () => {
 
             toggleCheckbox('hide-ask-youtube', true);
 
-            expect(sendMessageMock).toHaveBeenCalledWith({ type: 'request-youtube-enable' });
+            expect(sendMessageMock).toHaveBeenCalledWith({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE });
             expect(toggle.checked).toBe(false);
             expect(toggle.disabled).toBe(true);
             containsYouTubeMock.mockResolvedValue(true);
@@ -551,7 +556,7 @@ describe('popup Calendar access', () => {
                 listener({ origins: [YOUTUBE_URL_PATTERN] });
             }
             for (const [listener] of runtimeOnMessage.mock.calls) {
-                listener({ type: 'youtube-announcement-finished' }, { id: 'test-id' });
+                listener({ type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED }, { id: 'test-id' });
             }
             result.resolve('applied');
 
@@ -569,7 +574,7 @@ describe('popup Calendar access', () => {
             containsYouTubeMock.mockResolvedValue(true);
             readPreferenceFailureMock.mockResolvedValue({ ok: true, failure });
             sendMessageMock.mockImplementation(async ({ type }) => {
-                if (type === 'save-youtube-preference') {
+                if (type === MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE) {
                     storageGetMock.mockResolvedValue({ settings: { ...ALL_ENABLED, hideAskYouTube: false } });
                     readPreferenceFailureMock.mockResolvedValue({ ok: true, failure: null });
                     return 'applied';
@@ -587,7 +592,7 @@ describe('popup Calendar access', () => {
             element('hide-ask-youtube-retry').click();
 
             expect(sendMessageMock).toHaveBeenCalledWith({
-                type: 'save-youtube-preference',
+                type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE,
                 enabled: false,
                 retry: failure,
             });
@@ -618,7 +623,7 @@ describe('popup Calendar access', () => {
             containsYouTubeMock.mockResolvedValue(true);
             storageGetMock.mockResolvedValue({ [key]: true });
             sendMessageMock.mockImplementation(async ({ type }) => {
-                if (type === 'reconcile-optional-site') {
+                if (type === MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE) {
                     storageGetMock.mockResolvedValue({});
                     return { ok: true };
                 }
@@ -632,7 +637,7 @@ describe('popup Calendar access', () => {
             element('hide-ask-youtube-retry').click();
 
             expect(sendMessageMock).toHaveBeenCalledWith({
-                type: 'reconcile-optional-site',
+                type: MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE,
                 site: 'youtube',
                 retry: true,
             });

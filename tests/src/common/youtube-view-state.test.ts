@@ -4,7 +4,7 @@
 
 import { expect, it, vi } from 'vitest';
 
-import { YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
+import { MESSAGE_TYPE, YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
 import { SETTINGS_STORAGE_KEY } from '../../../src/common/settings';
 import { createYouTubeViewState } from '../../../src/common/youtube-view-state';
 
@@ -51,8 +51,8 @@ it('recovers an unavailable initial snapshot and never asks for access while doi
         });
         expect(contains.mock.calls).toEqual(Array.from({ length: 2 }, () => [{ origins: [YOUTUBE_URL_PATTERN] }]));
         expect(sendMessage.mock.calls).toEqual([
-            [{ type: 'read-youtube-preference-failure' }],
-            [{ type: 'read-youtube-preference-failure' }],
+            [{ type: MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE }],
+            [{ type: MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE }],
         ]);
     } finally {
         vi.unstubAllGlobals();
@@ -120,7 +120,7 @@ it.each(['revocation', 'settings change'] as const)('clears stale state when a r
         });
         expect(request).not.toHaveBeenCalled();
         expect(sendMessage.mock.calls).toEqual(Array.from({ length: 3 }, () => [
-            { type: 'read-youtube-preference-failure' },
+            { type: MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE },
         ]));
     } finally {
         vi.unstubAllGlobals();

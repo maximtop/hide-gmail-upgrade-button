@@ -2,7 +2,7 @@
  * @file Background lifecycle, optional site maintenance and settings messages.
  */
 
-import { ONBOARDING_PAGE_FILE, POPUP_PAGE_FILE } from '../common/constants';
+import { MESSAGE_TYPE, ONBOARDING_PAGE_FILE, POPUP_PAGE_FILE } from '../common/constants';
 import { requestOptionalSiteAccess } from '../common/optional-site-access';
 import { OPTIONAL_SITES } from '../common/optional-sites';
 import { subscribeToSettings } from '../common/settings';
@@ -147,7 +147,7 @@ chrome.runtime.onMessage.addListener((
     const fromPackagedView = sender.url === chrome.runtime.getURL(POPUP_PAGE_FILE)
         || sender.url === chrome.runtime.getURL(ONBOARDING_PAGE_FILE);
 
-    if (message?.type === 'save-settings') {
+    if (message?.type === MESSAGE_TYPE.SAVE_SETTINGS) {
         if (Object.hasOwn(message.patch, 'hideAskYouTube')) {
             const { hideAskYouTube } = message.patch;
             if (!fromPackagedView || typeof hideAskYouTube !== 'boolean') {
@@ -166,7 +166,7 @@ chrome.runtime.onMessage.addListener((
     }
 
     switch (message?.type) {
-        case 'reconcile-optional-site': {
+        case MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE: {
             if (message.site !== 'calendar' && message.site !== 'youtube') {
                 return false;
             }
@@ -175,31 +175,31 @@ chrome.runtime.onMessage.addListener((
                 ok: false,
             });
         }
-        case 'request-youtube-enable': {
+        case MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE: {
             if (!sender.url?.startsWith('chrome-extension://')) {
                 return false;
             }
             return respond(requestYouTubeEnable(), sendResponse, 'failed');
         }
-        case 'save-youtube-preference': {
+        case MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE: {
             if (typeof message.enabled !== 'boolean') {
                 return false;
             }
             return respond(saveYouTubePreference(message.enabled, message.retry), sendResponse, 'failed');
         }
-        case 'read-youtube-preference-failure': {
+        case MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE: {
             const read = readYouTubePreferenceFailure().then<YouTubePreferenceFailureResponse>((failure) => ({
                 ok: true,
                 failure,
             }));
             return respond(read, sendResponse, { ok: false });
         }
-        case 'open-youtube-announcement':
+        case MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT:
             if (!Number.isFinite(message.openedAtMs) || message.openedAtMs < 0) {
                 return false;
             }
             return respond(openYouTubeAnnouncement(message.openedAtMs), sendResponse, false);
-        case 'finish-youtube-announcement':
+        case MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT:
             return respond(finishYouTubeAnnouncement().then(() => ({ ok: true })), sendResponse, { ok: false });
         default:
             return false;

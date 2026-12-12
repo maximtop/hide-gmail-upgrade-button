@@ -12,10 +12,7 @@ import {
     vi,
 } from 'vitest';
 
-import {
-    CALENDAR_DISABLE_MESSAGE_TYPE,
-    CALENDAR_HOSTNAME,
-} from '../../../src/common/constants';
+import { CALENDAR_HOSTNAME, MESSAGE_TYPE } from '../../../src/common/constants';
 
 const addMessageListenerMock = vi.fn();
 const removeMessageListenerMock = vi.fn();
@@ -72,8 +69,8 @@ describe('content-script lifecycle', () => {
     });
 
     it.each([
-        { type: 'disable-optional-site', site: 'calendar' },
-        { type: CALENDAR_DISABLE_MESSAGE_TYPE },
+        { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'calendar' },
+        { type: MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR },
     ])('restores hidden elements and permits clean reinjection after $type', async (message) => {
         await import('../../../src/content-script');
         const upgrade = document.getElementById('upgrade') as HTMLElement;
@@ -98,7 +95,7 @@ describe('content-script lifecycle', () => {
         const upgrade = document.getElementById('upgrade') as HTMLElement;
         const listener = addMessageListenerMock.mock.calls[0]?.[0] as RuntimeMessageListener;
 
-        listener({ type: 'disable-optional-site', site: 'calendar' }, { id: EXTENSION_ID });
+        listener({ type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'calendar' }, { id: EXTENSION_ID });
 
         expect(upgrade.style.display).toBe('none');
         expect(window.hgubContentScriptLoaded).toBe(true);
@@ -108,7 +105,7 @@ describe('content-script lifecycle', () => {
     it.each([
         {
             caseName: 'a different extension sends the command',
-            message: { type: 'disable-optional-site', site: 'calendar' },
+            message: { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'calendar' },
             sender: { id: 'different-extension-id' },
         },
         {
@@ -118,7 +115,7 @@ describe('content-script lifecycle', () => {
         },
         {
             caseName: 'the cleanup targets YouTube',
-            message: { type: 'disable-optional-site', site: 'youtube' },
+            message: { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'youtube' },
             sender: { id: EXTENSION_ID },
         },
         {

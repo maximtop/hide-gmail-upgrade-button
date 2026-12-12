@@ -13,13 +13,14 @@ import {
     vi,
 } from 'vitest';
 
+import { MESSAGE_TYPE } from '../../../src/common/constants';
 import { YOUTUBE_PREHIDE_CSS } from '../../../src/youtube/prehide';
 
 const SEARCH_PATH = 'M19 0a5 5 0 01-5 5 5 5 0 015 5 5 5 0 015-5 5 5 0 01-5-5Zm-8 2a9 9 0'
     + ' 105.641 16.013c.044.07.094.135.152.194l3.5 3.5a1 1 0 001.414-1.414l-3.5-3.5a1.001'
     + ' 1.001 0 00-.194-.152A8.96 8.96 0 0019.945 12H17.93a7 7 0 11-5.99-7.938l1.675-1.676A9 9 0 0011 2Z';
 const EXTENSION_ID = 'test-extension';
-const CLEANUP_MESSAGE = { type: 'disable-optional-site', site: 'youtube' };
+const CLEANUP_MESSAGE = { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'youtube' };
 
 type RuntimeMessageListener = (message: unknown, sender: chrome.runtime.MessageSender) => void;
 

@@ -2,7 +2,7 @@
  * @file Activates and restores the YouTube page in the extension's isolated world.
  */
 
-import { YOUTUBE_HOSTNAME } from '../common/constants';
+import { MESSAGE_TYPE, YOUTUBE_HOSTNAME } from '../common/constants';
 
 import { startYouTubeHiding } from './hiding';
 
@@ -30,7 +30,7 @@ if (window.location.hostname === YOUTUBE_HOSTNAME && !window.hgubYouTubeContentS
     ): void => {
         if (
             sender.id === chrome.runtime.id
-            && message?.type === 'disable-optional-site'
+            && message?.type === MESSAGE_TYPE.DISABLE_OPTIONAL_SITE
             && message.site === 'youtube'
             && window.location.hostname === YOUTUBE_HOSTNAME
         ) {

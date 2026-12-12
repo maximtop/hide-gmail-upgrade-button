@@ -2,7 +2,7 @@
  * @file Coordinates confirmed YouTube state and retries for an open extension view.
  */
 
-import { YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY } from './constants';
+import { MESSAGE_TYPE, YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY } from './constants';
 import {
     readOptionalSiteAccess,
     readOptionalSiteFailure,
@@ -210,7 +210,7 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
                 await run(async () => {
                     const response = await chrome.runtime.sendMessage<
                         ReconcileOptionalSiteMessage, { ok: boolean } | undefined
-                    >({ type: 'reconcile-optional-site', site: 'youtube', retry: true });
+                    >({ type: MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE, site: 'youtube', retry: true });
                     return response?.ok ? 'applied' : 'failed';
                 });
             } else if (readFailed) {

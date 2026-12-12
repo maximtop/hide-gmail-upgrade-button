@@ -10,7 +10,7 @@ import {
     vi,
 } from 'vitest';
 
-import { CALENDAR_URL_PATTERN } from '../../../src/common/constants';
+import { CALENDAR_URL_PATTERN, MESSAGE_TYPE } from '../../../src/common/constants';
 import { saveSettings } from '../../../src/common/settings';
 
 import type * as Onboarding from '../../../src/background/onboarding';
@@ -181,7 +181,11 @@ describe('background entrypoint', () => {
         const listener = onMessageAddListenerMock.mock.calls[0]?.[0] as MessageListener;
         const reply = vi.fn();
 
-        const heldOpen = listener({ type: 'save-settings', patch: { hideGemini: false } }, { id: 'other-id' }, reply);
+        const heldOpen = listener(
+            { type: MESSAGE_TYPE.SAVE_SETTINGS, patch: { hideGemini: false } },
+            { id: 'other-id' },
+            reply,
+        );
 
         expect(heldOpen).not.toBe(true);
         expect(storageGetMock).not.toHaveBeenCalled();
@@ -215,7 +219,7 @@ describe('background entrypoint', () => {
         }));
         const listener = onMessageAddListenerMock.mock.calls[0]?.[0] as MessageListener;
         const reply = vi.fn();
-        const message = { type: 'request-youtube-enable' };
+        const message = { type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE };
         const popup = { id: EXTENSION_ID, url: chrome.runtime.getURL('popup.html') };
         const onboarding = { id: EXTENSION_ID, url: chrome.runtime.getURL('onboarding.html') };
 
@@ -231,7 +235,7 @@ describe('background entrypoint', () => {
         expect(register).toHaveBeenCalledOnce();
         expect(injectIntoOpenTabsMock).toHaveBeenCalledWith([YOUTUBE_ORIGIN], 'youtube-content-script.js');
         expect(stored.youtubeAnnouncement).toBe('finished');
-        expect(sendMessageMock).toHaveBeenCalledWith({ type: 'youtube-announcement-finished' });
+        expect(sendMessageMock).toHaveBeenCalledWith({ type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED });
     });
 
     it('keeps a declined Chromium choice off even if the exact permission is independently granted', async () => {
@@ -244,7 +248,7 @@ describe('background entrypoint', () => {
             return false;
         });
 
-        await expect(sendFrom('popup')({ type: 'request-youtube-enable' })).resolves.toBe('declined');
+        await expect(sendFrom('popup')({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE })).resolves.toBe('declined');
         await expect(reconcileOptionalSiteMock.mock.results[0]?.value).resolves.toBeUndefined();
         expect(stored.settings).toEqual({ hideAskYouTube: false });
         expect(stored.youtubeAnnouncement).toBe('pending');
@@ -253,7 +257,7 @@ describe('background entrypoint', () => {
     });
 
     it('distinguishes an unreadable YouTube preference failure from a missing record', async () => {
-        const message = { type: 'read-youtube-preference-failure' };
+        const message = { type: MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE };
         storageGetMock.mockRejectedValueOnce(new Error('storage read failed'));
 
         await expect(sendFrom('popup')(message)).resolves.toEqual({ ok: false });
@@ -266,7 +270,7 @@ describe('background entrypoint', () => {
     it('rejects gesture and preference messages outside exact packaged extension views', () => {
         const listener = onMessageAddListenerMock.mock.calls[0]?.[0] as MessageListener;
         const reply = vi.fn();
-        const message = { type: 'request-youtube-enable' };
+        const message = { type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE };
         const popup = chrome.runtime.getURL('popup.html');
 
         [
@@ -275,8 +279,10 @@ describe('background entrypoint', () => {
             { id: EXTENSION_ID, url: `${popup}?source=page` },
         ].forEach((sender) => {
             expect(listener(message, sender, reply)).not.toBe(true);
-            expect(listener({ type: 'save-youtube-preference', enabled: false }, sender, reply)).not.toBe(true);
-            expect(listener({ type: 'save-settings', patch: { hideAskYouTube: false } }, sender, reply)).not.toBe(true);
+            expect(listener({ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled: false }, sender, reply))
+                .not.toBe(true);
+            expect(listener({ type: MESSAGE_TYPE.SAVE_SETTINGS, patch: { hideAskYouTube: false } }, sender, reply))
+                .not.toBe(true);
         });
 
         expect(requestMock).not.toHaveBeenCalled();
@@ -365,7 +371,7 @@ describe('background entrypoint', () => {
 
     it('only handles an optional-site retry from its own extension view', async () => {
         const listener = onMessageAddListenerMock.mock.calls[0]?.[0] as MessageListener;
-        const message = { type: 'reconcile-optional-site', site: 'youtube', retry: true };
+        const message = { type: MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE, site: 'youtube', retry: true };
         const reply = vi.fn();
         expect(listener(message, {
             id: 'other-id',

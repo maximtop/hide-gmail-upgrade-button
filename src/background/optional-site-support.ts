@@ -2,7 +2,7 @@
  * @file Persistent optional-site registrations and restoration of open tabs.
  */
 
-import { CALENDAR_DISABLE_MESSAGE_TYPE } from '../common/constants';
+import { MESSAGE_TYPE } from '../common/constants';
 import { readOptionalSiteAccess, readOptionalSiteFailure } from '../common/optional-site-access';
 import { OPTIONAL_SITE_FAILURE_KEYS, OPTIONAL_SITES } from '../common/optional-sites';
 import { loadSettings } from '../common/settings';
@@ -60,8 +60,8 @@ const restoreOpenTabs = async (site: OptionalSite): Promise<boolean> => {
         return false;
     }
 
-    const disable: OptionalSiteDisableMessage = { type: 'disable-optional-site', site };
-    const legacy: CalendarDisableMessage = { type: CALENDAR_DISABLE_MESSAGE_TYPE };
+    const disable: OptionalSiteDisableMessage = { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site };
+    const legacy: CalendarDisableMessage = { type: MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR };
     const messages = site === 'calendar' ? [disable, legacy] : [disable];
     await Promise.all(tabs.map(async ({ id }) => {
         if (typeof id === 'number') {

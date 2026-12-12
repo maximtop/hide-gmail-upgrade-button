@@ -10,6 +10,8 @@ import {
     vi,
 } from 'vitest';
 
+import { MESSAGE_TYPE } from '../../../src/common/constants';
+
 import type * as YouTubeAnnouncement from '../../../src/background/youtube-announcement';
 
 const get = vi.fn();
@@ -105,6 +107,6 @@ describe('YouTube discovery lifecycle', () => {
         });
 
         await finishYouTubeAnnouncement();
-        expect(sendMessage).toHaveBeenCalledExactlyOnceWith({ type: 'youtube-announcement-finished' });
+        expect(sendMessage).toHaveBeenCalledExactlyOnceWith({ type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED });
     });
 });

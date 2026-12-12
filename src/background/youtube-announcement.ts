@@ -2,7 +2,7 @@
  * @file Serializes YouTube discovery and synchronizes its toolbar badge.
  */
 
-import { YOUTUBE_ANNOUNCEMENT_DURATION_MS, YOUTUBE_ANNOUNCEMENT_STORAGE_KEY } from '../common/constants';
+import { MESSAGE_TYPE, YOUTUBE_ANNOUNCEMENT_DURATION_MS, YOUTUBE_ANNOUNCEMENT_STORAGE_KEY } from '../common/constants';
 
 import type { YouTubeMessage } from '../common/messages';
 
@@ -118,7 +118,9 @@ export const finishYouTubeAnnouncement = (): Promise<void> => {
             await writeAnnouncement('finished');
         }
         // An earlier popup may still be showing the announcement after another popup expires it.
-        await chrome.runtime.sendMessage<YouTubeMessage>({ type: 'youtube-announcement-finished' }).catch(() => {});
+        await chrome.runtime.sendMessage<YouTubeMessage>({
+            type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED,
+        }).catch(() => {});
         await setBadge('finished');
     });
 };

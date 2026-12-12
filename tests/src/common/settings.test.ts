@@ -10,6 +10,7 @@ import {
     vi,
 } from 'vitest';
 
+import { MESSAGE_TYPE } from '../../../src/common/constants';
 import {
     DEFAULT_SETTINGS,
     loadSettings,
@@ -139,7 +140,10 @@ describe('settings storage adapter', () => {
         sendMessageMock.mockResolvedValue({ ok: true, settings });
 
         await expect(saveSettings({ hideGemini: false })).resolves.toEqual(settings);
-        expect(sendMessageMock).toHaveBeenCalledWith({ type: 'save-settings', patch: { hideGemini: false } });
+        expect(sendMessageMock).toHaveBeenCalledWith({
+            type: MESSAGE_TYPE.SAVE_SETTINGS,
+            patch: { hideGemini: false },
+        });
     });
 
     it.each([{ ok: false }, undefined])('saveSettings rejects when the write is not confirmed (%s)', async (reply) => {

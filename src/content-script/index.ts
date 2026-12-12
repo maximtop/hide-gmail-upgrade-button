@@ -11,10 +11,7 @@
  * changes keep applying live through the storage subscription.
  */
 
-import {
-    CALENDAR_DISABLE_MESSAGE_TYPE,
-    CALENDAR_HOSTNAME,
-} from '../common/constants';
+import { CALENDAR_HOSTNAME, MESSAGE_TYPE } from '../common/constants';
 import { loadSettings, subscribeToSettings } from '../common/settings';
 
 import { createHidingWatcher } from './watcher';
@@ -76,8 +73,8 @@ const handleRuntimeMessage = (
     if (
         sender.id === chrome.runtime.id
         && window.location.hostname === CALENDAR_HOSTNAME
-        && (message?.type === CALENDAR_DISABLE_MESSAGE_TYPE
-            || (message?.type === 'disable-optional-site' && message.site === 'calendar'))
+        && (message?.type === MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR
+            || (message?.type === MESSAGE_TYPE.DISABLE_OPTIONAL_SITE && message.site === 'calendar'))
     ) {
         chrome.runtime.onMessage.removeListener(handleRuntimeMessage);
         cleanup();

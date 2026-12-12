@@ -10,6 +10,7 @@ import {
     vi,
 } from 'vitest';
 
+import { MESSAGE_TYPE } from '../../../src/common/constants';
 import {
     finishYouTubeAnnouncement,
     openYouTubeAnnouncement,
@@ -48,7 +49,7 @@ describe('YouTube access from a view', () => {
     it('sends the Chromium gesture message before yielding', async () => {
         const result = setYouTubeHiding(true, false);
 
-        expect(sendMessage).toHaveBeenCalledExactlyOnceWith({ type: 'request-youtube-enable' });
+        expect(sendMessage).toHaveBeenCalledExactlyOnceWith({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE });
         expect(request).not.toHaveBeenCalled();
         await expect(result).resolves.toBe('applied');
     });
@@ -61,7 +62,10 @@ describe('YouTube access from a view', () => {
         expect(sendMessage).not.toHaveBeenCalled();
         await expect(result).resolves.toBe('applied');
         expect(contains).toHaveBeenCalledExactlyOnceWith(youtube);
-        expect(sendMessage).toHaveBeenCalledExactlyOnceWith({ type: 'save-youtube-preference', enabled: true });
+        expect(sendMessage).toHaveBeenCalledExactlyOnceWith({
+            type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE,
+            enabled: true,
+        });
     });
 
     it('a dismissed prompt followed by an external grant preserves explicit off', async () => {
@@ -90,8 +94,8 @@ describe('YouTube access from a view', () => {
 
         expect(request).not.toHaveBeenCalled();
         expect(sendMessage.mock.calls).toEqual([
-            [{ type: 'save-youtube-preference', enabled: true }],
-            [{ type: 'save-youtube-preference', enabled: false }],
+            [{ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled: true }],
+            [{ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled: false }],
         ]);
     });
 
@@ -102,8 +106,8 @@ describe('YouTube access from a view', () => {
         await expect(readYouTubePreferenceFailure()).resolves.toEqual(failure);
         await expect(retryYouTubePreference(failure)).resolves.toBe('superseded');
         expect(sendMessage.mock.calls).toEqual([
-            [{ type: 'read-youtube-preference-failure' }],
-            [{ type: 'save-youtube-preference', enabled: true, retry: failure }],
+            [{ type: MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE }],
+            [{ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled: true, retry: failure }],
         ]);
         expect(request).not.toHaveBeenCalled();
     });
@@ -130,8 +134,8 @@ describe('YouTube access from a view', () => {
         await expect(openYouTubeAnnouncement(15_000)).resolves.toBe(true);
         await expect(finishYouTubeAnnouncement()).resolves.toBe(true);
         expect(sendMessage.mock.calls).toEqual([
-            [{ type: 'open-youtube-announcement', openedAtMs: 15_000 }],
-            [{ type: 'finish-youtube-announcement' }],
+            [{ type: MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT, openedAtMs: 15_000 }],
+            [{ type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT }],
         ]);
     });
 
@@ -140,10 +144,10 @@ describe('YouTube access from a view', () => {
         const unsubscribe = subscribeToYouTubeAnnouncementFinished(finish);
         const listener = addListener.mock.calls[0]?.[0];
 
-        listener({ type: 'youtube-announcement-finished' }, { id: 'other-id' });
-        listener({ type: 'finish-youtube-announcement' }, { id: 'local-id' });
+        listener({ type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED }, { id: 'other-id' });
+        listener({ type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT }, { id: 'local-id' });
         expect(finish).not.toHaveBeenCalled();
-        listener({ type: 'youtube-announcement-finished' }, { id: 'local-id' });
+        listener({ type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED }, { id: 'local-id' });
         expect(finish).toHaveBeenCalledOnce();
 
         unsubscribe();

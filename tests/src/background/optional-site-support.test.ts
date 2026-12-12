@@ -12,6 +12,7 @@ import {
 } from 'vitest';
 
 import { reconcileOptionalSite } from '../../../src/background/optional-site-support';
+import { MESSAGE_TYPE } from '../../../src/common/constants';
 import { readOptionalSiteFailure } from '../../../src/common/optional-site-access';
 
 const calendarOrigin = 'https://calendar.google.com/*';
@@ -153,7 +154,10 @@ describe('optional site lifecycle', () => {
             expect(registrations.has(youtubeRegistration.id)).toBe(false);
             expect(query).toHaveBeenCalledExactlyOnceWith({});
             for (const id of [3, 5]) {
-                expect(sendMessage).toHaveBeenCalledWith(id, { type: 'disable-optional-site', site: 'youtube' });
+                expect(sendMessage).toHaveBeenCalledWith(id, {
+                    type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE,
+                    site: 'youtube',
+                });
             }
             expect(sendMessage).toHaveBeenCalledTimes(2);
             expect(access.has(youtubeOrigin)).toBe(action === 'disable');
@@ -179,7 +183,7 @@ describe('optional site lifecycle', () => {
 
             expect(registrations.has(youtubeRegistration.id)).toBe(false);
             expect(query).toHaveBeenCalledExactlyOnceWith({});
-            expect(sendMessage).toHaveBeenCalledWith(3, { type: 'disable-optional-site', site: 'youtube' });
+            expect(sendMessage).toHaveBeenCalledWith(3, { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'youtube' });
             await expect(readOptionalSiteFailure('youtube')).resolves.toBe(false);
 
             query.mockClear();
@@ -206,7 +210,7 @@ describe('optional site lifecycle', () => {
         await reconcileOptionalSite('youtube', { refresh: true });
 
         expect(query).toHaveBeenCalledExactlyOnceWith({});
-        expect(sendMessage).toHaveBeenCalledWith(3, { type: 'disable-optional-site', site: 'youtube' });
+        expect(sendMessage).toHaveBeenCalledWith(3, { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'youtube' });
         await expect(readOptionalSiteFailure('youtube')).resolves.toBe(false);
     });
 
@@ -216,7 +220,7 @@ describe('optional site lifecycle', () => {
         await reconcileOptionalSite('calendar', { restore: true });
 
         expect(query).toHaveBeenCalledExactlyOnceWith({});
-        expect(sendMessage).toHaveBeenCalledWith(8, { type: 'disable-optional-site', site: 'calendar' });
+        expect(sendMessage).toHaveBeenCalledWith(8, { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'calendar' });
         expect(sendMessage).toHaveBeenCalledWith(8, { type: 'disable-google-calendar' });
     });
 
@@ -277,7 +281,7 @@ describe('optional site lifecycle', () => {
 
         expect(registrations.has(youtubeRegistration.id)).toBe(false);
         expect(query).toHaveBeenCalledTimes(2);
-        expect(sendMessage).toHaveBeenCalledWith(3, { type: 'disable-optional-site', site: 'youtube' });
+        expect(sendMessage).toHaveBeenCalledWith(3, { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'youtube' });
         await reconcileOptionalSite('youtube');
         expect(query).toHaveBeenCalledTimes(2);
     });
@@ -310,7 +314,7 @@ describe('optional site lifecycle', () => {
         unregister.mockRejectedValueOnce(new Error('unregister failed'));
         sendMessage.mockRejectedValueOnce(new Error('tab closed'));
         await expect(reconcileOptionalSite('calendar', { restore: true })).rejects.toThrow('unregister failed');
-        expect(sendMessage).toHaveBeenCalledWith(5, { type: 'disable-optional-site', site: 'calendar' });
+        expect(sendMessage).toHaveBeenCalledWith(5, { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'calendar' });
 
         await reconcileOptionalSite('calendar');
         expect(registrations.has(calendarRegistration.id)).toBe(false);
@@ -355,7 +359,7 @@ describe('optional site lifecycle', () => {
         await restarted.reconcileOptionalSite('youtube');
 
         expect(query).toHaveBeenCalledExactlyOnceWith({});
-        expect(sendMessage).toHaveBeenCalledWith(3, { type: 'disable-optional-site', site: 'youtube' });
+        expect(sendMessage).toHaveBeenCalledWith(3, { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'youtube' });
         await expect(readOptionalSiteFailure('youtube')).resolves.toBe(false);
     });
 
