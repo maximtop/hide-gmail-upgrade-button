@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.5.0...v0.6.0) (2026-12-12)
+
+
+### Features
+
+* hide Ask YouTube next to search and Ask below videos ([#44](https://github.com/maximtop/hide-gmail-upgrade-button/issues/44)) ([#45](https://github.com/maximtop/hide-gmail-upgrade-button/issues/45)) ([3baa1f9](https://github.com/maximtop/hide-gmail-upgrade-button/commit/3baa1f96ec0b84a1896fafa65829df93388bb533))
+
 ## [0.5.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.4.1...v0.5.0) (2026-11-29)
 
 
