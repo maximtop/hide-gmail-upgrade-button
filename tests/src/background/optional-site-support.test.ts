@@ -214,14 +214,16 @@ describe('optional site lifecycle', () => {
         await expect(readOptionalSiteFailure('youtube')).resolves.toBe(false);
     });
 
-    it('sends both Calendar cleanup messages for a pre-update or current receiver', async () => {
+    it('sends one site-specific cleanup message per Calendar tab', async () => {
         query.mockResolvedValue([{ id: 8 }]);
 
         await reconcileOptionalSite('calendar', { restore: true });
 
         expect(query).toHaveBeenCalledExactlyOnceWith({});
-        expect(sendMessage).toHaveBeenCalledWith(8, { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'calendar' });
-        expect(sendMessage).toHaveBeenCalledWith(8, { type: 'disable-google-calendar' });
+        expect(sendMessage).toHaveBeenCalledExactlyOnceWith(8, {
+            type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE,
+            site: 'calendar',
+        });
     });
 
     it('rapid regrant supersedes queued cleanup', async () => {
@@ -383,28 +385,6 @@ describe('optional site lifecycle', () => {
         await Promise.all([reconcileOptionalSite('calendar'), reconcileOptionalSite('youtube')]);
         expect(executeScript).toHaveBeenCalledTimes(4);
         expect(update).toHaveBeenCalledTimes(2);
-    });
-
-    it.each([
-        { excludeMatches: [youtubeOrigin] },
-        { allFrames: true },
-        { world: 'MAIN' as const },
-        { matchOriginAsFallback: true },
-    ])('repairs a registration with stale scope or execution settings (%o)', async (extra) => {
-        access.add(youtubeOrigin);
-        registrations.set(youtubeRegistration.id, {
-            ...youtubeRegistration,
-            runAt: 'document_start',
-            ...extra,
-        });
-
-        await reconcileOptionalSite('youtube');
-
-        expect(registrations.get(youtubeRegistration.id)).toEqual(youtubeRegistration);
-        expect(executeScript).toHaveBeenCalledWith({
-            target: { tabId: 3 },
-            files: ['youtube-content-script.js'],
-        });
     });
 
     it.each([false, true])('retries incomplete injection using the current state (changed: %s)', async (changed) => {

@@ -8,15 +8,9 @@ import { readOptionalSiteAccess } from '../common/optional-site-access';
 import { reconcileOptionalSite } from './optional-site-support';
 import { persistSettings } from './settings-writer';
 
-import type { SaveSettingsResponse, YouTubeActionResult, YouTubePreferenceFailure } from '../common/messages';
-import type { Settings } from '../common/settings';
+import type { YouTubeActionResult, YouTubePreferenceFailure } from '../common/messages';
 
 const failureKey = YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY;
-
-/**
- * Settings patch that contains a definite YouTube choice.
- */
-type YouTubeSettingsPatch = Partial<Settings> & Pick<Settings, 'hideAskYouTube'>;
 
 let pendingChoice: Promise<unknown> = Promise.resolve();
 let unsavedFailure: YouTubePreferenceFailure | undefined;
@@ -48,24 +42,22 @@ export const readYouTubePreferenceFailure = async (): Promise<YouTubePreferenceF
 type WriteFailure = typeof SITE_RESULT.FAILED | typeof SITE_RESULT.SUPERSEDED;
 
 /**
- * Applies a YouTube choice, optionally together with other settings from the same patch.
+ * Persists a deliberate YouTube choice after confirming any required access.
  *
- * @param patch Requested changes, including the YouTube choice.
- * @param retry Failed choice represented by the view, if retrying.
+ * @param enabled Desired hiding preference.
+ * @param retry Failed choice represented by the view, if retrying a write.
  *
- * @returns The settings on success, or the reason the choice could not be applied.
+ * @returns Result of the preference operation, independent of registration errors.
  */
-const commitChoice = (
-    patch: YouTubeSettingsPatch,
+export const saveYouTubePreference = (
+    enabled: boolean,
     retry?: YouTubePreferenceFailure,
-): Promise<Settings | WriteFailure> => {
-    const enabled = patch.hideAskYouTube;
+): Promise<YouTubeActionResult> => {
     const operation = pendingChoice.then(async () => {
         let outcome: WriteFailure = SITE_RESULT.FAILED;
         let attempted: YouTubePreferenceFailure | undefined;
-        let settings: Settings;
         try {
-            settings = await persistSettings(patch, async (current) => {
+            await persistSettings({ hideAskYouTube: enabled }, async (current) => {
                 const previous = current.hideAskYouTube;
                 if (retry) {
                     const failure = await readFailure();
@@ -99,36 +91,8 @@ const commitChoice = (
         await reconcileOptionalSite(OPTIONAL_SITE.YOUTUBE).catch((error: unknown) => {
             console.debug('Could not reconcile the saved YouTube preference:', error);
         });
-        return settings;
+        return SITE_RESULT.APPLIED;
     });
     pendingChoice = operation.catch(() => {});
     return operation;
-};
-
-/**
- * Persists a deliberate YouTube preference after confirming any required access.
- *
- * @param enabled Desired YouTube preference.
- * @param retry Failure represented in the view, if retrying a write.
- *
- * @returns Result of the preference operation, independent of registration errors.
- */
-export const saveYouTubePreference = async (
-    enabled: boolean,
-    retry?: YouTubePreferenceFailure,
-): Promise<YouTubeActionResult> => {
-    const result = await commitChoice({ hideAskYouTube: enabled }, retry);
-    return typeof result === 'string' ? result : SITE_RESULT.APPLIED;
-};
-
-/**
- * Preserves a multi-setting patch as one write while applying the YouTube access rules.
- *
- * @param patch Requested settings that include a YouTube preference.
- *
- * @returns Write status and complete settings when applied.
- */
-export const saveSettingsWithYouTubePreference = async (patch: YouTubeSettingsPatch): Promise<SaveSettingsResponse> => {
-    const result = await commitChoice(patch);
-    return typeof result === 'string' ? { ok: false } : { ok: true, settings: result };
 };

@@ -2,14 +2,19 @@
  * @file Serializes YouTube discovery and synchronizes its toolbar badge.
  */
 
-import { MESSAGE_TYPE, YOUTUBE_ANNOUNCEMENT_DURATION_MS, YOUTUBE_ANNOUNCEMENT_STORAGE_KEY } from '../common/constants';
+import {
+    MESSAGE_TYPE,
+    YOUTUBE_ANNOUNCEMENT_DURATION_MS,
+    YOUTUBE_ANNOUNCEMENT_STATE,
+    YOUTUBE_ANNOUNCEMENT_STORAGE_KEY,
+} from '../common/constants';
 
 import type { YouTubeMessage } from '../common/messages';
 
 /**
  * A first opening keeps its original timestamp through updates and browser restarts.
  */
-type Announcement = 'pending' | number | 'finished';
+type Announcement = typeof YOUTUBE_ANNOUNCEMENT_STATE[keyof typeof YOUTUBE_ANNOUNCEMENT_STATE] | number;
 
 // Keep the toolbar text short enough to fit the browser's badge.
 const BADGE_TEXT = 'NEW';
@@ -48,7 +53,7 @@ const writeAnnouncement = async (state: Announcement): Promise<void> => {
  * @param state Discovery state represented by the badge.
  */
 const setBadge = async (state: Announcement | undefined): Promise<void> => {
-    const text = state === 'pending' ? BADGE_TEXT : '';
+    const text = state === YOUTUBE_ANNOUNCEMENT_STATE.PENDING ? BADGE_TEXT : '';
     await chrome.action.setBadgeText({ text });
 };
 
@@ -62,11 +67,11 @@ export const initializeYouTubeAnnouncement = (details: chrome.runtime.InstalledD
     return enqueue(async () => {
         const current = await readAnnouncement();
         if (details.reason === 'install') {
-            await writeAnnouncement('finished');
-            await setBadge('finished');
+            await writeAnnouncement(YOUTUBE_ANNOUNCEMENT_STATE.FINISHED);
+            await setBadge(YOUTUBE_ANNOUNCEMENT_STATE.FINISHED);
         } else if (details.reason === 'update' && current === undefined) {
-            await writeAnnouncement('pending');
-            await setBadge('pending');
+            await writeAnnouncement(YOUTUBE_ANNOUNCEMENT_STATE.PENDING);
+            await setBadge(YOUTUBE_ANNOUNCEMENT_STATE.PENDING);
         } else {
             await setBadge(current);
         }
@@ -93,7 +98,7 @@ export const restoreYouTubeAnnouncementBadge = (): Promise<void> => {
 export const openYouTubeAnnouncement = (openedAtMs: number): Promise<boolean> => {
     return enqueue(async () => {
         const current = await readAnnouncement();
-        if (current === 'pending') {
+        if (current === YOUTUBE_ANNOUNCEMENT_STATE.PENDING) {
             await writeAnnouncement(openedAtMs);
             await setBadge(openedAtMs);
             return true;
@@ -102,7 +107,7 @@ export const openYouTubeAnnouncement = (openedAtMs: number): Promise<boolean> =>
             if (openedAtMs - current < YOUTUBE_ANNOUNCEMENT_DURATION_MS) {
                 return true;
             }
-            await writeAnnouncement('finished');
+            await writeAnnouncement(YOUTUBE_ANNOUNCEMENT_STATE.FINISHED);
         }
         return false;
     });
@@ -114,13 +119,13 @@ export const openYouTubeAnnouncement = (openedAtMs: number): Promise<boolean> =>
 export const finishYouTubeAnnouncement = (): Promise<void> => {
     return enqueue(async () => {
         const current = await readAnnouncement();
-        if (current !== 'finished') {
-            await writeAnnouncement('finished');
+        if (current !== YOUTUBE_ANNOUNCEMENT_STATE.FINISHED) {
+            await writeAnnouncement(YOUTUBE_ANNOUNCEMENT_STATE.FINISHED);
         }
         // An earlier popup may still be showing the announcement after another popup expires it.
         await chrome.runtime.sendMessage<YouTubeMessage>({
             type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED,
         }).catch(() => {});
-        await setBadge('finished');
+        await setBadge(YOUTUBE_ANNOUNCEMENT_STATE.FINISHED);
     });
 };

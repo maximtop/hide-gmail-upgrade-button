@@ -73,8 +73,8 @@ const handleRuntimeMessage = (
     if (
         sender.id === chrome.runtime.id
         && window.location.hostname === CALENDAR_HOSTNAME
-        && (message?.type === MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR
-            || (message?.type === MESSAGE_TYPE.DISABLE_OPTIONAL_SITE && message.site === OPTIONAL_SITE.CALENDAR))
+        && message?.type === MESSAGE_TYPE.DISABLE_OPTIONAL_SITE
+        && message.site === OPTIONAL_SITE.CALENDAR
     ) {
         chrome.runtime.onMessage.removeListener(handleRuntimeMessage);
         cleanup();

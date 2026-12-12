@@ -22,6 +22,7 @@ import {
 } from './youtube-access';
 
 import type {
+    OkResponse,
     ReconcileOptionalSiteMessage,
     YouTubeActionResult,
     YouTubePreferenceFailure,
@@ -214,7 +215,7 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
             } else if (siteFailure) {
                 await run(async () => {
                     const response = await chrome.runtime.sendMessage<
-                        ReconcileOptionalSiteMessage, { ok: boolean } | undefined
+                        ReconcileOptionalSiteMessage, OkResponse | undefined
                     >({ type: MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE, site: OPTIONAL_SITE.YOUTUBE, retry: true });
                     return response?.ok ? SITE_RESULT.APPLIED : SITE_RESULT.FAILED;
                 });

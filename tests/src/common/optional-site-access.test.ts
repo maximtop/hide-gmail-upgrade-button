@@ -3,7 +3,6 @@
  */
 
 import {
-
     beforeEach,
     describe,
     expect,
@@ -12,7 +11,7 @@ import {
 } from 'vitest';
 
 import {
-    changeOptionalSiteAccess,
+    createCalendarAccess,
     readOptionalSiteAccess,
     readOptionalSiteFailure,
     requestOptionalSiteAccess,
@@ -35,7 +34,6 @@ describe('optional-site access', () => {
         get.mockResolvedValue({});
         vi.stubGlobal('chrome', {
             permissions: {
-
                 contains,
                 request,
                 remove,
@@ -90,27 +88,49 @@ describe('optional-site access', () => {
         await expect(requestOptionalSiteAccess('youtube')).resolves.toBe('failed');
     });
 
-    it('changes Calendar access synchronously and re-reads after an operation error', async () => {
+    it('changes Calendar access synchronously and confirms permission after an operation error', async () => {
+        const render = vi.fn();
+        const calendarAccess = createCalendarAccess(render);
         request.mockRejectedValue(new Error('request error'));
         contains.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
 
-        const enable = changeOptionalSiteAccess('calendar', true);
+        const enable = calendarAccess.change(true);
         expect(request).toHaveBeenCalledExactlyOnceWith(calendar);
         await expect(enable).resolves.toBe(true);
+        expect(render).toHaveBeenLastCalledWith(true);
 
-        const disable = changeOptionalSiteAccess('calendar', false);
+        const disable = calendarAccess.change(false);
         expect(remove).toHaveBeenCalledExactlyOnceWith(calendar);
         await expect(disable).resolves.toBe(false);
+        expect(render).toHaveBeenLastCalledWith(false);
         expect(contains.mock.calls).toEqual([[calendar], [calendar]]);
     });
 
-    it('preserves browser-managed YouTube access and surfaces an unreadable Calendar state', async () => {
-        contains.mockResolvedValueOnce(true).mockRejectedValueOnce(new Error('read failed'));
+    it('restores the previous Calendar choice if a gesture cannot be confirmed', async () => {
+        const render = vi.fn();
+        const calendarAccess = createCalendarAccess(render);
+        contains.mockRejectedValueOnce(new Error('read failed'));
 
-        await expect(changeOptionalSiteAccess('youtube', false)).resolves.toBe(true);
-        expect(remove).not.toHaveBeenCalled();
+        await expect(calendarAccess.change(false)).resolves.toBeUndefined();
+        expect(render).toHaveBeenCalledExactlyOnceWith(true);
+    });
 
-        await expect(changeOptionalSiteAccess('calendar', false)).rejects.toThrow('read failed');
+    it('ignores a stale initial read and a Calendar event while a gesture is pending', async () => {
+        const render = vi.fn();
+        const calendarAccess = createCalendarAccess(render);
+        let resolveRead!: (value: boolean) => void;
+        contains.mockReturnValueOnce(new Promise<boolean>((resolve) => {
+            resolveRead = resolve;
+        })).mockResolvedValueOnce(true);
+        const initial = calendarAccess.refresh();
+        const enable = calendarAccess.change(true);
+        onAdded.addListener.mock.calls[0]?.[0](calendar);
+        await enable;
+        resolveRead(false);
+        await initial;
+
+        expect(render).toHaveBeenCalledExactlyOnceWith(true);
+        expect(contains).toHaveBeenCalledTimes(2);
     });
 
     it('notifies only for the subscribed origin and unregisters both listeners', () => {

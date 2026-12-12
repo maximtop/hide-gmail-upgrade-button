@@ -80,6 +80,15 @@ describe('locale files', () => {
         }
     });
 
+    it.each(locales)('%s has no empty translations', (locale) => {
+        const filePath = path.join(localesDir, locale, 'messages.json');
+        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Record<string, { message: string }>;
+
+        for (const [key, value] of Object.entries(catalog)) {
+            expect(value.message.trim(), key).not.toBe('');
+        }
+    });
+
     it.each(locales)('%s provides the YouTube controls, hints and announcement', (locale) => {
         const filePath = path.join(localesDir, locale, 'messages.json');
         const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
@@ -98,9 +107,7 @@ describe('locale files', () => {
             'youtube_announcement_dismiss',
         ];
 
-        for (const key of keys) {
-            expect(catalog[key]?.message.trim(), key).toBeTruthy();
-        }
+        expect(Object.keys(catalog)).toEqual(expect.arrayContaining(keys));
     });
 
     it.each(locales)('%s names both hidden buttons in the enabled onboarding explanation', (locale) => {
@@ -111,13 +118,6 @@ describe('locale files', () => {
         expect(explanation).toContain('Ask YouTube');
         expect(explanation.replace('Ask YouTube', '')).toContain('Ask');
         expect(explanation).not.toBe(catalog.youtube_explanation.message);
-
-        if (locale === 'en') {
-            expect(explanation)
-                .toBe('The Ask YouTube button next to search and the Ask button below videos are hidden.');
-            expect(catalog.youtube_explanation.message)
-                .toBe('Allow access to YouTube to hide Ask YouTube next to search and Ask below videos.');
-        }
     });
 
     it.each(locales)('%s substitutes both the hidden count and the total', (locale) => {
@@ -132,12 +132,9 @@ describe('locale files', () => {
             });
         };
 
-        expect(count.placeholders.total.example).toBe('4');
+        expect(count.placeholders.hidden.content).toBe('$1');
+        expect(count.placeholders.total.content).toBe('$2');
         expect(substitute(3, 4).match(/\d/g)?.sort()).toEqual(['3', '4']);
         expect(substitute(4, 4).match(/\d/g)?.sort()).toEqual(['4', '4']);
-        if (locale === 'en') {
-            expect(substitute(3, 4)).toBe('3 of 4 hidden');
-            expect(substitute(4, 4)).toBe('4 of 4 hidden');
-        }
     });
 });

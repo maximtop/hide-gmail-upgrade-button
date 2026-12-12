@@ -68,10 +68,8 @@ describe('content-script lifecycle', () => {
         });
     });
 
-    it.each([
-        { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'calendar' },
-        { type: MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR },
-    ])('restores hidden elements and permits clean reinjection after $type', async (message) => {
+    it('restores hidden Calendar elements and permits clean reinjection after cleanup', async () => {
+        const message = { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site: 'calendar' } as const;
         await import('../../../src/content-script');
         const upgrade = document.getElementById('upgrade') as HTMLElement;
         expect(upgrade.style.display).toBe('none');

@@ -8,12 +8,8 @@
  */
 
 import { getButtonReportUrl } from '../common/button-report';
-import { ONBOARDING_PAGE_FILE, OPTIONAL_SITE } from '../common/constants';
-import {
-    changeOptionalSiteAccess,
-    readOptionalSiteAccess,
-    subscribeToOptionalSiteAccess,
-} from '../common/optional-site-access';
+import { ONBOARDING_PAGE_FILE } from '../common/constants';
+import { createCalendarAccess } from '../common/optional-site-access';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../common/settings';
 import {
     finishYouTubeAnnouncement,
@@ -61,11 +57,6 @@ interface ButtonChoice {
     elementId: string;
 
     /**
-     * Settings field the checkbox controls.
-     */
-    settingKey: keyof Settings;
-
-    /**
      * Message key of the button name.
      */
     nameKey: string;
@@ -78,7 +69,7 @@ interface ButtonChoice {
 
 const YOUTUBE_TOGGLE_ID = 'hide-ask-youtube';
 
-const BUTTON_CHOICES: readonly ButtonChoice[] = [
+const CACHED_CHOICES = [
     {
         elementId: 'hide-upgrade',
         settingKey: 'hideUpgrade',
@@ -97,9 +88,12 @@ const BUTTON_CHOICES: readonly ButtonChoice[] = [
         nameKey: 'popup_button_file_moves',
         scopeKey: 'popup_button_file_moves_scope',
     },
+] as const;
+
+const BUTTON_CHOICES: readonly ButtonChoice[] = [
+    ...CACHED_CHOICES,
     {
         elementId: YOUTUBE_TOGGLE_ID,
-        settingKey: 'hideAskYouTube',
         nameKey: 'popup_button_ask_youtube',
         scopeKey: 'popup_button_ask_youtube_scope',
     },
@@ -130,8 +124,6 @@ const BUTTONS_CHOICES_ID = 'buttons-choices';
 const CALENDAR_ACCESS_TOGGLE_ID = 'calendar-access';
 
 const CALENDAR_ACCESS_ROW_ID = 'calendar-access-row';
-
-let calendarAccessRevision = 0;
 
 /**
  * Reveals the fully resolved popup without transitions, then arms animations
@@ -164,34 +156,7 @@ const renderCalendarAccess = (enabled: boolean): void => {
     row.removeAttribute('data-pending');
 };
 
-/**
- * Refreshes Calendar access while ignoring snapshots superseded by another read or gesture.
- */
-const refreshCalendarAccess = async (): Promise<void> => {
-    calendarAccessRevision += 1;
-    const revision = calendarAccessRevision;
-    const granted = await readOptionalSiteAccess(OPTIONAL_SITE.CALENDAR).catch(() => undefined);
-    if (revision === calendarAccessRevision && granted !== undefined) {
-        renderCalendarAccess(granted);
-    }
-};
-
-/**
- * Requests or removes Calendar host access after a direct checkbox gesture,
- * then re-renders from the browser's authoritative permission state.
- *
- * @param toggle Calendar permission checkbox.
- */
-const updateCalendarAccess = async (toggle: HTMLInputElement): Promise<void> => {
-    const requestedEnabled = toggle.checked;
-    calendarAccessRevision += 1;
-    const revision = calendarAccessRevision;
-    toggle.toggleAttribute('disabled', true);
-    const granted = await changeOptionalSiteAccess(OPTIONAL_SITE.CALENDAR, requestedEnabled).catch(() => undefined);
-    if (revision === calendarAccessRevision) {
-        renderCalendarAccess(granted ?? !requestedEnabled);
-    }
-};
+const calendarAccess = createCalendarAccess(renderCalendarAccess);
 
 /**
  * Builds a checkbox row per button in the Buttons to hide view: the button
@@ -250,25 +215,13 @@ const renderHiddenCount = (): void => {
  * @param settings Settings to render.
  */
 const renderSettings = (settings: Settings): void => {
-    for (const { elementId, settingKey } of BUTTON_CHOICES) {
+    for (const { elementId, settingKey } of CACHED_CHOICES) {
         const toggle = getToggle(elementId);
-        if (toggle && settingKey !== 'hideAskYouTube') {
+        if (toggle) {
             toggle.checked = settings[settingKey];
         }
     }
     renderHiddenCount();
-};
-
-/**
- * Saves one checkbox and updates the count immediately. The background queues
- * writes so quick edits of several checkboxes all persist.
- *
- * @param settingKey Field the checkbox controls.
- * @param checked Whether the button is now hidden.
- */
-const saveChoice = (settingKey: Exclude<keyof Settings, 'hideAskYouTube'>, checked: boolean): void => {
-    renderHiddenCount();
-    void saveSettings({ [settingKey]: checked }).then(writeCachedSettings);
 };
 
 /**
@@ -451,12 +404,12 @@ const initSync = (): void => {
 
     renderSettings(readCachedSettings() ?? DEFAULT_SETTINGS);
 
-    for (const { elementId, settingKey } of BUTTON_CHOICES) {
-        if (settingKey !== 'hideAskYouTube') {
-            getToggle(elementId)?.addEventListener('change', (event) => {
-                saveChoice(settingKey, (event.target as HTMLInputElement).checked);
-            });
-        }
+    for (const { elementId, settingKey } of CACHED_CHOICES) {
+        getToggle(elementId)?.addEventListener('change', (event) => {
+            const { checked } = event.target as HTMLInputElement;
+            renderHiddenCount();
+            void saveSettings({ [settingKey]: checked }).then(writeCachedSettings);
+        });
     }
 
     document.getElementById(BUTTONS_OPEN_ID)?.addEventListener('click', () => {
@@ -474,16 +427,9 @@ const initSync = (): void => {
     });
 
     getToggle(CALENDAR_ACCESS_TOGGLE_ID)?.addEventListener('change', (event) => {
-        void updateCalendarAccess(event.target as HTMLInputElement);
-    });
-
-    // Access may also change on the onboarding page while the popup is open.
-    subscribeToOptionalSiteAccess(OPTIONAL_SITE.CALENDAR, () => {
-        // The gesture will re-read access once the prompt or removal completes.
-        if (!getToggle(CALENDAR_ACCESS_TOGGLE_ID)?.disabled
-            || document.getElementById(CALENDAR_ACCESS_ROW_ID)?.hasAttribute('data-pending')) {
-            void refreshCalendarAccess();
-        }
+        const toggle = event.target as HTMLInputElement;
+        toggle.disabled = true;
+        void calendarAccess.change(toggle.checked);
     });
 };
 
@@ -497,7 +443,7 @@ const reconcile = async (openedAtMs: number): Promise<void> => {
     const [settingsResult] = await Promise.allSettled([
         loadSettings(),
         initYouTube(openedAtMs),
-        refreshCalendarAccess(),
+        calendarAccess.refresh(),
     ]);
 
     if (settingsResult.status === 'fulfilled') {

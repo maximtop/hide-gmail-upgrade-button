@@ -11,7 +11,6 @@ import {
 } from '../common/constants';
 import { requestOptionalSiteAccess } from '../common/optional-site-access';
 import { OPTIONAL_SITES } from '../common/optional-sites';
-import { subscribeToSettings } from '../common/settings';
 
 import { injectIntoOpenTabs } from './inject-open-tabs';
 import { openOnboardingOnInstall } from './onboarding';
@@ -23,14 +22,11 @@ import {
     openYouTubeAnnouncement,
     restoreYouTubeAnnouncementBadge,
 } from './youtube-announcement';
-import {
-    readYouTubePreferenceFailure,
-    saveSettingsWithYouTubePreference,
-    saveYouTubePreference,
-} from './youtube-preference';
+import { readYouTubePreferenceFailure, saveYouTubePreference } from './youtube-preference';
 
 import type {
     ExtensionMessage,
+    OkResponse,
     OptionalSite,
     SaveSettingsResponse,
     YouTubeActionResult,
@@ -134,17 +130,11 @@ chrome.permissions.onRemoved.addListener((permissions) => {
     schedulePermissionChange(permissions, true);
 });
 
-subscribeToSettings((next, previous) => {
-    if (next.hideAskYouTube !== previous.hideAskYouTube) {
-        schedule(OPTIONAL_SITE.YOUTUBE);
-    }
-});
-
 chrome.runtime.onMessage.addListener((
     message: ExtensionMessage | null | undefined,
     sender,
     sendResponse: (response: SaveSettingsResponse | YouTubeActionResult | YouTubePreferenceFailureResponse
-        | { ok: boolean } | boolean) => void,
+        | OkResponse | boolean) => void,
 ) => {
     if (sender.id !== chrome.runtime.id) {
         return false;
@@ -153,44 +143,32 @@ chrome.runtime.onMessage.addListener((
     const fromPackagedView = sender.url === chrome.runtime.getURL(POPUP_PAGE_FILE)
         || sender.url === chrome.runtime.getURL(ONBOARDING_PAGE_FILE);
 
-    if (message?.type === MESSAGE_TYPE.SAVE_SETTINGS) {
-        if (Object.hasOwn(message.patch, 'hideAskYouTube')) {
-            const { hideAskYouTube } = message.patch;
-            if (!fromPackagedView || typeof hideAskYouTube !== 'boolean') {
-                return false;
-            }
-            return respond(saveSettingsWithYouTubePreference({ ...message.patch, hideAskYouTube }), sendResponse, {
-                ok: false,
-            });
-        }
-        const save = persistSettings(message.patch).then((settings): SaveSettingsResponse => ({ ok: true, settings }));
-        return respond(save, sendResponse, { ok: false });
-    }
-
     if (!fromPackagedView) {
         return false;
     }
 
     switch (message?.type) {
-        case MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE: {
-            if (!optionalSites.includes(message.site)) {
+        case MESSAGE_TYPE.SAVE_SETTINGS: {
+            // Only the dedicated action may change YouTube hiding after checking access.
+            if (Object.hasOwn(message.patch, 'hideAskYouTube')) {
                 return false;
             }
+            const save = persistSettings(message.patch).then((settings): SaveSettingsResponse => ({
+                ok: true,
+                settings,
+            }));
+            return respond(save, sendResponse, { ok: false });
+        }
+        case MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE: {
             const options = message.retry ? { refresh: true } : undefined;
             return respond(reconcileOptionalSite(message.site, options).then(() => ({ ok: true })), sendResponse, {
                 ok: false,
             });
         }
         case MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE: {
-            if (!sender.url?.startsWith('chrome-extension://')) {
-                return false;
-            }
             return respond(requestYouTubeEnable(), sendResponse, SITE_RESULT.FAILED);
         }
         case MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE: {
-            if (typeof message.enabled !== 'boolean') {
-                return false;
-            }
             return respond(saveYouTubePreference(message.enabled, message.retry), sendResponse, SITE_RESULT.FAILED);
         }
         case MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE: {
@@ -201,9 +179,6 @@ chrome.runtime.onMessage.addListener((
             return respond(read, sendResponse, { ok: false });
         }
         case MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT:
-            if (!Number.isFinite(message.openedAtMs) || message.openedAtMs < 0) {
-                return false;
-            }
             return respond(openYouTubeAnnouncement(message.openedAtMs), sendResponse, false);
         case MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT:
             return respond(finishYouTubeAnnouncement().then(() => ({ ok: true })), sendResponse, { ok: false });

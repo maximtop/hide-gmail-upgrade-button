@@ -9,8 +9,8 @@ and Google Docs. In My Drive it also hides Ask Gemini and Suggest file moves
 in the toolbar and Ask Gemini in the selection toolbar. After separate optional
 host grants it can hide Upgrade in Google Calendar and both desktop YouTube
 controls, Ask YouTube next to search and Ask below videos. Unchecking Ask YouTube
-restores the controls while the browser retains the host grant. The popup stores
-button choices in `chrome.storage.local`.
+restores the controls while the browser retains the host grant. The background is the only writer
+of button choices in `chrome.storage.local`. The popup keeps a separate display cache.
 
 The mutation watchers keep controls hidden across re-renders. The background
 applies the relevant packaged assets to already-open tabs after a grant. The

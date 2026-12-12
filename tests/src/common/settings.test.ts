@@ -152,7 +152,7 @@ describe('settings storage adapter', () => {
         await expect(saveSettings({ hideGemini: false })).rejects.toThrow('Could not save settings.');
     });
 
-    it('subscribeToSettings validates the new and previous values for a local settings change', () => {
+    it('subscribeToSettings validates the new value for a local settings change', () => {
         const onChange = vi.fn();
         subscribeToSettings(onChange);
         const listener = addListenerMock.mock.calls[0]?.[0] as (
@@ -162,27 +162,16 @@ describe('settings storage adapter', () => {
 
         listener({
             settings: {
-                oldValue: { hideGemini: false, hideAskYouTube: false },
                 newValue: { hideUpgrade: false, hideGemini: 'not-a-boolean' },
             },
         }, 'local');
 
-        expect(onChange).toHaveBeenCalledWith(
-            {
-
-                hideUpgrade: false,
-                hideGemini: true,
-                hideFileMoves: true,
-                hideAskYouTube: true,
-            },
-            {
-
-                hideUpgrade: true,
-                hideGemini: false,
-                hideFileMoves: false,
-                hideAskYouTube: false,
-            },
-        );
+        expect(onChange).toHaveBeenCalledWith({
+            hideUpgrade: false,
+            hideGemini: true,
+            hideFileMoves: true,
+            hideAskYouTube: true,
+        });
     });
 
     it.each([

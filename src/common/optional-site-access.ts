@@ -19,30 +19,6 @@ export const readOptionalSiteAccess = async (site: OptionalSite): Promise<boolea
 };
 
 /**
- * Requests access or removes Calendar access directly from a user gesture.
- * Re-reads the browser's permission even when the operation reports an error.
- *
- * @param site Optional integration.
- * @param enabled Requested access state.
- *
- * @returns Current access. Rejects when the state cannot be confirmed.
- */
-export const changeOptionalSiteAccess = async (site: OptionalSite, enabled: boolean): Promise<boolean> => {
-    const request = { origins: [OPTIONAL_SITES[site].origin] };
-
-    try {
-        if (enabled) {
-            await chrome.permissions.request(request);
-        } else if (site === OPTIONAL_SITE.CALENDAR) {
-            await chrome.permissions.remove(request);
-        }
-    } catch {
-        // The browser may have already changed access before reporting an error.
-    }
-    return readOptionalSiteAccess(site);
-};
-
-/**
  * An access request can be declined even if a separate grant arrives concurrently.
  */
 type PermissionRequestResult = typeof SITE_RESULT.GRANTED | typeof SITE_RESULT.DECLINED | typeof SITE_RESULT.FAILED;
@@ -104,4 +80,55 @@ export const readOptionalSiteFailure = async (site: OptionalSite): Promise<boole
     const key = OPTIONAL_SITE_FAILURE_KEYS[site];
     const stored = await chrome.storage.local.get(key);
     return stored[key] === true;
+};
+
+/**
+ * Keeps a view's Calendar controls in sync with browser access. A gesture
+ * supersedes earlier reads and confirms the result after the prompt settles.
+ *
+ * @param render Shows the confirmed state or restores the prior choice on a read error.
+ *
+ * @returns Actions to initialize the view and change Calendar access.
+ */
+export const createCalendarAccess = (render: (granted: boolean) => void) => {
+    const site = OPTIONAL_SITE.CALENDAR;
+    let revision = 0;
+    let pending = false;
+
+    const refresh = async (): Promise<void> => {
+        if (pending) {
+            return;
+        }
+        revision += 1;
+        const current = revision;
+        const granted = await readOptionalSiteAccess(site).catch(() => undefined);
+        if (current === revision && granted !== undefined) {
+            render(granted);
+        }
+    };
+
+    subscribeToOptionalSiteAccess(site, () => {
+        void refresh();
+    });
+
+    const change = async (enabled: boolean): Promise<boolean | undefined> => {
+        revision += 1;
+        pending = true;
+        const request = { origins: [OPTIONAL_SITES[site].origin] };
+        try {
+            if (enabled) {
+                await chrome.permissions.request(request);
+            } else {
+                await chrome.permissions.remove(request);
+            }
+        } catch {
+            // The browser may have already changed access before reporting an error.
+        }
+        const granted = await readOptionalSiteAccess(site).catch(() => undefined);
+        pending = false;
+        render(granted ?? !enabled);
+        return granted;
+    };
+
+    return { refresh, change };
 };

@@ -4,13 +4,13 @@
 
 import { MESSAGE_TYPE, OPTIONAL_SITE } from '../common/constants';
 import { readOptionalSiteAccess, readOptionalSiteFailure } from '../common/optional-site-access';
-import { OPTIONAL_SITE_FAILURE_KEYS, OPTIONAL_SITES } from '../common/optional-sites';
+import { OPTIONAL_SITE_FAILURE_KEYS, OPTIONAL_SITE_RESTORE_KEYS, OPTIONAL_SITES } from '../common/optional-sites';
 import { loadSettings } from '../common/settings';
 
 import { injectIntoOpenTabs } from './inject-open-tabs';
 import { finishYouTubeAnnouncement } from './youtube-announcement';
 
-import type { CalendarDisableMessage, OptionalSite, OptionalSiteDisableMessage } from '../common/messages';
+import type { OptionalSite, OptionalSiteDisableMessage } from '../common/messages';
 
 const pending: Record<OptionalSite, Promise<void>> = {
     [OPTIONAL_SITE.CALENDAR]: Promise.resolve(),
@@ -61,13 +61,9 @@ const restoreOpenTabs = async (site: OptionalSite): Promise<boolean> => {
     }
 
     const disable: OptionalSiteDisableMessage = { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site };
-    const legacy: CalendarDisableMessage = { type: MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR };
-    const messages = site === OPTIONAL_SITE.CALENDAR ? [disable, legacy] : [disable];
-    await Promise.all(tabs.map(async ({ id }) => {
+    await Promise.allSettled(tabs.map(async ({ id }) => {
         if (typeof id === 'number') {
-            await Promise.allSettled(messages.map(async (message) => {
-                await chrome.tabs.sendMessage(id, message);
-            }));
+            await chrome.tabs.sendMessage(id, disable);
         }
     }));
     return true;
@@ -126,7 +122,7 @@ const reconcile = async (site: OptionalSite, options: ReconciliationOptions): Pr
         scriptFile,
         stylesheetFile,
     } = OPTIONAL_SITES[site];
-    const restoreKey = `optionalSiteNeedsRestore:${site}`;
+    const restoreKey = OPTIONAL_SITE_RESTORE_KEYS[site];
     if (options.restore || unsavedRestorations.has(restoreKey)) {
         // The browser may already have removed the registration on revocation.
         await rememberRestoration(restoreKey);
@@ -151,24 +147,12 @@ const reconcile = async (site: OptionalSite, options: ReconciliationOptions): Pr
             persistAcrossSessions: true,
         };
         const refresh = options.refresh || (current && !matchesRegistration(current, registration));
-        // Updating leaves omitted fields intact. Re-register to restore browser defaults.
-        const replace = current && (current.allFrames
-            || current.excludeMatches?.length
-            || current.world === 'MAIN'
-            || current.matchOriginAsFallback);
-
-        if (replace) {
-            if (!needsRestore) {
-                await rememberRestoration(restoreKey);
-            }
-            await chrome.scripting.unregisterContentScripts({ ids: [id] });
-        }
-        if (!current || replace) {
+        if (!current) {
             await chrome.scripting.registerContentScripts([registration]);
         } else if (refresh) {
             await chrome.scripting.updateContentScripts([registration]);
         }
-        if (!current || refresh || replace || failed) {
+        if (!current || refresh || failed) {
             await injectIntoOpenTabs([origin], scriptFile);
         }
     } else if (current || needsRestore) {

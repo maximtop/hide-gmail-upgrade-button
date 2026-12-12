@@ -6,6 +6,7 @@ import { MESSAGE_TYPE, OPTIONAL_SITE, SITE_RESULT } from './constants';
 import { requestOptionalSiteAccess } from './optional-site-access';
 
 import type {
+    OkResponse,
     YouTubeActionResult,
     YouTubeMessage,
     YouTubePreferenceFailure,
@@ -96,7 +97,7 @@ export const openYouTubeAnnouncement = async (openedAtMs: number): Promise<boole
  * @returns Whether the worker confirmed the dismissal.
  */
 export const finishYouTubeAnnouncement = async (): Promise<boolean> => {
-    const response = await chrome.runtime.sendMessage<YouTubeMessage, { ok: boolean } | undefined>({
+    const response = await chrome.runtime.sendMessage<YouTubeMessage, OkResponse | undefined>({
         type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT,
     });
     return response?.ok === true;

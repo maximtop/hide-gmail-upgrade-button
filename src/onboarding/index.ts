@@ -11,12 +11,7 @@
  */
 
 import { getButtonReportUrl } from '../common/button-report';
-import { OPTIONAL_SITE } from '../common/constants';
-import {
-    changeOptionalSiteAccess,
-    readOptionalSiteAccess,
-    subscribeToOptionalSiteAccess,
-} from '../common/optional-site-access';
+import { createCalendarAccess } from '../common/optional-site-access';
 import { createYouTubeViewState } from '../common/youtube-view-state';
 
 const calendarCard = document.getElementById('calendar-card') as HTMLElement;
@@ -27,8 +22,6 @@ const calendarWhy = document.getElementById('calendar-why') as HTMLDetailsElemen
 const enableButton = document.getElementById('calendar-enable') as HTMLButtonElement;
 const enabledStatus = document.getElementById('calendar-enabled') as HTMLElement;
 const disableButton = document.getElementById('calendar-disable') as HTMLButtonElement;
-
-let calendarAccessRevision = 0;
 
 const pinCard = document.getElementById('pin-card') as HTMLElement;
 const pinText = document.getElementById('pin-text') as HTMLElement;
@@ -78,17 +71,7 @@ const renderCalendarAccess = (enabled: boolean): void => {
     calendarCard.removeAttribute('data-pending');
 };
 
-/**
- * Refreshes Calendar access while ignoring snapshots superseded by another read or gesture.
- */
-const refreshCalendarAccess = async (): Promise<void> => {
-    calendarAccessRevision += 1;
-    const revision = calendarAccessRevision;
-    const granted = await readOptionalSiteAccess(OPTIONAL_SITE.CALENDAR).catch(() => undefined);
-    if (revision === calendarAccessRevision && granted !== undefined) {
-        renderCalendarAccess(granted);
-    }
-};
+const calendarAccess = createCalendarAccess(renderCalendarAccess);
 
 /**
  * Requests or removes Calendar access after a click, then renders the
@@ -102,14 +85,12 @@ const refreshCalendarAccess = async (): Promise<void> => {
 const updateCalendarAccess = async (enabled: boolean): Promise<void> => {
     const hadFocus = document.activeElement === enableButton || document.activeElement === disableButton;
     const lastHintHidden = calendarDenied.hidden;
-    calendarAccessRevision += 1;
     enableButton.disabled = true;
     disableButton.disabled = true;
     calendarDenied.hidden = true;
 
-    const granted = await changeOptionalSiteAccess(OPTIONAL_SITE.CALENDAR, enabled).catch(() => undefined);
+    const granted = await calendarAccess.change(enabled);
     const access = granted ?? !enabled;
-    renderCalendarAccess(access);
     calendarDenied.hidden = granted === undefined ? lastHintHidden : !enabled || granted;
     if (hadFocus) {
         (access ? disableButton : enableButton).focus();
@@ -210,15 +191,8 @@ enableButton.addEventListener('click', () => {
 disableButton.addEventListener('click', () => {
     void updateCalendarAccess(false);
 });
-subscribeToOptionalSiteAccess(OPTIONAL_SITE.CALENDAR, () => {
-    // A pending gesture reads access when it completes.
-    if (!enableButton.disabled || calendarCard.hasAttribute('data-pending')) {
-        void refreshCalendarAccess();
-    }
-});
 
-void refreshCalendarAccess();
-
+void calendarAccess.refresh();
 void refreshPinned();
 // `onUserSettingsChanged` exists only in newer browsers (Chrome 130,
 // Firefox 142); returning to the tab re-checks everywhere else.

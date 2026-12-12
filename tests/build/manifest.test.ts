@@ -14,6 +14,8 @@ import {
     CHROMIUM_STRICT_MIN_VERSION,
     FIREFOX_STRICT_MIN_VERSION,
 } from '../../scripts/constants';
+import { CONTENT_SCRIPT_FILE, PREHIDE_STYLESHEET_FILE, REQUIRED_URL_PATTERNS } from '../../src/common/constants';
+import { OPTIONAL_SITES } from '../../src/common/optional-sites';
 
 const VERSION = '1.2.3';
 
@@ -45,6 +47,12 @@ describe.each(ALL_BROWSER_TARGETS)('updateManifest for %s', (browser) => {
         }
     });
 
+    it('matches the origins used for open tabs and dynamic registration', () => {
+        const origins = Object.values(OPTIONAL_SITES).map(({ origin }) => origin);
+        expect(new Set(result.host_permissions)).toEqual(new Set(REQUIRED_URL_PATTERNS));
+        expect(new Set(result.optional_host_permissions)).toEqual(new Set(origins));
+    });
+
     it('keeps Calendar and YouTube optional and limits static injection to required hosts', () => {
         expect(new Set(result.permissions)).toEqual(new Set(['storage', 'scripting']));
         expect(new Set(result.optional_host_permissions)).toEqual(optionalHosts);
@@ -53,8 +61,8 @@ describe.each(ALL_BROWSER_TARGETS)('updateManifest for %s', (browser) => {
         const [script] = result.content_scripts;
         expect(new Set(script.matches)).toEqual(requiredHosts);
         expect(script).toMatchObject({
-            js: ['content-script.js'],
-            css: ['prehide.css'],
+            js: [CONTENT_SCRIPT_FILE],
+            css: [PREHIDE_STYLESHEET_FILE],
             run_at: 'document_start',
         });
     });

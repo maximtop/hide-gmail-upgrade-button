@@ -140,11 +140,11 @@ describe('background entrypoint', () => {
 
     it('merges concurrent settings patches from separate extension views', async () => {
         vi.resetModules();
-        const { saveSettings: saveFromOnboarding } = await import('../../../src/common/settings');
+        const { setYouTubeHiding } = await import('../../../src/common/youtube-access');
         sendMessageMock.mockImplementationOnce(sendFrom('popup')).mockImplementationOnce(sendFrom('onboarding'));
 
         const popupWrite = saveSettings({ hideGemini: false });
-        const onboardingWrite = saveFromOnboarding({ hideAskYouTube: false });
+        const onboardingWrite = setYouTubeHiding(false, true);
 
         const expected: Settings = {
             hideUpgrade: true,
@@ -154,7 +154,7 @@ describe('background entrypoint', () => {
         };
         await expect(Promise.all([popupWrite, onboardingWrite])).resolves.toEqual([
             { ...expected, hideAskYouTube: true },
-            expected,
+            'applied',
         ]);
         expect(stored.settings).toEqual(expected);
     });
@@ -164,13 +164,13 @@ describe('background entrypoint', () => {
         sendMessageMock.mockImplementationOnce(sendFrom('popup')).mockImplementationOnce(sendFrom('onboarding'));
 
         const failedWrite = saveSettings({ hideGemini: false });
-        const successfulWrite = saveSettings({ hideAskYouTube: false });
+        const successfulWrite = saveSettings({ hideUpgrade: false });
 
         const expected: Settings = {
-            hideUpgrade: true,
+            hideUpgrade: false,
             hideGemini: true,
             hideFileMoves: true,
-            hideAskYouTube: false,
+            hideAskYouTube: true,
         };
         await expect(failedWrite).rejects.toThrow('Could not save settings.');
         await expect(successfulWrite).resolves.toEqual(expected);
@@ -281,7 +281,7 @@ describe('background entrypoint', () => {
             expect(listener(message, sender, reply)).not.toBe(true);
             expect(listener({ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled: false }, sender, reply))
                 .not.toBe(true);
-            expect(listener({ type: MESSAGE_TYPE.SAVE_SETTINGS, patch: { hideAskYouTube: false } }, sender, reply))
+            expect(listener({ type: MESSAGE_TYPE.SAVE_SETTINGS, patch: { hideUpgrade: false } }, sender, reply))
                 .not.toBe(true);
         });
 
@@ -353,20 +353,37 @@ describe('background entrypoint', () => {
         expect(reconcileOptionalSiteMock).toHaveBeenCalledExactlyOnceWith('youtube', { restore: true });
     });
 
-    it('schedules a YouTube reconciliation only when its preference changes', () => {
-        const storageChanged = onStorageChangedMock.mock.calls[0]?.[0] as
-            Parameters<typeof chrome.storage.onChanged.addListener>[0];
-        storageChanged({ settings: { newValue: { hideGemini: false } } }, 'local');
-        expect(reconcileOptionalSiteMock).not.toHaveBeenCalled();
+    it('applies a YouTube choice once even when storage reports the write', async () => {
+        stored = { settings: { hideAskYouTube: false }, youtubeAnnouncement: 'finished' };
+        containsMock.mockResolvedValue(true);
+        await useRealRegistration();
+        storageSetMock.mockImplementation(async (items: Record<string, unknown>) => {
+            const oldValue = stored.settings;
+            stored = { ...stored, ...items };
+            if ('settings' in items) {
+                for (const [listener] of onStorageChangedMock.mock.calls) {
+                    listener({ settings: { oldValue, newValue: items.settings } }, 'local');
+                }
+            }
+        });
 
-        storageChanged({
-            settings: {
-                oldValue: { hideAskYouTube: true },
-                newValue: { hideAskYouTube: false },
-            },
-        }, 'local');
+        await expect(sendFrom('popup')({
+            type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE,
+            enabled: true,
+        })).resolves.toBe('applied');
 
-        expect(reconcileOptionalSiteMock).toHaveBeenCalledExactlyOnceWith('youtube', undefined);
+        expect(stored.settings).toMatchObject({ hideAskYouTube: true });
+        expect(chrome.scripting.getRegisteredContentScripts).toHaveBeenCalledTimes(1);
+        expect(setBadgeTextMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps YouTube changes out of the ordinary settings channel', () => {
+        const listener = onMessageAddListenerMock.mock.calls[0]?.[0] as MessageListener;
+        const sender = { id: EXTENSION_ID, url: chrome.runtime.getURL('popup.html') };
+        const patch = { hideAskYouTube: false, hideGemini: false };
+
+        expect(listener({ type: MESSAGE_TYPE.SAVE_SETTINGS, patch }, sender, vi.fn())).toBe(false);
+        expect(storageSetMock).not.toHaveBeenCalled();
     });
 
     it('only handles an optional-site retry from its own extension view', async () => {

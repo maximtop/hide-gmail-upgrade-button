@@ -6,17 +6,6 @@ import type { MESSAGE_TYPE, OPTIONAL_SITE, SITE_RESULT } from './constants';
 import type { Settings } from './settings';
 
 /**
- * Requests that a Calendar content script stop and restore the page after
- * optional host access is revoked.
- */
-export interface CalendarDisableMessage {
-    /**
-     * Identifies the Calendar cleanup command.
-     */
-    type: typeof MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR;
-}
-
-/**
  * Requests a settings update through the background worker.
  */
 export interface SaveSettingsMessage {
@@ -28,7 +17,17 @@ export interface SaveSettingsMessage {
     /**
      * Preferences to update.
      */
-    patch: Partial<Settings>;
+    patch: Partial<Omit<Settings, 'hideAskYouTube'>>;
+}
+
+/**
+ * Confirms an operation without an additional payload.
+ */
+export interface OkResponse {
+    /**
+     * Whether the requested operation succeeded.
+     */
+    ok: boolean;
 }
 
 /**
@@ -117,8 +116,7 @@ export type YouTubeMessage = { type: typeof MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE 
 /**
  * Message payloads exchanged between this extension's trusted contexts.
  */
-export type ExtensionMessage = CalendarDisableMessage
-    | OptionalSiteDisableMessage
+export type ExtensionMessage = OptionalSiteDisableMessage
     | ReconcileOptionalSiteMessage
     | SaveSettingsMessage
     | YouTubeMessage;

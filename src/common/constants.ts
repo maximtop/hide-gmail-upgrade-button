@@ -194,8 +194,6 @@ export const SITE_RESULT = {
  * Message identifiers shared by extension views, the worker and content scripts.
  */
 export const MESSAGE_TYPE = {
-    // Older Calendar scripts in open tabs still listen for this command.
-    DISABLE_GOOGLE_CALENDAR: 'disable-google-calendar',
     SAVE_SETTINGS: 'save-settings',
     DISABLE_OPTIONAL_SITE: 'disable-optional-site',
     RECONCILE_OPTIONAL_SITE: 'reconcile-optional-site',
@@ -257,6 +255,11 @@ export const YOUTUBE_HOSTNAME = 'www.youtube.com';
 export const YOUTUBE_URL_PATTERN = 'https://www.youtube.com/*';
 
 /**
+ * Persistent registration ID for the optional desktop YouTube script.
+ */
+export const YOUTUBE_CONTENT_SCRIPT_ID = 'youtube-ask';
+
+/**
  * Bundled optional YouTube content script.
  */
 export const YOUTUBE_CONTENT_SCRIPT_FILE = 'youtube-content-script.js';
@@ -265,6 +268,14 @@ export const YOUTUBE_CONTENT_SCRIPT_FILE = 'youtube-content-script.js';
  * Generated prehide stylesheet used by the optional YouTube content script.
  */
 export const YOUTUBE_PREHIDE_STYLESHEET_FILE = 'youtube-prehide.css';
+
+/**
+ * Persisted markers before and after the timed YouTube announcement.
+ */
+export const YOUTUBE_ANNOUNCEMENT_STATE = {
+    PENDING: 'pending',
+    FINISHED: 'finished',
+} as const;
 
 /**
  * Local storage entry for the pending or last timed YouTube announcement.

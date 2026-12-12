@@ -114,24 +114,6 @@ describe('YouTube preference writer', () => {
         await expect(readYouTubePreferenceFailure()).resolves.toBeNull();
     });
 
-    it('saves a mixed patch atomically with the same permission checks as a single YouTube choice', async () => {
-        const { saveSettingsWithYouTubePreference } = preference;
-        const mixedPatch = { hideAskYouTube: true, hideGemini: true };
-        contains.mockResolvedValueOnce(false);
-        await expect(saveSettingsWithYouTubePreference(mixedPatch)).resolves.toEqual({ ok: false });
-        expect(stored.settings).toEqual({ hideAskYouTube: false, hideGemini: false });
-
-        set.mockRejectedValueOnce(new Error('write failed'));
-        await expect(saveSettingsWithYouTubePreference(mixedPatch)).resolves.toEqual({ ok: false });
-        expect(stored.settings).toEqual({ hideAskYouTube: false, hideGemini: false });
-
-        await expect(saveSettingsWithYouTubePreference(mixedPatch)).resolves.toMatchObject({
-            ok: true,
-            settings: mixedPatch,
-        });
-        expect(stored.settings).toMatchObject(mixedPatch);
-    });
-
     it('leaves a reconciled-write failure with registration handling after committing the current choice', async () => {
         const { saveYouTubePreference, readYouTubePreferenceFailure } = preference;
         reconcileOptionalSite.mockRejectedValueOnce(new Error('registration failed'));

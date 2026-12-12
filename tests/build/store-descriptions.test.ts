@@ -8,6 +8,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { convertMarkdownToPlainText, extractLanguageSections } from '../../scripts/store/convert';
+import { OPTIONAL_SITES } from '../../src/common/optional-sites';
 
 describe('convertMarkdownToPlainText', () => {
     it('strips headings, emphasis and code markers', () => {
@@ -56,14 +57,20 @@ describe('real store descriptions', () => {
         expect(Object.keys(sections).sort()).toEqual(locales);
     });
 
-    it.each(Object.keys(sections))('%s meets store limits and lists both optional hosts', (locale) => {
+    it.each(Object.keys(sections))('%s discloses optional sites and links to the privacy policy', (locale) => {
+        const plain = convertMarkdownToPlainText(sections[locale]!);
+
+        for (const { origin } of Object.values(OPTIONAL_SITES)) {
+            expect(plain).toContain(new URL(origin).hostname);
+        }
+        expect(plain).toContain('https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md');
+    });
+
+    it.each(Object.keys(sections))('%s meets store limits after conversion to plain text', (locale) => {
         const plain = convertMarkdownToPlainText(sections[locale]!);
 
         expect(plain.length).toBeGreaterThan(500);
         expect(plain.length).toBeLessThanOrEqual(10000);
-        expect(plain).toContain('calendar.google.com');
-        expect(plain).toContain('www.youtube.com');
-        expect(plain).toContain('PRIVACY.md');
         expect(plain).not.toMatch(/^#{1,6}\s/m);
         expect(plain).not.toContain('**');
     });

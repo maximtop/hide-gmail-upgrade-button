@@ -4,13 +4,12 @@
 
 import {
     CALENDAR_CONTENT_SCRIPT_ID,
-    CALENDAR_HOSTNAME,
     CALENDAR_URL_PATTERN,
     CONTENT_SCRIPT_FILE,
     OPTIONAL_SITE,
     PREHIDE_STYLESHEET_FILE,
     YOUTUBE_CONTENT_SCRIPT_FILE,
-    YOUTUBE_HOSTNAME,
+    YOUTUBE_CONTENT_SCRIPT_ID,
     YOUTUBE_PREHIDE_STYLESHEET_FILE,
     YOUTUBE_URL_PATTERN,
 } from './constants';
@@ -22,11 +21,6 @@ import type { Settings } from './settings';
  * Assets and activation conditions of an optional integration.
  */
 interface OptionalSiteDefinition {
-    /**
-     * Host checked by the content script.
-     */
-    host: string;
-
     /**
      * Exact host permission and tab match pattern.
      */
@@ -58,16 +52,14 @@ interface OptionalSiteDefinition {
  */
 export const OPTIONAL_SITES: Readonly<Record<OptionalSite, OptionalSiteDefinition>> = {
     [OPTIONAL_SITE.CALENDAR]: {
-        host: CALENDAR_HOSTNAME,
         origin: CALENDAR_URL_PATTERN,
         id: CALENDAR_CONTENT_SCRIPT_ID,
         scriptFile: CONTENT_SCRIPT_FILE,
         stylesheetFile: PREHIDE_STYLESHEET_FILE,
     },
     [OPTIONAL_SITE.YOUTUBE]: {
-        host: YOUTUBE_HOSTNAME,
         origin: YOUTUBE_URL_PATTERN,
-        id: 'youtube-ask',
+        id: YOUTUBE_CONTENT_SCRIPT_ID,
         scriptFile: YOUTUBE_CONTENT_SCRIPT_FILE,
         stylesheetFile: YOUTUBE_PREHIDE_STYLESHEET_FILE,
         settingKey: 'hideAskYouTube',
@@ -80,4 +72,12 @@ export const OPTIONAL_SITES: Readonly<Record<OptionalSite, OptionalSiteDefinitio
 export const OPTIONAL_SITE_FAILURE_KEYS: Readonly<Record<OptionalSite, string>> = {
     [OPTIONAL_SITE.CALENDAR]: 'optionalSiteFailure:calendar',
     [OPTIONAL_SITE.YOUTUBE]: 'optionalSiteFailure:youtube',
+};
+
+/**
+ * Local storage entries for pending restoration of each site's open tabs.
+ */
+export const OPTIONAL_SITE_RESTORE_KEYS: Readonly<Record<OptionalSite, string>> = {
+    [OPTIONAL_SITE.CALENDAR]: 'optionalSiteNeedsRestore:calendar',
+    [OPTIONAL_SITE.YOUTUBE]: 'optionalSiteNeedsRestore:youtube',
 };

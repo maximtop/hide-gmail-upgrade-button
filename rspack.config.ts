@@ -11,7 +11,13 @@ import { ArchivePlugin } from './scripts/build/archive-plugin';
 import { GeneratedFilePlugin } from './scripts/build/generated-file-plugin';
 import { updateLocalesName, updateManifest } from './scripts/build/helpers';
 import { CHANNEL_ENVS, STORE_LISTING_URLS } from './scripts/constants';
-import { ONBOARDING_PAGE_FILE, YOUTUBE_PREHIDE_STYLESHEET_FILE } from './src/common/constants';
+import {
+    CONTENT_SCRIPT_FILE,
+    ONBOARDING_PAGE_FILE,
+    PREHIDE_STYLESHEET_FILE,
+    YOUTUBE_CONTENT_SCRIPT_FILE,
+    YOUTUBE_PREHIDE_STYLESHEET_FILE,
+} from './src/common/constants';
 import { buildPrehideCss } from './src/content-script/prehide';
 import { YOUTUBE_PREHIDE_CSS } from './src/youtube/prehide';
 
@@ -58,8 +64,8 @@ export const createRspackConfig = (browser: BrowserTarget, buildEnv: ChannelEnv)
         target: 'web',
         entry: {
             background: './src/background/index.ts',
-            'content-script': './src/content-script/index.ts',
-            'youtube-content-script': './src/youtube/index.ts',
+            [path.basename(CONTENT_SCRIPT_FILE, '.js')]: './src/content-script/index.ts',
+            [path.basename(YOUTUBE_CONTENT_SCRIPT_FILE, '.js')]: './src/youtube/index.ts',
             popup: './src/popup/index.ts',
             onboarding: './src/onboarding/index.ts',
         },
@@ -111,7 +117,7 @@ export const createRspackConfig = (browser: BrowserTarget, buildEnv: ChannelEnv)
                     },
                 ],
             }),
-            new GeneratedFilePlugin('prehide.css', buildPrehideCss()),
+            new GeneratedFilePlugin(PREHIDE_STYLESHEET_FILE, buildPrehideCss()),
             new GeneratedFilePlugin(YOUTUBE_PREHIDE_STYLESHEET_FILE, YOUTUBE_PREHIDE_CSS),
             new rspack.HtmlRspackPlugin({
                 template: 'src/popup/index.html',

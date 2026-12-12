@@ -97,7 +97,7 @@ export const loadSettings = async (): Promise<Settings> => {
  *
  * @throws If the write is not confirmed by the worker.
  */
-export const saveSettings = async (patch: Partial<Settings>): Promise<Settings> => {
+export const saveSettings = async (patch: SaveSettingsMessage['patch']): Promise<Settings> => {
     const response = await chrome.runtime.sendMessage<SaveSettingsMessage, SaveSettingsResponse | undefined>({
         type: MESSAGE_TYPE.SAVE_SETTINGS,
         patch,
@@ -111,18 +111,18 @@ export const saveSettings = async (patch: Partial<Settings>): Promise<Settings> 
 /**
  * Subscribes to settings changes made anywhere in the extension.
  *
- * @param onChange Called with the validated new and previous settings.
+ * @param onChange Called with the validated new settings.
  *
  * @returns Unsubscribe function.
  */
-export const subscribeToSettings = (onChange: (next: Settings, previous: Settings) => void): () => void => {
+export const subscribeToSettings = (onChange: (next: Settings) => void): () => void => {
     const listener = (
         changes: Record<string, chrome.storage.StorageChange>,
         area: string,
     ): void => {
         const change = changes[SETTINGS_STORAGE_KEY];
         if (area === 'local' && change) {
-            onChange(validateSettings(change.newValue), validateSettings(change.oldValue));
+            onChange(validateSettings(change.newValue));
         }
     };
 
