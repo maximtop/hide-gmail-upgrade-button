@@ -1,3 +1,7 @@
+/**
+ * @file Tests for the extension's localized message catalogs and build naming.
+ */
+
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -31,24 +35,27 @@ describe('locale files', () => {
     const localesDir = path.join(import.meta.dirname, '../../src/_locales');
     const locales = fs.readdirSync(localesDir);
 
-    it('ship at least en and ru among the 40 locales', () => {
-        expect(locales).toEqual(expect.arrayContaining(['en', 'ru']));
-        expect(locales.length).toBeGreaterThanOrEqual(40);
-    });
+    it('ships the same approved title and valid localized summaries in all 40 catalogs', () => {
+        const title = 'Hide Upgrade Button for Gmail, Drive & More';
+        const englishSummary = 'Hide the Ask YouTube button next to search and Ask below videos. '
+            + 'Hide Upgrade and Ask Gemini in Gmail, Drive and Docs.';
 
-    it('keep every name within the strictest store limit of 45 characters (Edge Add-ons)', () => {
+        expect(locales).toHaveLength(40);
+        expect(locales).toContain('en');
+        expect(title.length).toBeLessThanOrEqual(45);
+
         for (const locale of locales) {
             const filePath = path.join(localesDir, locale, 'messages.json');
-            const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-            expect(catalog.name.message.length).toBeLessThanOrEqual(45);
-        }
-    });
+            const catalog = JSON.parse(updateLocalesName(fs.readFileSync(filePath, 'utf-8'), CHANNEL_ENVS.RELEASE));
+            const summary = catalog.description.message;
 
-    it('keep every description within the Chrome Web Store limit of 132 characters', () => {
-        for (const locale of locales) {
-            const filePath = path.join(localesDir, locale, 'messages.json');
-            const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-            expect(catalog.description.message.length).toBeLessThanOrEqual(132);
+            expect(catalog.name.message, locale).toBe(title);
+            expect(summary.trim().length, locale).toBeGreaterThan(0);
+            expect(summary.length, locale).toBeLessThanOrEqual(132);
+            expect(summary, locale).toContain('YouTube');
+            if (locale === 'en') {
+                expect(summary).toBe(englishSummary);
+            }
         }
     });
 
@@ -73,6 +80,67 @@ describe('locale files', () => {
             expect(keys).toEqual(keySets[0]);
             expect(keys).toContain('name');
             expect(keys).toContain('description');
+        }
+    });
+
+    it.each(locales)('%s provides the YouTube controls, hints and announcement', (locale) => {
+        const filePath = path.join(localesDir, locale, 'messages.json');
+        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        const keys = [
+            'popup_button_ask_youtube',
+            'popup_button_ask_youtube_scope',
+            'popup_button_ask_youtube_permission',
+            'youtube_access_declined',
+            'youtube_access_failed',
+            'youtube_retry',
+            'youtube_enable',
+            'youtube_enabled',
+            'youtube_explanation',
+            'youtube_announcement_title',
+            'youtube_announcement_badge',
+            'youtube_announcement_dismiss',
+        ];
+
+        for (const key of keys) {
+            expect(catalog[key]?.message.trim(), key).toBeTruthy();
+        }
+    });
+
+    it.each(locales)('%s names both hidden buttons in the enabled onboarding explanation', (locale) => {
+        const filePath = path.join(localesDir, locale, 'messages.json');
+        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        const explanation = catalog.onboarding_youtube_text_on?.message;
+
+        expect(explanation).toContain('Ask YouTube');
+        expect(explanation.replace('Ask YouTube', '')).toContain('Ask');
+        expect(explanation).not.toBe(catalog.youtube_explanation.message);
+
+        if (locale === 'en') {
+            expect(explanation)
+                .toBe('The Ask YouTube button next to search and the Ask button below videos are hidden.');
+            expect(catalog.youtube_explanation.message)
+                .toBe('Allow access to YouTube to hide Ask YouTube next to search and Ask below videos.');
+        }
+    });
+
+    it.each(locales)('%s substitutes both the hidden count and the total', (locale) => {
+        const filePath = path.join(localesDir, locale, 'messages.json');
+        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        const count = catalog.popup_buttons_count;
+        const substitute = (hidden: number, total: number): string => {
+            const values = [hidden, total];
+            return count.message.replace(/\$(\w+)\$/g, (_placeholder: string, name: string) => {
+                const { content } = count.placeholders[name.toLowerCase()];
+                return String(values[Number(content.slice(1)) - 1]);
+            });
+        };
+
+        expect(count.placeholders.total.example).toBe('4');
+        expect(substitute(3, 4).match(/\d/g)?.sort()).toEqual(['3', '4']);
+        expect(substitute(4, 4).match(/\d/g)?.sort()).toEqual(['4', '4']);
+        if (locale === 'en') {
+            expect(substitute(3, 4)).toBe('3 of 4 hidden');
+            expect(substitute(4, 4)).toBe('4 of 4 hidden');
         }
     });
 });

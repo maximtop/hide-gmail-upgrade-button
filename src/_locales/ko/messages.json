@@ -1,10 +1,10 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Gmail, Google Drive, Google Docs의 Upgrade 및 Ask Gemini 버튼과 Google Calendar의 Upgrade 버튼을 숨깁니다",
+        "message": "검색창 옆 Ask YouTube와 동영상 아래 Ask, Gmail, Drive, Docs의 Upgrade와 Ask Gemini를 숨깁니다.",
         "description": "Extension short description."
     },
     "popup_title": {
@@ -33,7 +33,7 @@
             },
             "total": {
                 "content": "$2",
-                "example": "3"
+                "example": "4"
             }
         }
     },
@@ -69,6 +69,18 @@
         "message": "내 드라이브 도구 모음",
         "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
     },
+    "popup_button_ask_youtube": {
+        "message": "Ask YouTube",
+        "description": "Do not translate: the Ask YouTube button's English name in YouTube."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "검색창 옆과 동영상 아래",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_button_ask_youtube_permission": {
+        "message": "선택하여 YouTube 액세스를 허용하세요.",
+        "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
     "popup_calendar_access_label": {
         "message": "Google Calendar에서 사용 설정하기",
         "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
@@ -84,6 +96,46 @@
     "popup_onboarding_link": {
         "message": "작동 방식",
         "description": "Popup link that opens the onboarding page."
+    },
+    "youtube_access_declined": {
+        "message": "액세스가 허용되지 않았습니다. 나중에 다시 시도할 수 있습니다.",
+        "description": "Status hint after the user declines or closes the YouTube access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "YouTube 버튼 숨기기 설정을 업데이트할 수 없습니다. 다시 시도하세요.",
+        "description": "Status hint when the YouTube hiding setting could not be applied."
+    },
+    "youtube_retry": {
+        "message": "다시 시도",
+        "description": "Button that retries a failed change to the YouTube hiding setting."
+    },
+    "youtube_enable": {
+        "message": "YouTube에서 사용 설정하기",
+        "description": "Button that enables hiding on YouTube."
+    },
+    "youtube_enabled": {
+        "message": "사용 설정됨",
+        "description": "Onboarding status shown while YouTube hiding is enabled."
+    },
+    "youtube_explanation": {
+        "message": "검색창 옆의 ‘Ask YouTube’와 동영상 아래의 ‘Ask’를 숨기려면 YouTube 액세스를 허용하세요.",
+        "description": "Explanation on onboarding and in the popup announcement. Keep the button names 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "onboarding_youtube_text_on": {
+        "message": "검색창 옆의 ‘Ask YouTube’ 버튼과 동영상 아래의 ‘Ask’ 버튼이 숨겨져 있습니다.",
+        "description": "Onboarding explanation shown while YouTube hiding is enabled. Keep 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "youtube_announcement_title": {
+        "message": "Ask YouTube 숨기기",
+        "description": "Heading of the announcement for YouTube hiding. Keep 'Ask YouTube' untranslated."
+    },
+    "youtube_announcement_badge": {
+        "message": "신규",
+        "description": "Short badge that marks the announced feature as new."
+    },
+    "youtube_announcement_dismiss": {
+        "message": "알림 닫기",
+        "description": "Accessible label of the button that dismisses the YouTube announcement."
     },
     "onboarding_title": {
         "message": "Hide Upgrade Button이 설치되었습니다",

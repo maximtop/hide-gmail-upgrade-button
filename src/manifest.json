@@ -38,6 +38,7 @@
         "https://docs.google.com/*"
     ],
     "optional_host_permissions": [
-        "https://calendar.google.com/*"
+        "https://calendar.google.com/*",
+        "https://www.youtube.com/*"
     ]
 }

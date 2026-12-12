@@ -1,10 +1,10 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "מסתיר את הכפתורים Upgrade ו‑Ask Gemini ב‑Gmail, ב‑Google Drive וב‑Google Docs, וכן את הכפתור Upgrade ביומן Google",
+        "message": "מסתיר את Ask YouTube ליד החיפוש ואת Ask מתחת לסרטונים, ואת Upgrade ו‑Ask Gemini ב‑Gmail, ב‑Drive וב‑Docs.",
         "description": "Extension short description."
     },
     "popup_title": {
@@ -33,7 +33,7 @@
             },
             "total": {
                 "content": "$2",
-                "example": "3"
+                "example": "4"
             }
         }
     },
@@ -69,6 +69,18 @@
         "message": "סרגל הכלים של האחסון שלי",
         "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
     },
+    "popup_button_ask_youtube": {
+        "message": "Ask YouTube",
+        "description": "Do not translate: the Ask YouTube button's English name in YouTube."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "ליד החיפוש ומתחת לסרטונים",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_button_ask_youtube_permission": {
+        "message": "יש לבחור באפשרות הזו כדי לאפשר גישה ל‑YouTube.",
+        "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
     "popup_calendar_access_label": {
         "message": "הפעלה ביומן Google",
         "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
@@ -84,6 +96,46 @@
     "popup_onboarding_link": {
         "message": "איך זה עובד",
         "description": "Popup link that opens the onboarding page."
+    },
+    "youtube_access_declined": {
+        "message": "הגישה לא אושרה. אפשר לנסות שוב מאוחר יותר.",
+        "description": "Status hint after the user declines or closes the YouTube access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "לא ניתן לעדכן את הסתרת הכפתורים ב‑YouTube. אפשר לנסות שוב.",
+        "description": "Status hint when the YouTube hiding setting could not be applied."
+    },
+    "youtube_retry": {
+        "message": "ניסיון נוסף",
+        "description": "Button that retries a failed change to the YouTube hiding setting."
+    },
+    "youtube_enable": {
+        "message": "הפעלה ב‑YouTube",
+        "description": "Button that enables hiding on YouTube."
+    },
+    "youtube_enabled": {
+        "message": "מופעל",
+        "description": "Onboarding status shown while YouTube hiding is enabled."
+    },
+    "youtube_explanation": {
+        "message": "כדי להסתיר את הכפתור Ask YouTube ליד החיפוש ואת הכפתור Ask מתחת לסרטונים, יש לאפשר גישה ל‑YouTube.",
+        "description": "Explanation on onboarding and in the popup announcement. Keep the button names 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "onboarding_youtube_text_on": {
+        "message": "הכפתור ״Ask YouTube״ ליד שורת החיפוש והכפתור ״Ask״ מתחת לסרטונים מוסתרים.",
+        "description": "Onboarding explanation shown while YouTube hiding is enabled. Keep 'Ask YouTube' and 'Ask' untranslated."
+    },
+    "youtube_announcement_title": {
+        "message": "הסתרת כפתור Ask YouTube",
+        "description": "Heading of the announcement for YouTube hiding. Keep 'Ask YouTube' untranslated."
+    },
+    "youtube_announcement_badge": {
+        "message": "חדש",
+        "description": "Short badge that marks the announced feature as new."
+    },
+    "youtube_announcement_dismiss": {
+        "message": "סגירת ההודעה",
+        "description": "Accessible label of the button that dismisses the YouTube announcement."
     },
     "onboarding_title": {
         "message": "התוסף Hide Upgrade Button הותקן",

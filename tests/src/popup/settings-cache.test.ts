@@ -22,7 +22,13 @@ describe('settings cache', () => {
     });
 
     it('round-trips settings', () => {
-        const settings = { hideUpgrade: false, hideGemini: true, hideFileMoves: false };
+        const settings = {
+
+            hideUpgrade: false,
+            hideGemini: true,
+            hideFileMoves: false,
+            hideAskYouTube: false,
+        };
 
         writeCachedSettings(settings);
 

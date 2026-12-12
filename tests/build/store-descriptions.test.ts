@@ -1,3 +1,7 @@
+/**
+ * @file Tests for localized store descriptions and their plain-text conversion.
+ */
+
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -46,20 +50,21 @@ describe('real store descriptions', () => {
     );
     const sections = extractLanguageSections(source);
 
-    it('cover exactly the same locales as src/_locales', () => {
+    it('converts all 40 descriptions within the shared store limits', () => {
         const locales = fs.readdirSync(path.join(import.meta.dirname, '../../src/_locales')).sort();
 
+        expect(locales).toHaveLength(40);
         expect(Object.keys(sections).sort()).toEqual(locales);
-    });
 
-    it('convert to store-ready plain text without markdown leftovers, within the 16k limit', () => {
-        for (const [, body] of Object.entries(sections)) {
+        for (const [locale, body] of Object.entries(sections)) {
             const plain = convertMarkdownToPlainText(body);
 
-            expect(plain.length).toBeGreaterThan(500);
-            expect(plain.length).toBeLessThanOrEqual(16000);
-            expect(plain).not.toMatch(/^#{1,6}\s/m);
-            expect(plain).not.toContain('**');
+            expect(plain.length, locale).toBeGreaterThan(500);
+            expect(plain.length, locale).toBeLessThanOrEqual(10000);
+            expect(plain, locale).toContain('YouTube');
+            expect(plain, locale).toContain('www.youtube.com');
+            expect(plain, locale).not.toMatch(/^#{1,6}\s/m);
+            expect(plain, locale).not.toContain('**');
         }
     });
 

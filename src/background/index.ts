@@ -1,85 +1,207 @@
 /**
- * @file Background entrypoint: injects required-host tabs after install or
- * update, opens the onboarding page after a fresh install and keeps optional
- * Google Calendar content-script registration in sync with its runtime host
- * permission.
+ * @file Background lifecycle, optional site maintenance and settings messages.
  */
 
-import { includesCalendarOrigin } from '../common/calendar-access';
+import { ONBOARDING_PAGE_FILE, POPUP_PAGE_FILE } from '../common/constants';
+import { requestOptionalSiteAccess } from '../common/optional-site-access';
+import { OPTIONAL_SITES } from '../common/optional-sites';
+import { subscribeToSettings } from '../common/settings';
 
-import {
-    hasCalendarAccess,
-    reconcileCalendarSupport,
-    restoreOpenCalendarTabs,
-} from './calendar-support';
 import { injectIntoOpenTabs } from './inject-open-tabs';
 import { openOnboardingOnInstall } from './onboarding';
+import { reconcileOptionalSite } from './optional-site-support';
+import { persistSettings } from './settings-writer';
+import {
+    finishYouTubeAnnouncement,
+    initializeYouTubeAnnouncement,
+    openYouTubeAnnouncement,
+    restoreYouTubeAnnouncementBadge,
+} from './youtube-announcement';
+import {
+    readYouTubePreferenceFailure,
+    saveSettingsWithYouTubePreference,
+    saveYouTubePreference,
+} from './youtube-preference';
 
-let calendarMaintenance = Promise.resolve();
+import type {
+    ExtensionMessage,
+    OptionalSite,
+    SaveSettingsResponse,
+    YouTubeActionResult,
+    YouTubePreferenceFailureResponse,
+} from '../common/messages';
+
+const optionalSites = Object.keys(OPTIONAL_SITES) as OptionalSite[];
+
+let pendingYouTubeRequest: Promise<YouTubeActionResult> | undefined;
 
 /**
- * Serializes Calendar maintenance so simultaneous lifecycle and permission
- * events cannot race cleanup against registration or injection.
+ * Starts the permission request synchronously and keeps its result in the
+ * worker so closing the initiating popup cannot discard the preference.
  *
- * @param task Maintenance operation to append.
+ * @returns Result shared by simultaneous requests from packaged views.
  */
-const scheduleCalendarMaintenance = (task: () => Promise<void>): void => {
-    calendarMaintenance = calendarMaintenance
-        .then(task)
-        .catch((error: unknown) => {
-            console.debug('Google Calendar support maintenance failed:', error);
+const requestYouTubeEnable = (): Promise<YouTubeActionResult> => {
+    if (!pendingYouTubeRequest) {
+        pendingYouTubeRequest = requestOptionalSiteAccess('youtube').then((result) => {
+            return result === 'granted' ? saveYouTubePreference(true) : result;
+        }).finally(() => {
+            pendingYouTubeRequest = undefined;
         });
+    }
+    return pendingYouTubeRequest;
 };
 
 /**
- * Reconciles registration after install, startup, or a permission grant.
+ * Keeps the message channel open for a worker operation.
+ *
+ * @param operation Pending result.
+ * @param sendResponse Browser-provided reply callback.
+ * @param failure Reply when the operation rejects.
+ *
+ * @returns The synchronous signal to keep the response channel open.
  */
-const scheduleCalendarReconciliation = (): void => {
-    scheduleCalendarMaintenance(reconcileCalendarSupport);
+const respond = <T>(operation: Promise<T>, sendResponse: (response: T) => void, failure: T): true => {
+    void operation.then(sendResponse, () => {
+        sendResponse(failure);
+    });
+    return true;
 };
 
 /**
- * Restores Calendar tabs and unregisters their script after permission
- * removal. A fast re-grant cancels the stale cleanup; its queued grant task
- * will reconcile the active state instead.
+ * Runs a site's reconciliation and logs unresolved background work.
+ *
+ * @param site Optional integration to reconcile.
+ * @param options Lifecycle work to repeat if registration is already aligned.
+ * @param options.refresh Refresh the registration and existing tabs.
+ * @param options.restore Record cleanup needed after a browser revocation.
  */
-const scheduleCalendarRemoval = (): void => {
-    scheduleCalendarMaintenance(async () => {
-        if (await hasCalendarAccess()) {
-            return;
-        }
-
-        try {
-            await restoreOpenCalendarTabs();
-        } catch (error) {
-            console.debug('Could not restore open Google Calendar tabs:', error);
-        }
-        await reconcileCalendarSupport();
+const schedule = (site: OptionalSite, options?: { refresh?: boolean; restore?: boolean }): void => {
+    reconcileOptionalSite(site, options).catch((error: unknown) => {
+        console.debug(`Could not reconcile optional ${site} support:`, error);
     });
 };
 
+/**
+ * Schedules the optional sites named by a browser permission event.
+ *
+ * @param permissions Origins changed by the event.
+ * @param restore Whether the event removed access and may require restoration.
+ */
+const schedulePermissionChange = (permissions: chrome.permissions.Permissions, restore: boolean): void => {
+    for (const site of optionalSites) {
+        if (permissions.origins?.includes(OPTIONAL_SITES[site].origin)) {
+            schedule(site, restore ? { restore: true } : undefined);
+        }
+    }
+};
+
 chrome.runtime.onInstalled.addListener((details) => {
+    initializeYouTubeAnnouncement(details).catch((error: unknown) => {
+        console.debug('Could not initialize the YouTube announcement:', error);
+    });
     injectIntoOpenTabs().catch((error: unknown) => {
         console.debug('Injection into open tabs failed:', error);
     });
     openOnboardingOnInstall(details).catch((error: unknown) => {
         console.debug('Could not open the onboarding page:', error);
     });
-    scheduleCalendarReconciliation();
-});
-
-chrome.runtime.onStartup.addListener(() => {
-    scheduleCalendarReconciliation();
-});
-
-chrome.permissions.onAdded.addListener((permissions) => {
-    if (includesCalendarOrigin(permissions)) {
-        scheduleCalendarReconciliation();
+    for (const site of optionalSites) {
+        schedule(site, { refresh: details.reason === 'update' });
     }
 });
 
+chrome.runtime.onStartup.addListener(() => {
+    restoreYouTubeAnnouncementBadge().catch((error: unknown) => {
+        console.debug('Could not restore the YouTube announcement badge:', error);
+    });
+    for (const site of optionalSites) {
+        schedule(site);
+    }
+});
+
+chrome.permissions.onAdded.addListener((permissions) => {
+    schedulePermissionChange(permissions, false);
+});
+
 chrome.permissions.onRemoved.addListener((permissions) => {
-    if (includesCalendarOrigin(permissions)) {
-        scheduleCalendarRemoval();
+    schedulePermissionChange(permissions, true);
+});
+
+subscribeToSettings((next, previous) => {
+    if (next.hideAskYouTube !== previous.hideAskYouTube) {
+        schedule('youtube');
+    }
+});
+
+chrome.runtime.onMessage.addListener((
+    message: ExtensionMessage | null | undefined,
+    sender,
+    sendResponse: (response: SaveSettingsResponse | YouTubeActionResult | YouTubePreferenceFailureResponse
+        | { ok: boolean } | boolean) => void,
+) => {
+    if (sender.id !== chrome.runtime.id) {
+        return false;
+    }
+
+    const fromPackagedView = sender.url === chrome.runtime.getURL(POPUP_PAGE_FILE)
+        || sender.url === chrome.runtime.getURL(ONBOARDING_PAGE_FILE);
+
+    if (message?.type === 'save-settings') {
+        if (Object.hasOwn(message.patch, 'hideAskYouTube')) {
+            const { hideAskYouTube } = message.patch;
+            if (!fromPackagedView || typeof hideAskYouTube !== 'boolean') {
+                return false;
+            }
+            return respond(saveSettingsWithYouTubePreference({ ...message.patch, hideAskYouTube }), sendResponse, {
+                ok: false,
+            });
+        }
+        const save = persistSettings(message.patch).then((settings): SaveSettingsResponse => ({ ok: true, settings }));
+        return respond(save, sendResponse, { ok: false });
+    }
+
+    if (!fromPackagedView) {
+        return false;
+    }
+
+    switch (message?.type) {
+        case 'reconcile-optional-site': {
+            if (message.site !== 'calendar' && message.site !== 'youtube') {
+                return false;
+            }
+            const options = message.retry ? { refresh: true } : undefined;
+            return respond(reconcileOptionalSite(message.site, options).then(() => ({ ok: true })), sendResponse, {
+                ok: false,
+            });
+        }
+        case 'request-youtube-enable': {
+            if (!sender.url?.startsWith('chrome-extension://')) {
+                return false;
+            }
+            return respond(requestYouTubeEnable(), sendResponse, 'failed');
+        }
+        case 'save-youtube-preference': {
+            if (typeof message.enabled !== 'boolean') {
+                return false;
+            }
+            return respond(saveYouTubePreference(message.enabled, message.retry), sendResponse, 'failed');
+        }
+        case 'read-youtube-preference-failure': {
+            const read = readYouTubePreferenceFailure().then<YouTubePreferenceFailureResponse>((failure) => ({
+                ok: true,
+                failure,
+            }));
+            return respond(read, sendResponse, { ok: false });
+        }
+        case 'open-youtube-announcement':
+            if (!Number.isFinite(message.openedAtMs) || message.openedAtMs < 0) {
+                return false;
+            }
+            return respond(openYouTubeAnnouncement(message.openedAtMs), sendResponse, false);
+        case 'finish-youtube-announcement':
+            return respond(finishYouTubeAnnouncement().then(() => ({ ok: true })), sendResponse, { ok: false });
+        default:
+            return false;
     }
 });

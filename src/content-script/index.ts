@@ -26,6 +26,7 @@ const SHOW_ALL_SETTINGS: Settings = {
     hideUpgrade: false,
     hideGemini: false,
     hideFileMoves: false,
+    hideAskYouTube: false,
 };
 
 declare global {
@@ -74,8 +75,9 @@ const handleRuntimeMessage = (
 ): void => {
     if (
         sender.id === chrome.runtime.id
-        && message?.type === CALENDAR_DISABLE_MESSAGE_TYPE
         && window.location.hostname === CALENDAR_HOSTNAME
+        && (message?.type === CALENDAR_DISABLE_MESSAGE_TYPE
+            || (message?.type === 'disable-optional-site' && message.site === 'calendar'))
     ) {
         chrome.runtime.onMessage.removeListener(handleRuntimeMessage);
         cleanup();

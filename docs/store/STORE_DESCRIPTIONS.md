@@ -12,1478 +12,1396 @@ Titles and short summaries are NOT here: stores take them from the package —
 
 ## English (en)
 
-Google keeps a permanent "Upgrade" button in the header of Gmail, Google Drive and Google Docs — and an "Ask Gemini" button next to it. If you are not planning to upgrade, that is advertising you look at all day. This extension removes it.
+Hide Upgrade and Ask Gemini in the headers of Gmail, Google Drive and Google Docs. In My Drive, hide Ask Gemini and Suggest file moves in the toolbar and the Ask Gemini action for selected files.
 
-Install, and both buttons are gone — cleanly, with the neighboring icons closing the gap, as if they were never there.
+#### Optional sites
 
-#### Key features
+- YouTube on desktop. Select "Ask YouTube" under "Buttons to hide" in the popup, or select "Enable on YouTube" on the onboarding page. Grant access to hide Ask YouTube next to search and Ask below videos where YouTube shows them. Uncheck Ask YouTube to restore both controls and their original layout. The browser keeps the permission, so you can turn hiding on again without another prompt. Remove the permission in your browser's extension settings.
+- Google Calendar. Use the separate "Enable in Google Calendar" switch to hide Upgrade in the Calendar header. Turning this switch off restores the button and removes Calendar access.
 
-- Hides the Upgrade button and the Ask Gemini button in Gmail, Google Drive and Google Docs
-- Also hides the Upgrade button in Google Calendar: turn on "Enable in Google Calendar" in the popup
-- Each button has its own toggle in the popup; both are on by default
-- No flashing: hiding applies before the page is painted and survives Google's dynamic re-renders and in-app navigation
-- Works immediately in tabs that were already open when you installed it
-- Toggling a setting applies live to every open tab — no reloads
-- Interface in 40 languages
+Changes apply in already-open tabs without reloading. The extension keeps matching controls hidden as supported pages update. Its interface is available in 40 languages.
 
-#### When Google changes something
+#### Permissions
 
-Google's markup is obfuscated and changes without notice, so the extension never relies on fragile class names. It recognizes the buttons by stable signals — labels, roles, placement in the header — and when a match is uncertain it deliberately does nothing rather than hide the wrong control. If Google changes the interface enough, a button may reappear for a while: nothing breaks, and an extension update will restore hiding. The popup has a "Report a problem" link so reappearing buttons get noticed quickly.
-
-#### Permissions, in plain words
-
-- Storage — keeps your two toggle values on your device
-- Scripting — applies the extension to Gmail/Drive/Docs tabs that were already open at install time
-- Access to mail.google.com, drive.google.com and docs.google.com — the only sites it runs on; it cannot read any other page
-- Access to calendar.google.com (optional) — requested only when you turn on "Enable in Google Calendar" and removed when you turn it off; it is optional so the extension does not ask for Calendar access from people who don't need it
+- Storage keeps your preferences, announcement state and access recovery flags on your device.
+- Scripting applies packaged scripts to supported tabs already open at installation or when access was granted.
+- Access to mail.google.com, drive.google.com and docs.google.com lets the extension find the controls it hides.
+- Access to calendar.google.com is optional and requested through "Enable in Google Calendar".
+- Access to www.youtube.com is optional and requested when you enable YouTube hiding.
 
 #### Privacy
 
-No account, no analytics, no servers, no network requests. The only data the extension stores is the two on/off toggles, locally in your browser. Privacy policy: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+No extension account, analytics, data collection or network requests. Page markup used to find controls is processed locally. Privacy policy: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
 Free and open source: https://github.com/maximtop/hide-gmail-upgrade-button
 
-This extension is not affiliated with, endorsed by, or sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar and Gemini are trademarks of Google LLC, referenced only to describe compatibility.
+This extension is not affiliated with, endorsed by, or sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini and YouTube are trademarks of Google LLC, referenced only to describe compatibility.
 
 ================================================================================
 
 ## Russian (ru)
 
-Google держит в шапке Gmail, Google Диска и Google Документов постоянную кнопку «Upgrade», а рядом — кнопку «Ask Gemini». Если апгрейд вам не нужен, это просто реклама, на которую вы смотрите весь день. Это расширение её убирает.
+Расширение скрывает кнопки Upgrade и Ask Gemini в шапке Gmail, Google Диска и Google Документов. В разделе «Мой диск» оно скрывает Ask Gemini и Suggest file moves на панели над списком файлов, а также действие Ask Gemini для выбранных файлов.
 
-Установите — и обе кнопки исчезнут: аккуратно, соседние иконки сомкнутся, как будто кнопок никогда не было.
+#### Дополнительные сайты
 
-#### Основные возможности
+- YouTube на компьютере. Отметьте «Ask YouTube» в списке кнопок в меню расширения или нажмите «Включить на YouTube» на странице знакомства. После выдачи разрешения расширение скроет Ask YouTube рядом со строкой поиска и Ask под видео, если YouTube их показывает. Снимите отметку, чтобы вернуть обе кнопки и исходное расположение элементов. Разрешение сохранится, и его не придётся выдавать заново при следующем включении. Отозвать его можно в настройках расширения в браузере.
+- Google Календарь. Отдельный переключатель «Включить в Google Календаре» скрывает кнопку Upgrade в шапке календаря. Если его выключить, кнопка вернётся, а доступ к календарю будет отозван.
 
-- Скрывает кнопки Upgrade и Ask Gemini в Gmail, Google Диске и Google Документах
-- Также скрывает кнопку Upgrade в Google Календаре: включите в попапе «Включить в Google Календаре»
-- У каждой кнопки — свой переключатель в попапе; по умолчанию оба включены
-- Без мелькания: скрытие применяется до отрисовки страницы и переживает динамические перерисовки и навигацию внутри приложений Google
-- Сразу работает во вкладках, которые были открыты до установки
-- Изменение настройки применяется ко всем открытым вкладкам мгновенно, без перезагрузки
-- Интерфейс на 40 языках
-
-#### Когда Google что-то меняет
-
-Вёрстка Google обфусцирована и меняется без предупреждения, поэтому расширение не привязывается к хрупким именам классов. Оно узнаёт кнопки по устойчивым признакам — подписям, ролям, расположению в шапке — а при малейшей неоднозначности сознательно ничего не делает, чтобы не скрыть лишнее. Если Google изменит интерфейс сильнее, кнопка может на время появиться снова: ничего не сломается, а обновление расширения вернёт скрытие. В попапе есть ссылка «Сообщить о проблеме», чтобы вернувшиеся кнопки быстро замечались.
+Настройки применяются в открытых вкладках без перезагрузки. Кнопки остаются скрытыми при обновлении содержимого страниц. Интерфейс доступен на 40 языках.
 
 #### Разрешения простыми словами
 
-- Хранилище — хранит два значения переключателей на вашем устройстве
-- Скрипты — применяет расширение к вкладкам Gmail/Диска/Документов, открытым до установки
-- Доступ к mail.google.com, drive.google.com и docs.google.com — единственные сайты, где расширение работает; другие страницы ему недоступны
-- Доступ к calendar.google.com (необязательный) — запрашивается, только когда вы включаете «Включить в Google Календаре», и снимается, когда выключаете; он необязательный, чтобы расширение не просило доступ к календарю у тех, кому это не нужно
+- Хранилище сохраняет на устройстве настройки, состояние уведомления и отметки для восстановления работы при сбое доступа.
+- Разрешение на запуск скриптов применяется к вкладкам, уже открытым на момент установки или выдачи доступа.
+- Доступ к mail.google.com, drive.google.com и docs.google.com нужен для поиска кнопок на этих сайтах.
+- Необязательный доступ к calendar.google.com запрашивается через «Включить в Google Календаре».
+- Необязательный доступ к www.youtube.com запрашивается при включении скрытия кнопок YouTube.
 
 #### Приватность
 
-Без аккаунтов, аналитики, серверов и сетевых запросов. Единственные данные, которые хранит расширение, — два переключателя, локально в вашем браузере. Политика конфиденциальности: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Расширение не требует собственной учётной записи, не собирает данные, не использует аналитику и не делает сетевых запросов. Разметка, необходимая для поиска кнопок, обрабатывается на устройстве. Политика конфиденциальности: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Бесплатно и с открытым кодом: https://github.com/maximtop/hide-gmail-upgrade-button
+Бесплатно, с открытым исходным кодом: https://github.com/maximtop/hide-gmail-upgrade-button
 
-Расширение не аффилировано с Google и не одобрено ею. Gmail, Google Drive, Google Docs, Google Calendar и Gemini — товарные знаки Google LLC, упомянутые только для описания совместимости.
+Расширение не аффилировано с Google и не спонсируется им. Gmail, Google Drive, Google Docs, Google Calendar, Gemini и YouTube — товарные знаки Google LLC. Они упомянуты для описания совместимости.
 
 ================================================================================
 
 ## German (de)
 
-Google hält in der Kopfzeile von Gmail, Google Drive und Google Docs dauerhaft eine „Upgrade"-Schaltfläche bereit — und daneben „Ask Gemini". Wenn Sie kein Upgrade planen, ist das Werbung, auf die Sie den ganzen Tag schauen. Diese Erweiterung entfernt sie.
+Blenden Sie Upgrade und Ask Gemini in der Kopfzeile von Gmail, Google Drive und Google Docs aus. In „Meine Ablage“ lassen sich Ask Gemini und Suggest file moves in der Symbolleiste ausblenden. Das gilt auch für die Aktion Ask Gemini bei ausgewählten Dateien.
 
-Installieren — und beide Schaltflächen sind weg: sauber, die benachbarten Symbole rücken zusammen, als hätte es sie nie gegeben.
+#### Optionale Websites
 
-#### Hauptfunktionen
+- YouTube am Computer. Wählen Sie im Erweiterungsmenü „Ask YouTube“ oder auf der Einführungsseite „Auf YouTube aktivieren“. Wenn Sie den Zugriff erlauben, blendet die Erweiterung Ask YouTube neben der Suche und Ask unter Videos aus, sofern YouTube diese Schaltflächen anzeigt. Deaktivieren Sie die Einstellung, um beide Schaltflächen und die ursprüngliche Anordnung wiederherzustellen. Die Berechtigung bleibt bestehen. Sie können den Zugriff in den Erweiterungseinstellungen Ihres Browsers widerrufen.
+- Google Kalender. Der separate Schalter „In Google Kalender aktivieren“ blendet Upgrade in der Kopfzeile aus. Beim Ausschalten erscheint die Schaltfläche wieder und der Kalenderzugriff wird entzogen.
 
-- Blendet die Schaltflächen Upgrade und Ask Gemini in Gmail, Google Drive und Google Docs aus
-- Blendet auch die Upgrade-Schaltfläche in Google Kalender aus: dazu im Popup „In Google Kalender aktivieren" einschalten
-- Jede Schaltfläche hat einen eigenen Schalter im Popup; beide sind standardmäßig aktiv
-- Kein Aufblitzen: Das Ausblenden greift vor dem ersten Rendern und übersteht Googles dynamische Neuaufbauten und die Navigation in der App
-- Wirkt sofort auch in Tabs, die bei der Installation bereits offen waren
-- Änderungen an den Schaltern gelten sofort für alle offenen Tabs — ohne Neuladen
-- Oberfläche in 40 Sprachen
+Änderungen gelten auch für offene Tabs ohne erneutes Laden. Die Schaltflächen bleiben ausgeblendet, wenn sich unterstützte Seiten aktualisieren. Die Oberfläche ist in 40 Sprachen verfügbar.
 
-#### Wenn Google etwas ändert
+#### Berechtigungen
 
-Googles Markup ist verschleiert und ändert sich ohne Ankündigung, daher verlässt sich die Erweiterung nie auf fragile Klassennamen. Sie erkennt die Schaltflächen an stabilen Signalen — Beschriftungen, Rollen, Position in der Kopfzeile — und tut im Zweifel bewusst nichts, statt das falsche Element auszublenden. Ändert Google die Oberfläche stärker, kann eine Schaltfläche vorübergehend wieder auftauchen: Nichts geht kaputt, ein Update der Erweiterung stellt das Ausblenden wieder her. Im Popup gibt es den Link „Problem melden", damit zurückgekehrte Schaltflächen schnell auffallen.
-
-#### Berechtigungen, einfach erklärt
-
-- Speicher — bewahrt Ihre zwei Schalterwerte auf Ihrem Gerät auf
-- Skripte — wendet die Erweiterung auf Gmail/Drive/Docs-Tabs an, die bei der Installation bereits offen waren
-- Zugriff auf mail.google.com, drive.google.com und docs.google.com — die einzigen Websites, auf denen sie läuft; andere Seiten kann sie nicht lesen
-- Zugriff auf calendar.google.com (optional) — wird nur angefragt, wenn Sie „In Google Kalender aktivieren" einschalten, und beim Ausschalten wieder entzogen; optional, damit die Erweiterung niemanden um Kalenderzugriff bittet, der ihn nicht braucht
+- Der Speicher hält Einstellungen, den Status des Hinweises und Angaben zur Wiederherstellung bei Zugriffsstörungen auf Ihrem Gerät.
+- Die Skriptberechtigung wendet mitgelieferte Skripte auf Tabs an, die bei der Installation oder beim Erteilen des Zugriffs offen waren.
+- Der Zugriff auf mail.google.com, drive.google.com und docs.google.com dient zum Auffinden der Schaltflächen.
+- Zugriff auf calendar.google.com ist optional und wird über „In Google Kalender aktivieren“ angefragt.
+- Zugriff auf www.youtube.com ist optional und wird beim Aktivieren der YouTube-Funktion angefragt.
 
 #### Datenschutz
 
-Kein Konto, keine Analyse, keine Server, keine Netzwerkanfragen. Die einzigen gespeicherten Daten sind die zwei Schalter, lokal in Ihrem Browser. Datenschutzerklärung: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Kein Erweiterungskonto, keine Analysedienste, keine Datenerhebung und keine Netzwerkanfragen. Der Code zum Auffinden der Schaltflächen wird lokal verarbeitet. Datenschutzerklärung: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Kostenlos und Open Source: https://github.com/maximtop/hide-gmail-upgrade-button
+Kostenlos und quelloffen: https://github.com/maximtop/hide-gmail-upgrade-button
 
-Diese Erweiterung ist nicht mit Google verbunden und wird nicht von Google unterstützt. Gmail, Google Drive, Google Docs, Google Calendar und Gemini sind Marken von Google LLC und werden nur zur Beschreibung der Kompatibilität genannt.
+Die Erweiterung ist unabhängig von Google und wird weder von Google empfohlen noch gesponsert. Gmail, Google Drive, Google Docs, Google Calendar, Gemini und YouTube sind Marken von Google LLC, die zur Beschreibung der Kompatibilität genannt werden.
 
 ================================================================================
 
 ## French (fr)
 
-Google garde en permanence un bouton « Upgrade » dans l'en-tête de Gmail, Google Drive et Google Docs — et un bouton « Ask Gemini » juste à côté. Si vous ne comptez pas passer à la version payante, c'est de la publicité que vous regardez toute la journée. Cette extension la supprime.
+Masquez Upgrade et Ask Gemini dans l’en-tête de Gmail, Google Drive et Google Docs. Dans Mon Drive, masquez Ask Gemini et Suggest file moves dans la barre d’outils, ainsi que l’action Ask Gemini qui apparaît lorsque vous sélectionnez des fichiers.
 
-Installez-la : les deux boutons disparaissent proprement, les icônes voisines se resserrent, comme s'ils n'avaient jamais existé.
+#### Sites facultatifs
 
-#### Fonctionnalités principales
+- YouTube sur ordinateur. Cochez « Ask YouTube » dans le menu de l’extension ou choisissez « Activer sur YouTube » sur la page de présentation. Une fois l’accès accordé, l’extension masque Ask YouTube à côté de la recherche et Ask sous les vidéos lorsque YouTube les affiche. Décochez la case pour rétablir les deux boutons et leur disposition d’origine. Le navigateur conserve l’autorisation. Vous pouvez retirer l’accès dans les paramètres d’extension du navigateur.
+- Google Agenda. Le réglage distinct « Activer dans Google Agenda » masque Upgrade dans l’en-tête de l’agenda. Désactivez-le pour rétablir le bouton et retirer l’accès à l’agenda.
 
-- Masque les boutons Upgrade et Ask Gemini dans Gmail, Google Drive et Google Docs
-- Masque aussi le bouton Upgrade dans Google Agenda : activez « Activer dans Google Agenda » dans le popup
-- Chaque bouton a son propre interrupteur dans le popup ; les deux sont activés par défaut
-- Aucun clignotement : le masquage s'applique avant le premier affichage et résiste aux re-rendus dynamiques et à la navigation interne de Google
-- Fonctionne immédiatement dans les onglets déjà ouverts au moment de l'installation
-- Tout changement de réglage s'applique en direct à tous les onglets ouverts — sans rechargement
-- Interface en 40 langues
-
-#### Quand Google change quelque chose
-
-Le balisage de Google est obscurci et change sans préavis ; l'extension ne s'appuie donc jamais sur des noms de classes fragiles. Elle reconnaît les boutons à des signaux stables — libellés, rôles, position dans l'en-tête — et, en cas de doute, préfère ne rien faire plutôt que masquer le mauvais élément. Si Google modifie fortement l'interface, un bouton peut réapparaître un temps : rien ne casse, et une mise à jour de l'extension rétablira le masquage. Le popup contient un lien « Signaler un problème » pour que les boutons revenus soient vite repérés.
+Les réglages s’appliquent aux onglets déjà ouverts, sans rechargement. Le masquage reste actif lorsque les pages compatibles se mettent à jour. L’interface est disponible en 40 langues.
 
 #### Les autorisations, en clair
 
-- Stockage — conserve vos deux réglages sur votre appareil
-- Scripts — applique l'extension aux onglets Gmail/Drive/Docs déjà ouverts lors de l'installation
-- Accès à mail.google.com, drive.google.com et docs.google.com — les seuls sites où elle s'exécute ; elle ne peut lire aucune autre page
-- Accès à calendar.google.com (facultatif) — demandé uniquement quand vous activez « Activer dans Google Agenda » et retiré quand vous le désactivez ; il est facultatif pour que l'extension ne demande pas l'accès à l'agenda à ceux qui n'en ont pas besoin
+- Le stockage conserve sur votre appareil vos préférences, l’état de l’annonce et des indicateurs pour rétablir le fonctionnement en cas de problème d’accès.
+- L’autorisation d’exécuter des scripts applique les scripts inclus aux onglets déjà ouverts lors de l’installation ou de l’octroi de l’accès.
+- L’accès à mail.google.com, drive.google.com et docs.google.com sert à repérer les boutons sur ces sites.
+- L’accès facultatif à calendar.google.com est demandé via « Activer dans Google Agenda ».
+- L’accès facultatif à www.youtube.com est demandé lorsque vous activez le masquage sur YouTube.
 
 #### Confidentialité
 
-Pas de compte, pas d'analytique, pas de serveurs, pas de requêtes réseau. Les seules données stockées sont vos deux interrupteurs, localement dans votre navigateur. Politique de confidentialité : https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Aucun compte d’extension, aucune analyse d’utilisation, aucune collecte de données, aucune requête réseau. Le code des pages utilisé pour repérer les boutons est traité localement. Politique de confidentialité : https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Gratuit et open source : https://github.com/maximtop/hide-gmail-upgrade-button
+Gratuite et libre : https://github.com/maximtop/hide-gmail-upgrade-button
 
-Cette extension n'est ni affiliée à Google, ni approuvée par Google. Gmail, Google Drive, Google Docs, Google Calendar et Gemini sont des marques de Google LLC, citées uniquement pour décrire la compatibilité.
+Cette extension est indépendante de Google et n’est ni approuvée ni parrainée par Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini et YouTube sont des marques de Google LLC, citées pour indiquer la compatibilité.
 
 ================================================================================
 
 ## Spanish (es)
 
-Google mantiene un botón «Upgrade» permanente en la cabecera de Gmail, Google Drive y Google Docs, y un botón «Ask Gemini» justo al lado. Si no piensas pagar la mejora, es publicidad que miras todo el día. Esta extensión la elimina.
+Oculta Upgrade y Ask Gemini en la cabecera de Gmail, Google Drive y Google Docs. En Mi unidad, también puedes ocultar Ask Gemini y Suggest file moves en la barra de herramientas, y la acción Ask Gemini que aparece al seleccionar archivos.
 
-Instálala y ambos botones desaparecen limpiamente: los iconos vecinos se juntan, como si nunca hubieran existido.
+#### Sitios opcionales
 
-#### Funciones principales
+- YouTube en ordenador. Marca «Ask YouTube» en el menú de la extensión o pulsa «Activar en YouTube» en la página de bienvenida. Al conceder el acceso, la extensión oculta Ask YouTube junto al buscador y Ask debajo de los vídeos cuando YouTube muestra esos botones. Desmarca la casilla para recuperar ambos botones y la disposición original. El navegador conserva el permiso. Puedes revocar el acceso en los ajustes de extensiones del navegador.
+- Google Calendar. Usa el ajuste independiente «Activar en Google Calendar» para ocultar Upgrade en la cabecera. Al desactivarlo, el botón vuelve a aparecer y se revoca el acceso al calendario.
 
-- Oculta los botones Upgrade y Ask Gemini en Gmail, Google Drive y Google Docs
-- También oculta el botón Upgrade en Google Calendar: activa «Activar en Google Calendar» en el popup
-- Cada botón tiene su propio interruptor en el popup; ambos vienen activados por defecto
-- Sin parpadeos: la ocultación se aplica antes del primer renderizado y sobrevive a los re-renderizados dinámicos y a la navegación interna de Google
-- Funciona de inmediato en las pestañas que ya estaban abiertas al instalar
-- Cambiar un ajuste se aplica en vivo a todas las pestañas abiertas, sin recargar
-- Interfaz en 40 idiomas
+Los cambios se aplican a las pestañas abiertas sin recargar. Los botones siguen ocultos al actualizarse las páginas compatibles. La interfaz está disponible en 40 idiomas.
 
-#### Cuando Google cambia algo
+#### Permisos
 
-El marcado de Google está ofuscado y cambia sin aviso, así que la extensión nunca depende de nombres de clase frágiles. Reconoce los botones por señales estables — etiquetas, roles, posición en la cabecera — y, ante la duda, prefiere no hacer nada antes que ocultar el control equivocado. Si Google cambia mucho la interfaz, un botón puede reaparecer un tiempo: nada se rompe, y una actualización de la extensión restaurará la ocultación. El popup incluye un enlace «Informar de un problema» para detectar rápido los botones que vuelven.
-
-#### Los permisos, en palabras claras
-
-- Almacenamiento — guarda tus dos ajustes en tu dispositivo
-- Scripts — aplica la extensión a las pestañas de Gmail/Drive/Docs ya abiertas al instalarla
-- Acceso a mail.google.com, drive.google.com y docs.google.com — los únicos sitios donde funciona; no puede leer ninguna otra página
-- Acceso a calendar.google.com (opcional) — se solicita solo cuando activas «Activar en Google Calendar» y se retira al desactivarlo; es opcional para que la extensión no pida acceso al calendario a quien no lo necesita
+- El almacenamiento guarda en tu dispositivo tus preferencias, el estado del aviso y los indicadores para recuperar el funcionamiento tras un problema de acceso.
+- El permiso de scripts aplica los scripts incluidos a las pestañas que ya estaban abiertas al instalar la extensión o al conceder acceso.
+- El acceso a mail.google.com, drive.google.com y docs.google.com permite localizar los botones en esos sitios.
+- El acceso opcional a calendar.google.com se solicita mediante «Activar en Google Calendar».
+- El acceso opcional a www.youtube.com se solicita al activar la función para YouTube.
 
 #### Privacidad
 
-Sin cuentas, sin analítica, sin servidores, sin peticiones de red. Los únicos datos que guarda la extensión son los dos interruptores, localmente en tu navegador. Política de privacidad: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Sin cuenta de la extensión, sin analítica, sin recogida de datos y sin peticiones de red. El código de la página utilizado para localizar los botones se procesa en tu dispositivo. Política de privacidad: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
 Gratuita y de código abierto: https://github.com/maximtop/hide-gmail-upgrade-button
 
-Esta extensión no está afiliada a Google ni cuenta con su respaldo. Gmail, Google Drive, Google Docs, Google Calendar y Gemini son marcas de Google LLC, mencionadas solo para describir compatibilidad.
+Esta extensión es independiente de Google y no cuenta con su respaldo ni patrocinio. Gmail, Google Drive, Google Docs, Google Calendar, Gemini y YouTube son marcas de Google LLC, mencionadas para indicar la compatibilidad.
 
 ================================================================================
 
 ## Spanish, Latin America (es_419)
 
-Google mantiene un botón «Upgrade» permanente en la cabecera de Gmail, Google Drive y Google Docs, y un botón «Ask Gemini» al lado. Si no planeas pagar la mejora, es publicidad que ves todo el día. Esta extensión la elimina.
+Oculta Upgrade y Ask Gemini en el encabezado de Gmail, Google Drive y Google Docs. En Mi unidad, puedes ocultar Ask Gemini y Suggest file moves en la barra de herramientas, además de la acción Ask Gemini que aparece al seleccionar archivos.
 
-Instálala y ambos botones desaparecen limpiamente: los íconos vecinos se juntan, como si nunca hubieran existido.
+#### Sitios opcionales
 
-#### Funciones principales
+- YouTube en computadora. Marca «Ask YouTube» en el menú de la extensión o selecciona «Activar en YouTube» en la página de bienvenida. Cuando concedes el acceso, la extensión oculta Ask YouTube junto a la búsqueda y Ask debajo de los videos siempre que YouTube muestre esos botones. Desmarca la casilla para recuperar los dos botones y la disposición original. Tu navegador conserva el permiso. Para revocar el acceso, ve a la configuración de extensiones del navegador.
+- Google Calendar. Usa la opción independiente «Activar en Google Calendar» para ocultar Upgrade en el encabezado. Si la desactivas, el botón vuelve a aparecer y se revoca el acceso al calendario.
 
-- Oculta los botones Upgrade y Ask Gemini en Gmail, Google Drive y Google Docs
-- También oculta el botón Upgrade en Google Calendar: activa «Activar en Google Calendar» en el popup
-- Cada botón tiene su propio interruptor en el popup; ambos vienen activados por defecto
-- Sin parpadeos: la ocultación se aplica antes del primer renderizado y sobrevive a los re-renderizados dinámicos y a la navegación interna de Google
-- Funciona de inmediato en las pestañas que ya estaban abiertas al instalar
-- Cambiar un ajuste se aplica en vivo a todas las pestañas abiertas, sin recargar
-- Interfaz en 40 idiomas
+Los cambios se aplican en las pestañas abiertas sin tener que recargarlas. Los botones se mantienen ocultos cuando se actualizan las páginas compatibles. La interfaz está disponible en 40 idiomas.
 
-#### Cuando Google cambia algo
+#### Permisos
 
-El marcado de Google está ofuscado y cambia sin aviso, así que la extensión nunca depende de nombres de clase frágiles. Reconoce los botones por señales estables — etiquetas, roles, posición en la cabecera — y, ante la duda, prefiere no hacer nada antes que ocultar el control equivocado. Si Google cambia mucho la interfaz, un botón puede reaparecer un tiempo: nada se rompe, y una actualización de la extensión restaurará la ocultación. El popup incluye un enlace «Informar un problema» para detectar rápido los botones que vuelven.
-
-#### Los permisos, en palabras claras
-
-- Almacenamiento — guarda tus dos ajustes en tu dispositivo
-- Scripts — aplica la extensión a las pestañas de Gmail/Drive/Docs ya abiertas al instalarla
-- Acceso a mail.google.com, drive.google.com y docs.google.com — los únicos sitios donde funciona; no puede leer ninguna otra página
-- Acceso a calendar.google.com (opcional) — se solicita solo cuando activas «Activar en Google Calendar» y se retira al desactivarlo; es opcional para que la extensión no pida acceso al calendario a quien no lo necesita
+- El almacenamiento guarda en tu dispositivo tus preferencias, el estado del aviso y los indicadores para recuperar el funcionamiento después de un problema de acceso.
+- El permiso de scripts aplica los scripts incluidos a las pestañas abiertas al instalar la extensión o al otorgar acceso.
+- El acceso a mail.google.com, drive.google.com y docs.google.com permite encontrar los botones en esos sitios.
+- El acceso opcional a calendar.google.com se solicita mediante «Activar en Google Calendar».
+- El acceso opcional a www.youtube.com se solicita al activar la opción para YouTube.
 
 #### Privacidad
 
-Sin cuentas, sin analítica, sin servidores, sin solicitudes de red. Los únicos datos que guarda la extensión son los dos interruptores, localmente en tu navegador. Política de privacidad: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Sin cuenta de la extensión, análisis de uso, recopilación de datos ni solicitudes de red. El código de las páginas que se usa para localizar los botones se procesa en tu dispositivo. Política de privacidad: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
 Gratuita y de código abierto: https://github.com/maximtop/hide-gmail-upgrade-button
 
-Esta extensión no está afiliada a Google ni cuenta con su respaldo. Gmail, Google Drive, Google Docs, Google Calendar y Gemini son marcas de Google LLC, mencionadas solo para describir compatibilidad.
+Esta extensión es independiente de Google y no cuenta con su respaldo ni patrocinio. Gmail, Google Drive, Google Docs, Google Calendar, Gemini y YouTube son marcas de Google LLC, mencionadas para indicar la compatibilidad.
 
 ================================================================================
 
 ## Italian (it)
 
-Google tiene un pulsante «Upgrade» fisso nell'intestazione di Gmail, Google Drive e Google Docs — e accanto un pulsante «Ask Gemini». Se non hai intenzione di passare alla versione a pagamento, è pubblicità che guardi tutto il giorno. Questa estensione la rimuove.
-
-Installala: entrambi i pulsanti spariscono in modo pulito, le icone vicine si compattano, come se non fossero mai esistiti.
+Scegli quali pulsanti nascondere in Gmail, Google Drive e Google Docs. Puoi attivare separatamente il supporto per Google Calendar e per YouTube nella versione desktop.
 
 #### Funzionalità principali
 
-- Nasconde i pulsanti Upgrade e Ask Gemini in Gmail, Google Drive e Google Docs
-- Nasconde anche il pulsante Upgrade in Google Calendar: attiva «Attiva in Google Calendar» nel popup
-- Ogni pulsante ha il proprio interruttore nel popup; entrambi attivi per impostazione predefinita
-- Nessun lampeggio: l'occultamento si applica prima del primo rendering e resiste ai re-render dinamici e alla navigazione interna di Google
-- Funziona subito anche nelle schede già aperte al momento dell'installazione
-- Ogni modifica alle impostazioni si applica in tempo reale a tutte le schede aperte, senza ricaricare
-- Interfaccia in 40 lingue
+- Nasconde Upgrade e Ask Gemini nell’intestazione di Gmail, Google Drive e Google Docs.
+- In Il mio Drive nasconde Ask Gemini e Suggest file moves dalla barra sopra l’elenco dei file. Nasconde anche Ask Gemini nella barra che compare quando selezioni un file.
+- Per nascondere Upgrade in Calendar, attiva «Attiva in Google Calendar» nella finestra dell’estensione.
+- Una sola casella nel pannello dell’estensione nasconde Ask YouTube accanto al campo di ricerca e Ask sotto i video. Quando la deselezioni, tornano entrambi i pulsanti e la disposizione originale. L’accesso a YouTube resta autorizzato.
+- Le modifiche si applicano alle schede supportate già aperte, senza ricaricarle. L’interfaccia è disponibile in 40 lingue.
 
 #### Quando Google cambia qualcosa
 
-Il markup di Google è offuscato e cambia senza preavviso, quindi l'estensione non si affida mai a fragili nomi di classe. Riconosce i pulsanti da segnali stabili — etichette, ruoli, posizione nell'intestazione — e nel dubbio preferisce non fare nulla piuttosto che nascondere l'elemento sbagliato. Se Google modifica molto l'interfaccia, un pulsante può ricomparire per un po': non si rompe nulla, e un aggiornamento dell'estensione ripristinerà l'occultamento. Nel popup c'è il link «Segnala un problema» per accorgersi in fretta dei pulsanti ricomparsi.
+L’estensione nasconde un pulsante solo quando lo riconosce con certezza. Se un pulsante ricompare dopo una modifica del sito, puoi usare «Segnala un problema» nella finestra dell’estensione.
 
 #### I permessi, in parole semplici
 
-- Archiviazione — conserva i tuoi due interruttori sul tuo dispositivo
-- Script — applica l'estensione alle schede Gmail/Drive/Docs già aperte al momento dell'installazione
-- Accesso a mail.google.com, drive.google.com e docs.google.com — gli unici siti su cui funziona; non può leggere altre pagine
-- Accesso a calendar.google.com (facoltativo) — richiesto solo quando attivi «Attiva in Google Calendar» e revocato quando lo disattivi; è facoltativo perché l'estensione non chieda l'accesso al calendario a chi non ne ha bisogno
+- Archiviazione — salva sul dispositivo le impostazioni, lo stato dell’annuncio e le informazioni necessarie per riprovare un’operazione non riuscita.
+- Script — applica l’estensione alle schede supportate già aperte al momento dell’installazione o quando concedi l’accesso.
+- Accesso a mail.google.com, drive.google.com e docs.google.com — necessario per nascondere i pulsanti in questi siti.
+- Accesso a calendar.google.com (facoltativo) — viene richiesto quando attivi «Attiva in Google Calendar» e revocato quando disattivi l’opzione.
+- Accesso a www.youtube.com (facoltativo) — viene richiesto quando selezioni «Ask YouTube». Puoi revocarlo nelle impostazioni dell’estensione nel browser.
 
 #### Privacy
 
-Nessun account, nessuna analisi, nessun server, nessuna richiesta di rete. Gli unici dati salvati sono i due interruttori, localmente nel tuo browser. Informativa sulla privacy: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+L’estensione non richiede un account, non raccoglie dati, non usa strumenti di analisi e non effettua richieste di rete. Le impostazioni e gli altri dati operativi rimangono nel browser.
 
-Gratuita e open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Informativa sulla privacy — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Questa estensione non è affiliata a Google né da essa approvata. Gmail, Google Drive, Google Docs, Google Calendar e Gemini sono marchi di Google LLC, citati solo per descrivere la compatibilità.
+Gratuita e open source — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Questa estensione è indipendente da Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini e YouTube sono marchi di Google LLC, citati solo per indicare la compatibilità.
 
 ================================================================================
 
 ## Portuguese, Brazil (pt_BR)
 
-O Google mantém um botão «Upgrade» permanente no cabeçalho do Gmail, do Google Drive e do Google Docs — e um botão «Ask Gemini» ao lado. Se você não pretende fazer upgrade, é publicidade que você olha o dia inteiro. Esta extensão remove isso.
-
-Instale e os dois botões somem de forma limpa: os ícones vizinhos se aproximam, como se os botões nunca tivessem existido.
+Escolha quais botões ocultar no Gmail, no Google Drive e no Google Docs. O suporte ao Google Agenda e ao YouTube no computador pode ser ativado separadamente.
 
 #### Principais recursos
 
-- Oculta os botões Upgrade e Ask Gemini no Gmail, Google Drive e Google Docs
-- Também oculta o botão Upgrade no Google Agenda: ative «Ativar no Google Agenda» no popup
-- Cada botão tem seu próprio interruptor no popup; ambos vêm ativados por padrão
-- Sem piscadas: a ocultação é aplicada antes da primeira renderização e sobrevive às re-renderizações dinâmicas e à navegação interna do Google
-- Funciona imediatamente nas abas que já estavam abertas na instalação
-- Alterar uma configuração vale na hora para todas as abas abertas — sem recarregar
-- Interface em 40 idiomas
+- Oculta Upgrade e Ask Gemini no cabeçalho do Gmail, do Google Drive e do Google Docs.
+- No Meu Drive, oculta Ask Gemini e Suggest file moves na barra acima da lista de arquivos. Também oculta Ask Gemini na barra de ferramentas que aparece ao selecionar um arquivo.
+- Para ocultar Upgrade no Google Agenda, marque «Ativar no Google Agenda» no painel da extensão.
+- Uma única opção oculta Ask YouTube ao lado da barra de pesquisa e Ask abaixo dos vídeos. Ao desmarcá-la, os dois botões voltam à posição original e a permissão de acesso é mantida.
+- As alterações valem para as abas compatíveis já abertas, sem precisar recarregar. Interface em 40 idiomas.
 
 #### Quando o Google muda algo
 
-A marcação do Google é ofuscada e muda sem aviso, então a extensão nunca depende de nomes de classe frágeis. Ela reconhece os botões por sinais estáveis — rótulos, papéis, posição no cabeçalho — e, na dúvida, prefere não fazer nada a ocultar o controle errado. Se o Google mudar muito a interface, um botão pode reaparecer por um tempo: nada quebra, e uma atualização da extensão restaurará a ocultação. O popup tem o link «Relatar um problema» para que botões que voltaram sejam notados rapidamente.
+A extensão só oculta um botão quando consegue identificá-lo com segurança. Se um botão reaparecer após uma mudança no site, use «Relatar um problema» no painel da extensão.
 
-#### As permissões, em palavras simples
+#### Permissões
 
-- Armazenamento — guarda seus dois ajustes no seu dispositivo
-- Scripts — aplica a extensão às abas do Gmail/Drive/Docs já abertas na instalação
-- Acesso a mail.google.com, drive.google.com e docs.google.com — os únicos sites onde funciona; nenhuma outra página pode ser lida
-- Acesso a calendar.google.com (opcional) — solicitado só quando você ativa «Ativar no Google Agenda» e removido quando você desativa; é opcional para que a extensão não peça acesso à agenda a quem não precisa
+- Armazenamento — guarda no dispositivo as configurações, o estado do aviso e as informações necessárias para tentar de novo uma operação que falhou.
+- Scripts — aplica a extensão às abas compatíveis que já estavam abertas na instalação ou quando você concede acesso.
+- Acesso a mail.google.com, drive.google.com e docs.google.com — necessário para ocultar os botões nesses sites.
+- Acesso a calendar.google.com (opcional) — solicitado quando você marca «Ativar no Google Agenda» e removido ao desmarcar a opção.
+- Acesso a www.youtube.com (opcional) — solicitado quando você marca «Ask YouTube». Você pode remover a permissão nas configurações da extensão no navegador.
 
 #### Privacidade
 
-Sem conta, sem análise, sem servidores, sem solicitações de rede. Os únicos dados armazenados são os dois interruptores, localmente no seu navegador. Política de privacidade: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+A extensão não exige conta, não coleta dados, não usa ferramentas de análise e não faz solicitações de rede. As configurações e os demais dados de funcionamento ficam no navegador.
 
-Gratuita e de código aberto: https://github.com/maximtop/hide-gmail-upgrade-button
+Política de privacidade — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Esta extensão não é afiliada ao Google nem endossada por ele. Gmail, Google Drive, Google Docs, Google Calendar e Gemini são marcas do Google LLC, citadas apenas para descrever compatibilidade.
+Gratuita e de código aberto — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Esta extensão é independente do Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini e YouTube são marcas da Google LLC, citadas apenas para indicar compatibilidade.
 
 ================================================================================
 
 ## Portuguese, Portugal (pt_PT)
 
-A Google mantém um botão «Upgrade» permanente no cabeçalho do Gmail, do Google Drive e do Google Docs — e um botão «Ask Gemini» ao lado. Se não tenciona fazer upgrade, é publicidade para a qual olha o dia inteiro. Esta extensão remove-a.
-
-Instale e ambos os botões desaparecem de forma limpa: os ícones vizinhos aproximam-se, como se os botões nunca tivessem existido.
+Escolha os botões a ocultar no Gmail, no Google Drive e no Google Docs. Pode ativar separadamente o suporte para o Calendário Google e para o YouTube no computador.
 
 #### Funcionalidades principais
 
-- Oculta os botões Upgrade e Ask Gemini no Gmail, Google Drive e Google Docs
-- Também oculta o botão Upgrade no Calendário Google: ative «Ativar no Calendário Google» no popup
-- Cada botão tem o seu próprio interruptor no popup; ambos ativados por predefinição
-- Sem intermitências: a ocultação aplica-se antes da primeira renderização e sobrevive às re-renderizações dinâmicas e à navegação interna da Google
-- Funciona de imediato nos separadores já abertos no momento da instalação
-- Alterar uma definição aplica-se em direto a todos os separadores abertos — sem recarregar
-- Interface em 40 idiomas
+- Oculta Upgrade e Ask Gemini no cabeçalho do Gmail, do Google Drive e do Google Docs.
+- Em O meu Drive, oculta Ask Gemini e Suggest file moves na barra acima da lista de ficheiros. Também oculta Ask Gemini na barra de ferramentas que surge ao selecionar um ficheiro.
+- Para ocultar Upgrade no Calendário Google, selecione «Ativar no Calendário Google» no painel da extensão.
+- Uma única opção oculta Ask YouTube junto ao campo de pesquisa e Ask por baixo dos vídeos. Ao desmarcá-la, os dois botões voltam à posição original e a permissão de acesso mantém-se.
+- As alterações aplicam-se aos separadores compatíveis já abertos, sem os recarregar. A interface está disponível em 40 idiomas.
 
-#### Quando a Google muda algo
+#### Quando a Google altera a interface
 
-A marcação da Google é ofuscada e muda sem aviso, pelo que a extensão nunca depende de nomes de classes frágeis. Reconhece os botões por sinais estáveis — etiquetas, papéis, posição no cabeçalho — e, na dúvida, prefere não fazer nada a ocultar o controlo errado. Se a Google alterar muito a interface, um botão pode reaparecer por algum tempo: nada se parte, e uma atualização da extensão reporá a ocultação. O popup tem a ligação «Comunicar um problema» para que os botões regressados sejam rapidamente detetados.
+A extensão só oculta um botão quando o consegue identificar com segurança. Se um botão reaparecer após uma alteração do site, use «Comunicar um problema» no painel da extensão.
 
-#### As permissões, em palavras simples
+#### Permissões
 
-- Armazenamento — guarda as suas duas definições no seu dispositivo
-- Scripts — aplica a extensão aos separadores do Gmail/Drive/Docs já abertos na instalação
-- Acesso a mail.google.com, drive.google.com e docs.google.com — os únicos sites onde funciona; não consegue ler outras páginas
-- Acesso a calendar.google.com (opcional) — pedido apenas quando ativa «Ativar no Calendário Google» e retirado quando o desativa; é opcional para que a extensão não peça acesso ao calendário a quem não precisa dele
+- Armazenamento — guarda no dispositivo as definições, o estado do aviso e as informações necessárias para repetir uma operação que falhou.
+- Scripts — aplica a extensão aos separadores compatíveis que já estavam abertos quando a instalou ou quando concedeu acesso.
+- Acesso a mail.google.com, drive.google.com e docs.google.com — necessário para ocultar botões nestes sites.
+- Acesso a calendar.google.com (opcional) — é pedido quando seleciona «Ativar no Calendário Google» e retirado quando desmarca a opção.
+- Acesso a www.youtube.com (opcional) — é pedido quando seleciona «Ask YouTube». Pode retirar esta permissão nas definições da extensão no navegador.
 
 #### Privacidade
 
-Sem conta, sem análises, sem servidores, sem pedidos de rede. Os únicos dados guardados são os dois interruptores, localmente no seu navegador. Política de privacidade: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+A extensão não exige uma conta, não recolhe dados, não usa ferramentas de análise e não faz pedidos de rede. As definições e os restantes dados de funcionamento ficam no navegador.
 
-Gratuita e de código aberto: https://github.com/maximtop/hide-gmail-upgrade-button
+Política de privacidade — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Esta extensão não é afiliada da Google nem por ela aprovada. Gmail, Google Drive, Google Docs, Google Calendar e Gemini são marcas da Google LLC, referidas apenas para descrever compatibilidade.
+Gratuita e de código aberto — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Esta extensão é independente da Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini e YouTube são marcas da Google LLC, referidas apenas para indicar compatibilidade.
 
 ================================================================================
 
 ## Dutch (nl)
 
-Google houdt permanent een «Upgrade»-knop in de koptekst van Gmail, Google Drive en Google Docs — met daarnaast een «Ask Gemini»-knop. Als u niet van plan bent te upgraden, is dat reclame waar u de hele dag naar kijkt. Deze extensie verwijdert die.
-
-Installeer, en beide knoppen zijn weg — netjes, de omliggende pictogrammen schuiven aan, alsof ze nooit hebben bestaan.
+Kies welke knoppen u wilt verbergen in Gmail, Google Drive en Google Docs. Ondersteuning voor Google Agenda en YouTube op de computer kunt u afzonderlijk inschakelen.
 
 #### Belangrijkste functies
 
-- Verbergt de knoppen Upgrade en Ask Gemini in Gmail, Google Drive en Google Docs
-- Verbergt ook de Upgrade-knop in Google Agenda: zet «Inschakelen in Google Agenda» aan in de popup
-- Elke knop heeft een eigen schakelaar in de popup; beide staan standaard aan
-- Geen flikkering: het verbergen gebeurt vóór de eerste weergave en overleeft Googles dynamische her-renders en interne navigatie
-- Werkt direct in tabbladen die al open waren bij de installatie
-- Een gewijzigde instelling geldt live voor alle open tabbladen — zonder herladen
-- Interface in 40 talen
+- Verbergt Upgrade en Ask Gemini bovenaan in Gmail, Google Drive en Google Docs.
+- Verbergt Ask Gemini en Suggest file moves in de werkbalk boven de bestanden in Mijn Drive. Verbergt ook Ask Gemini in de werkbalk die verschijnt wanneer u een bestand selecteert.
+- Vink «Inschakelen in Google Agenda» aan in het extensievenster om Upgrade in Google Agenda te verbergen.
+- Met één selectievakje verbergt u Ask YouTube naast het zoekveld en Ask onder video’s. Schakelt u de optie uit, dan keren beide knoppen terug op hun oorspronkelijke plek en blijft de toegang tot YouTube behouden.
+- Wijzigingen gelden meteen voor geopende tabbladen op ondersteunde sites, zonder ze opnieuw te laden. De interface is beschikbaar in 40 talen.
 
 #### Als Google iets verandert
 
-De opmaak van Google is versluierd en verandert zonder aankondiging; de extensie vertrouwt daarom nooit op fragiele klassennamen. Ze herkent de knoppen aan stabiele signalen — labels, rollen, plek in de koptekst — en doet bij twijfel bewust niets, in plaats van het verkeerde element te verbergen. Verandert Google de interface ingrijpend, dan kan een knop tijdelijk terugkeren: er gaat niets kapot, en een update van de extensie herstelt het verbergen. De popup bevat de link «Een probleem melden», zodat teruggekeerde knoppen snel opvallen.
+De extensie verbergt een knop alleen als die met zekerheid te herkennen is. Verschijnt een knop opnieuw na een wijziging op de site, gebruik dan «Een probleem melden» in het extensievenster.
 
-#### De machtigingen, in gewone taal
+#### Machtigingen
 
-- Opslag — bewaart uw twee instellingen op uw apparaat
-- Scripts — past de extensie toe op Gmail/Drive/Docs-tabbladen die bij installatie al open waren
-- Toegang tot mail.google.com, drive.google.com en docs.google.com — de enige sites waarop ze draait; andere pagina's kan ze niet lezen
-- Toegang tot calendar.google.com (optioneel) — wordt alleen gevraagd als u «Inschakelen in Google Agenda» aanzet en ingetrokken als u het uitzet; optioneel, zodat de extensie geen agendatoegang vraagt aan wie die niet nodig heeft
+- Opslag — bewaart op uw apparaat de instellingen, de status van de melding en informatie om iets opnieuw te proberen nadat een bewerking is mislukt.
+- Scripts — past de extensie toe op ondersteunde tabbladen die bij de installatie of bij het verlenen van toegang al openstaan.
+- Toegang tot mail.google.com, drive.google.com en docs.google.com — nodig om knoppen op die websites te verbergen.
+- Toegang tot calendar.google.com (optioneel) — wordt gevraagd wanneer u «Inschakelen in Google Agenda» aanvinkt en wordt ingetrokken wanneer u die optie uitzet.
+- Toegang tot www.youtube.com (optioneel) — wordt gevraagd wanneer u «Ask YouTube» aanvinkt. U kunt de toegang intrekken in de instellingen voor de extensie in uw browser.
 
 #### Privacy
 
-Geen account, geen analyse, geen servers, geen netwerkverzoeken. De enige opgeslagen gegevens zijn de twee schakelaars, lokaal in uw browser. Privacybeleid: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+De extensie vraagt geen account, verzamelt geen gegevens, gebruikt geen analysetools en doet geen netwerkverzoeken. Instellingen en andere gegevens die nodig zijn voor de werking blijven in uw browser.
 
-Gratis en open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Privacybeleid — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Deze extensie is niet gelieerd aan Google en wordt niet door Google ondersteund. Gmail, Google Drive, Google Docs, Google Calendar en Gemini zijn handelsmerken van Google LLC, alleen genoemd om compatibiliteit te beschrijven.
+Gratis en open source — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Deze extensie is onafhankelijk van Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini en YouTube zijn handelsmerken van Google LLC en worden alleen genoemd om compatibiliteit aan te geven.
 
 ================================================================================
 
 ## Danish (da)
 
-Google har en permanent «Upgrade»-knap i toppen af Gmail, Google Drev og Google Docs — og en «Ask Gemini»-knap ved siden af. Hvis du ikke planlægger at opgradere, er det reklame, du kigger på hele dagen. Denne udvidelse fjerner den.
-
-Installer, og begge knapper er væk — pænt og rent, naboikonerne rykker sammen, som om knapperne aldrig havde eksisteret.
+Vælg, hvilke knapper du vil skjule i Gmail, Google Drev og Google Docs. Du kan slå understøttelse af Google Kalender og YouTube på computeren til hver for sig.
 
 #### Vigtigste funktioner
 
-- Skjuler knapperne Upgrade og Ask Gemini i Gmail, Google Drev og Google Docs
-- Skjuler også Upgrade-knappen i Google Kalender: slå «Aktivér i Google Kalender» til i popup'en
-- Hver knap har sin egen kontakt i popup'en; begge er slået til som standard
-- Ingen blinken: skjulningen sker før første optegning og overlever Googles dynamiske gen-optegninger og interne navigation
-- Virker med det samme i faner, der allerede var åbne ved installationen
-- Ændringer i indstillinger gælder øjeblikkeligt for alle åbne faner — uden genindlæsning
-- Brugerflade på 40 sprog
+- Skjuler Upgrade og Ask Gemini øverst i Gmail, Google Drev og Google Docs.
+- Skjuler Ask Gemini og Suggest file moves i værktøjslinjen over listen med filer i Mit drev. Den skjuler også Ask Gemini i værktøjslinjen, der vises, når du vælger en fil.
+- Slå «Aktivér i Google Kalender» til i udvidelsens vindue for at skjule Upgrade i Google Kalender.
+- Ét afkrydsningsfelt skjuler Ask YouTube ved siden af søgefeltet og Ask under videoer. Fjerner du markeringen, vender begge knapper tilbage til deres oprindelige placering, og adgangen til YouTube bevares.
+- Ændringerne træder i kraft i åbne faner på understøttede websteder uden genindlæsning. Brugerfladen findes på 40 sprog.
 
 #### Når Google ændrer noget
 
-Googles opmærkning er sløret og ændrer sig uden varsel, så udvidelsen stoler aldrig på skrøbelige klassenavne. Den genkender knapperne på stabile signaler — etiketter, roller, placering i toppen — og gør i tvivlstilfælde bevidst ingenting frem for at skjule det forkerte element. Ændrer Google grænsefladen markant, kan en knap dukke op igen i en periode: intet går i stykker, og en opdatering af udvidelsen genopretter skjulningen. Popup'en har linket «Rapportér et problem», så tilbagevendte knapper hurtigt bliver opdaget.
+Udvidelsen skjuler kun en knap, når den kan genkendes sikkert. Dukker en knap op igen, efter at webstedet er blevet ændret, kan du bruge «Rapportér et problem» i udvidelsens vindue.
 
-#### Tilladelserne, med almindelige ord
+#### Tilladelser
 
-- Lagring — gemmer dine to indstillinger på din enhed
-- Scripts — anvender udvidelsen på Gmail/Drev/Docs-faner, der allerede var åbne ved installationen
-- Adgang til mail.google.com, drive.google.com og docs.google.com — de eneste sider, den kører på; andre sider kan den ikke læse
-- Adgang til calendar.google.com (valgfri) — anmodes der kun om, når du slår «Aktivér i Google Kalender» til, og fjernes, når du slår den fra; den er valgfri, så udvidelsen ikke beder om adgang til kalenderen hos dem, der ikke har brug for det
+- Lagring — gemmer indstillinger, status for meddelelsen og de oplysninger, der er nødvendige for at prøve igen efter en fejl. Alt gemmes på din enhed.
+- Scripts — anvender udvidelsen på understøttede faner, der allerede er åbne ved installationen, eller når du giver adgang.
+- Adgang til mail.google.com, drive.google.com og docs.google.com — bruges til at skjule knapper på disse websteder.
+- Adgang til calendar.google.com (valgfri) — udvidelsen beder om adgang, når du slår «Aktivér i Google Kalender» til. Adgangen fjernes, når du slår funktionen fra.
+- Adgang til www.youtube.com (valgfri) — udvidelsen beder om adgang, når du markerer «Ask YouTube». Du kan fjerne tilladelsen i browserens indstillinger for udvidelsen.
 
 #### Privatliv
 
-Ingen konto, ingen analyse, ingen servere, ingen netværksforespørgsler. De eneste gemte data er de to kontakter, lokalt i din browser. Privatlivspolitik: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Udvidelsen kræver ingen konto, indsamler ingen data, bruger ingen analyseværktøjer og sender ingen netværksforespørgsler. Dine indstillinger og øvrige driftsdata forbliver i browseren.
 
-Gratis og open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Privatlivspolitik — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Denne udvidelse er ikke tilknyttet Google og er ikke godkendt af Google. Gmail, Google Drive, Google Docs, Google Calendar og Gemini er varemærker tilhørende Google LLC og nævnes kun for at beskrive kompatibilitet.
+Gratis og med åben kildekode — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Udvidelsen er uafhængig af Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini og YouTube er varemærker tilhørende Google LLC og nævnes kun for at angive kompatibilitet.
 
 ================================================================================
 
 ## Swedish (sv)
 
-Google håller en permanent «Upgrade»-knapp i sidhuvudet på Gmail, Google Drive och Google Dokument — och en «Ask Gemini»-knapp bredvid. Om du inte tänker uppgradera är det reklam du tittar på hela dagen. Det här tillägget tar bort den.
-
-Installera, så är båda knapparna borta — snyggt, grannikonerna sluter luckan, som om knapparna aldrig funnits.
+Välj vilka knappar du vill dölja i Gmail, Google Drive och Google Dokument. Du kan aktivera stödet för Google Kalender och YouTube på datorn var för sig.
 
 #### Viktigaste funktionerna
 
-- Döljer knapparna Upgrade och Ask Gemini i Gmail, Google Drive och Google Dokument
-- Döljer även Upgrade-knappen i Google Kalender: slå på «Aktivera i Google Kalender» i popup-fönstret
-- Varje knapp har sin egen omkopplare i popup-fönstret; båda är på som standard
-- Inget blinkande: döljandet sker före första uppritningen och överlever Googles dynamiska omritningar och interna navigering
-- Fungerar direkt i flikar som redan var öppna vid installationen
-- Ändrade inställningar gäller direkt i alla öppna flikar — utan omladdning
-- Gränssnitt på 40 språk
+- Döljer Upgrade och Ask Gemini högst upp i Gmail, Google Drive och Google Dokument.
+- Döljer Ask Gemini och Suggest file moves i verktygsfältet ovanför fillistan i Min enhet. Tillägget döljer även Ask Gemini i verktygsfältet som visas när du markerar en fil.
+- Slå på «Aktivera i Google Kalender» i tilläggets fönster för att dölja Upgrade i Google Kalender.
+- En kryssruta döljer Ask YouTube bredvid sökfältet och Ask under videor. När du avmarkerar rutan återgår båda knapparna till sina ursprungliga platser och behörigheten för YouTube finns kvar.
+- Ändringar gäller direkt i öppna flikar på webbplatser som stöds, utan att du behöver läsa in sidan på nytt. Gränssnittet finns på 40 språk.
 
 #### När Google ändrar något
 
-Googles markup är obfuskerad och ändras utan förvarning, så tillägget litar aldrig på sköra klassnamn. Det känner igen knapparna på stabila signaler — etiketter, roller, plats i sidhuvudet — och gör vid tvekan medvetet ingenting hellre än att dölja fel element. Om Google ändrar gränssnittet kraftigt kan en knapp dyka upp igen ett tag: inget går sönder, och en uppdatering av tillägget återställer döljandet. Popup-fönstret har länken «Rapportera ett problem» så att återkomna knappar snabbt upptäcks.
+Tillägget döljer bara en knapp när den går att identifiera säkert. Om en knapp kommer tillbaka efter en ändring på webbplatsen kan du använda «Rapportera ett problem» i tilläggets fönster.
 
-#### Behörigheterna, med enkla ord
+#### Behörigheter
 
-- Lagring — sparar dina två inställningar på din enhet
-- Skript — tillämpar tillägget på Gmail/Drive/Dokument-flikar som redan var öppna vid installationen
-- Åtkomst till mail.google.com, drive.google.com och docs.google.com — de enda webbplatser det körs på; andra sidor kan det inte läsa
-- Åtkomst till calendar.google.com (valfri) — begärs bara när du slår på «Aktivera i Google Kalender» och tas bort när du stänger av den; den är valfri så att tillägget inte ber om kalenderåtkomst från dem som inte behöver det
+- Lagring — sparar inställningar, meddelandets status och uppgifter som behövs för att försöka igen vid ett fel. Allt sparas på din enhet.
+- Skript — tillämpar tillägget på flikar som redan är öppna på webbplatser som stöds när du installerar tillägget eller beviljar åtkomst.
+- Åtkomst till mail.google.com, drive.google.com och docs.google.com — behövs för att dölja knappar på dessa webbplatser.
+- Åtkomst till calendar.google.com (valfri) — begärs när du slår på «Aktivera i Google Kalender» och tas bort när du stänger av alternativet.
+- Åtkomst till www.youtube.com (valfri) — begärs när du markerar «Ask YouTube». Du kan återkalla behörigheten i webbläsarens inställningar för tillägget.
 
 #### Integritet
 
-Inget konto, ingen analys, inga servrar, inga nätverksanrop. Det enda som lagras är de två omkopplarna, lokalt i din webbläsare. Integritetspolicy: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Tillägget kräver inget konto, samlar inte in data, använder inga analysverktyg och gör inga nätverksanrop. Inställningar och andra uppgifter som behövs för att tillägget ska fungera stannar i webbläsaren.
 
-Gratis och öppen källkod: https://github.com/maximtop/hide-gmail-upgrade-button
+Integritetspolicy — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Det här tillägget är inte anslutet till Google och stöds inte av Google. Gmail, Google Drive, Google Docs, Google Calendar och Gemini är varumärken som tillhör Google LLC och nämns endast för att beskriva kompatibilitet.
+Gratis och med öppen källkod — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Tillägget är oberoende av Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini och YouTube är varumärken som tillhör Google LLC och nämns endast för att ange kompatibilitet.
 
 ================================================================================
 
 ## Norwegian (nb)
 
-Google har en permanent «Upgrade»-knapp i toppfeltet i Gmail, Google Disk og Google Dokumenter — og en «Ask Gemini»-knapp ved siden av. Hvis du ikke planlegger å oppgradere, er det reklame du ser på hele dagen. Denne utvidelsen fjerner den.
-
-Installer, og begge knappene er borte — pent og ryddig, naboikonene rykker sammen, som om knappene aldri fantes.
+Velg hvilke knapper du vil skjule i Gmail, Google Disk og Google Dokumenter. Du kan slå på støtte for Google Kalender og YouTube på datamaskinen hver for seg.
 
 #### Hovedfunksjoner
 
-- Skjuler knappene Upgrade og Ask Gemini i Gmail, Google Disk og Google Dokumenter
-- Skjuler også Upgrade-knappen i Google Kalender: slå på «Aktiver i Google Kalender» i popupen
-- Hver knapp har sin egen bryter i popupen; begge er på som standard
-- Ingen blinking: skjulingen skjer før første opptegning og overlever Googles dynamiske omtegninger og interne navigasjon
-- Virker umiddelbart i faner som allerede var åpne ved installasjonen
-- Endrede innstillinger gjelder umiddelbart i alle åpne faner — uten omlasting
-- Grensesnitt på 40 språk
+- Skjuler Upgrade og Ask Gemini øverst i Gmail, Google Disk og Google Dokumenter.
+- Skjuler Ask Gemini og Suggest file moves i verktøylinjen over fillisten i Min disk. Utvidelsen skjuler også Ask Gemini i verktøylinjen som vises når du velger en fil.
+- Slå på «Aktiver i Google Kalender» i utvidelsesvinduet for å skjule Upgrade i Google Kalender.
+- Én avmerkingsboks skjuler Ask YouTube ved siden av søkefeltet og Ask under videoer. Hvis du fjerner avmerkingen, kommer begge knappene tilbake på sin opprinnelige plass, og YouTube-tilgangen beholdes.
+- Endringer trer i kraft i åpne faner på støttede nettsteder uten at siden må lastes inn på nytt. Grensesnittet finnes på 40 språk.
 
 #### Når Google endrer noe
 
-Googles oppmerking er tilslørt og endres uten varsel, så utvidelsen stoler aldri på skjøre klassenavn. Den gjenkjenner knappene på stabile signaler — etiketter, roller, plassering i toppfeltet — og gjør i tvilstilfeller bevisst ingenting fremfor å skjule feil element. Endrer Google grensesnittet kraftig, kan en knapp dukke opp igjen en stund: ingenting går i stykker, og en oppdatering av utvidelsen gjenoppretter skjulingen. Popupen har lenken «Rapporter et problem», slik at knapper som kommer tilbake raskt blir oppdaget.
+Utvidelsen skjuler bare en knapp når den kan gjenkjennes med sikkerhet. Hvis en knapp kommer tilbake etter en endring på nettstedet, kan du bruke «Rapporter et problem» i utvidelsesvinduet.
 
-#### Tillatelsene, i klartekst
+#### Tillatelser
 
-- Lagring — beholder de to innstillingene dine på enheten din
-- Skript — bruker utvidelsen på Gmail/Disk/Dokumenter-faner som allerede var åpne ved installasjonen
-- Tilgang til mail.google.com, drive.google.com og docs.google.com — de eneste nettstedene den kjører på; andre sider kan den ikke lese
-- Tilgang til calendar.google.com (valgfri) — bes om bare når du slår på «Aktiver i Google Kalender», og fjernes når du slår den av; den er valgfri slik at utvidelsen ikke ber om kalendertilgang fra dem som ikke trenger det
+- Lagring — lagrer innstillingene, status for varselet og opplysninger som trengs for å prøve på nytt etter en feil, på enheten din.
+- Skript — aktiverer utvidelsen i faner på støttede nettsteder som allerede er åpne når du installerer utvidelsen eller gir tilgang.
+- Tilgang til mail.google.com, drive.google.com og docs.google.com — brukes til å skjule knapper på disse nettstedene.
+- Tilgang til calendar.google.com (valgfri) — utvidelsen ber om tilgang når du slår på «Aktiver i Google Kalender». Tilgangen fjernes når du slår av alternativet.
+- Tilgang til www.youtube.com (valgfri) — utvidelsen ber om tilgang når du merker av for «Ask YouTube». Du kan fjerne tillatelsen i nettleserens innstillinger for utvidelsen.
 
 #### Personvern
 
-Ingen konto, ingen analyse, ingen servere, ingen nettverksforespørsler. Det eneste som lagres er de to bryterne, lokalt i nettleseren din. Personvernerklæring: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Utvidelsen krever ingen konto, samler ikke inn data, bruker ingen analyseverktøy og sender ingen nettverksforespørsler. Innstillingene og andre opplysninger utvidelsen trenger for å fungere, blir værende i nettleseren.
 
-Gratis og åpen kildekode: https://github.com/maximtop/hide-gmail-upgrade-button
+Personvernerklæring — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Denne utvidelsen er ikke tilknyttet Google og er ikke godkjent av Google. Gmail, Google Drive, Google Docs, Google Calendar og Gemini er varemerker for Google LLC og nevnes kun for å beskrive kompatibilitet.
+Gratis og med åpen kildekode — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Utvidelsen er uavhengig av Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini og YouTube er varemerker som tilhører Google LLC, og nevnes bare for å angi kompatibilitet.
 
 ================================================================================
 
 ## Finnish (fi)
 
-Google pitää Gmailin, Google Driven ja Google Docsin yläpalkissa pysyvää «Upgrade»-painiketta — ja sen vieressä «Ask Gemini» -painiketta. Jos et aio päivittää, se on mainontaa, jota katsot koko päivän. Tämä laajennus poistaa sen.
-
-Asenna, ja molemmat painikkeet katoavat siististi: viereiset kuvakkeet siirtyvät yhteen, aivan kuin painikkeita ei olisi koskaan ollutkaan.
+Valitse, mitkä painikkeet haluat piilottaa Gmailissa, Google Drivessa ja Google Docsissa. Voit ottaa Google Kalenterin ja YouTuben tietokoneversion tuen käyttöön erikseen.
 
 #### Tärkeimmät ominaisuudet
 
-- Piilottaa Upgrade- ja Ask Gemini -painikkeet Gmailissa, Google Drivessa ja Google Docsissa
-- Piilottaa myös Upgrade-painikkeen Google Kalenterissa: kytke ponnahdusikkunassa päälle «Ota käyttöön Google Kalenterissa»
-- Kummallakin painikkeella on oma kytkin ponnahdusikkunassa; molemmat ovat oletuksena päällä
-- Ei välkkymistä: piilotus tapahtuu ennen ensimmäistä piirtoa ja kestää Googlen dynaamiset uudelleenpiirrot ja sovelluksen sisäisen navigoinnin
-- Toimii heti välilehdissä, jotka olivat auki jo asennushetkellä
-- Asetuksen muutos vaikuttaa heti kaikkiin avoimiin välilehtiin — ilman uudelleenlatausta
-- Käyttöliittymä 40 kielellä
+- Piilottaa Upgrade- ja Ask Gemini -painikkeet Gmailin, Google Driven ja Google Docsin yläpalkista.
+- Piilottaa Ask Gemini- ja Suggest file moves -painikkeet Oman Driven tiedostoluettelon yläpuolella olevasta työkalupalkista. Piilottaa Ask Gemini -painikkeen myös työkalupalkista, joka näkyy, kun valitset tiedoston.
+- Voit piilottaa Upgrade-painikkeen Google Kalenterissa valitsemalla laajennuksen ikkunassa «Ota käyttöön Google Kalenterissa».
+- Yksi valintaruutu piilottaa Ask YouTube -painikkeen hakukentän vierestä ja Ask-painikkeen videoiden alta. Kun poistat valinnan, molemmat painikkeet palaavat alkuperäisille paikoilleen ja YouTuben käyttöoikeus säilyy.
+- Muutokset tulevat voimaan tuettujen sivustojen avoimilla välilehdillä ilman sivun uudelleenlatausta. Käyttöliittymä on saatavilla 40 kielellä.
 
 #### Kun Google muuttaa jotain
 
-Googlen merkintäkoodi on sekoitettu ja muuttuu ilman varoitusta, joten laajennus ei koskaan nojaa hauraisiin luokkanimiin. Se tunnistaa painikkeet vakaista signaaleista — nimistä, rooleista, sijainnista yläpalkissa — ja epävarmassa tilanteessa se ei tee mitään sen sijaan, että piilottaisi väärän elementin. Jos Google muuttaa käyttöliittymää rajusti, painike voi ilmestyä hetkeksi takaisin: mikään ei hajoa, ja laajennuksen päivitys palauttaa piilotuksen. Ponnahdusikkunassa on «Ilmoita ongelmasta» -linkki, jotta palanneet painikkeet huomataan nopeasti.
+Laajennus piilottaa painikkeen vain, jos se tunnistaa sen varmasti. Jos painike palaa sivuston muutoksen jälkeen, valitse laajennuksen ikkunasta «Ilmoita ongelmasta».
 
 #### Käyttöoikeudet selkokielellä
 
-- Tallennus — säilyttää kaksi asetustasi laitteellasi
-- Komentosarjat — ottaa laajennuksen käyttöön Gmail/Drive/Docs-välilehdissä, jotka olivat auki jo asennettaessa
-- Pääsy osoitteisiin mail.google.com, drive.google.com ja docs.google.com — ainoat sivustot, joilla se toimii; muita sivuja se ei voi lukea
-- Pääsy osoitteeseen calendar.google.com (valinnainen) — pyydetään vain, kun kytket päälle «Ota käyttöön Google Kalenterissa», ja poistetaan, kun kytket sen pois; valinnainen, jotta laajennus ei pyydä kalenterin käyttöoikeutta niiltä, jotka eivät sitä tarvitse
+- Tallennustila — säilyttää laitteellasi asetukset, ilmoituksen tilan ja tiedon siitä, mitä toimintoa pitää yrittää uudelleen.
+- Skriptit — ottaa laajennuksen käyttöön tuettujen sivustojen välilehdillä, jotka ovat jo avoinna asennuksen tai käyttöoikeuden myöntämisen yhteydessä.
+- Pääsy osoitteisiin mail.google.com, drive.google.com ja docs.google.com — käytetään painikkeiden piilottamiseen näillä sivustoilla.
+- Pääsy osoitteeseen calendar.google.com (valinnainen) — laajennus pyytää luvan, kun valitset «Ota käyttöön Google Kalenterissa». Lupa poistetaan, kun poistat valinnan.
+- Pääsy osoitteeseen www.youtube.com (valinnainen) — laajennus pyytää luvan, kun valitset «Ask YouTube». Voit perua luvan selaimen laajennusasetuksista.
 
 #### Yksityisyys
 
-Ei tiliä, ei analytiikkaa, ei palvelimia, ei verkkopyyntöjä. Ainoat tallennetut tiedot ovat kaksi kytkintä, paikallisesti selaimessasi. Tietosuojakäytäntö: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Laajennus ei vaadi tiliä, kerää tietoja, käytä analytiikkaa eikä tee verkkopyyntöjä. Asetukset ja muut laajennuksen toimintaan tarvittavat tiedot pysyvät selaimessasi.
 
-Ilmainen ja avoin lähdekoodi: https://github.com/maximtop/hide-gmail-upgrade-button
+Tietosuojakäytäntö — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Tämä laajennus ei ole Googlen tytäryhtiö eikä Googlen hyväksymä. Gmail, Google Drive, Google Docs, Google Calendar ja Gemini ovat Google LLC:n tavaramerkkejä, jotka mainitaan vain yhteensopivuuden kuvaamiseksi.
+Maksuton ja avoimen lähdekoodin laajennus — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Laajennus on Googlesta riippumaton. Gmail, Google Drive, Google Docs, Google Calendar, Gemini ja YouTube ovat Google LLC:n tavaramerkkejä, jotka mainitaan vain yhteensopivuuden ilmoittamiseksi.
 
 ================================================================================
 
 ## Polish (pl)
 
-Google trzyma w nagłówku Gmaila, Dysku Google i Dokumentów Google stały przycisk «Upgrade», a obok — przycisk «Ask Gemini». Jeśli nie planujesz przechodzić na wersję płatną, to reklama, na którą patrzysz cały dzień. To rozszerzenie ją usuwa.
-
-Zainstaluj, a oba przyciski znikną — czysto, sąsiednie ikony się zsuną, jakby przycisków nigdy nie było.
+Wybierz, które przyciski ukryć w Gmailu, na Dysku Google i w Dokumentach Google. Obsługę Kalendarza Google i YouTube na komputerze możesz włączyć niezależnie.
 
 #### Najważniejsze funkcje
 
-- Ukrywa przyciski Upgrade i Ask Gemini w Gmailu, na Dysku Google i w Dokumentach Google
-- Ukrywa też przycisk Upgrade w Kalendarzu Google: włącz «Włącz w Kalendarzu Google» w wyskakującym okienku
-- Każdy przycisk ma własny przełącznik w wyskakującym okienku; oba są domyślnie włączone
-- Bez migotania: ukrywanie działa przed pierwszym wyrenderowaniem strony i przeżywa dynamiczne przerysowania oraz nawigację wewnątrz aplikacji Google
-- Działa od razu w kartach otwartych jeszcze przed instalacją
-- Zmiana ustawienia działa natychmiast we wszystkich otwartych kartach — bez przeładowań
-- Interfejs w 40 językach
+- Ukrywa przyciski Upgrade i Ask Gemini u góry Gmaila, Dysku Google i Dokumentów Google.
+- W sekcji Mój dysk ukrywa Ask Gemini i Suggest file moves na pasku nad listą plików. Ukrywa też Ask Gemini na pasku narzędzi, który pojawia się po zaznaczeniu pliku.
+- Aby ukryć Upgrade w Kalendarzu Google, wybierz „Włącz w Kalendarzu Google” w oknie rozszerzenia.
+- Jedno pole wyboru ukrywa Ask YouTube obok pola wyszukiwania i Ask pod filmami. Po jego odznaczeniu oba przyciski wracają na swoje miejsca, a uprawnienie dostępu do YouTube pozostaje aktywne.
+- Zmiany działają od razu w otwartych kartach obsługiwanych witryn, bez odświeżania strony. Interfejs jest dostępny w 40 językach.
 
 #### Gdy Google coś zmienia
 
-Znaczniki Google są zaciemnione i zmieniają się bez ostrzeżenia, więc rozszerzenie nigdy nie polega na kruchych nazwach klas. Rozpoznaje przyciski po stabilnych sygnałach — etykietach, rolach, położeniu w nagłówku — a w razie wątpliwości świadomie nic nie robi, zamiast ukryć niewłaściwy element. Jeśli Google mocno zmieni interfejs, przycisk może na jakiś czas wrócić: nic się nie psuje, a aktualizacja rozszerzenia przywróci ukrywanie. W okienku jest link «Zgłoś problem», dzięki któremu powracające przyciski szybko zostają zauważone.
+Rozszerzenie ukrywa przycisk tylko wtedy, gdy potrafi go jednoznacznie rozpoznać. Jeśli po zmianie witryny przycisk się pojawi, wybierz „Zgłoś problem” w oknie rozszerzenia.
 
-#### Uprawnienia prostymi słowami
+#### Uprawnienia
 
-- Pamięć — przechowuje dwa ustawienia na Twoim urządzeniu
-- Skrypty — stosuje rozszerzenie do kart Gmail/Dysk/Dokumenty otwartych przed instalacją
-- Dostęp do mail.google.com, drive.google.com i docs.google.com — jedyne strony, na których działa; innych stron nie może czytać
-- Dostęp do calendar.google.com (opcjonalny) — rozszerzenie prosi o niego dopiero po włączeniu «Włącz w Kalendarzu Google», a wyłączenie go odbiera; jest opcjonalny, żeby rozszerzenie nie prosiło o dostęp do kalendarza osób, które go nie potrzebują
+- Pamięć — zapisuje na urządzeniu ustawienia, stan powiadomienia i informacje potrzebne do ponowienia operacji po błędzie.
+- Skrypty — stosują rozszerzenie w kartach obsługiwanych witryn, które były otwarte podczas instalacji lub w chwili udzielenia dostępu.
+- Dostęp do mail.google.com, drive.google.com i docs.google.com — potrzebny do ukrywania przycisków w tych witrynach.
+- Dostęp do calendar.google.com (opcjonalny) — rozszerzenie prosi o niego po wybraniu opcji „Włącz w Kalendarzu Google”. Po wyłączeniu opcji dostęp jest cofany.
+- Dostęp do www.youtube.com (opcjonalny) — rozszerzenie prosi o niego po zaznaczeniu opcji „Ask YouTube”. Uprawnienie możesz cofnąć w ustawieniach rozszerzenia w przeglądarce.
 
 #### Prywatność
 
-Bez kont, analityki, serwerów i żądań sieciowych. Jedyne przechowywane dane to dwa przełączniki, lokalnie w Twojej przeglądarce. Polityka prywatności: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Rozszerzenie nie wymaga konta, nie zbiera danych, nie używa narzędzi analitycznych i nie wysyła żądań sieciowych. Ustawienia i inne dane potrzebne do działania pozostają w przeglądarce.
 
-Bezpłatne i open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Polityka prywatności — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-To rozszerzenie nie jest powiązane z Google ani przez Google wspierane. Gmail, Google Drive, Google Docs, Google Calendar i Gemini to znaki towarowe Google LLC, wymienione wyłącznie w celu opisania zgodności.
+Bezpłatne rozszerzenie o otwartym kodzie źródłowym — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Rozszerzenie jest niezależne od Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini i YouTube są znakami towarowymi Google LLC, wymienionymi wyłącznie w celu wskazania zgodności.
 
 ================================================================================
 
 ## Czech (cs)
 
-Google drží v záhlaví Gmailu, Disku Google a Dokumentů Google trvalé tlačítko «Upgrade» a vedle něj tlačítko «Ask Gemini». Pokud upgrade neplánujete, je to reklama, na kterou se díváte celý den. Toto rozšíření ji odstraní.
-
-Nainstalujte — a obě tlačítka zmizí: čistě, sousední ikony se srazí k sobě, jako by tlačítka nikdy neexistovala.
+Vyberte si, která tlačítka chcete skrýt v Gmailu, na Disku Google a v Dokumentech Google. Podporu Kalendáře Google a YouTube na počítači můžete zapnout samostatně.
 
 #### Hlavní funkce
 
-- Skryje tlačítka Upgrade a Ask Gemini v Gmailu, na Disku Google a v Dokumentech Google
-- Skryje také tlačítko Upgrade v Kalendáři Google: ve vyskakovacím okně zapněte «Zapnout v Kalendáři Google»
-- Každé tlačítko má ve vyskakovacím okně vlastní přepínač; oba jsou ve výchozím stavu zapnuté
-- Žádné problikávání: skrytí se použije před prvním vykreslením a přežije dynamická překreslení i navigaci uvnitř aplikací Google
-- Funguje okamžitě i na kartách otevřených ještě před instalací
-- Změna nastavení se projeví okamžitě na všech otevřených kartách — bez načítání
-- Rozhraní ve 40 jazycích
+- Skrývá Upgrade a Ask Gemini v záhlaví Gmailu, Disku Google a Dokumentů Google.
+- V části Můj disk skrývá Ask Gemini a Suggest file moves na panelu nad seznamem souborů. Ask Gemini skryje i na panelu nástrojů, který se zobrazí po výběru souboru.
+- Chcete-li skrýt Upgrade v Kalendáři Google, zvolte v nabídce rozšíření „Zapnout v Kalendáři Google“.
+- Jedno zaškrtávací políčko skryje Ask YouTube vedle vyhledávacího pole i Ask pod videi. Po zrušení zaškrtnutí se obě tlačítka vrátí na původní místo a oprávnění k přístupu na YouTube zůstane platné.
+- Změny se projeví v otevřených kartách podporovaných webů bez opětovného načtení. Rozhraní je k dispozici ve 40 jazycích.
 
 #### Když Google něco změní
 
-Značky Google jsou obfuskované a mění se bez varování, takže rozšíření nikdy nespoléhá na křehké názvy tříd. Tlačítka poznává podle stabilních signálů — popisků, rolí, umístění v záhlaví — a při nejistotě raději neudělá nic, než aby skrylo nesprávný prvek. Pokud Google rozhraní změní výrazně, tlačítko se může na čas objevit znovu: nic se nerozbije a aktualizace rozšíření skrývání obnoví. Ve vyskakovacím okně je odkaz «Nahlásit problém», aby si vrácených tlačítek někdo rychle všiml.
+Rozšíření skryje tlačítko jen tehdy, když ho bezpečně rozpozná. Pokud se po změně webu tlačítko znovu objeví, vyberte v nabídce rozšíření „Nahlásit problém“.
 
-#### Oprávnění jednoduše
+#### Oprávnění
 
-- Úložiště — uchovává dvě nastavení na vašem zařízení
-- Skripty — aplikuje rozšíření na karty Gmail/Disk/Dokumenty otevřené před instalací
-- Přístup k mail.google.com, drive.google.com a docs.google.com — jediné weby, na kterých běží; jiné stránky číst nemůže
-- Přístup k calendar.google.com (volitelný) — vyžádá se jen po zapnutí «Zapnout v Kalendáři Google» a vypnutím se odebere; je volitelný, aby rozšíření nežádalo o přístup ke kalendáři ty, kdo ho nepotřebují
+- Úložiště — na zařízení uchovává nastavení, stav oznámení a údaje potřebné k opakování neúspěšné operace.
+- Spouštění skriptů — použije rozšíření na karty podporovaných webů, které jsou otevřené už v okamžiku instalace nebo udělení přístupu.
+- Přístup k mail.google.com, drive.google.com a docs.google.com — je potřeba ke skrytí tlačítek na těchto webech.
+- Přístup k calendar.google.com (volitelný) — rozšíření o něj požádá při výběru „Zapnout v Kalendáři Google“. Vypnutím volby přístup odeberete.
+- Přístup k www.youtube.com (volitelný) — rozšíření o něj požádá při zaškrtnutí „Ask YouTube“. Oprávnění můžete odebrat v nastavení rozšíření v prohlížeči.
 
 #### Soukromí
 
-Žádný účet, žádná analytika, žádné servery, žádné síťové požadavky. Jediná uložená data jsou dva přepínače, lokálně ve vašem prohlížeči. Zásady ochrany soukromí: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Rozšíření nevyžaduje účet, neshromažďuje data, nepoužívá analytické nástroje a neodesílá síťové požadavky. Nastavení a další provozní údaje zůstávají v prohlížeči.
 
-Zdarma a open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Zásady ochrany soukromí — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Toto rozšíření není spojeno s Googlem ani jím není schváleno. Gmail, Google Drive, Google Docs, Google Calendar a Gemini jsou ochranné známky Google LLC, zmíněné pouze pro popis kompatibility.
+Zdarma a s otevřeným zdrojovým kódem — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Rozšíření je nezávislé na společnosti Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini a YouTube jsou ochranné známky společnosti Google LLC, uvedené pouze pro označení kompatibility.
 
 ================================================================================
 
 ## Slovak (sk)
 
-Google drží v záhlaví Gmailu, Disku Google a Dokumentov Google trvalé tlačidlo «Upgrade» a vedľa neho tlačidlo «Ask Gemini». Ak upgrade neplánujete, je to reklama, na ktorú sa pozeráte celý deň. Toto rozšírenie ju odstráni.
-
-Nainštalujte — a obe tlačidlá zmiznú: čisto, susedné ikony sa zomknú, akoby tlačidlá nikdy neexistovali.
+Vyberte si, ktoré tlačidlá chcete skryť v Gmaile, na Disku Google a v Dokumentoch Google. Podporu Kalendára Google a YouTube v počítači môžete zapnúť samostatne.
 
 #### Hlavné funkcie
 
-- Skryje tlačidlá Upgrade a Ask Gemini v Gmaile, na Disku Google a v Dokumentoch Google
-- Skryje aj tlačidlo Upgrade v Kalendári Google: vo vyskakovacom okne zapnite «Zapnúť v Kalendári Google»
-- Každé tlačidlo má vo vyskakovacom okne vlastný prepínač; oba sú predvolene zapnuté
-- Žiadne blikanie: skrytie sa aplikuje pred prvým vykreslením a prežije dynamické prekreslenia aj navigáciu vnútri aplikácií Google
-- Funguje okamžite aj na kartách otvorených ešte pred inštaláciou
-- Zmena nastavenia sa prejaví okamžite na všetkých otvorených kartách — bez načítania
-- Rozhranie v 40 jazykoch
+- Skrýva Upgrade a Ask Gemini v hlavičke Gmailu, Disku Google a Dokumentov Google.
+- V časti Môj disk skrýva Ask Gemini a Suggest file moves na paneli nad zoznamom súborov. Ask Gemini skryje aj na paneli s nástrojmi, ktorý sa zobrazí po výbere súboru.
+- Ak chcete skryť Upgrade v Kalendári Google, v okne rozšírenia vyberte „Zapnúť v Kalendári Google“.
+- Jedno začiarkavacie políčko skryje Ask YouTube vedľa vyhľadávacieho poľa aj Ask pod videami. Po zrušení začiarknutia sa obe tlačidlá vrátia na pôvodné miesto a povolenie prístupu k YouTube zostane platné.
+- Zmeny sa prejavia v otvorených kartách podporovaných webov bez opätovného načítania. Rozhranie je dostupné v 40 jazykoch.
 
 #### Keď Google niečo zmení
 
-Značky Google sú obfuskované a menia sa bez varovania, takže rozšírenie sa nikdy nespolieha na krehké názvy tried. Tlačidlá spoznáva podľa stabilných signálov — popisov, rolí, umiestnenia v záhlaví — a pri neistote radšej neurobí nič, než aby skrylo nesprávny prvok. Ak Google rozhranie zmení výrazne, tlačidlo sa môže na čas objaviť znovu: nič sa nepokazí a aktualizácia rozšírenia skrývanie obnoví. Vo vyskakovacom okne je odkaz «Nahlásiť problém», aby si vrátené tlačidlá niekto rýchlo všimol.
+Rozšírenie skryje tlačidlo, len keď ho dokáže spoľahlivo rozpoznať. Ak sa tlačidlo po zmene webu znova zobrazí, v okne rozšírenia vyberte „Nahlásiť problém“.
 
-#### Oprávnenia jednoducho
+#### Oprávnenia
 
-- Úložisko — uchováva dve nastavenia na vašom zariadení
-- Skripty — aplikuje rozšírenie na karty Gmail/Disk/Dokumenty otvorené pred inštaláciou
-- Prístup k mail.google.com, drive.google.com a docs.google.com — jediné weby, na ktorých beží; iné stránky čítať nemôže
-- Prístup k calendar.google.com (voliteľný) — vyžiada sa len po zapnutí «Zapnúť v Kalendári Google» a vypnutím sa odoberie; je voliteľný, aby rozšírenie nežiadalo o prístup ku kalendáru tých, ktorí ho nepotrebujú
+- Úložisko — uchováva na zariadení nastavenia, stav oznámenia a údaje potrebné na zopakovanie neúspešnej operácie.
+- Skripty — použijú rozšírenie na karty podporovaných webov, ktoré sú otvorené v čase inštalácie alebo udelenia prístupu.
+- Prístup k mail.google.com, drive.google.com a docs.google.com — umožňuje skryť tlačidlá na týchto weboch.
+- Prístup k calendar.google.com (voliteľný) — rozšírenie oň požiada pri výbere možnosti „Zapnúť v Kalendári Google“. Po vypnutí tejto možnosti sa prístup odoberie.
+- Prístup k www.youtube.com (voliteľný) — rozšírenie oň požiada pri začiarknutí možnosti „Ask YouTube“. Povolenie môžete odobrať v nastaveniach rozšírenia v prehliadači.
 
 #### Súkromie
 
-Žiadny účet, žiadna analytika, žiadne servery, žiadne sieťové požiadavky. Jediné uložené dáta sú dva prepínače, lokálne vo vašom prehliadači. Zásady ochrany súkromia: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Rozšírenie nevyžaduje účet, nezhromažďuje údaje, nepoužíva analytické nástroje a neposiela sieťové požiadavky. Nastavenia a ďalšie prevádzkové údaje zostávajú v prehliadači.
 
-Zadarmo a open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Pravidlá ochrany súkromia — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Toto rozšírenie nie je spojené s Googlom ani ním nie je schválené. Gmail, Google Drive, Google Docs, Google Calendar a Gemini sú ochranné známky Google LLC, uvedené len na opis kompatibility.
+Bezplatné rozšírenie s otvoreným zdrojovým kódom — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Rozšírenie je nezávislé od spoločnosti Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini a YouTube sú ochranné známky spoločnosti Google LLC, uvedené iba na označenie kompatibility.
 
 ================================================================================
 
 ## Hungarian (hu)
 
-A Google állandó «Upgrade» gombot tart a Gmail, a Google Drive és a Google Dokumentumok fejlécében — mellette pedig egy «Ask Gemini» gombot. Ha nem tervez előfizetni, ez olyan reklám, amit egész nap néz. Ez a bővítmény eltávolítja.
-
-Telepítse, és mindkét gomb eltűnik — tisztán, a szomszédos ikonok összezárnak, mintha a gombok soha nem is léteztek volna.
+Válassza ki, mely gombokat szeretné elrejteni a Gmailben, a Google Drive-ban és a Google Dokumentumokban. A Google Naptár és a YouTube asztali webhelyének támogatása külön kapcsolható be.
 
 #### Fő funkciók
 
-- Elrejti az Upgrade és az Ask Gemini gombokat a Gmailben, a Google Drive-ban és a Google Dokumentumokban
-- A Google Naptárban is elrejti az Upgrade gombot: kapcsolja be a felugró ablakban a «Bekapcsolás a Google Naptárban» kapcsolót
-- Mindkét gombhoz saját kapcsoló tartozik a felugró ablakban; alapértelmezetten mindkettő be van kapcsolva
-- Nincs villanás: az elrejtés az első kirajzolás előtt érvényesül, és túléli a Google dinamikus újrarajzolásait és az alkalmazáson belüli navigációt
-- Azonnal működik a telepítéskor már nyitva lévő lapokon is
-- A beállítások módosítása azonnal érvényes minden nyitott lapon — újratöltés nélkül
-- Felület 40 nyelven
+- Elrejti az Upgrade és az Ask Gemini gombot a Gmail, a Google Drive és a Google Dokumentumok fejlécében.
+- A Saját meghajtón elrejti az Ask Gemini és a Suggest file moves gombot a fájllista feletti eszköztáron. Fájl kijelölésekor a megjelenő eszköztáron is elrejti az Ask Gemini gombot.
+- A Google Naptár Upgrade gombjának elrejtéséhez válassza a „Bekapcsolás a Google Naptárban” lehetőséget a bővítmény ablakában.
+- Egy jelölőnégyzet rejti el az Ask YouTube gombot a keresőmező mellett és az Ask gombot a videók alatt. A jelölés törlésekor mindkét gomb visszakerül a helyére, a YouTube-hozzáférés pedig megmarad.
+- A módosítások az oldal újratöltése nélkül érvényesülnek a támogatott webhelyek megnyitott lapjain. A felület 40 nyelven érhető el.
 
-#### Amikor a Google változtat valamin
+#### Amikor a Google módosítja a felületet
 
-A Google jelölése obfuszkált és figyelmeztetés nélkül változik, ezért a bővítmény sosem támaszkodik törékeny osztálynevekre. A gombokat stabil jelek alapján ismeri fel — feliratok, szerepek, elhelyezkedés a fejlécben —, és bizonytalanság esetén inkább nem tesz semmit, mintsem rossz elemet rejtsen el. Ha a Google jelentősen átalakítja a felületet, egy gomb egy időre visszatérhet: semmi sem romlik el, és a bővítmény frissítése helyreállítja az elrejtést. A felugró ablakban ott a «Probléma jelentése» link, hogy a visszatérő gombok gyorsan feltűnjenek.
+A bővítmény csak akkor rejt el egy gombot, ha biztosan azonosítani tudja. Ha egy webhely módosítása után újra megjelenik egy gomb, válassza a „Probléma jelentése” hivatkozást a bővítmény ablakában.
 
-#### Az engedélyek egyszerűen
+#### Engedélyek
 
-- Tárhely — a két beállítást az eszközén őrzi
-- Parancsfájlok — a bővítményt a telepítéskor már nyitott Gmail/Drive/Dokumentumok lapokra alkalmazza
-- Hozzáférés a mail.google.com, drive.google.com és docs.google.com címekhez — csak ezeken az oldalakon fut; más oldalakat nem tud olvasni
-- Hozzáférés a calendar.google.com címhez (nem kötelező) — csak akkor kéri, amikor bekapcsolja a «Bekapcsolás a Google Naptárban» kapcsolót, és kikapcsoláskor visszavonja; azért nem kötelező, hogy a bővítmény ne kérjen naptár-hozzáférést azoktól, akiknek nincs rá szükségük
+- Tárhely — az eszközön tárolja a beállításokat, az értesítés állapotát és a sikertelen műveletek megismétléséhez szükséges adatokat.
+- Szkriptek futtatása — működésbe hozza a bővítményt azokon a támogatott lapokon is, amelyek a telepítéskor vagy a hozzáférés megadásakor már nyitva vannak.
+- Hozzáférés a mail.google.com, drive.google.com és docs.google.com címhez — ez teszi lehetővé a gombok elrejtését ezeken a webhelyeken.
+- Hozzáférés a calendar.google.com címhez (opcionális) — a bővítmény a „Bekapcsolás a Google Naptárban” lehetőség kiválasztásakor kér hozzáférést. A lehetőség kikapcsolásakor a hozzáférés megszűnik.
+- Hozzáférés a www.youtube.com címhez (opcionális) — a bővítmény az „Ask YouTube” bejelölésekor kér hozzáférést. Az engedélyt a böngésző bővítménybeállításaiban vonhatja vissza.
 
 #### Adatvédelem
 
-Nincs fiók, nincs analitika, nincsenek szerverek, nincsenek hálózati kérések. Az egyetlen tárolt adat a két kapcsoló, helyben a böngészőjében. Adatvédelmi irányelvek: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+A bővítményhez nem kell fiók. Nem gyűjt adatokat, nem használ elemzőeszközöket és nem küld hálózati kéréseket. A beállítások és az egyéb működési adatok a böngészőben maradnak.
 
-Ingyenes és nyílt forráskódú: https://github.com/maximtop/hide-gmail-upgrade-button
+Adatvédelmi szabályzat — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Ez a bővítmény nem áll kapcsolatban a Google-lal, és a Google nem támogatja. A Gmail, a Google Drive, a Google Docs, a Google Calendar és a Gemini a Google LLC védjegyei, említésük csak a kompatibilitás leírását szolgálja.
+Ingyenes, nyílt forráskódú bővítmény — https://github.com/maximtop/hide-gmail-upgrade-button
+
+A bővítmény független a Google-tól. A Gmail, a Google Drive, a Google Docs, a Google Calendar, a Gemini és a YouTube a Google LLC védjegyei. A nevek csak a kompatibilitást jelzik.
 
 ================================================================================
 
 ## Romanian (ro)
 
-Google ține un buton «Upgrade» permanent în antetul Gmail, Google Drive și Google Docs — și un buton «Ask Gemini» alături. Dacă nu plănuiți un upgrade, e publicitate la care vă uitați toată ziua. Această extensie o elimină.
-
-Instalați — și ambele butoane dispar: curat, pictogramele vecine se strâng, ca și cum butoanele n-ar fi existat niciodată.
+Alege ce butoane să ascunzi în Gmail, Google Drive și Google Docs. Poți activa separat suportul pentru Google Calendar și YouTube pe computer.
 
 #### Funcții principale
 
-- Ascunde butoanele Upgrade și Ask Gemini din Gmail, Google Drive și Google Docs
-- Ascunde și butonul Upgrade din Google Calendar: activați «Activează în Google Calendar» în fereastra pop-up
-- Fiecare buton are propriul comutator în fereastra pop-up; ambele sunt activate implicit
-- Fără pâlpâit: ascunderea se aplică înainte de prima redare și supraviețuiește re-redărilor dinamice și navigării în aplicațiile Google
-- Funcționează imediat și în filele deja deschise la instalare
-- Schimbarea unei setări se aplică pe loc în toate filele deschise — fără reîncărcare
-- Interfață în 40 de limbi
+- Ascunde Upgrade și Ask Gemini din antetul Gmail, Google Drive și Google Docs.
+- În Drive-ul meu, ascunde Ask Gemini și Suggest file moves din bara de deasupra listei de fișiere. Ascunde și Ask Gemini din bara de instrumente care apare când selectezi un fișier.
+- Pentru a ascunde Upgrade în Google Calendar, alege „Activează în Google Calendar” în fereastra extensiei.
+- O singură casetă ascunde Ask YouTube de lângă câmpul de căutare și Ask de sub videoclipuri. Când o debifezi, ambele butoane revin la locul lor, iar permisiunea de acces la YouTube rămâne activă.
+- Modificările se aplică în filele deja deschise pe site-urile acceptate, fără reîncărcare. Interfața este disponibilă în 40 de limbi.
 
 #### Când Google schimbă ceva
 
-Marcajul Google este obfuscat și se schimbă fără avertisment, așa că extensia nu se bazează niciodată pe nume de clase fragile. Recunoaște butoanele după semnale stabile — etichete, roluri, poziția în antet — iar în caz de incertitudine preferă să nu facă nimic decât să ascundă elementul greșit. Dacă Google schimbă interfața semnificativ, un buton poate reapărea o vreme: nimic nu se strică, iar o actualizare a extensiei va restabili ascunderea. Pop-upul are linkul «Raportează o problemă», ca butoanele revenite să fie observate rapid.
+Extensia ascunde un buton numai când îl poate identifica fără echivoc. Dacă un buton reapare după o modificare a site-ului, folosește „Raportează o problemă” din fereastra extensiei.
 
-#### Permisiunile, pe înțeles
+#### Permisiuni
 
-- Stocare — păstrează cele două setări pe dispozitivul dvs.
-- Scripturi — aplică extensia filelor Gmail/Drive/Docs deja deschise la instalare
-- Acces la mail.google.com, drive.google.com și docs.google.com — singurele site-uri pe care rulează; alte pagini nu poate citi
-- Acces la calendar.google.com (opțional) — cerut doar când activați «Activează în Google Calendar» și retras când îl dezactivați; este opțional ca extensia să nu ceară acces la calendar celor care nu au nevoie de el
+- Stocare — păstrează pe dispozitiv setările, starea anunțului și informațiile necesare pentru a reîncerca o operațiune nereușită.
+- Executarea de scripturi — aplică extensia în filele site-urilor acceptate, deschise deja la instalare sau în momentul în care acorzi accesul.
+- Acces la mail.google.com, drive.google.com și docs.google.com — necesar pentru a ascunde butoanele pe aceste site-uri.
+- Acces la calendar.google.com (opțional) — este cerut când alegi „Activează în Google Calendar” și retras când dezactivezi opțiunea.
+- Acces la www.youtube.com (opțional) — este cerut când bifezi „Ask YouTube”. Poți revoca permisiunea din setările extensiei din browser.
 
 #### Confidențialitate
 
-Fără cont, fără analitice, fără servere, fără cereri de rețea. Singurele date stocate sunt cele două comutatoare, local în browserul dvs. Politica de confidențialitate: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Extensia nu cere un cont, nu colectează date, nu folosește instrumente de analiză și nu trimite solicitări prin rețea. Setările și celelalte date necesare funcționării rămân în browser.
 
-Gratuită și open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Politica de confidențialitate — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Această extensie nu este afiliată cu Google și nu este aprobată de Google. Gmail, Google Drive, Google Docs, Google Calendar și Gemini sunt mărci ale Google LLC, menționate doar pentru a descrie compatibilitatea.
+Gratuită și cu sursă deschisă — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Extensia este independentă de Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini și YouTube sunt mărci comerciale ale Google LLC, menționate doar pentru a indica compatibilitatea.
 
 ================================================================================
 
 ## Bulgarian (bg)
 
-Google държи постоянен бутон «Upgrade» в заглавната лента на Gmail, Google Drive и Google Docs — а до него бутон «Ask Gemini». Ако не планирате надграждане, това е реклама, която гледате цял ден. Това разширение я премахва.
-
-Инсталирайте — и двата бутона изчезват: чисто, съседните икони се събират, сякаш бутоните никога не са съществували.
+Изберете кои бутони да скриете в Gmail, Google Диск и Google Документи. Можете да включите отделно поддръжката за Google Календар и за YouTube на компютър.
 
 #### Основни функции
 
-- Скрива бутоните Upgrade и Ask Gemini в Gmail, Google Drive и Google Docs
-- Скрива и бутона Upgrade в Google Календар: включете «Включване в Google Календар» в изскачащия прозорец
-- Всеки бутон има собствен превключвател в изскачащия прозорец; и двата са включени по подразбиране
-- Без премигване: скриването се прилага преди първото изчертаване и издържа динамичните пречертавания и навигацията в приложенията на Google
-- Работи веднага и в раздели, отворени още преди инсталацията
-- Промяната на настройка важи мигновено за всички отворени раздели — без презареждане
-- Интерфейс на 40 езика
+- Скрива Upgrade и Ask Gemini в горната част на Gmail, Google Диск и Google Документи.
+- В „Моят диск“ скрива Ask Gemini и Suggest file moves от лентата над списъка с файлове. Скрива Ask Gemini и от лентата с инструменти, която се показва при избор на файл.
+- За да скриете Upgrade в Google Календар, изберете „Включване в Google Календар“ в прозореца на разширението.
+- Една отметка скрива Ask YouTube до полето за търсене и Ask под видеоклиповете. Когато я махнете, двата бутона се връщат на местата си, а разрешението за достъп до YouTube се запазва.
+- Промените се прилагат в отворените раздели на поддържаните сайтове без презареждане. Интерфейсът е достъпен на 40 езика.
 
-#### Когато Google промени нещо
+#### Когато Google промени интерфейса
 
-Маркирането на Google е обфускирано и се променя без предупреждение, затова разширението никога не разчита на крехки имена на класове. То разпознава бутоните по стабилни сигнали — надписи, роли, място в заглавната лента — и при съмнение съзнателно не прави нищо, вместо да скрие грешен елемент. Ако Google промени интерфейса силно, бутон може временно да се появи отново: нищо не се чупи, а обновление на разширението ще възстанови скриването. В изскачащия прозорец има връзка «Съобщете за проблем», за да се забелязват бързо върналите се бутони.
+Разширението скрива бутон само ако може да го разпознае със сигурност. Ако след промяна на сайта някой бутон се появи отново, изберете „Съобщете за проблем“ в прозореца на разширението.
 
-#### Разрешенията с прости думи
+#### Разрешения
 
-- Хранилище — пази двете ви настройки на вашето устройство
-- Скриптове — прилага разширението към раздели Gmail/Drive/Docs, отворени преди инсталацията
-- Достъп до mail.google.com, drive.google.com и docs.google.com — единствените сайтове, на които работи; други страници не може да чете
-- Достъп до calendar.google.com (незадължителен) — иска се само когато включите «Включване в Google Календар», и се премахва, когато го изключите; незадължителен е, за да не иска разширението достъп до календара от хора, на които не им трябва
+- Хранилище — пази на устройството настройките, състоянието на известието и информацията, необходима за повторен опит при неуспешна операция.
+- Изпълнение на скриптове — прилага разширението в разделите на поддържаните сайтове, които вече са отворени при инсталиране или даване на достъп.
+- Достъп до mail.google.com, drive.google.com и docs.google.com — необходим за скриване на бутоните в тези сайтове.
+- Достъп до calendar.google.com (незадължителен) — иска се, когато изберете „Включване в Google Календар“, и се отнема, когато изключите опцията.
+- Достъп до www.youtube.com (незадължителен) — иска се, когато отметнете „Ask YouTube“. Можете да отнемете разрешението от настройките на разширението в браузъра.
 
 #### Поверителност
 
-Без акаунти, без анализи, без сървъри, без мрежови заявки. Единствените съхранявани данни са двата превключвателя, локално във вашия браузър. Политика за поверителност: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Разширението не изисква акаунт, не събира данни, не използва инструменти за анализ и не изпраща мрежови заявки. Настройките и останалите данни, необходими за работата му, остават в браузъра.
 
-Безплатно и с отворен код: https://github.com/maximtop/hide-gmail-upgrade-button
+Политика за поверителност — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Това разширение не е свързано с Google и не е одобрено от Google. Gmail, Google Drive, Google Docs, Google Calendar и Gemini са търговски марки на Google LLC, споменати само за описание на съвместимостта.
+Безплатно и с отворен код — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Разширението е независимо от Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini и YouTube са търговски марки на Google LLC, посочени само за обозначаване на съвместимост.
 
 ================================================================================
 
 ## Greek (el)
 
-Η Google κρατά ένα μόνιμο κουμπί «Upgrade» στην κεφαλίδα του Gmail, του Google Drive και των Google Docs — και δίπλα ένα κουμπί «Ask Gemini». Αν δεν σκοπεύετε να αναβαθμίσετε, είναι διαφήμιση που κοιτάτε όλη μέρα. Αυτή η επέκταση την αφαιρεί.
-
-Εγκαταστήστε την — και τα δύο κουμπιά εξαφανίζονται: καθαρά, τα γειτονικά εικονίδια κλείνουν το κενό, σαν να μην υπήρξαν ποτέ.
+Επιλέξτε ποια κουμπιά θέλετε να κρύψετε στο Gmail, στο Google Drive και στα Google Docs. Μπορείτε να ενεργοποιήσετε ξεχωριστά την υποστήριξη για το Ημερολόγιο Google και για το YouTube σε υπολογιστή.
 
 #### Κύριες λειτουργίες
 
-- Αποκρύπτει τα κουμπιά Upgrade και Ask Gemini σε Gmail, Google Drive και Google Docs
-- Αποκρύπτει επίσης το κουμπί Upgrade στο Ημερολόγιο Google: ενεργοποιήστε το «Ενεργοποίηση στο Ημερολόγιο Google» στο αναδυόμενο παράθυρο
-- Κάθε κουμπί έχει τον δικό του διακόπτη στο αναδυόμενο παράθυρο· και οι δύο είναι ενεργοί από προεπιλογή
-- Χωρίς τρεμόπαιγμα: η απόκρυψη εφαρμόζεται πριν από την πρώτη σχεδίαση και αντέχει τις δυναμικές επανασχεδιάσεις και την εσωτερική πλοήγηση της Google
-- Λειτουργεί αμέσως και σε καρτέλες που ήταν ήδη ανοιχτές κατά την εγκατάσταση
-- Η αλλαγή ρύθμισης εφαρμόζεται ζωντανά σε όλες τις ανοιχτές καρτέλες — χωρίς επαναφόρτωση
-- Διεπαφή σε 40 γλώσσες
+- Κρύβει τα κουμπιά Upgrade και Ask Gemini στο επάνω μέρος του Gmail, του Google Drive και των Google Docs.
+- Στον Δίσκο μου, κρύβει τα Ask Gemini και Suggest file moves από τη γραμμή πάνω από τη λίστα αρχείων. Κρύβει επίσης το Ask Gemini από τη γραμμή εργαλείων που εμφανίζεται όταν επιλέγετε ένα αρχείο.
+- Για να κρύψετε το Upgrade στο Ημερολόγιο Google, επιλέξτε «Ενεργοποίηση στο Ημερολόγιο Google» στο παράθυρο της επέκτασης.
+- Ένα πλαίσιο επιλογής κρύβει το Ask YouTube δίπλα στο πεδίο αναζήτησης και το Ask κάτω από τα βίντεο. Αν καταργήσετε την επιλογή, και τα δύο κουμπιά επανέρχονται στην αρχική τους θέση και η άδεια πρόσβασης στο YouTube παραμένει ενεργή.
+- Οι αλλαγές εφαρμόζονται στις ανοιχτές καρτέλες των υποστηριζόμενων ιστοτόπων χωρίς επαναφόρτωση. Το περιβάλλον είναι διαθέσιμο σε 40 γλώσσες.
 
-#### Όταν η Google αλλάζει κάτι
+#### Όταν η Google αλλάζει το περιβάλλον ενός ιστοτόπου
 
-Η σήμανση της Google είναι συσκοτισμένη και αλλάζει χωρίς προειδοποίηση, οπότε η επέκταση δεν βασίζεται ποτέ σε εύθραυστα ονόματα κλάσεων. Αναγνωρίζει τα κουμπιά από σταθερά σήματα — ετικέτες, ρόλους, θέση στην κεφαλίδα — και σε αμφιβολία προτιμά να μην κάνει τίποτα παρά να κρύψει λάθος στοιχείο. Αν η Google αλλάξει πολύ τη διεπαφή, ένα κουμπί μπορεί να επανεμφανιστεί για λίγο: τίποτα δεν χαλάει, και μια ενημέρωση της επέκτασης θα επαναφέρει την απόκρυψη. Το αναδυόμενο παράθυρο έχει σύνδεσμο «Αναφορά προβλήματος», ώστε τα κουμπιά που επιστρέφουν να γίνονται γρήγορα αντιληπτά.
+Η επέκταση κρύβει ένα κουμπί μόνο όταν μπορεί να το αναγνωρίσει με βεβαιότητα. Αν κάποιο κουμπί επανεμφανιστεί μετά από αλλαγή στον ιστότοπο, επιλέξτε «Αναφορά προβλήματος» στο παράθυρο της επέκτασης.
 
-#### Οι άδειες, με απλά λόγια
+#### Άδειες
 
-- Αποθήκευση — κρατά τις δύο ρυθμίσεις σας στη συσκευή σας
-- Δέσμες ενεργειών — εφαρμόζει την επέκταση σε καρτέλες Gmail/Drive/Docs που ήταν ήδη ανοιχτές κατά την εγκατάσταση
-- Πρόσβαση σε mail.google.com, drive.google.com και docs.google.com — οι μόνοι ιστότοποι όπου τρέχει· άλλες σελίδες δεν μπορεί να διαβάσει
-- Πρόσβαση στο calendar.google.com (προαιρετική) — ζητείται μόνο όταν ενεργοποιείτε το «Ενεργοποίηση στο Ημερολόγιο Google» και αφαιρείται όταν το απενεργοποιείτε· είναι προαιρετική ώστε η επέκταση να μη ζητά πρόσβαση στο ημερολόγιο από όσους δεν τη χρειάζονται
+- Αποθήκευση — διατηρεί στη συσκευή σας τις ρυθμίσεις, την κατάσταση της ειδοποίησης και τις πληροφορίες που χρειάζονται για την επανάληψη μιας αποτυχημένης ενέργειας.
+- Εκτέλεση σεναρίων — ενεργοποιεί την επέκταση στις καρτέλες των υποστηριζόμενων ιστοτόπων που είναι ήδη ανοιχτές κατά την εγκατάσταση ή όταν παραχωρείτε την πρόσβαση.
+- Πρόσβαση σε mail.google.com, drive.google.com και docs.google.com — απαραίτητη για την απόκρυψη κουμπιών σε αυτούς τους ιστοτόπους.
+- Πρόσβαση στο calendar.google.com (προαιρετική) — ζητείται όταν επιλέγετε «Ενεργοποίηση στο Ημερολόγιο Google» και ανακαλείται όταν απενεργοποιείτε την επιλογή.
+- Πρόσβαση στο www.youtube.com (προαιρετική) — ζητείται όταν επιλέγετε «Ask YouTube». Μπορείτε να ανακαλέσετε την άδεια από τις ρυθμίσεις της επέκτασης στο πρόγραμμα περιήγησης.
 
 #### Απόρρητο
 
-Χωρίς λογαριασμό, χωρίς αναλυτικά στοιχεία, χωρίς διακομιστές, χωρίς αιτήματα δικτύου. Τα μόνα αποθηκευμένα δεδομένα είναι οι δύο διακόπτες, τοπικά στο πρόγραμμα περιήγησής σας. Πολιτική απορρήτου: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Η επέκταση δεν απαιτεί λογαριασμό, δεν συλλέγει δεδομένα, δεν χρησιμοποιεί εργαλεία ανάλυσης και δεν στέλνει αιτήματα δικτύου. Οι ρυθμίσεις και τα υπόλοιπα δεδομένα που χρειάζεται για να λειτουργήσει παραμένουν στο πρόγραμμα περιήγησης.
 
-Δωρεάν και ανοιχτού κώδικα: https://github.com/maximtop/hide-gmail-upgrade-button
+Πολιτική απορρήτου — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Αυτή η επέκταση δεν σχετίζεται με την Google ούτε εγκρίνεται από αυτήν. Τα Gmail, Google Drive, Google Docs, Google Calendar και Gemini είναι εμπορικά σήματα της Google LLC και αναφέρονται μόνο για την περιγραφή συμβατότητας.
+Δωρεάν και ανοιχτού κώδικα — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Η επέκταση είναι ανεξάρτητη από την Google. Τα Gmail, Google Drive, Google Docs, Google Calendar, Gemini και YouTube είναι εμπορικά σήματα της Google LLC και αναφέρονται μόνο για να δηλώσουν τη συμβατότητα.
 
 ================================================================================
 
 ## Ukrainian (uk)
 
-Google тримає в шапці Gmail, Google Диска та Google Документів постійну кнопку «Upgrade», а поруч — кнопку «Ask Gemini». Якщо ви не плануєте оновлюватися, це реклама, на яку ви дивитеся весь день. Це розширення її прибирає.
-
-Встановіть — і обидві кнопки зникнуть: акуратно, сусідні іконки зімкнуться, наче кнопок ніколи не було.
+Виберіть, які кнопки приховати в Gmail, на Google Диску та в Google Документах. Підтримку Google Календаря та YouTube на комп’ютері можна ввімкнути окремо.
 
 #### Основні можливості
 
-- Приховує кнопки Upgrade і Ask Gemini у Gmail, Google Диску та Google Документах
-- Також приховує кнопку Upgrade у Google Календарі: увімкніть «Увімкнути в Google Календарі» у спливному вікні
-- У кожної кнопки — власний перемикач у спливному вікні; обидва ввімкнені за замовчуванням
-- Без мерехтіння: приховування застосовується до першого малювання сторінки й переживає динамічні перемальовування та навігацію всередині застосунків Google
-- Одразу працює у вкладках, відкритих ще до встановлення
-- Зміна налаштування застосовується миттєво до всіх відкритих вкладок — без перезавантаження
-- Інтерфейс 40 мовами
+- Приховує Upgrade та Ask Gemini у верхній частині Gmail, Google Диска й Google Документів.
+- У розділі «Мій диск» приховує Ask Gemini та Suggest file moves на панелі над списком файлів. Приховує Ask Gemini і на панелі інструментів, що з’являється, коли ви вибираєте файл.
+- Щоб приховати Upgrade в Google Календарі, виберіть «Увімкнути в Google Календарі» у вікні розширення.
+- Один прапорець приховує Ask YouTube поруч із полем пошуку й Ask під відео. Якщо зняти прапорець, обидві кнопки повернуться на свої місця, а дозвіл на доступ до YouTube залишиться чинним.
+- Зміни одразу діють у відкритих вкладках підтримуваних сайтів без перезавантаження. Інтерфейс доступний 40 мовами.
 
-#### Коли Google щось змінює
+#### Коли Google змінює інтерфейс
 
-Розмітка Google обфускована й змінюється без попередження, тому розширення ніколи не покладається на крихкі імена класів. Воно впізнає кнопки за стійкими ознаками — підписами, ролями, розташуванням у шапці — а за найменшої неоднозначності свідомо нічого не робить, щоб не приховати зайве. Якщо Google змінить інтерфейс сильніше, кнопка може на час з'явитися знову: нічого не зламається, а оновлення розширення поверне приховування. У спливному вікні є посилання «Повідомити про проблему», щоб кнопки, які повернулися, швидко помічали.
+Розширення приховує кнопку, лише якщо може її точно розпізнати. Якщо після зміни сайту кнопка з’явилася знову, виберіть «Повідомити про проблему» у вікні розширення.
 
-#### Дозволи простими словами
+#### Дозволи
 
-- Сховище — зберігає два значення перемикачів на вашому пристрої
-- Скрипти — застосовує розширення до вкладок Gmail/Диска/Документів, відкритих до встановлення
-- Доступ до mail.google.com, drive.google.com і docs.google.com — єдині сайти, де розширення працює; інші сторінки йому недоступні
-- Доступ до calendar.google.com (необов’язковий) — запитується, лише коли ви вмикаєте «Увімкнути в Google Календарі», і знімається, коли вимикаєте; він необов’язковий, щоб розширення не просило доступ до календаря в тих, кому це не потрібно
+- Сховище — зберігає на пристрої налаштування, стан повідомлення й відомості, необхідні для повторення невдалої дії.
+- Виконання скриптів — застосовує розширення до вкладок підтримуваних сайтів, які вже відкриті на момент встановлення або надання доступу.
+- Доступ до mail.google.com, drive.google.com і docs.google.com — потрібен для приховування кнопок на цих сайтах.
+- Доступ до calendar.google.com (необов’язковий) — розширення запитує його, коли ви вибираєте «Увімкнути в Google Календарі». Якщо вимкнути цей параметр, дозвіл буде відкликано.
+- Доступ до www.youtube.com (необов’язковий) — розширення запитує його, коли ви позначаєте «Ask YouTube». Дозвіл можна відкликати в налаштуваннях розширення у браузері.
 
 #### Приватність
 
-Без облікових записів, аналітики, серверів і мережевих запитів. Єдині дані, які зберігає розширення, — два перемикачі, локально у вашому браузері. Політика конфіденційності: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Розширення не вимагає облікового запису, не збирає даних, не використовує аналітичних інструментів і не надсилає мережевих запитів. Налаштування й інші дані, потрібні для роботи розширення, залишаються в браузері.
 
-Безкоштовно і з відкритим кодом: https://github.com/maximtop/hide-gmail-upgrade-button
+Політика конфіденційності — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Розширення не афілійоване з Google і не схвалене нею. Gmail, Google Drive, Google Docs, Google Calendar і Gemini — торговельні марки Google LLC, згадані лише для опису сумісності.
+Безкоштовне розширення з відкритим кодом — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Це розширення незалежне від Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini та YouTube є торговельними марками Google LLC, згаданими лише для позначення сумісності.
 
 ================================================================================
 
 ## Croatian (hr)
 
-Google drži trajni gumb «Upgrade» u zaglavlju Gmaila, Google Drivea i Google dokumenata — a pokraj njega gumb «Ask Gemini». Ako ne planirate nadogradnju, to je oglas u koji gledate cijeli dan. Ovo ga proširenje uklanja.
-
-Instalirajte — i oba gumba nestaju: uredno, susjedne se ikone primaknu, kao da gumbi nikada nisu postojali.
+Odaberite gumbe koje želite sakriti u Gmailu, Google Driveu i Google dokumentima. Podršku za Google kalendar i YouTube na računalu možete uključiti zasebno.
 
 #### Glavne značajke
 
-- Skriva gumbe Upgrade i Ask Gemini u Gmailu, Google Driveu i Google dokumentima
-- Skriva i gumb Upgrade u Google kalendaru: uključite «Uključi u Google kalendaru» u skočnom prozoru
-- Svaki gumb ima vlastiti prekidač u skočnom prozoru; oba su uključena prema zadanim postavkama
-- Bez treperenja: skrivanje se primjenjuje prije prvog iscrtavanja i preživljava dinamička ponovna iscrtavanja te navigaciju unutar Googleovih aplikacija
-- Radi odmah i u karticama otvorenima prije instalacije
-- Promjena postavke odmah vrijedi u svim otvorenim karticama — bez ponovnog učitavanja
-- Sučelje na 40 jezika
+- Skriva Upgrade i Ask Gemini u zaglavlju Gmaila, Google Drivea i Google dokumenata.
+- U odjeljku Moj disk skriva Ask Gemini i Suggest file moves s alatne trake iznad popisa datoteka. Skriva i Ask Gemini s alatne trake koja se prikazuje kada odaberete datoteku.
+- Kako biste sakrili Upgrade u Google kalendaru, u prozoru proširenja odaberite „Uključi u Google kalendaru”.
+- Jedan potvrdni okvir skriva Ask YouTube pokraj polja za pretraživanje i Ask ispod videozapisa. Kada poništite odabir, oba se gumba vraćaju na izvorno mjesto, a dopuštenje za pristup YouTubeu ostaje na snazi.
+- Promjene se primjenjuju na otvorene kartice podržanih web-mjesta bez ponovnog učitavanja. Sučelje je dostupno na 40 jezika.
 
-#### Kad Google nešto promijeni
+#### Kad Google promijeni sučelje
 
-Googleove su oznake obfuscirane i mijenjaju se bez najave, pa se proširenje nikada ne oslanja na krhka imena klasa. Gumbe prepoznaje po stabilnim signalima — natpisima, ulogama, položaju u zaglavlju — a u dvojbi radije ne čini ništa nego da sakrije pogrešan element. Promijeni li Google sučelje jače, gumb se može nakratko vratiti: ništa se ne kvari, a ažuriranje proširenja vratit će skrivanje. U skočnom prozoru je poveznica «Prijavi problem» kako bi se vraćeni gumbi brzo primijetili.
+Proširenje skriva gumb samo kad ga može pouzdano prepoznati. Ako se gumb ponovno pojavi nakon promjene web-mjesta, u prozoru proširenja odaberite „Prijavi problem”.
 
-#### Dozvole, jednostavnim riječima
+#### Dopuštenja
 
-- Pohrana — čuva vaše dvije postavke na vašem uređaju
-- Skripte — primjenjuje proširenje na kartice Gmail/Drive/Dokumenti otvorene prije instalacije
-- Pristup na mail.google.com, drive.google.com i docs.google.com — jedine stranice na kojima radi; druge stranice ne može čitati
-- Pristup na calendar.google.com (neobavezan) — traži se samo kad uključite «Uključi u Google kalendaru», a uklanja se kad ga isključite; neobavezan je kako proširenje ne bi tražilo pristup kalendaru od onih kojima to ne treba
+- Pohrana — na uređaju čuva postavke, stanje obavijesti i podatke potrebne za ponavljanje neuspjele radnje.
+- Izvršavanje skripti — primjenjuje proširenje na kartice podržanih web-mjesta koje su već otvorene pri instalaciji ili odobravanju pristupa.
+- Pristup adresama mail.google.com, drive.google.com i docs.google.com — potreban za skrivanje gumba na tim web-mjestima.
+- Pristup adresi calendar.google.com (neobavezan) — traži se kada odaberete „Uključi u Google kalendaru”, a ukida se kada isključite tu mogućnost.
+- Pristup adresi www.youtube.com (neobavezan) — traži se kada označite „Ask YouTube”. Dopuštenje možete opozvati u postavkama proširenja u pregledniku.
 
 #### Privatnost
 
-Bez računa, bez analitike, bez poslužitelja, bez mrežnih zahtjeva. Jedini pohranjeni podaci su dva prekidača, lokalno u vašem pregledniku. Pravila privatnosti: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Proširenje ne zahtijeva račun, ne prikuplja podatke, ne koristi analitičke alate i ne šalje mrežne zahtjeve. Postavke i ostali podaci potrebni za rad proširenja ostaju u pregledniku.
 
-Besplatno i otvorenog koda: https://github.com/maximtop/hide-gmail-upgrade-button
+Pravila privatnosti — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Ovo proširenje nije povezano s Googleom niti ga Google podržava. Gmail, Google Drive, Google Docs, Google Calendar i Gemini zaštitni su znakovi tvrtke Google LLC, spomenuti samo radi opisa kompatibilnosti.
+Besplatno proširenje otvorenog koda — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Proširenje je neovisno o Googleu. Gmail, Google Drive, Google Docs, Google Calendar, Gemini i YouTube zaštitni su znakovi tvrtke Google LLC, navedeni samo radi označavanja kompatibilnosti.
 
 ================================================================================
 
 ## Slovenian (sl)
 
-Google v glavi Gmaila, Google Drivea in Google Dokumentov ohranja stalni gumb «Upgrade» — in poleg njega gumb «Ask Gemini». Če nadgradnje ne načrtujete, je to oglas, ki ga gledate ves dan. Ta razširitev ga odstrani.
-
-Namestite — in oba gumba izgineta: čisto, sosednje ikone se strnejo, kot da gumbov nikoli ne bi bilo.
+Razširitev skrije izbrane gumbe v Googlovih storitvah. Sosednji elementi zapolnijo sproščeni prostor. Nastavitve spremenite v pojavnem oknu, spremembe pa v odprtih zavihkih začnejo veljati brez ponovnega nalaganja.
 
 #### Glavne funkcije
 
-- Skrije gumba Upgrade in Ask Gemini v Gmailu, Google Driveu in Google Dokumentih
-- Skrije tudi gumb Upgrade v Google Koledarju: v pojavnem oknu vklopite «Vklopi v Google Koledarju»
-- Vsak gumb ima svoje stikalo v pojavnem oknu; obe sta privzeto vklopljeni
-- Brez utripanja: skrivanje se uveljavi pred prvim izrisom in preživi dinamične ponovne izrise ter navigacijo znotraj Googlovih aplikacij
-- Deluje takoj tudi v zavihkih, odprtih pred namestitvijo
-- Sprememba nastavitve velja takoj v vseh odprtih zavihkih — brez ponovnega nalaganja
-- Vmesnik v 40 jezikih
+- Skrije gumba Upgrade in Ask Gemini v Gmailu, Googlovem Drivu in Googlovih Dokumentih.
+- V Mojem disku skrije predloga Ask Gemini in Suggest file moves v orodni vrstici ter ukaz Ask Gemini v orodni vrstici ob izbiri datotek.
+- Za skrivanje gumba Upgrade v Google Koledarju v pojavnem oknu izberite »Vklopi v Google Koledarju«.
+- V YouTubu za računalnike ena možnost skrije gumb Ask YouTube ob iskalnem polju in gumb Ask pod videoposnetki. Če odstranite kljukico, se oba gumba znova prikažeta, dovoljenje pa ostane veljavno. Odvzamete ga lahko v nastavitvah brskalnika.
+- Vmesnik je na voljo v 40 jezikih.
 
-#### Ko Google kaj spremeni
+#### Ko Google spremeni vmesnik
 
-Googlove oznake so zakrite in se spreminjajo brez opozorila, zato se razširitev nikoli ne zanaša na krhka imena razredov. Gumba prepozna po stabilnih znakih — napisih, vlogah, položaju v glavi — in ob negotovosti raje ne stori ničesar, kot da bi skrila napačen element. Če Google vmesnik močno spremeni, se gumb lahko za nekaj časa vrne: nič se ne pokvari, posodobitev razširitve pa skrivanje obnovi. V pojavnem oknu je povezava «Prijavi težavo», da se vrnjeni gumbi hitro opazijo.
+Če se gumb znova pojavi, ga razširitev po spremembi vmesnika morda ne prepozna več. Težavo lahko prijavite prek povezave v pojavnem oknu.
 
-#### Dovoljenja, preprosto povedano
+#### Dovoljenja
 
-- Shramba — hrani vaši dve nastavitvi na vaši napravi
-- Skripti — razširitev uporabi na zavihkih Gmail/Drive/Dokumenti, odprtih pred namestitvijo
-- Dostop do mail.google.com, drive.google.com in docs.google.com — edine strani, na katerih teče; drugih strani ne more brati
-- Dostop do calendar.google.com (neobvezen) — zahteva se le, ko vklopite «Vklopi v Google Koledarju», in odvzame, ko ga izklopite; neobvezen je zato, da razširitev ne prosi za dostop do koledarja tistih, ki ga ne potrebujejo
+- Shramba — v brskalniku hrani vaše nastavitve, čas prvega prikaza obvestila in podatke za ponovni poskus, če nastavitev ni bilo mogoče shraniti.
+- Skripti — uporabijo nastavitve tudi v zavihkih, ki so že odprti, ko razširitev dobi dostop.
+- Dostop do mail.google.com, drive.google.com in docs.google.com — za skrivanje gumbov na teh spletnih mestih.
+- Dostop do calendar.google.com (neobvezen) — zahteva se ob vklopu možnosti »Vklopi v Google Koledarju« in se ob izklopu odvzame.
+- Dostop do www.youtube.com (neobvezen) — zahteva se, ko prvič omogočite skrivanje na YouTubu.
 
 #### Zasebnost
 
-Brez računa, brez analitike, brez strežnikov, brez omrežnih zahtev. Edina shranjena podatka sta dve stikali, lokalno v vašem brskalniku. Pravilnik o zasebnosti: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Razširitev ne zahteva računa, ne zbira podatkov, ne uporablja analitike in ne pošilja omrežnih zahtev. Podatki v shrambi ostanejo v vašem brskalniku.
 
-Brezplačno in odprtokodno: https://github.com/maximtop/hide-gmail-upgrade-button
+Pravilnik o zasebnosti — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Ta razširitev ni povezana z Googlom in je Google ne podpira. Gmail, Google Drive, Google Docs, Google Calendar in Gemini so blagovne znamke družbe Google LLC, omenjene le za opis združljivosti.
+Brezplačno in odprtokodno — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Razširitev je neodvisna in je Google ne podpira ali sponzorira. Gmail, Google Drive, Google Docs, Google Calendar, Gemini in YouTube so blagovne znamke družbe Google LLC. Imena se uporabljajo za opis združljivosti.
 
 ================================================================================
 
 ## Serbian (sr)
 
-Google држи стално дугме «Upgrade» у заглављу Gmail-а, Google диска и Google докумената — а поред њега дугме «Ask Gemini». Ако не планирате надоградњу, то је реклама у коју гледате цео дан. Ово проширење је уклања.
-
-Инсталирајте — и оба дугмета нестају: уредно, суседне иконе се примакну, као да дугмад никада није постојала.
+Проширење скрива изабрану дугмад у Google услугама. Суседни елементи попуњавају ослобођени простор. Подешавања мењате у искачућем прозору, а измене се одмах виде у отвореним картицама, без поновног учитавања.
 
 #### Главне функције
 
-- Скрива дугмад Upgrade и Ask Gemini у Gmail-у, Google диску и Google документима
-- Скрива и дугме Upgrade у Google календару: укључите «Укључи у Google календару» у искачућем прозору
-- Свако дугме има свој прекидач у искачућем прозору; оба су подразумевано укључена
-- Без треперења: скривање се примењује пре првог исцртавања и преживљава динамична поновна исцртавања и навигацију унутар Google апликација
-- Ради одмах и у картицама отвореним пре инсталације
-- Промена подешавања одмах важи у свим отвореним картицама — без поновног учитавања
-- Интерфејс на 40 језика
+- Скрива дугмад Upgrade и Ask Gemini у Gmail-у, Google диску и Google документима.
+- У Мом диску скрива предлоге Ask Gemini и Suggest file moves на траци са алаткама, као и команду Ask Gemini на траци која се приказује када изаберете датотеке.
+- Да сакријете и дугме Upgrade у Google календару, изаберите „Укључи у Google календару” у искачућем прозору.
+- На рачунарској верзији YouTube-а једна опција скрива дугме Ask YouTube поред поља за претрагу и дугме Ask испод видео снимака. Када опозовете избор, оба дугмета се враћају, а дозвола остаје. Дозволу можете да опозовете у подешавањима прегледача.
+- Интерфејс је доступан на 40 језика.
 
-#### Када Google нешто промени
+#### Када Google промени интерфејс
 
-Google-ове ознаке су обфусковане и мењају се без најаве, па се проширење никада не ослања на крхка имена класа. Дугмад препознаје по стабилним сигналима — натписима, улогама, положају у заглављу — а у недоумици радије не чини ништа него да сакрије погрешан елемент. Ако Google знатно измени интерфејс, дугме се може накратко вратити: ништа се не квари, а ажурирање проширења враћа скривање. У искачућем прозору је веза «Пријави проблем» како би се враћена дугмад брзо приметила.
+Ако се неко дугме поново појави, проширење га можда више не препознаје после измене интерфејса. Проблем можете да пријавите преко везе у искачућем прозору.
 
-#### Дозволе, једноставним речима
+#### Дозволе
 
-- Складиште — чува ваша два подешавања на вашем уређају
-- Скрипте — примењује проширење на картице Gmail/Диск/Документи отворене пре инсталације
-- Приступ на mail.google.com, drive.google.com и docs.google.com — једини сајтови на којима ради; друге странице не може да чита
-- Приступ на calendar.google.com (опциони) — тражи се само када укључите «Укључи у Google календару», а уклања се када га искључите; опциони је да проширење не би тражило приступ календару од оних којима то не треба
+- Складиште — у прегледачу чува подешавања, време првог приказивања обавештења и податке за поновни покушај чувања ако претходни није успео.
+- Скрипте — примењују подешавања и на картице које су већ отворене када проширење добије приступ.
+- Приступ сајтовима mail.google.com, drive.google.com и docs.google.com — за скривање дугмади на тим сајтовима.
+- Приступ сајту calendar.google.com (опционо) — тражи се када укључите „Укључи у Google календару” и укида се када искључите ту опцију.
+- Приступ сајту www.youtube.com (опционо) — тражи се кад први пут укључите скривање на YouTube-у.
 
 #### Приватност
 
-Без налога, без аналитике, без сервера, без мрежних захтева. Једини сачувани подаци су два прекидача, локално у вашем прегледачу. Политика приватности: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Проширење не захтева налог, не прикупља податке, не користи аналитику и не шаље мрежне захтеве. Сачувани подаци остају у вашем прегледачу.
 
-Бесплатно и отвореног кода: https://github.com/maximtop/hide-gmail-upgrade-button
+Политика приватности — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Ово проширење није повезано са Google-ом нити га Google подржава. Gmail, Google Drive, Google Docs, Google Calendar и Gemini су заштитни знакови компаније Google LLC, поменути само ради описа компатибилности.
+Бесплатно и отвореног кода — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Проширење је независно. Google га не подржава нити спонзорише. Gmail, Google Drive, Google Docs, Google Calendar, Gemini и YouTube су заштитни знакови компаније Google LLC, наведени ради описа компатибилности.
 
 ================================================================================
 
 ## Lithuanian (lt)
 
-„Google" Gmail, „Google" disko ir „Google" dokumentų antraštėje laiko nuolatinį mygtuką «Upgrade», o šalia — mygtuką «Ask Gemini». Jei atnaujinti neketinate, tai reklama, į kurią žiūrite visą dieną. Šis plėtinys ją pašalina.
-
-Įdiekite — ir abu mygtukai dingsta: švariai, gretimos piktogramos susiglaudžia, tarsi mygtukų niekada nebūtų buvę.
+Plėtinys paslepia pasirinktus „Google“ paslaugų mygtukus. Greta esantys elementai užpildo atsilaisvinusią vietą. Nustatymus galite keisti iškylančiajame lange. Pakeitimai taikomi jau atidarytuose skirtukuose, jų iš naujo įkelti nereikia.
 
 #### Pagrindinės funkcijos
 
-- Paslepia mygtukus „Upgrade" ir „Ask Gemini" sistemose „Gmail", „Google" diske ir „Google" dokumentuose
-- Taip pat paslepia mygtuką „Upgrade" „Google" kalendoriuje: iškylančiajame lange įjunkite «Įgalinti „Google“ kalendoriuje»
-- Kiekvienas mygtukas turi savo jungiklį iškylančiajame lange; abu įjungti pagal numatytuosius nustatymus
-- Jokio mirksėjimo: slėpimas pritaikomas prieš pirmą atvaizdavimą ir atlaiko dinaminius peratvaizdavimus bei naršymą programų viduje
-- Veikia iš karto ir skirtukuose, atvertuose dar prieš diegimą
-- Nustatymo pakeitimas iškart galioja visuose atviruose skirtukuose — be perkrovimo
-- Sąsaja 40 kalbų
+- Paslepia mygtukus „Upgrade“ ir „Ask Gemini“ paslaugose „Gmail“, „Google“ diske ir „Google“ dokumentuose.
+- Mano disko įrankių juostoje paslepia pasiūlymus „Ask Gemini“ ir „Suggest file moves“, o pasirinkus failus — ir pasirinkimo įrankių juostoje rodomą veiksmą „Ask Gemini“.
+- Norėdami paslėpti „Upgrade“ mygtuką „Google“ kalendoriuje, iškylančiajame lange pasirinkite «Įgalinti „Google“ kalendoriuje».
+- Kompiuteriams skirtoje „YouTube“ svetainėje viena parinktis paslepia „Ask YouTube“ šalia paieškos laukelio ir „Ask“ po vaizdo įrašais. Atžymėjus parinktį abu mygtukai vėl rodomi, o leidimas lieka galioti. Leidimą galite atšaukti naršyklės nustatymuose.
+- Sąsaja išversta į 40 kalbų.
 
-#### Kai „Google" ką nors pakeičia
+#### Kai „Google“ pakeičia sąsają
 
-„Google" žymėjimas užmaskuotas ir keičiasi be įspėjimo, todėl plėtinys niekada nesiremia trapiais klasių pavadinimais. Mygtukus jis atpažįsta pagal stabilius požymius — užrašus, vaidmenis, vietą antraštėje — o abejodamas sąmoningai nieko nedaro, užuot paslėpęs ne tą elementą. Jei „Google" sąsają pakeis smarkiai, mygtukas gali kuriam laikui grįžti: niekas nesuges, o plėtinio atnaujinimas slėpimą atkurs. Iškylančiajame lange yra nuoroda «Pranešti apie problemą», kad grįžę mygtukai būtų greitai pastebėti.
+Jei mygtukas vėl rodomas, po sąsajos pakeitimo plėtinys gali jo nebeatpažinti. Apie problemą galite pranešti spustelėję nuorodą iškylančiajame lange.
 
-#### Leidimai paprastais žodžiais
+#### Leidimai
 
-- Saugykla — laiko du jūsų nustatymus jūsų įrenginyje
-- Scenarijai — pritaiko plėtinį Gmail/Disko/Dokumentų skirtukams, atvertiems prieš diegimą
-- Prieiga prie mail.google.com, drive.google.com ir docs.google.com — vienintelės svetainės, kuriose jis veikia; kitų puslapių skaityti negali
-- Prieiga prie calendar.google.com (neprivaloma) — prašoma tik įjungus «Įgalinti „Google“ kalendoriuje» ir atšaukiama išjungus; ji neprivaloma, kad plėtinys neprašytų prieigos prie kalendoriaus tų, kuriems jos nereikia
+- Saugykla — naršyklėje išsaugo nustatymus, pirmojo pranešimo rodymo laiką ir informaciją, reikalingą pakartoti nepavykusį nustatymų išsaugojimą.
+- Scenarijai — pritaiko nustatymus ir skirtukuose, kurie jau buvo atverti suteikiant plėtiniui prieigą.
+- Prieiga prie mail.google.com, drive.google.com ir docs.google.com — reikalinga mygtukams šiose svetainėse slėpti.
+- Prieiga prie calendar.google.com (neprivaloma) — prašoma įjungus parinktį «Įgalinti „Google“ kalendoriuje», o ją išjungus leidimas atšaukiamas.
+- Prieiga prie www.youtube.com (neprivaloma) — prašoma pirmą kartą įjungus „YouTube“ mygtukų slėpimą.
 
 #### Privatumas
 
-Jokių paskyrų, analitikos, serverių ar tinklo užklausų. Vieninteliai saugomi duomenys — du jungikliai, lokaliai jūsų naršyklėje. Privatumo politika: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Paskyros nereikia. Plėtinys nerenka duomenų, nenaudoja analizės priemonių ir nesiunčia tinklo užklausų. Išsaugoti duomenys lieka jūsų naršyklėje.
 
-Nemokamas ir atviro kodo: https://github.com/maximtop/hide-gmail-upgrade-button
+Privatumo politika — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Šis plėtinys nėra susijęs su „Google" ir nėra jos remiamas. „Gmail", „Google Drive", „Google Docs", „Google Calendar" ir „Gemini" yra „Google LLC" prekių ženklai, minimi tik suderinamumui apibūdinti.
+Nemokamas, atvirojo kodo plėtinys — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Tai nepriklausomas plėtinys. „Google“ jo nepatvirtino ir neremia. „Gmail“, „Google Drive“, „Google Docs“, „Google Calendar“, „Gemini“ ir „YouTube“ yra „Google LLC“ prekių ženklai, minimi siekiant apibūdinti suderinamumą.
 
 ================================================================================
 
 ## Turkish (tr)
 
-Google, Gmail, Google Drive ve Google Dokümanlar'ın üst çubuğunda kalıcı bir «Upgrade» düğmesi tutuyor — yanında da bir «Ask Gemini» düğmesi. Yükseltme yapmayı düşünmüyorsanız, bu bütün gün baktığınız bir reklamdır. Bu uzantı onu kaldırır.
-
-Yükleyin — iki düğme de temizce kaybolur: komşu simgeler aradaki boşluğu kapatır, sanki düğmeler hiç var olmamış gibi.
+Uzantı, Google hizmetlerinde seçtiğiniz düğmeleri gizler. Yanındaki öğeler boşalan alanı doldurur. Açılır pencereden yaptığınız değişiklikler, sayfayı yenilemeden açık sekmelere uygulanır.
 
 #### Başlıca özellikler
 
-- Gmail, Google Drive ve Google Dokümanlar'daki Upgrade ve Ask Gemini düğmelerini gizler
-- Google Takvim'deki Upgrade düğmesini de gizler: açılır pencerede «Google Takvim’de etkinleştir» anahtarını açın
-- Her düğmenin açılır penceredeki kendi anahtarı vardır; ikisi de varsayılan olarak açıktır
-- Titreme yok: gizleme, sayfanın ilk çiziminden önce uygulanır ve Google'ın dinamik yeniden çizimlerine ve uygulama içi gezinmeye dayanır
-- Yükleme sırasında zaten açık olan sekmelerde anında çalışır
-- Bir ayarın değiştirilmesi tüm açık sekmelere anında uygulanır — yeniden yükleme gerekmez
-- 40 dilde arayüz
+- Gmail, Google Drive ve Google Dokümanlar’daki Upgrade ve Ask Gemini düğmelerini gizler.
+- Drive’ım araç çubuğundaki Ask Gemini ve Suggest file moves önerileri ile dosya seçildiğinde seçim araç çubuğunda beliren Ask Gemini işlemini gizler.
+- Google Takvim’deki Upgrade düğmesini gizlemek için açılır penceredeki “Google Takvim’de etkinleştir” seçeneğini açın.
+- YouTube’un masaüstü sitesinde tek seçenek arama kutusunun yanındaki Ask YouTube düğmesini ve videoların altındaki Ask düğmesini gizler. İşareti kaldırınca iki düğme de geri gelir, ancak izin kalır. İzni tarayıcınızın ayarlarından kaldırabilirsiniz.
+- Arayüz 40 dilde kullanılabilir.
 
-#### Google bir şeyi değiştirdiğinde
+#### Google arayüzü değiştiğinde
 
-Google'ın işaretlemesi gizlenmiştir ve haber vermeden değişir; bu yüzden uzantı asla kırılgan sınıf adlarına güvenmez. Düğmeleri kararlı sinyallerden tanır — etiketler, roller, üst çubuktaki konum — ve emin olamadığında yanlış öğeyi gizlemektense bilinçli olarak hiçbir şey yapmaz. Google arayüzü büyük ölçüde değiştirirse bir düğme bir süreliğine geri dönebilir: hiçbir şey bozulmaz ve uzantının güncellemesi gizlemeyi geri getirir. Açılır pencerede, geri dönen düğmelerin hızla fark edilmesi için «Sorun bildir» bağlantısı vardır.
+Bir düğme yeniden görünüyorsa uzantı, arayüz değişikliğinden sonra düğmeyi tanıyamıyor olabilir. Açılır penceredeki bağlantıyı kullanarak sorunu bildirebilirsiniz.
 
-#### İzinler, sade bir dille
+#### İzinler
 
-- Depolama — iki ayarınızı cihazınızda saklar
-- Komut dosyaları — uzantıyı, yükleme sırasında zaten açık olan Gmail/Drive/Dokümanlar sekmelerine uygular
-- mail.google.com, drive.google.com ve docs.google.com erişimi — çalıştığı tek siteler; başka sayfaları okuyamaz
-- calendar.google.com erişimi (isteğe bağlı) — yalnızca «Google Takvim’de etkinleştir» anahtarını açtığınızda istenir, kapattığınızda kaldırılır; isteğe bağlıdır, böylece uzantı takvim erişimini ihtiyacı olmayanlardan istemez
+- Depolama — ayarlarınızı, duyurunun ilk gösterildiği zamanı ve başarısız bir kaydetme işlemini yeniden denemek için gereken bilgileri tarayıcınızda saklar.
+- Komut dosyaları — ayarları, erişim verildiğinde açık olan desteklenen sekmelere de uygular.
+- mail.google.com, drive.google.com ve docs.google.com erişimi — bu sitelerdeki düğmeleri gizlemek için gereklidir.
+- calendar.google.com erişimi (isteğe bağlı) — “Google Takvim’de etkinleştir” seçeneğini açınca istenir, kapatınca kaldırılır.
+- www.youtube.com erişimi (isteğe bağlı) — YouTube’da gizlemeyi ilk kez açtığınızda istenir.
 
 #### Gizlilik
 
-Hesap yok, analiz yok, sunucu yok, ağ isteği yok. Saklanan tek veri, tarayıcınızda yerel olarak tutulan iki anahtardır. Gizlilik politikası: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Hesap gerekmez. Uzantı veri toplamaz, analiz araçları kullanmaz ve ağ isteği göndermez. Saklanan bilgiler tarayıcınızda kalır.
 
-Ücretsiz ve açık kaynak: https://github.com/maximtop/hide-gmail-upgrade-button
+Gizlilik politikası — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Bu uzantı Google ile bağlantılı değildir ve Google tarafından desteklenmemektedir. Gmail, Google Drive, Google Docs, Google Calendar ve Gemini, Google LLC'nin ticari markalarıdır ve yalnızca uyumluluğu tanımlamak için anılmıştır.
+Ücretsiz ve açık kaynak — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez. Gmail, Google Drive, Google Docs, Google Calendar, Gemini ve YouTube, Google LLC’nin ticari markalarıdır. Bu adlar uyumluluğu açıklamak için kullanılır.
 
 ================================================================================
 
 ## Arabic (ar)
 
-تُبقي Google زرّ «Upgrade» دائمًا في رأس Gmail وGoogle Drive وGoogle Docs — وبجانبه زرّ «Ask Gemini». إذا لم تكن تنوي الترقية، فهذا إعلان تنظر إليه طوال اليوم. هذه الإضافة تزيله.
-
-ثبّت الإضافة، فيختفي الزرّان تمامًا: بشكل نظيف، وتتقارب الأيقونات المجاورة كأن الزرّين لم يكونا موجودين قط.
+تخفي هذه الإضافة الأزرار التي تختارها في خدمات Google، وتتحرك العناصر المجاورة لملء الفراغ. يمكنك تغيير الخيارات من نافذة الإضافة، وتسري التغييرات في علامات التبويب المفتوحة دون إعادة تحميلها.
 
 #### الميزات الرئيسية
 
-- تخفي زرّي Upgrade وAsk Gemini في Gmail وGoogle Drive وGoogle Docs
-- تخفي أيضًا زر Upgrade في تقويم Google: فعِّل «التفعيل في تقويم Google» في النافذة المنبثقة
-- لكل زرّ مفتاح مستقل في النافذة المنبثقة؛ وكلاهما مفعّل افتراضيًا
-- بلا وميض: يُطبَّق الإخفاء قبل أول رسم للصفحة ويصمد أمام إعادة الرسم الديناميكية والتنقّل داخل تطبيقات Google
-- تعمل فورًا في علامات التبويب التي كانت مفتوحة قبل التثبيت
-- تغيير الإعداد يسري فورًا على كل علامات التبويب المفتوحة — دون إعادة تحميل
-- واجهة بـ 40 لغة
+- تخفي زرّي Upgrade وAsk Gemini في Gmail وGoogle Drive وGoogle Docs.
+- تخفي اقتراحَي Ask Gemini وSuggest file moves في شريط أدوات «ملفاتي»، وكذلك إجراء Ask Gemini في شريط الأدوات الذي يظهر عند تحديد ملفات.
+- لإخفاء زر Upgrade في تقويم Google، شغّل خيار «التفعيل في تقويم Google» في نافذة الإضافة.
+- في موقع YouTube لأجهزة الكمبيوتر، يخفي خيار واحد زر Ask YouTube بجانب حقل البحث وزر Ask أسفل الفيديوهات. عند إلغاء تحديد الخيار، يظهر الزرّان من جديد ويظل إذن الوصول ساريًا. يمكنك إلغاء الإذن من إعدادات المتصفح.
+- الواجهة متاحة بـ 40 لغة.
 
-#### عندما تغيّر Google شيئًا
+#### عند تغيير واجهة Google
 
-ترميز Google مُعمّى ويتغيّر دون إشعار، لذا لا تعتمد الإضافة أبدًا على أسماء الفئات الهشّة. إنها تتعرّف على الأزرار من إشارات ثابتة — التسميات والأدوار والموضع في الرأس — وعند الشك تمتنع عمدًا عن أي فعل بدلًا من إخفاء العنصر الخطأ. إذا غيّرت Google الواجهة كثيرًا، فقد يظهر الزر مجددًا لفترة: لا شيء يتعطّل، وسيعيد تحديث الإضافة الإخفاء. في النافذة المنبثقة رابط «الإبلاغ عن مشكلة» ليُلاحَظ الزر العائد بسرعة.
+إذا ظهر زر مجددًا بعد تحديث الواجهة، فقد تعجز الإضافة عن التعرّف عليه. يمكنك الإبلاغ عن المشكلة من خلال الرابط الموجود في نافذة الإضافة.
 
-#### الأذونات بكلمات بسيطة
+#### الأذونات
 
-- التخزين — يحفظ إعداديك على جهازك
-- البرمجة النصية — تُطبِّق الإضافة على علامات تبويب Gmail/Drive/Docs المفتوحة قبل التثبيت
-- الوصول إلى mail.google.com وdrive.google.com وdocs.google.com — المواقع الوحيدة التي تعمل عليها؛ ولا يمكنها قراءة أي صفحة أخرى
-- الوصول إلى calendar.google.com (اختياري) — يُطلب فقط عند تفعيل «التفعيل في تقويم Google» ويُزال عند إيقافه؛ وهو اختياري كي لا تطلب الإضافة الوصول إلى التقويم ممن لا يحتاجون إليه
+- التخزين — يحفظ في متصفحك الإعدادات ووقت ظهور الإعلان أول مرة والمعلومات اللازمة لإعادة محاولة حفظ الإعداد إذا تعذّر حفظه.
+- البرمجة النصية — تطبّق الإعدادات أيضًا في علامات التبويب التي كانت مفتوحة عند منح الإضافة حق الوصول.
+- الوصول إلى mail.google.com وdrive.google.com وdocs.google.com — لإخفاء الأزرار في هذه المواقع.
+- الوصول إلى calendar.google.com (اختياري) — يُطلب عند تشغيل «التفعيل في تقويم Google» ويُلغى عند إيقافه.
+- الوصول إلى www.youtube.com (اختياري) — يُطلب عند تفعيل إخفاء الأزرار في YouTube للمرة الأولى.
 
 #### الخصوصية
 
-لا حسابات، لا تحليلات، لا خوادم، لا طلبات شبكة. البيانات الوحيدة المخزّنة هي المفتاحان، محليًا في متصفحك. سياسة الخصوصية: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+لا يلزم إنشاء حساب. لا تجمع الإضافة البيانات، ولا تستخدم التحليلات، ولا ترسل طلبات عبر الشبكة. تظل المعلومات المحفوظة في متصفحك.
 
-مجانية ومفتوحة المصدر: https://github.com/maximtop/hide-gmail-upgrade-button
+سياسة الخصوصية — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-هذه الإضافة غير تابعة لـ Google وغير معتمدة منها. Gmail وGoogle Drive وGoogle Docs وGoogle Calendar وGemini علامات تجارية لشركة Google LLC، وذُكرت فقط لوصف التوافق.
+مجانية ومفتوحة المصدر — https://github.com/maximtop/hide-gmail-upgrade-button
+
+هذه الإضافة مستقلة ولا تعتمدها Google أو ترعاها. Gmail وGoogle Drive وGoogle Docs وGoogle Calendar وGemini وYouTube علامات تجارية لشركة Google LLC. تُذكر هذه الأسماء لتوضيح التوافق.
 
 ================================================================================
 
 ## Hebrew (he)
 
-Google מחזיקה כפתור «Upgrade» קבוע בכותרת של Gmail, Google Drive ו-Google Docs — ולידו כפתור «Ask Gemini». אם אינכם מתכננים לשדרג, זו פרסומת שאתם מביטים בה כל היום. התוסף הזה מסיר אותה.
-
-התקינו — ושני הכפתורים נעלמים: בנקיון, האייקונים השכנים נסגרים על הרווח, כאילו הכפתורים מעולם לא היו.
+התוסף מסתיר כפתורים שבחרתם בשירותי Google, והפריטים הסמוכים ממלאים את המקום שהתפנה. אפשר לשנות את ההגדרות בחלונית התוסף. השינויים חלים גם בכרטיסיות פתוחות, ללא טעינה מחדש.
 
 #### תכונות עיקריות
 
-- מסתיר את הכפתורים Upgrade ו-Ask Gemini ב-Gmail, ב-Google Drive וב-Google Docs
-- מסתיר גם את כפתור Upgrade ביומן Google: הפעילו את «הפעלה ביומן Google» בחלון הקופץ
-- לכל כפתור מתג משלו בחלון הקופץ; שניהם פעילים כברירת מחדל
-- ללא הבהוב: ההסתרה מוחלת לפני הציור הראשון ושורדת רינדורים מחדש דינמיים וניווט בתוך אפליקציות Google
-- עובד מיד גם בכרטיסיות שהיו פתוחות לפני ההתקנה
-- שינוי הגדרה חל מיידית על כל הכרטיסיות הפתוחות — ללא טעינה מחדש
-- ממשק ב-40 שפות
+- מסתיר את הכפתורים Upgrade ו‑Ask Gemini ב‑Gmail, ב‑Google Drive וב‑Google Docs.
+- מסתיר את ההצעות Ask Gemini ו‑Suggest file moves בסרגל הכלים של ״האחסון שלי״, ואת הפעולה Ask Gemini בסרגל שמופיע כשבוחרים קבצים.
+- כדי להסתיר את הכפתור Upgrade ביומן Google, הפעילו את ״הפעלה ביומן Google״ בחלונית התוסף.
+- באתר YouTube למחשב הגדרה אחת מסתירה את הכפתור Ask YouTube ליד שדה החיפוש ואת הכפתור Ask מתחת לסרטונים. ביטול הסימון מחזיר את שני הכפתורים ומשאיר את הרשאת הגישה בתוקף. אפשר לבטל את ההרשאה בהגדרות הדפדפן.
+- הממשק זמין ב‑40 שפות.
 
-#### כש-Google משנה משהו
+#### כשממשק Google משתנה
 
-הסימון של Google מעורפל ומשתנה ללא התראה, ולכן התוסף לעולם אינו נסמך על שמות מחלקות שבירים. הוא מזהה את הכפתורים לפי אותות יציבים — תוויות, תפקידים, מיקום בכותרת — ובספק מעדיף לא לעשות דבר מאשר להסתיר את הרכיב הלא נכון. אם Google תשנה את הממשק משמעותית, כפתור עשוי לחזור לזמן מה: שום דבר לא נשבר, ועדכון של התוסף ישחזר את ההסתרה. בחלון הקופץ יש קישור «דיווח על בעיה» כדי שכפתורים שחזרו יזוהו מהר.
+אם כפתור מופיע שוב לאחר שינוי בממשק, ייתכן שהתוסף כבר לא מזהה אותו. אפשר לדווח על כך דרך הקישור בחלונית התוסף.
 
-#### ההרשאות, במילים פשוטות
+#### הרשאות
 
-- אחסון — שומר את שתי ההגדרות שלכם במכשירכם
-- סקריפטים — מחיל את התוסף על כרטיסיות Gmail/Drive/Docs שהיו פתוחות לפני ההתקנה
-- גישה אל mail.google.com, drive.google.com ו-docs.google.com — האתרים היחידים שבהם הוא פועל; דפים אחרים אינו יכול לקרוא
-- גישה אל calendar.google.com (אופציונלית) — מתבקשת רק כשמפעילים את «הפעלה ביומן Google» ומוסרת כשמכבים אותו; היא אופציונלית כדי שהתוסף לא יבקש גישה ליומן ממי שלא צריך אותה
+- אחסון — שומר בדפדפן את ההגדרות, את מועד ההצגה הראשון של ההודעה ואת המידע הדרוש לניסיון חוזר אם שמירת הגדרה נכשלה.
+- הפעלת סקריפטים — מחילה את ההגדרות גם בכרטיסיות שהיו פתוחות בעת מתן הגישה.
+- גישה אל mail.google.com, drive.google.com ו‑docs.google.com — דרושה כדי להסתיר כפתורים באתרים האלה.
+- גישה אל calendar.google.com (אופציונלית) — מתבקשת כשמפעילים את ״הפעלה ביומן Google״ ומבוטלת כשמכבים את האפשרות.
+- גישה אל www.youtube.com (אופציונלית) — מתבקשת כשמפעילים את ההסתרה ב‑YouTube בפעם הראשונה.
 
 #### פרטיות
 
-בלי חשבון, בלי אנליטיקה, בלי שרתים, בלי בקשות רשת. הנתונים היחידים שנשמרים הם שני המתגים, מקומית בדפדפן שלכם. מדיניות פרטיות: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+אין צורך בחשבון. התוסף לא אוסף נתונים, לא משתמש בכלי ניתוח ולא שולח בקשות רשת. המידע שנשמר נשאר בדפדפן שלכם.
 
-חינמי ובקוד פתוח: https://github.com/maximtop/hide-gmail-upgrade-button
+מדיניות פרטיות — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-התוסף אינו קשור ל-Google ואינו נתמך על ידה. Gmail, Google Drive, Google Docs, Google Calendar ו-Gemini הם סימנים מסחריים של Google LLC, המוזכרים רק לתיאור תאימות.
+חינמי ובקוד פתוח — https://github.com/maximtop/hide-gmail-upgrade-button
+
+זהו תוסף עצמאי. Google אינה מאשרת או מממנת אותו. Gmail, Google Drive, Google Docs, Google Calendar, Gemini ו‑YouTube הם סימנים מסחריים של Google LLC. השמות מופיעים כדי לתאר תאימות.
 
 ================================================================================
 
 ## Persian (fa)
 
-Google در سربرگ Gmail، Google Drive و Google Docs دکمهٔ دائمی «Upgrade» را نگه می‌دارد — و کنارش دکمهٔ «Ask Gemini» را. اگر قصد ارتقا ندارید، این تبلیغی است که تمام روز به آن نگاه می‌کنید. این افزونه آن را حذف می‌کند.
-
-نصب کنید — و هر دو دکمه تمیز ناپدید می‌شوند: آیکون‌های مجاور به هم می‌رسند، انگار دکمه‌ها هرگز وجود نداشته‌اند.
+این افزونه دکمه‌هایی را که در سرویس‌های Google انتخاب می‌کنید پنهان می‌کند و عناصر کناری جای خالی را پر می‌کنند. تنظیمات را در پنجرهٔ افزونه تغییر دهید. تغییرات در برگه‌های باز بدون بارگذاری مجدد اعمال می‌شوند.
 
 #### ویژگی‌های اصلی
 
-- دکمه‌های Upgrade و Ask Gemini را در Gmail، Google Drive و Google Docs پنهان می‌کند
-- دکمهٔ Upgrade را در تقویم Google هم پنهان می‌کند: در پنجرهٔ بازشو «فعال کردن در تقویم Google» را روشن کنید
-- هر دکمه کلید مستقل خود را در پنجرهٔ بازشو دارد؛ هر دو به‌طور پیش‌فرض روشن‌اند
-- بدون سوسوزدن: پنهان‌سازی پیش از نخستین ترسیم صفحه اعمال می‌شود و در برابر بازترسیم‌های پویا و پیمایش درون برنامه‌های Google دوام می‌آورد
-- بلافاصله در برگه‌هایی که پیش از نصب باز بوده‌اند نیز کار می‌کند
-- تغییر تنظیم فوراً روی همهٔ برگه‌های باز اعمال می‌شود — بدون بارگذاری مجدد
-- رابط کاربری به ۴۰ زبان
+- دکمه‌های Upgrade و Ask Gemini را در Gmail، Google Drive و Google Docs پنهان می‌کند.
+- پیشنهادهای Ask Gemini و Suggest file moves را در نوار ابزار «درایو من» و گزینهٔ Ask Gemini را در نوار ابزاری که با انتخاب فایل‌ها ظاهر می‌شود پنهان می‌کند.
+- برای پنهان کردن دکمهٔ Upgrade در تقویم Google، گزینهٔ «فعال کردن در تقویم Google» را در پنجرهٔ افزونه روشن کنید.
+- در نسخهٔ رایانهٔ YouTube، یک گزینه دکمهٔ Ask YouTube کنار کادر جست‌وجو و دکمهٔ Ask زیر ویدیوها را پنهان می‌کند. با برداشتن تیک، هر دو دکمه برمی‌گردند و مجوز دسترسی باقی می‌ماند. برای لغو مجوز به تنظیمات مرورگر بروید.
+- رابط کاربری به ۴۰ زبان در دسترس است.
 
-#### وقتی Google چیزی را تغییر می‌دهد
+#### وقتی رابط Google تغییر می‌کند
 
-نشانه‌گذاری Google مبهم‌سازی شده و بدون اطلاع تغییر می‌کند، بنابراین افزونه هرگز به نام کلاس‌های شکننده تکیه نمی‌کند. دکمه‌ها را از نشانه‌های پایدار می‌شناسد — برچسب‌ها، نقش‌ها، جایگاه در سربرگ — و در تردید عمداً هیچ کاری نمی‌کند تا عنصر اشتباه را پنهان نکند. اگر Google رابط را زیاد تغییر دهد، دکمه ممکن است مدتی دوباره ظاهر شود: چیزی خراب نمی‌شود و به‌روزرسانی افزونه پنهان‌سازی را برمی‌گرداند. در پنجرهٔ بازشو پیوند «گزارش مشکل» هست تا دکمه‌های بازگشته سریع دیده شوند.
+اگر دکمه‌ای دوباره ظاهر شد، ممکن است افزونه پس از تغییر رابط دیگر آن را تشخیص ندهد. می‌توانید مشکل را از طریق پیوند موجود در پنجرهٔ افزونه گزارش دهید.
 
-#### مجوزها به زبان ساده
+#### مجوزها
 
-- ذخیره‌سازی — دو تنظیم شما را روی دستگاهتان نگه می‌دارد
-- اسکریپت‌نویسی — افزونه را روی برگه‌های Gmail/Drive/Docs که پیش از نصب باز بوده‌اند اعمال می‌کند
-- دسترسی به mail.google.com، drive.google.com و docs.google.com — تنها سایت‌هایی که در آن‌ها اجرا می‌شود؛ صفحات دیگر را نمی‌تواند بخواند
-- دسترسی به calendar.google.com (اختیاری) — فقط وقتی «فعال کردن در تقویم Google» را روشن می‌کنید درخواست می‌شود و با خاموش کردن آن برداشته می‌شود؛ اختیاری است تا افزونه از کسانی که به آن نیاز ندارند دسترسی به تقویم نخواهد
+- ذخیره‌سازی — تنظیمات، زمان نخستین نمایش اعلان و اطلاعات لازم برای تلاش دوباره در صورت ناموفق بودن ذخیره را در مرورگر نگه می‌دارد.
+- اجرای اسکریپت — تنظیمات را در برگه‌هایی که هنگام دادن دسترسی باز بوده‌اند هم اعمال می‌کند.
+- دسترسی به mail.google.com، drive.google.com و docs.google.com — برای پنهان کردن دکمه‌ها در این سایت‌ها.
+- دسترسی به calendar.google.com (اختیاری) — با روشن کردن «فعال کردن در تقویم Google» درخواست می‌شود و با خاموش کردن آن لغو می‌شود.
+- دسترسی به www.youtube.com (اختیاری) — هنگام فعال کردن پنهان‌سازی دکمه‌ها در YouTube برای اولین بار درخواست می‌شود.
 
 #### حریم خصوصی
 
-نه حساب کاربری، نه تحلیل رفتار، نه سرور، نه درخواست شبکه. تنها داده‌های ذخیره‌شده همان دو کلیدند، به‌صورت محلی در مرورگر شما. سیاست حریم خصوصی: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+به حساب کاربری نیازی نیست. افزونه داده‌ای جمع‌آوری نمی‌کند، ابزار تحلیل به کار نمی‌برد و درخواست شبکه نمی‌فرستد. اطلاعات ذخیره‌شده در مرورگر شما می‌ماند.
 
-رایگان و متن‌باز: https://github.com/maximtop/hide-gmail-upgrade-button
+سیاست حریم خصوصی — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-این افزونه به Google وابسته نیست و از سوی آن تأیید نشده است. Gmail، Google Drive، Google Docs، Google Calendar و Gemini علائم تجاری Google LLC هستند و تنها برای توصیف سازگاری ذکر شده‌اند.
+رایگان و متن‌باز — https://github.com/maximtop/hide-gmail-upgrade-button
+
+این افزونه مستقل است و Google آن را تأیید یا حمایت مالی نمی‌کند. Gmail، Google Drive، Google Docs، Google Calendar، Gemini و YouTube علائم تجاری Google LLC هستند که برای توصیف سازگاری نام برده شده‌اند.
 
 ================================================================================
 
 ## Hindi (hi)
 
-Google, Gmail, Google Drive और Google Docs के हेडर में एक स्थायी «Upgrade» बटन रखता है — और उसके बगल में «Ask Gemini» बटन। अगर आप अपग्रेड नहीं करना चाहते, तो यह वह विज्ञापन है जिसे आप दिन भर देखते हैं। यह एक्सटेंशन उसे हटा देता है।
+यह एक्सटेंशन Google की सेवाओं में आपके चुने हुए बटन छिपाता है। पास के आइकन खाली जगह भर देते हैं। पॉपअप में सेटिंग बदलें और बदलाव खुले टैब में पेज दोबारा लोड किए बिना लागू हो जाएँगे।
 
-इंस्टॉल करें — और दोनों बटन साफ़-सुथरे ढंग से गायब हो जाते हैं: पड़ोसी आइकन पास आ जाते हैं, मानो बटन कभी थे ही नहीं।
+#### मुख्य सुविधाएँ
 
-#### मुख्य विशेषताएँ
+- Gmail, Google Drive और Google Docs में Upgrade और Ask Gemini बटन छिपाता है।
+- मेरी ड्राइव के टूलबार में Ask Gemini और Suggest file moves सुझाव छिपाता है। फ़ाइलें चुनने पर दिखने वाले टूलबार में Ask Gemini विकल्प भी छिपाता है।
+- Google Calendar में Upgrade बटन छिपाने के लिए पॉपअप में «Google Calendar में चालू करें» विकल्प चुनें।
+- कंप्यूटर पर YouTube की साइट में एक ही विकल्प से खोज बॉक्स के पास का Ask YouTube बटन और वीडियो के नीचे का Ask बटन छिपता है। सही का निशान हटाने पर दोनों बटन फिर दिखते हैं और ऐक्सेस की अनुमति बनी रहती है। अनुमति ब्राउज़र की सेटिंग से हटा सकते हैं।
+- इंटरफ़ेस 40 भाषाओं में उपलब्ध है।
 
-- Gmail, Google Drive और Google Docs में Upgrade और Ask Gemini बटन छिपाता है
-- Google Calendar में भी Upgrade बटन छिपाता है: पॉपअप में «Google Calendar में चालू करें» चालू करें
-- हर बटन का पॉपअप में अपना टॉगल है; दोनों डिफ़ॉल्ट रूप से चालू हैं
-- कोई झिलमिलाहट नहीं: छिपाना पेज के पहले रेंडर से पहले लागू होता है और Google के डायनामिक री-रेंडर तथा ऐप के भीतर नेविगेशन में बना रहता है
-- इंस्टॉल के समय पहले से खुले टैब में तुरंत काम करता है
-- सेटिंग बदलते ही सभी खुले टैब पर तुरंत लागू — बिना रीलोड
-- 40 भाषाओं में इंटरफ़ेस
+#### Google का इंटरफ़ेस बदलने पर
 
-#### जब Google कुछ बदलता है
+अगर कोई बटन फिर दिखने लगे, तो संभव है कि इंटरफ़ेस बदलने के बाद एक्सटेंशन उसे पहचान न पाए। पॉपअप में दिए गए लिंक से समस्या की रिपोर्ट करें।
 
-Google का मार्कअप अस्पष्ट है और बिना सूचना बदलता है, इसलिए एक्सटेंशन कभी नाज़ुक क्लास नामों पर निर्भर नहीं करता। यह बटन को स्थिर संकेतों से पहचानता है — लेबल, रोल, हेडर में स्थान — और संदेह होने पर गलत तत्व छिपाने के बजाय जान-बूझकर कुछ नहीं करता। अगर Google इंटरफ़ेस बहुत बदल दे, तो बटन कुछ समय के लिए फिर दिख सकता है: कुछ नहीं टूटता, और एक्सटेंशन का अपडेट छिपाना बहाल कर देगा। पॉपअप में «समस्या की रिपोर्ट करें» लिंक है ताकि लौटे बटन जल्दी नज़र में आएँ।
+#### अनुमतियाँ
 
-#### अनुमतियाँ, सरल शब्दों में
+- स्टोरेज — सेटिंग, सूचना पहली बार दिखने का समय और सेटिंग सहेजने में दिक्कत आने पर दोबारा कोशिश के लिए ज़रूरी जानकारी ब्राउज़र में रखता है।
+- स्क्रिप्टिंग — अनुमति मिलने के समय जो टैब पहले से खुले थे, उन पर भी सेटिंग लागू करता है।
+- mail.google.com, drive.google.com और docs.google.com का ऐक्सेस — इन साइटों पर बटन छिपाने के लिए।
+- calendar.google.com का ऐक्सेस (वैकल्पिक) — «Google Calendar में चालू करें» विकल्प चालू करने पर अनुमति माँगी जाती है और इसे बंद करने पर अनुमति हट जाती है।
+- www.youtube.com का ऐक्सेस (वैकल्पिक) — YouTube में बटन छिपाने की सुविधा पहली बार चालू करने पर अनुमति माँगी जाती है।
 
-- स्टोरेज — आपकी दो सेटिंग्स आपके डिवाइस पर रखता है
-- स्क्रिप्टिंग — इंस्टॉल के समय पहले से खुले Gmail/Drive/Docs टैब पर एक्सटेंशन लागू करता है
-- mail.google.com, drive.google.com और docs.google.com तक पहुँच — केवल यही साइटें जहाँ यह चलता है; कोई और पेज नहीं पढ़ सकता
-- calendar.google.com तक पहुँच (वैकल्पिक) — केवल तब माँगी जाती है जब आप «Google Calendar में चालू करें» चालू करते हैं, और बंद करने पर हटा दी जाती है; यह वैकल्पिक है ताकि एक्सटेंशन उन लोगों से कैलेंडर की पहुँच न माँगे जिन्हें इसकी ज़रूरत नहीं
+#### गोपनीयता
 
-#### निजता
+किसी खाते की ज़रूरत नहीं है। एक्सटेंशन डेटा इकट्ठा नहीं करता, ऐनलिटिक्स का इस्तेमाल नहीं करता और नेटवर्क अनुरोध नहीं भेजता। सहेजी गई जानकारी आपके ब्राउज़र में रहती है।
 
-न खाता, न एनालिटिक्स, न सर्वर, न नेटवर्क अनुरोध। संग्रहीत एकमात्र डेटा दो टॉगल हैं, आपके ब्राउज़र में स्थानीय रूप से। गोपनीयता नीति: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+गोपनीयता नीति — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-मुफ़्त और ओपन सोर्स: https://github.com/maximtop/hide-gmail-upgrade-button
+मुफ़्त और ओपन सोर्स — https://github.com/maximtop/hide-gmail-upgrade-button
 
-यह एक्सटेंशन Google से संबद्ध नहीं है और न ही Google द्वारा समर्थित है। Gmail, Google Drive, Google Docs, Google Calendar और Gemini, Google LLC के ट्रेडमार्क हैं, जिनका उल्लेख केवल संगतता बताने के लिए किया गया है।
+यह एक स्वतंत्र एक्सटेंशन है। Google ने इसका समर्थन या प्रायोजन नहीं किया है। Gmail, Google Drive, Google Docs, Google Calendar, Gemini और YouTube, Google LLC के ट्रेडमार्क हैं। इनका ज़िक्र यह बताने के लिए है कि एक्सटेंशन किन सेवाओं के साथ काम करता है।
 
 ================================================================================
 
 ## Thai (th)
 
-Google วางปุ่ม «Upgrade» ถาวรไว้ในส่วนหัวของ Gmail, Google ไดรฟ์ และ Google เอกสาร — พร้อมปุ่ม «Ask Gemini» อยู่ข้าง ๆ หากคุณไม่คิดจะอัปเกรด นั่นคือโฆษณาที่คุณมองอยู่ทั้งวัน ส่วนขยายนี้จะลบมันออก
-
-ติดตั้งแล้วปุ่มทั้งสองจะหายไปอย่างเรียบร้อย ไอคอนข้างเคียงจะขยับชิดกัน ราวกับปุ่มเหล่านั้นไม่เคยมีอยู่
+ส่วนขยายนี้ซ่อนปุ่มที่คุณเลือกในบริการของ Google ให้ไอคอนข้างเคียงขยับเข้ามาเติมพื้นที่ว่าง เปลี่ยนการตั้งค่าได้ในป๊อปอัปของส่วนขยาย โดยมีผลกับแท็บที่เปิดอยู่โดยไม่ต้องโหลดหน้าใหม่
 
 #### คุณสมบัติหลัก
 
 - ซ่อนปุ่ม Upgrade และ Ask Gemini ใน Gmail, Google ไดรฟ์ และ Google เอกสาร
-- ซ่อนปุ่ม Upgrade ใน Google ปฏิทิน ได้ด้วย: เปิด «เปิดใช้ใน Google ปฏิทิน» ในป๊อปอัป
-- แต่ละปุ่มมีสวิตช์ของตัวเองในหน้าต่างป๊อปอัป โดยค่าเริ่มต้นเปิดทั้งคู่
-- ไม่มีการกะพริบ: การซ่อนมีผลก่อนการวาดหน้าครั้งแรก และคงอยู่แม้ Google จะวาดหน้าใหม่แบบไดนามิกหรือมีการนำทางภายในแอป
-- ทำงานทันทีในแท็บที่เปิดอยู่ก่อนการติดตั้ง
-- การเปลี่ยนการตั้งค่ามีผลทันทีกับทุกแท็บที่เปิดอยู่ — ไม่ต้องรีโหลด
-- อินเทอร์เฟซ 40 ภาษา
+- ซ่อนคำแนะนำ Ask Gemini และ Suggest file moves บนแถบเครื่องมือในไดรฟ์ของฉัน รวมถึงคำสั่ง Ask Gemini บนแถบเครื่องมือที่ปรากฏเมื่อเลือกไฟล์
+- หากต้องการซ่อนปุ่ม Upgrade ใน Google ปฏิทิน ให้เปิดตัวเลือก «เปิดใช้ใน Google ปฏิทิน» ในป๊อปอัป
+- บนเว็บไซต์ YouTube สำหรับคอมพิวเตอร์ ตัวเลือกเดียวซ่อนทั้งปุ่ม Ask YouTube ข้างช่องค้นหาและปุ่ม Ask ใต้วิดีโอ เมื่อเอาเครื่องหมายถูกออก ปุ่มทั้งสองจะกลับมาและสิทธิ์เข้าถึงยังคงอยู่ เพิกถอนสิทธิ์ได้ในการตั้งค่าเบราว์เซอร์
+- อินเทอร์เฟซรองรับ 40 ภาษา
 
-#### เมื่อ Google เปลี่ยนแปลงบางอย่าง
+#### เมื่อ Google เปลี่ยนอินเทอร์เฟซ
 
-มาร์กอัปของ Google ถูกทำให้อ่านยากและเปลี่ยนได้โดยไม่แจ้งล่วงหน้า ส่วนขยายจึงไม่พึ่งพาชื่อคลาสที่เปราะบาง แต่จดจำปุ่มจากสัญญาณที่เสถียร — ป้ายกำกับ บทบาท ตำแหน่งในส่วนหัว — และเมื่อไม่แน่ใจจะจงใจไม่ทำอะไรเลย แทนที่จะซ่อนผิดปุ่ม หาก Google เปลี่ยนอินเทอร์เฟซมาก ปุ่มอาจกลับมาชั่วคราว: ไม่มีอะไรพัง และการอัปเดตส่วนขยายจะกู้การซ่อนคืน ในป๊อปอัปมีลิงก์ «รายงานปัญหา» เพื่อให้ปุ่มที่กลับมาถูกพบอย่างรวดเร็ว
+หากปุ่มกลับมาแสดงอีกครั้ง ส่วนขยายอาจจำปุ่มนั้นไม่ได้หลังจากอินเทอร์เฟซเปลี่ยนไป คุณรายงานปัญหาได้จากลิงก์ในป๊อปอัป
 
-#### สิทธิ์การเข้าถึง อธิบายง่าย ๆ
+#### สิทธิ์ที่ใช้
 
-- พื้นที่จัดเก็บ — เก็บการตั้งค่าสองรายการไว้บนอุปกรณ์ของคุณ
-- สคริปต์ — ใช้ส่วนขยายกับแท็บ Gmail/ไดรฟ์/เอกสารที่เปิดอยู่ก่อนติดตั้ง
-- การเข้าถึง mail.google.com, drive.google.com และ docs.google.com — เว็บไซต์เดียวที่มันทำงาน อ่านหน้าอื่นไม่ได้
-- การเข้าถึง calendar.google.com (ไม่บังคับ) — ขอสิทธิ์เฉพาะเมื่อคุณเปิด «เปิดใช้ใน Google ปฏิทิน» และถอนสิทธิ์เมื่อปิด ที่เป็นแบบไม่บังคับก็เพื่อไม่ให้ส่วนขยายขอสิทธิ์เข้าถึงปฏิทินจากผู้ที่ไม่ต้องการ
+- พื้นที่จัดเก็บ — เก็บการตั้งค่า เวลาที่แสดงประกาศครั้งแรก และข้อมูลสำหรับลองบันทึกการตั้งค่าอีกครั้งหากบันทึกไม่สำเร็จไว้ในเบราว์เซอร์
+- การเรียกใช้สคริปต์ — ใช้การตั้งค่ากับแท็บที่เปิดอยู่แล้วขณะให้สิทธิ์เข้าถึง
+- การเข้าถึง mail.google.com, drive.google.com และ docs.google.com — เพื่อซ่อนปุ่มบนเว็บไซต์เหล่านี้
+- การเข้าถึง calendar.google.com (ไม่บังคับ) — ระบบขอสิทธิ์เมื่อเปิดตัวเลือก «เปิดใช้ใน Google ปฏิทิน» และเพิกถอนสิทธิ์เมื่อปิดตัวเลือก
+- การเข้าถึง www.youtube.com (ไม่บังคับ) — ระบบขอสิทธิ์เมื่อคุณเปิดการซ่อนปุ่มบน YouTube ครั้งแรก
 
 #### ความเป็นส่วนตัว
 
-ไม่มีบัญชี ไม่มีการวิเคราะห์ ไม่มีเซิร์ฟเวอร์ ไม่มีคำขอเครือข่าย ข้อมูลเดียวที่เก็บคือสวิตช์สองตัว ในเบราว์เซอร์ของคุณเอง นโยบายความเป็นส่วนตัว: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+ไม่ต้องใช้บัญชี ส่วนขยายไม่เก็บรวบรวมข้อมูล ไม่ใช้ระบบวิเคราะห์ และไม่ส่งคำขอผ่านเครือข่าย ข้อมูลที่บันทึกจะอยู่ในเบราว์เซอร์ของคุณ
 
-ฟรีและโอเพนซอร์ส: https://github.com/maximtop/hide-gmail-upgrade-button
+นโยบายความเป็นส่วนตัว — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-ส่วนขยายนี้ไม่ได้เกี่ยวข้องหรือได้รับการรับรองจาก Google Gmail, Google Drive, Google Docs, Google Calendar และ Gemini เป็นเครื่องหมายการค้าของ Google LLC ซึ่งกล่าวถึงเพื่ออธิบายความเข้ากันได้เท่านั้น
+ฟรีและโอเพนซอร์ส — https://github.com/maximtop/hide-gmail-upgrade-button
+
+ส่วนขยายนี้เป็นอิสระและไม่ได้รับการรับรองหรือการสนับสนุนจาก Google ชื่อ Gmail, Google Drive, Google Docs, Google Calendar, Gemini และ YouTube เป็นเครื่องหมายการค้าของ Google LLC ที่กล่าวถึงเพื่อระบุบริการที่รองรับ
 
 ================================================================================
 
 ## Indonesian (id)
 
-Google menempatkan tombol «Upgrade» permanen di header Gmail, Google Drive, dan Google Docs — dengan tombol «Ask Gemini» di sebelahnya. Jika Anda tidak berencana meng-upgrade, itu adalah iklan yang Anda pandangi sepanjang hari. Ekstensi ini menghapusnya.
-
-Pasang, dan kedua tombol hilang dengan rapi: ikon-ikon di sebelahnya merapat, seolah tombol itu tidak pernah ada.
+Ekstensi ini menyembunyikan tombol yang Anda pilih di layanan Google. Ikon di sebelahnya mengisi ruang yang kosong. Ubah pengaturan di jendela ekstensi dan lihat hasilnya di tab yang masih terbuka tanpa memuat ulang halaman.
 
 #### Fitur utama
 
-- Menyembunyikan tombol Upgrade dan Ask Gemini di Gmail, Google Drive, dan Google Docs
-- Juga menyembunyikan tombol Upgrade di Google Kalender: aktifkan «Aktifkan di Google Kalender» di popup
-- Setiap tombol punya sakelar sendiri di popup; keduanya aktif secara bawaan
-- Tanpa kedipan: penyembunyian diterapkan sebelum halaman pertama kali digambar dan bertahan terhadap render ulang dinamis serta navigasi di dalam aplikasi Google
-- Langsung bekerja di tab yang sudah terbuka saat pemasangan
-- Perubahan pengaturan langsung berlaku di semua tab terbuka — tanpa muat ulang
-- Antarmuka dalam 40 bahasa
+- Menyembunyikan tombol Upgrade dan Ask Gemini di Gmail, Google Drive, dan Google Docs.
+- Menyembunyikan saran Ask Gemini dan Suggest file moves di toolbar Drive Saya, serta tindakan Ask Gemini di toolbar yang muncul saat Anda memilih file.
+- Untuk menyembunyikan tombol Upgrade di Google Kalender, nyalakan opsi «Aktifkan di Google Kalender» di jendela ekstensi.
+- Di situs desktop YouTube, satu opsi menyembunyikan tombol Ask YouTube di samping kolom pencarian dan tombol Ask di bawah video. Hapus centang untuk menampilkan kembali kedua tombol. Izin akses tetap berlaku dan dapat dicabut lewat setelan browser.
+- Antarmuka tersedia dalam 40 bahasa.
 
-#### Saat Google mengubah sesuatu
+#### Saat Google mengubah tampilan
 
-Markup Google dikaburkan dan berubah tanpa pemberitahuan, jadi ekstensi ini tidak pernah bergantung pada nama kelas yang rapuh. Ia mengenali tombol dari sinyal yang stabil — label, peran, posisi di header — dan saat ragu memilih tidak melakukan apa-apa daripada menyembunyikan elemen yang salah. Jika Google mengubah antarmuka secara besar, tombol bisa muncul lagi untuk sementara: tidak ada yang rusak, dan pembaruan ekstensi akan memulihkan penyembunyian. Popup punya tautan «Laporkan masalah» agar tombol yang kembali cepat diketahui.
+Jika sebuah tombol muncul kembali, ekstensi mungkin sudah tidak mengenalinya setelah perubahan tampilan. Anda bisa melaporkan masalah melalui tautan di jendela ekstensi.
 
-#### Izin, dengan kata sederhana
+#### Izin yang digunakan
 
-- Penyimpanan — menyimpan dua pengaturan Anda di perangkat Anda
-- Skrip — menerapkan ekstensi ke tab Gmail/Drive/Docs yang sudah terbuka saat pemasangan
-- Akses ke mail.google.com, drive.google.com, dan docs.google.com — satu-satunya situs tempat ia berjalan; halaman lain tidak bisa dibacanya
-- Akses ke calendar.google.com (opsional) — hanya diminta saat Anda mengaktifkan «Aktifkan di Google Kalender» dan dicabut saat Anda menonaktifkannya; opsional agar ekstensi tidak meminta akses kalender dari orang yang tidak membutuhkannya
+- Penyimpanan — menyimpan pengaturan, waktu pertama kali pengumuman ditampilkan, dan informasi untuk mencoba kembali jika pengaturan gagal disimpan. Data ini disimpan di browser.
+- Skrip — menerapkan pengaturan juga pada tab yang sudah terbuka saat izin diberikan.
+- Akses ke mail.google.com, drive.google.com, dan docs.google.com — untuk menyembunyikan tombol di situs-situs tersebut.
+- Akses ke calendar.google.com (opsional) — diminta saat Anda menyalakan opsi «Aktifkan di Google Kalender» dan dicabut saat Anda mematikannya.
+- Akses ke www.youtube.com (opsional) — diminta saat pertama kali Anda mengaktifkan penyembunyian tombol di YouTube.
 
 #### Privasi
 
-Tanpa akun, tanpa analitik, tanpa server, tanpa permintaan jaringan. Satu-satunya data yang disimpan adalah dua sakelar, secara lokal di browser Anda. Kebijakan privasi: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Anda tidak perlu membuat akun. Ekstensi ini tidak mengumpulkan data, menggunakan analitik, atau mengirim permintaan jaringan. Informasi yang disimpan tetap berada di browser Anda.
 
-Gratis dan open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Kebijakan privasi — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Ekstensi ini tidak berafiliasi dengan Google dan tidak didukung oleh Google. Gmail, Google Drive, Google Docs, Google Calendar, dan Gemini adalah merek dagang Google LLC, disebut hanya untuk menjelaskan kompatibilitas.
+Gratis dan bersumber terbuka — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Ekstensi ini independen. Google tidak mendukung atau mensponsorinya. Gmail, Google Drive, Google Docs, Google Calendar, Gemini, dan YouTube adalah merek dagang Google LLC yang disebutkan untuk menjelaskan kompatibilitas.
 
 ================================================================================
 
 ## Filipino (fil)
 
-Pinananatili ng Google ang permanenteng button na «Upgrade» sa header ng Gmail, Google Drive, at Google Docs — at katabi nito ang button na «Ask Gemini». Kung wala kang planong mag-upgrade, iyon ay patalastas na tinitingnan mo buong araw. Inaalis ito ng extension na ito.
-
-I-install — at parehong nawawala nang malinis ang dalawang button: nagdidikit ang mga katabing icon, na parang hindi kailanman umiral ang mga button.
+Itinatago ng extension ang mga button na pinili mo sa mga serbisyo ng Google. Pinupunan ng mga katabing icon ang puwang na naiwan. Baguhin ang mga setting sa popup ng extension. Agad na makikita ang pagbabago sa mga bukas na tab nang hindi kailangang i-reload ang mga ito.
 
 #### Mga pangunahing tampok
 
-- Itinatago ang mga button na Upgrade at Ask Gemini sa Gmail, Google Drive, at Google Docs
-- Itinatago rin ang button na Upgrade sa Google Calendar: i-on ang «I-enable sa Google Calendar» sa popup
-- Bawat button ay may sariling switch sa popup; parehong naka-on bilang default
-- Walang pagkurap: ang pagtatago ay nailalapat bago ang unang pag-render at nakakaligtas sa mga dynamic na muling pag-render at nabigasyon sa loob ng mga app ng Google
-- Gumagana agad sa mga tab na bukas na bago pa ang pag-install
-- Ang pagbabago ng setting ay agad na nalalapat sa lahat ng bukas na tab — walang reload
-- Interface sa 40 wika
+- Itinatago ang Upgrade at Ask Gemini sa Gmail, Google Drive, at Google Docs.
+- Itinatago ang mga mungkahing Ask Gemini at Suggest file moves sa toolbar ng Aking Drive, pati ang opsyong Ask Gemini sa toolbar na lumalabas kapag pumili ka ng mga file.
+- Para itago ang Upgrade sa Google Calendar, i-on ang «I-enable sa Google Calendar» sa popup.
+- Sa desktop site ng YouTube, isang opsyon ang nagtatago sa Ask YouTube sa tabi ng search box at Ask sa ilalim ng mga video. Kapag inalis mo ang check, babalik ang dalawang button. Mananatili ang pahintulot at puwede mo itong bawiin sa settings ng browser.
+- Available ang interface sa 40 wika.
 
-#### Kapag may binago ang Google
+#### Kapag binago ng Google ang interface
 
-Ang markup ng Google ay obfuscated at nagbabago nang walang abiso, kaya hindi kailanman umaasa ang extension sa maseselang pangalan ng class. Nakikilala nito ang mga button sa pamamagitan ng matatag na senyales — label, role, posisyon sa header — at kapag nag-aalinlangan, sadyang walang ginagawa kaysa itago ang maling elemento. Kung malaki ang pagbabago ng Google sa interface, maaaring lumitaw muli ang button nang pansamantala: walang masisira, at ibabalik ng update ng extension ang pagtatago. May link na «Mag-ulat ng problema» sa popup para mabilis mapansin ang mga bumalik na button.
+Kung muling lumitaw ang isang button, maaaring hindi na ito makilala ng extension matapos ang pagbabago. Puwede mong iulat ang problema gamit ang link sa popup.
 
-#### Ang mga pahintulot, sa simpleng salita
+#### Mga pahintulot
 
-- Storage — iniingatan ang dalawang setting mo sa iyong device
-- Scripting — inilalapat ang extension sa mga tab ng Gmail/Drive/Docs na bukas na noong i-install
-- Access sa mail.google.com, drive.google.com, at docs.google.com — ang tanging mga site kung saan ito tumatakbo; hindi nito mababasa ang ibang pahina
-- Access sa calendar.google.com (opsyonal) — hinihingi lang kapag in-on mo ang «I-enable sa Google Calendar» at inaalis kapag in-off mo; opsyonal ito para hindi humingi ang extension ng access sa calendar sa mga hindi nangangailangan nito
+- Storage — iniimbak sa browser ang mga setting, oras ng unang paglabas ng anunsyo, at impormasyong kailangan para subukang i-save muli ang setting kung nabigo ang unang pagtatangka.
+- Scripting — inilalapat din ang mga setting sa mga tab na bukas na noong nagbigay ka ng access.
+- Access sa mail.google.com, drive.google.com, at docs.google.com — para maitago ang mga button sa mga site na ito.
+- Access sa calendar.google.com (opsyonal) — hinihingi kapag in-on mo ang «I-enable sa Google Calendar» at inaalis kapag in-off mo ito.
+- Access sa www.youtube.com (opsyonal) — hinihingi kapag pinagana mo sa unang pagkakataon ang pagtatago ng mga button sa YouTube.
 
 #### Privacy
 
-Walang account, walang analytics, walang server, walang network request. Ang tanging data na iniimbak ay ang dalawang switch, lokal sa iyong browser. Patakaran sa privacy: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Hindi kailangan ng account. Walang kinokolektang data ang extension, wala itong analytics, at hindi ito nagpapadala ng mga network request. Nananatili sa browser mo ang naka-save na impormasyon.
 
-Libre at open source: https://github.com/maximtop/hide-gmail-upgrade-button
+Patakaran sa privacy — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Ang extension na ito ay hindi kaakibat ng Google at hindi inendorso ng Google. Ang Gmail, Google Drive, Google Docs, Google Calendar, at Gemini ay mga trademark ng Google LLC, binanggit lamang upang ilarawan ang compatibility.
+Libre at open source — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Independent ang extension na ito at hindi ito ineendorso o isini-sponsor ng Google. Mga trademark ng Google LLC ang Gmail, Google Drive, Google Docs, Google Calendar, Gemini, at YouTube. Binanggit ang mga ito para tukuyin ang mga serbisyong gumagana sa extension.
 
 ================================================================================
 
 ## Vietnamese (vi)
 
-Google giữ một nút «Upgrade» cố định trên thanh đầu của Gmail, Google Drive và Google Tài liệu — cạnh đó là nút «Ask Gemini». Nếu bạn không định nâng cấp, đó là quảng cáo bạn nhìn suốt cả ngày. Tiện ích này loại bỏ nó.
-
-Cài đặt — và cả hai nút biến mất gọn gàng: các biểu tượng bên cạnh xích lại gần nhau, như thể các nút chưa từng tồn tại.
+Tiện ích ẩn các nút bạn chọn trong dịch vụ của Google. Các biểu tượng lân cận tự dồn lại để lấp chỗ trống. Bạn có thể đổi thiết lập trong cửa sổ bật lên của tiện ích. Thay đổi có hiệu lực ngay trên các thẻ đang mở mà không cần tải lại trang.
 
 #### Tính năng chính
 
-- Ẩn các nút Upgrade và Ask Gemini trong Gmail, Google Drive và Google Tài liệu
-- Cũng ẩn nút Upgrade trong Lịch Google: bật «Bật trong Lịch Google» trong cửa sổ bật lên
-- Mỗi nút có công tắc riêng trong cửa sổ bật lên; cả hai bật sẵn theo mặc định
-- Không nhấp nháy: việc ẩn được áp dụng trước lần vẽ trang đầu tiên và trụ vững qua các lần vẽ lại động cũng như điều hướng bên trong ứng dụng Google
-- Hoạt động ngay trong các thẻ đã mở trước khi cài đặt
-- Thay đổi cài đặt có hiệu lực tức thì trên mọi thẻ đang mở — không cần tải lại
-- Giao diện 40 ngôn ngữ
+- Ẩn các nút Upgrade và Ask Gemini trong Gmail, Google Drive và Google Tài liệu.
+- Ẩn các đề xuất Ask Gemini và Suggest file moves trên thanh công cụ của Drive của tôi, cùng mục Ask Gemini trên thanh công cụ xuất hiện khi bạn chọn tệp.
+- Để ẩn nút Upgrade trong Lịch Google, hãy bật tùy chọn «Bật trong Lịch Google» trong cửa sổ bật lên.
+- Trên trang YouTube dành cho máy tính, một tùy chọn ẩn cả nút Ask YouTube cạnh ô tìm kiếm và nút Ask bên dưới video. Khi bỏ chọn, cả hai nút hiện lại và quyền truy cập vẫn còn hiệu lực. Bạn có thể thu hồi quyền trong phần cài đặt trình duyệt.
+- Giao diện hỗ trợ 40 ngôn ngữ.
 
-#### Khi Google thay đổi điều gì đó
+#### Khi Google thay đổi giao diện
 
-Mã đánh dấu của Google bị làm rối và thay đổi không báo trước, nên tiện ích không bao giờ dựa vào tên lớp mong manh. Nó nhận diện các nút qua tín hiệu ổn định — nhãn, vai trò, vị trí trên thanh đầu — và khi không chắc chắn thì cố ý không làm gì thay vì ẩn nhầm phần tử. Nếu Google thay đổi giao diện nhiều, nút có thể xuất hiện lại một thời gian: không có gì hỏng, và bản cập nhật tiện ích sẽ khôi phục việc ẩn. Cửa sổ bật lên có liên kết «Báo cáo sự cố» để các nút quay lại được phát hiện nhanh.
+Nếu một nút hiện lại, có thể tiện ích không còn nhận diện được nút đó sau khi giao diện thay đổi. Bạn có thể báo cáo sự cố qua đường liên kết trong cửa sổ bật lên.
 
-#### Quyền hạn, nói một cách đơn giản
+#### Quyền truy cập
 
-- Bộ nhớ — giữ hai cài đặt của bạn trên thiết bị của bạn
-- Tập lệnh — áp dụng tiện ích cho các thẻ Gmail/Drive/Tài liệu đã mở khi cài đặt
-- Truy cập mail.google.com, drive.google.com và docs.google.com — những trang duy nhất nó chạy; các trang khác nó không thể đọc
-- Truy cập calendar.google.com (tùy chọn) — chỉ được yêu cầu khi bạn bật «Bật trong Lịch Google» và bị gỡ khi bạn tắt; đây là quyền tùy chọn để tiện ích không xin quyền truy cập lịch từ những người không cần
+- Lưu trữ — lưu trong trình duyệt các tùy chọn, thời điểm thông báo xuất hiện lần đầu và thông tin cần thiết để thử lưu lại nếu lần lưu trước thất bại.
+- Chạy tập lệnh — áp dụng thiết lập cho cả các thẻ đã mở tại thời điểm cấp quyền truy cập.
+- Truy cập mail.google.com, drive.google.com và docs.google.com — để ẩn các nút trên những trang này.
+- Truy cập calendar.google.com (không bắt buộc) — tiện ích yêu cầu quyền khi bạn bật «Bật trong Lịch Google». Quyền bị thu hồi khi bạn tắt tùy chọn này.
+- Truy cập www.youtube.com (không bắt buộc) — tiện ích yêu cầu quyền khi bạn bật tính năng ẩn nút trên YouTube lần đầu.
 
 #### Quyền riêng tư
 
-Không tài khoản, không phân tích, không máy chủ, không yêu cầu mạng. Dữ liệu duy nhất được lưu là hai công tắc, cục bộ trong trình duyệt của bạn. Chính sách quyền riêng tư: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+Không cần tài khoản. Tiện ích không thu thập dữ liệu, không dùng công cụ phân tích và không gửi yêu cầu qua mạng. Thông tin đã lưu chỉ nằm trong trình duyệt của bạn.
 
-Miễn phí và mã nguồn mở: https://github.com/maximtop/hide-gmail-upgrade-button
+Chính sách quyền riêng tư — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Tiện ích này không liên kết với Google và không được Google chứng thực. Gmail, Google Drive, Google Docs, Google Calendar và Gemini là thương hiệu của Google LLC, chỉ được nhắc đến để mô tả khả năng tương thích.
+Miễn phí và có mã nguồn mở — https://github.com/maximtop/hide-gmail-upgrade-button
+
+Đây là tiện ích độc lập, không được Google bảo chứng hay tài trợ. Gmail, Google Drive, Google Docs, Google Calendar, Gemini và YouTube là nhãn hiệu của Google LLC. Các tên này được dùng để mô tả khả năng tương thích.
 
 ================================================================================
 
 ## Japanese (ja)
 
-Google は Gmail、Google ドライブ、Google ドキュメントのヘッダーに「Upgrade」ボタンを常時表示し、その隣に「Ask Gemini」ボタンを置いています。アップグレードの予定がないなら、それは一日中目に入る広告です。この拡張機能はそれを取り除きます。
-
-インストールすると両方のボタンがきれいに消え、隣のアイコンが詰めて並び、まるで最初から存在しなかったかのようになります。
+Google のサービスで、選択したボタンを非表示にする拡張機能です。隣のアイコンが空いたスペースを埋めます。設定は拡張機能のポップアップから変更でき、開いているタブにも再読み込みなしで反映されます。
 
 #### 主な機能
 
-- Gmail、Google ドライブ、Google ドキュメントの Upgrade ボタンと Ask Gemini ボタンを非表示にします
-- Google カレンダーの Upgrade ボタンも非表示にできます。ポップアップで「Google カレンダーで有効にする」をオンにしてください
-- 各ボタンにはポップアップ内に個別のスイッチがあり、既定でどちらもオンです
-- ちらつきなし：非表示は最初の描画前に適用され、Google の動的な再描画やアプリ内ナビゲーションでも維持されます
-- インストール時にすでに開いていたタブでも即座に機能します
-- 設定の変更は開いているすべてのタブに即時反映されます — 再読み込み不要
-- 40 言語のインターフェース
+- Gmail、Google ドライブ、Google ドキュメントの Upgrade ボタンと Ask Gemini ボタンを非表示にします。
+- マイドライブのツールバーに表示される Ask Gemini と Suggest file moves の提案や、ファイルを選択したときのツールバーに表示される Ask Gemini のアクションを非表示にします。
+- Google カレンダーの Upgrade ボタンを非表示にするには、ポップアップで「Google カレンダーで有効にする」をオンにします。
+- パソコン版の YouTube では、1 つの設定で検索欄の横の Ask YouTube ボタンと動画の下の Ask ボタンを非表示にします。チェックを外すと両方のボタンが再表示され、アクセス許可は保持されます。許可はブラウザーの設定で取り消せます。
+- インターフェースは 40 言語に対応しています。
 
-#### Google が何かを変更したとき
+#### Google の画面表示が変わった場合
 
-Google のマークアップは難読化されており予告なく変わるため、この拡張機能は壊れやすいクラス名には決して依存しません。ラベル、ロール、ヘッダー内の位置といった安定したシグナルでボタンを認識し、確信が持てないときは誤った要素を隠すのではなく、意図的に何もしません。Google がインターフェースを大きく変えた場合、ボタンが一時的に再表示されることがありますが、何も壊れず、拡張機能のアップデートで非表示が復元されます。ポップアップには「問題を報告」リンクがあり、再表示されたボタンにすぐ気づけます。
+画面の変更後にボタンが再表示される場合、拡張機能がそのボタンを認識できなくなった可能性があります。ポップアップのリンクから問題を報告できます。
 
-#### 権限をわかりやすく
+#### 権限について
 
-- ストレージ — 2 つの設定値をお使いの端末に保存します
-- スクリプト — インストール時にすでに開いていた Gmail／ドライブ／ドキュメントのタブに拡張機能を適用します
-- mail.google.com、drive.google.com、docs.google.com へのアクセス — 動作するのはこの 3 サイトのみで、他のページは読み取れません
-- calendar.google.com へのアクセス（任意） — 「Google カレンダーで有効にする」をオンにしたときだけ要求され、オフにすると解除されます。必要としない人にカレンダーへのアクセスを求めないよう、任意にしています
+- ストレージ — 設定、お知らせを最初に表示した時刻、設定の保存に失敗したときに再試行するための情報をブラウザーに保存します。
+- スクリプトの実行 — アクセスを許可した時点ですでに開いているタブにも設定を適用します。
+- mail.google.com、drive.google.com、docs.google.com へのアクセス — これらのサイトでボタンを非表示にするために必要です。
+- calendar.google.com へのアクセス（任意） — 「Google カレンダーで有効にする」をオンにすると許可が求められ、オフにすると許可が取り消されます。
+- www.youtube.com へのアクセス（任意） — YouTube のボタンを初めて非表示にするときに許可が求められます。
 
 #### プライバシー
 
-アカウントなし、分析なし、サーバーなし、ネットワークリクエストなし。保存されるデータは 2 つのスイッチだけで、ブラウザー内にローカル保存されます。プライバシーポリシー: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+アカウントは不要です。この拡張機能はデータを収集せず、アクセス解析を行わず、ネットワークリクエストも送信しません。保存した情報はお使いのブラウザー内に留まります。
 
-無料でオープンソース: https://github.com/maximtop/hide-gmail-upgrade-button
+プライバシーポリシー — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-この拡張機能は Google と提携しておらず、Google の承認も受けていません。Gmail、Google Drive、Google Docs、Google Calendar、Gemini は Google LLC の商標であり、互換性の説明のためにのみ言及しています。
+無料のオープンソース拡張機能 — https://github.com/maximtop/hide-gmail-upgrade-button
+
+この拡張機能は独立したプロジェクトであり、Google の承認や支援は受けていません。Gmail、Google Drive、Google Docs、Google Calendar、Gemini、YouTube は Google LLC の商標です。これらの名称は、対応するサービスを示すために用いています。
 
 ================================================================================
 
 ## Korean (ko)
 
-Google은 Gmail, Google Drive, Google Docs의 헤더에 «Upgrade» 버튼을 상시 표시하고 그 옆에 «Ask Gemini» 버튼을 둡니다. 업그레이드할 계획이 없다면 하루 종일 바라보는 광고일 뿐입니다. 이 확장 프로그램이 그것을 없애 줍니다.
-
-설치하면 두 버튼이 깔끔하게 사라지고, 옆의 아이콘들이 빈자리를 메워 처음부터 없었던 것처럼 보입니다.
+이 확장 프로그램은 Google 서비스에서 선택한 버튼을 숨깁니다. 버튼이 있던 자리에는 옆에 있는 아이콘이 들어옵니다. 팝업에서 설정을 바꾸면 이미 열려 있는 탭에도 새로고침 없이 적용됩니다.
 
 #### 주요 기능
 
-- Gmail, Google Drive, Google Docs에서 Upgrade 버튼과 Ask Gemini 버튼을 숨깁니다
-- Google Calendar에서도 Upgrade 버튼을 숨깁니다. 팝업에서 «Google Calendar에서 사용 설정하기»를 켜세요
-- 각 버튼마다 팝업에 개별 스위치가 있으며 기본적으로 둘 다 켜져 있습니다
-- 깜빡임 없음: 숨김은 첫 렌더링 전에 적용되며 Google의 동적 재렌더링과 앱 내 탐색에도 유지됩니다
-- 설치 시 이미 열려 있던 탭에서도 즉시 작동합니다
-- 설정 변경은 열려 있는 모든 탭에 즉시 반영됩니다 — 새로고침 불필요
-- 40개 언어 인터페이스
+- Gmail, Google Drive, Google Docs에서 Upgrade 버튼과 Ask Gemini 버튼을 숨깁니다.
+- 내 드라이브 도구 모음의 Ask Gemini와 Suggest file moves 제안, 파일을 선택할 때 표시되는 도구 모음의 Ask Gemini 작업을 숨깁니다.
+- Google Calendar의 Upgrade 버튼을 숨기려면 팝업에서 “Google Calendar에서 사용 설정하기”를 켜세요.
+- 컴퓨터용 YouTube 사이트에서 하나의 설정으로 검색창 옆 Ask YouTube 버튼과 동영상 아래 Ask 버튼을 숨깁니다. 체크를 해제하면 두 버튼이 다시 표시되고 액세스 권한은 유지됩니다. 권한은 브라우저 설정에서 취소할 수 있습니다.
+- 인터페이스는 40개 언어로 제공됩니다.
 
-#### Google이 무언가를 바꿀 때
+#### Google 인터페이스가 바뀌면
 
-Google의 마크업은 난독화되어 있고 예고 없이 바뀌므로, 이 확장 프로그램은 깨지기 쉬운 클래스 이름에 절대 의존하지 않습니다. 레이블, 역할, 헤더 내 위치 같은 안정적인 신호로 버튼을 인식하고, 확실하지 않으면 잘못된 요소를 숨기는 대신 의도적으로 아무것도 하지 않습니다. Google이 인터페이스를 크게 바꾸면 버튼이 잠시 다시 나타날 수 있지만, 아무것도 망가지지 않으며 확장 프로그램 업데이트가 숨김을 복원합니다. 팝업에는 «문제 신고» 링크가 있어 다시 나타난 버튼을 빨리 알아차릴 수 있습니다.
+버튼이 다시 나타났다면 화면 변경 후 확장 프로그램이 버튼을 인식하지 못하는 것일 수 있습니다. 팝업의 링크를 통해 문제를 신고할 수 있습니다.
 
-#### 권한을 쉬운 말로
+#### 권한 안내
 
-- 저장소 — 두 가지 설정값을 사용자의 기기에 보관합니다
-- 스크립팅 — 설치 시 이미 열려 있던 Gmail/Drive/Docs 탭에 확장 프로그램을 적용합니다
-- mail.google.com, drive.google.com, docs.google.com 접근 — 실행되는 유일한 사이트이며 다른 페이지는 읽을 수 없습니다
-- calendar.google.com 접근(선택) — «Google Calendar에서 사용 설정하기»를 켤 때만 요청하고 끄면 해제합니다. 필요 없는 사용자에게 캘린더 접근을 요청하지 않도록 선택 권한으로 두었습니다
+- 저장소 — 설정, 알림을 처음 표시한 시각, 저장에 실패했을 때 다시 시도하는 데 필요한 정보를 브라우저에 저장합니다.
+- 스크립트 실행 — 액세스를 허용할 때 이미 열려 있던 탭에도 설정을 적용합니다.
+- mail.google.com, drive.google.com, docs.google.com 액세스 — 해당 사이트에서 버튼을 숨기는 데 필요합니다.
+- calendar.google.com 액세스(선택 사항) — “Google Calendar에서 사용 설정하기”를 켜면 권한을 요청하며 이 옵션을 끄면 권한이 해제됩니다.
+- www.youtube.com 액세스(선택 사항) — YouTube 버튼 숨기기를 처음 켤 때 권한을 요청합니다.
 
 #### 개인정보 보호
 
-계정 없음, 분석 없음, 서버 없음, 네트워크 요청 없음. 저장되는 유일한 데이터는 두 개의 스위치이며, 브라우저에 로컬로 보관됩니다. 개인정보처리방침: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+계정이 필요하지 않습니다. 확장 프로그램은 데이터를 수집하거나 분석 도구를 사용하거나 네트워크 요청을 보내지 않습니다. 저장된 정보는 브라우저에만 남습니다.
 
-무료 오픈 소스: https://github.com/maximtop/hide-gmail-upgrade-button
+개인정보처리방침 — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-이 확장 프로그램은 Google과 제휴하지 않았으며 Google의 승인을 받지 않았습니다. Gmail, Google Drive, Google Docs, Google Calendar, Gemini는 Google LLC의 상표이며 호환성 설명을 위해서만 언급됩니다.
+무료 오픈 소스 — https://github.com/maximtop/hide-gmail-upgrade-button
+
+이 확장 프로그램은 독립적으로 개발되었으며 Google의 승인이나 후원을 받지 않습니다. Gmail, Google Drive, Google Docs, Google Calendar, Gemini, YouTube는 Google LLC의 상표이며, 이름은 지원되는 서비스를 설명하기 위해 사용했습니다.
 
 ================================================================================
 
 ## Chinese, Simplified (zh_CN)
 
-Google 在 Gmail、Google 云端硬盘和 Google 文档的顶栏中常驻一个「Upgrade」按钮，旁边还有「Ask Gemini」按钮。如果你不打算升级，那就是你整天盯着看的广告。这个扩展会把它去掉。
-
-安装后，两个按钮干净利落地消失：相邻图标自动靠拢，就像它们从未存在过一样。
+这款扩展可以隐藏你在 Google 服务中选定的按钮，相邻图标会填补空位。在扩展的弹窗中更改设置后，无需刷新，已打开的标签页也会应用新设置。
 
 #### 主要功能
 
-- 隐藏 Gmail、Google 云端硬盘和 Google 文档中的 Upgrade 和 Ask Gemini 按钮
-- 也可隐藏 Google 日历中的 Upgrade 按钮：在弹窗中开启「在 Google 日历中启用」
-- 每个按钮在弹窗中都有独立开关；默认均为开启
-- 无闪烁：隐藏在页面首次绘制前生效，并能挺过 Google 的动态重绘和应用内导航
-- 对安装时已打开的标签页立即生效
-- 更改设置即时应用到所有打开的标签页 — 无需刷新
-- 40 种语言的界面
+- 隐藏 Gmail、Google 云端硬盘和 Google 文档中的 Upgrade 和 Ask Gemini 按钮。
+- 隐藏“我的云端硬盘”工具栏中的 Ask Gemini 和 Suggest file moves 建议，以及选择文件后出现的工具栏中的 Ask Gemini 操作。
+- 要隐藏 Google 日历中的 Upgrade 按钮，请在弹窗中开启“在 Google 日历中启用”。
+- 在桌面版 YouTube 网页上，一个选项即可隐藏搜索框旁的 Ask YouTube 按钮和视频下方的 Ask 按钮。取消勾选后，两个按钮会重新显示，访问权限会保留。你可以在浏览器设置中撤销权限。
+- 界面支持 40 种语言。
 
-#### 当 Google 更改界面时
+#### Google 更改界面时
 
-Google 的标记经过混淆且随时变化，因此扩展从不依赖脆弱的类名。它通过稳定的信号识别按钮 — 标签、角色、在顶栏中的位置 — 拿不准时宁可什么都不做，也不隐藏错误的元素。如果 Google 大改界面，按钮可能会暂时重新出现：不会有任何损坏，扩展更新后即可恢复隐藏。弹窗里有「报告问题」链接，便于快速发现重新出现的按钮。
+如果按钮重新出现，扩展可能无法识别改版后的按钮。你可以通过弹窗中的链接报告问题。
 
-#### 用大白话说权限
+#### 权限说明
 
-- 存储 — 在你的设备上保存两个开关的状态
-- 脚本 — 将扩展应用到安装时已打开的 Gmail/云端硬盘/文档标签页
-- 访问 mail.google.com、drive.google.com 和 docs.google.com — 它仅在这三个网站运行；无法读取其他任何页面
-- 访问 calendar.google.com（可选） — 仅在你开启「在 Google 日历中启用」时请求，关闭后即撤销；设为可选，是为了不向不需要的人索取日历访问权限
+- 存储 — 在浏览器中保存设置、公告首次显示的时间，以及设置保存失败时重试所需的信息。
+- 运行脚本 — 向扩展授予访问权限时，将设置应用到已打开的相关标签页。
+- 访问 mail.google.com、drive.google.com 和 docs.google.com — 用于在这些网站上隐藏按钮。
+- 访问 calendar.google.com（可选） — 开启“在 Google 日历中启用”时请求权限，关闭该选项时撤销权限。
+- 访问 www.youtube.com（可选） — 首次开启 YouTube 按钮隐藏功能时请求权限。
 
 #### 隐私
 
-无账号、无分析、无服务器、无网络请求。存储的唯一数据就是那两个开关，保存在你浏览器本地。隐私政策: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+无需账号。扩展不收集数据，不使用分析工具，也不会发送网络请求。保存的信息只留在你的浏览器中。
 
-免费且开源: https://github.com/maximtop/hide-gmail-upgrade-button
+隐私政策 — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-本扩展与 Google 无关联，也未获其认可。Gmail、Google Drive、Google Docs、Google Calendar 和 Gemini 是 Google LLC 的商标，提及仅为说明兼容性。
+免费开源 — https://github.com/maximtop/hide-gmail-upgrade-button
+
+本扩展为独立项目，未获 Google 认可或赞助。Gmail、Google Drive、Google Docs、Google Calendar、Gemini 和 YouTube 是 Google LLC 的商标。提及这些名称是为了说明支持的服务。
 
 ================================================================================
 
 ## Chinese, Traditional (zh_TW)
 
-Google 在 Gmail、Google 雲端硬碟和 Google 文件的頂欄常駐一個「Upgrade」按鈕，旁邊還有「Ask Gemini」按鈕。如果你不打算升級，那就是你整天盯著看的廣告。這個擴充功能會把它移除。
-
-安裝後，兩個按鈕乾淨俐落地消失：相鄰圖示自動靠攏，就像它們從未存在過一樣。
+這款擴充功能可隱藏你在 Google 服務中選取的按鈕，旁邊的圖示會補上空位。在擴充功能的彈出視窗中變更設定後，已開啟的分頁不必重新整理就會套用。
 
 #### 主要功能
 
-- 隱藏 Gmail、Google 雲端硬碟和 Google 文件中的 Upgrade 和 Ask Gemini 按鈕
-- 也可隱藏 Google 日曆中的 Upgrade 按鈕：在彈出視窗中開啟「在 Google 日曆中啟用」
-- 每個按鈕在彈出視窗中都有獨立開關；預設皆為開啟
-- 無閃爍：隱藏在頁面首次繪製前生效，並能撐過 Google 的動態重繪與應用內導覽
-- 對安裝時已開啟的分頁立即生效
-- 變更設定即時套用到所有開啟的分頁 — 無需重新整理
-- 40 種語言的介面
+- 隱藏 Gmail、Google 雲端硬碟和 Google 文件中的 Upgrade 和 Ask Gemini 按鈕。
+- 隱藏「我的雲端硬碟」工具列上的 Ask Gemini 和 Suggest file moves 建議，以及選取檔案後出現的工具列上的 Ask Gemini 動作。
+- 若要隱藏 Google 日曆中的 Upgrade 按鈕，請在彈出視窗中開啟「在 Google 日曆中啟用」。
+- 在電腦版 YouTube 網站上，一個選項就能隱藏搜尋欄旁的 Ask YouTube 按鈕和影片下方的 Ask 按鈕。取消勾選後，兩個按鈕都會恢復顯示，存取權限會保留。你可以在瀏覽器設定中撤銷權限。
+- 介面支援 40 種語言。
 
-#### 當 Google 更改介面時
+#### Google 變更介面時
 
-Google 的標記經過混淆且隨時變動，因此擴充功能從不依賴脆弱的類別名稱。它透過穩定的訊號辨識按鈕 — 標籤、角色、在頂欄中的位置 — 拿不準時寧可什麼都不做，也不隱藏錯誤的元素。如果 Google 大幅改動介面，按鈕可能暫時重新出現：不會有任何損壞，擴充功能更新後即可恢復隱藏。彈出視窗裡有「回報問題」連結，方便快速發現重新出現的按鈕。
+若按鈕再次出現，擴充功能可能已無法辨識改版後的按鈕。你可以用彈出視窗中的連結回報問題。
 
-#### 用簡單的話說權限
+#### 權限說明
 
-- 儲存空間 — 在你的裝置上保存兩個開關的狀態
-- 指令碼 — 將擴充功能套用到安裝時已開啟的 Gmail/雲端硬碟/文件分頁
-- 存取 mail.google.com、drive.google.com 和 docs.google.com — 它僅在這三個網站執行；無法讀取其他任何頁面
-- 存取 calendar.google.com（選用） — 僅在你開啟「在 Google 日曆中啟用」時要求，關閉後即撤銷；設為選用，是為了不向不需要的人索取日曆存取權限
+- 儲存空間 — 將設定、公告首次顯示的時間，以及設定儲存失敗時重試所需的資訊保存在瀏覽器中。
+- 執行指令碼 — 授予存取權限時，將設定套用到已經開啟的相關分頁。
+- 存取 mail.google.com、drive.google.com 和 docs.google.com — 用於隱藏這些網站上的按鈕。
+- 存取 calendar.google.com（選用） — 開啟「在 Google 日曆中啟用」時要求權限，關閉該選項時撤銷權限。
+- 存取 www.youtube.com（選用） — 第一次開啟 YouTube 按鈕隱藏功能時要求權限。
 
-#### 隱私
+#### 隱私權
 
-無帳號、無分析、無伺服器、無網路請求。儲存的唯一資料就是那兩個開關，保存在你瀏覽器本機。隱私權政策: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+不需要帳戶。擴充功能不會收集資料、使用分析工具或發送網路要求。儲存的資訊只會留在你的瀏覽器裡。
 
-免費且開源: https://github.com/maximtop/hide-gmail-upgrade-button
+隱私權政策 — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-本擴充功能與 Google 無關聯，也未獲其認可。Gmail、Google Drive、Google Docs、Google Calendar 和 Gemini 是 Google LLC 的商標，提及僅為說明相容性。
+免費且開放原始碼 — https://github.com/maximtop/hide-gmail-upgrade-button
+
+這是獨立專案，未獲 Google 認可或贊助。Gmail、Google Drive、Google Docs、Google Calendar、Gemini 和 YouTube 都是 Google LLC 的商標。文中提及這些名稱是為了說明支援的服務。
 
 ================================================================================
 
 ## Catalan (ca)
 
-Google manté un botó «Upgrade» permanent a la capçalera de Gmail, Google Drive i Google Docs — i al costat un botó «Ask Gemini». Si no penseu actualitzar, és publicitat que mireu tot el dia. Aquesta extensió l'elimina.
-
-Instal·leu-la i tots dos botons desapareixen netament: les icones veïnes s'ajunten, com si els botons no haguessin existit mai.
+Aquesta extensió amaga els botons que trieu als serveis de Google. Les icones veïnes ocupen l’espai lliure. Podeu canviar la configuració a la finestra emergent. Els canvis s’apliquen a les pestanyes obertes sense haver de recarregar-les.
 
 #### Funcions principals
 
-- Amaga els botons Upgrade i Ask Gemini a Gmail, Google Drive i Google Docs
-- També amaga el botó Upgrade a Google Calendar: activeu «Activa a Google Calendar» a la finestra emergent
-- Cada botó té el seu propi interruptor a la finestra emergent; tots dos activats per defecte
-- Sense parpelleig: l'ocultació s'aplica abans del primer renderitzat i sobreviu als re-renderitzats dinàmics i a la navegació interna de Google
-- Funciona immediatament a les pestanyes ja obertes en instal·lar
-- Canviar un ajust s'aplica en directe a totes les pestanyes obertes, sense recarregar
-- Interfície en 40 idiomes
+- Amaga els botons Upgrade i Ask Gemini a Gmail, Google Drive i Google Docs.
+- Amaga els suggeriments Ask Gemini i Suggest file moves de la barra d’eines d’«El meu Drive» i l’acció Ask Gemini de la barra que apareix quan seleccioneu fitxers.
+- Per amagar el botó Upgrade a Google Calendar, marqueu «Activa a Google Calendar» a la finestra emergent.
+- Al web de YouTube per a ordinadors, una sola opció amaga el botó Ask YouTube al costat del cercador i el botó Ask sota els vídeos. Si desmarqueu la casella, tots dos botons tornen a aparèixer i el permís es manté. Podeu revocar-lo des de la configuració del navegador.
+- Interfície disponible en 40 idiomes.
 
-#### Quan Google canvia alguna cosa
+#### Quan Google canvia la interfície
 
-El marcatge de Google està ofuscat i canvia sense avís, així que l'extensió mai no depèn de noms de classe fràgils. Reconeix els botons per senyals estables — etiquetes, rols, posició a la capçalera — i, en cas de dubte, prefereix no fer res abans que amagar l'element equivocat. Si Google canvia molt la interfície, un botó pot reaparèixer un temps: res no es trenca, i una actualització de l'extensió restaurarà l'ocultació. La finestra emergent inclou l'enllaç «Informa d'un problema» per detectar ràpid els botons que tornen.
+Si torna a aparèixer un botó, pot ser que l’extensió ja no el reconegui després del canvi. Podeu comunicar el problema amb l’enllaç de la finestra emergent.
 
-#### Els permisos, en paraules clares
+#### Permisos
 
-- Emmagatzematge — guarda els vostres dos ajustos al vostre dispositiu
-- Scripts — aplica l'extensió a les pestanyes de Gmail/Drive/Docs ja obertes en instal·lar
-- Accés a mail.google.com, drive.google.com i docs.google.com — els únics llocs on funciona; no pot llegir cap altra pàgina
-- Accés a calendar.google.com (opcional) — només es demana quan activeu «Activa a Google Calendar» i es retira quan el desactiveu; és opcional perquè l'extensió no demani accés al calendari a qui no el necessita
+- Emmagatzematge — desa al navegador la configuració, l’hora en què es mostra l’avís per primer cop i la informació necessària per tornar a provar de desar un ajust si hi ha hagut un error.
+- Execució de scripts — aplica els ajustos a les pestanyes que ja eren obertes quan heu concedit l’accés.
+- Accés a mail.google.com, drive.google.com i docs.google.com — necessari per amagar els botons en aquests llocs.
+- Accés a calendar.google.com (opcional) — es demana quan marqueu «Activa a Google Calendar» i es revoca quan desmarqueu l’opció.
+- Accés a www.youtube.com (opcional) — es demana la primera vegada que activeu l’opció per amagar els botons de YouTube.
 
 #### Privadesa
 
-Sense comptes, sense analítica, sense servidors, sense peticions de xarxa. Les úniques dades desades són els dos interruptors, localment al vostre navegador. Política de privadesa: https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
+No cal cap compte. L’extensió no recopila dades, no utilitza eines d’analítica i no envia peticions de xarxa. La informació desada queda al vostre navegador.
 
-Gratuïta i de codi obert: https://github.com/maximtop/hide-gmail-upgrade-button
+Política de privadesa — https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md
 
-Aquesta extensió no està afiliada a Google ni compta amb el seu suport. Gmail, Google Drive, Google Docs, Google Calendar i Gemini són marques de Google LLC, esmentades només per descriure compatibilitat.
+Gratuïta i de codi obert — https://github.com/maximtop/hide-gmail-upgrade-button
+
+És una extensió independent que no compta amb el suport ni amb el patrocini de Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini i YouTube són marques de Google LLC. Els noms s’utilitzen per indicar amb quins serveis és compatible l’extensió.

@@ -71,18 +71,25 @@ describe('content-script lifecycle', () => {
         });
     });
 
-    it('restores hidden elements and permits clean reinjection when Calendar access is removed', async () => {
+    it.each([
+        { type: 'disable-optional-site', site: 'calendar' },
+        { type: CALENDAR_DISABLE_MESSAGE_TYPE },
+    ])('restores hidden elements and permits clean reinjection after $type', async (message) => {
         await import('../../../src/content-script');
         const upgrade = document.getElementById('upgrade') as HTMLElement;
         expect(upgrade.style.display).toBe('none');
 
         const listener = addMessageListenerMock.mock.calls[0]?.[0] as RuntimeMessageListener;
-        listener({ type: CALENDAR_DISABLE_MESSAGE_TYPE }, { id: EXTENSION_ID });
+        listener(message, { id: EXTENSION_ID });
 
         expect(upgrade.style.display).toBe('');
         expect(upgrade.hasAttribute('data-hgub-hidden')).toBe(false);
         expect(window.hgubContentScriptLoaded).toBe(false);
         expect(removeMessageListenerMock).toHaveBeenCalledWith(listener);
+
+        vi.resetModules();
+        await import('../../../src/content-script');
+        expect(upgrade.style.display).toBe('none');
     });
 
     it('ignores the broadcast cleanup message on required non-Calendar hosts', async () => {
@@ -91,7 +98,7 @@ describe('content-script lifecycle', () => {
         const upgrade = document.getElementById('upgrade') as HTMLElement;
         const listener = addMessageListenerMock.mock.calls[0]?.[0] as RuntimeMessageListener;
 
-        listener({ type: CALENDAR_DISABLE_MESSAGE_TYPE }, { id: EXTENSION_ID });
+        listener({ type: 'disable-optional-site', site: 'calendar' }, { id: EXTENSION_ID });
 
         expect(upgrade.style.display).toBe('none');
         expect(window.hgubContentScriptLoaded).toBe(true);
@@ -101,12 +108,17 @@ describe('content-script lifecycle', () => {
     it.each([
         {
             caseName: 'a different extension sends the command',
-            message: { type: CALENDAR_DISABLE_MESSAGE_TYPE },
+            message: { type: 'disable-optional-site', site: 'calendar' },
             sender: { id: 'different-extension-id' },
         },
         {
             caseName: 'the payload is malformed',
             message: undefined,
+            sender: { id: EXTENSION_ID },
+        },
+        {
+            caseName: 'the cleanup targets YouTube',
+            message: { type: 'disable-optional-site', site: 'youtube' },
             sender: { id: EXTENSION_ID },
         },
         {

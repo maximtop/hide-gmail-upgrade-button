@@ -5,6 +5,9 @@
  * @vitest-environment happy-dom
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 import {
     beforeEach,
     describe,
@@ -13,15 +16,30 @@ import {
     vi,
 } from 'vitest';
 
-import { CALENDAR_URL_PATTERN } from '../../../src/common/constants';
+import { CALENDAR_URL_PATTERN, YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
+
+import type { Settings } from '../../../src/common/settings';
 
 type PermissionsListener = (permissions: chrome.permissions.Permissions) => void;
 
+const deferred = <T>(): { promise: Promise<T>; resolve: (value: T) => void } => {
+    let resolve!: (value: T) => void;
+    const promise = new Promise<T>((complete) => {
+        resolve = complete;
+    });
+    return { promise, resolve };
+};
+
 const containsMock = vi.fn();
+const containsYouTubeMock = vi.fn();
+const runtimeOnMessage = vi.fn();
+const storageOnChanged = vi.fn();
+const POPUP_HTML = fs.readFileSync(path.join(import.meta.dirname, '../../../src/popup/index.html'), 'utf-8');
 const requestMock = vi.fn();
 const removeMock = vi.fn();
 const storageGetMock = vi.fn();
-const storageSetMock = vi.fn();
+const sendMessageMock = vi.fn();
+const readPreferenceFailureMock = vi.fn();
 let addedListeners: PermissionsListener[] = [];
 let removedListeners: PermissionsListener[] = [];
 let animationFrameCallbacks: FrameRequestCallback[] = [];
@@ -33,6 +51,7 @@ const BASE_MESSAGES: Record<string, string> = {
     popup_button_upgrade: 'Upgrade',
     popup_button_gemini: 'Ask Gemini',
     popup_button_file_moves: 'Suggest file moves',
+    popup_button_ask_youtube: 'Ask YouTube',
 };
 
 /**
@@ -49,6 +68,13 @@ const getMessage = (key: string, substitutions?: string | string[]): string => {
         return `${key}(${[substitutions].flat().join(',')})`;
     }
     return messages[key] ?? key;
+};
+
+const ALL_ENABLED: Settings = {
+    hideUpgrade: true,
+    hideGemini: true,
+    hideFileMoves: true,
+    hideAskYouTube: true,
 };
 
 const CHECKBOX_IDS = ['hide-upgrade', 'hide-gemini', 'hide-file-moves'] as const;
@@ -73,31 +99,8 @@ const flushAnimationFrame = (): void => {
 
 const renderPopupFixture = (): void => {
     document.body.className = '';
-    document.body.innerHTML = `
-        <main>
-            <span id="title"></span>
-            <div id="main-view">
-                <button type="button" id="buttons-open">
-                    <span id="buttons-open-label"></span>
-                    <span id="buttons-count"></span>
-                    <span id="buttons-preview"></span>
-                </button>
-                <label id="calendar-access-row" data-pending>
-                    <span id="calendar-access-label"></span>
-                    <input type="checkbox" id="calendar-access" disabled>
-                </label>
-                <span id="markup-note"></span>
-                <a id="onboarding-link"></a>
-                <a id="report-link"></a>
-            </div>
-            <div id="buttons-view" hidden>
-                <button type="button" id="buttons-back"><span id="buttons-back-label"></span></button>
-                <h2 id="buttons-title"></h2>
-                <span id="buttons-hint"></span>
-                <div role="group" id="buttons-choices"></div>
-            </div>
-        </main>
-    `;
+    const parsed = new DOMParser().parseFromString(POPUP_HTML, 'text/html');
+    document.body.innerHTML = parsed.body.innerHTML;
 };
 
 const loadPopup = async (): Promise<void> => {
@@ -121,21 +124,44 @@ describe('popup Calendar access', () => {
         });
 
         containsMock.mockReset().mockResolvedValue(false);
+        containsYouTubeMock.mockReset().mockResolvedValue(false);
+        runtimeOnMessage.mockReset();
+        storageOnChanged.mockReset();
         requestMock.mockReset().mockResolvedValue(false);
         removeMock.mockReset().mockResolvedValue(false);
         storageGetMock.mockReset().mockResolvedValue({});
-        storageSetMock.mockReset().mockResolvedValue(undefined);
+        readPreferenceFailureMock.mockReset().mockResolvedValue({ ok: true, failure: null });
+        sendMessageMock.mockReset().mockImplementation(async ({
+            type,
+            patch,
+        }: { type: string; patch: Partial<Settings> }) => {
+            if (type === 'open-youtube-announcement') {
+                return false;
+            }
+            return { ok: true, settings: { ...ALL_ENABLED, ...patch } };
+        });
         addedListeners = [];
         removedListeners = [];
 
         vi.stubGlobal('chrome', {
             i18n: { getMessage },
             runtime: {
-                getURL: (path: string) => `chrome-extension://test-id/${path}`,
+                id: 'test-id',
+                getURL: (file: string) => `chrome-extension://test-id/${file}`,
                 getManifest: () => ({ version: '2.3.4' }),
+                sendMessage: (message: { type: string }) => {
+                    return message.type === 'read-youtube-preference-failure'
+                        ? readPreferenceFailureMock()
+                        : sendMessageMock(message);
+                },
+                onMessage: { addListener: runtimeOnMessage, removeListener: vi.fn() },
             },
             permissions: {
-                contains: containsMock,
+                contains: (permissions: chrome.permissions.Permissions) => {
+                    return permissions.origins?.includes(YOUTUBE_URL_PATTERN)
+                        ? containsYouTubeMock(permissions)
+                        : containsMock(permissions);
+                },
                 request: requestMock,
                 remove: removeMock,
                 onAdded: { addListener: (listener: PermissionsListener) => addedListeners.push(listener) },
@@ -144,10 +170,9 @@ describe('popup Calendar access', () => {
             storage: {
                 local: {
                     get: storageGetMock,
-                    set: storageSetMock,
                 },
                 onChanged: {
-                    addListener: vi.fn(),
+                    addListener: storageOnChanged,
                     removeListener: vi.fn(),
                 },
             },
@@ -161,7 +186,7 @@ describe('popup Calendar access', () => {
             for (const id of CHECKBOX_IDS) {
                 expect(checkbox(id).checked).toBe(true);
             }
-            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(3,3)');
+            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(3,4)');
         });
 
         it('previews every button name as a localized list on the main row', async () => {
@@ -169,7 +194,7 @@ describe('popup Calendar access', () => {
 
             expect(document.getElementById('buttons-open-label')?.textContent).toBe('popup_buttons_label');
             expect(document.getElementById('buttons-preview')?.textContent)
-                .toBe('Upgrade, Ask Gemini, Suggest file moves');
+                .toBe('Upgrade, Ask Gemini, Suggest file moves, Ask YouTube');
             expect(document.getElementById('hide-file-moves-label')?.textContent).toBe('Suggest file moves');
             expect(document.getElementById('hide-file-moves-scope')?.textContent)
                 .toBe('popup_button_file_moves_scope');
@@ -193,6 +218,7 @@ describe('popup Calendar access', () => {
                 ['hide-upgrade', 'Upgrade', 'popup_button_upgrade_scope'],
                 ['hide-gemini', 'Ask Gemini', 'popup_button_gemini_scope'],
                 ['hide-file-moves', 'Suggest file moves', 'popup_button_file_moves_scope'],
+                ['hide-ask-youtube', 'Ask YouTube', 'popup_button_ask_youtube_permission'],
             ].map(([id, name, description]) => ({
 
                 id,
@@ -209,17 +235,13 @@ describe('popup Calendar access', () => {
             await loadPopup();
 
             expect(document.getElementById('buttons-preview')?.textContent)
-                .toBe('Upgrade、Ask Gemini、Suggest file moves');
+                .toBe('Upgrade、Ask Gemini、Suggest file moves、Ask YouTube');
         });
 
         it('renders the authoritative stored settings once loaded, overriding the cache', async () => {
-            localStorage.setItem('settings-cache', JSON.stringify({
-                hideUpgrade: true,
-                hideGemini: true,
-                hideFileMoves: true,
-            }));
+            localStorage.setItem('settings-cache', JSON.stringify(ALL_ENABLED));
             storageGetMock.mockResolvedValue({
-                settings: { hideUpgrade: false, hideGemini: true, hideFileMoves: false },
+                settings: { ...ALL_ENABLED, hideUpgrade: false, hideFileMoves: false },
             });
 
             await loadPopup();
@@ -227,7 +249,7 @@ describe('popup Calendar access', () => {
             expect(checkbox('hide-upgrade').checked).toBe(false);
             expect(checkbox('hide-gemini').checked).toBe(true);
             expect(checkbox('hide-file-moves').checked).toBe(false);
-            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(1,3)');
+            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(1,4)');
         });
 
         it('starts file moves from the Gemini choice saved before it existed', async () => {
@@ -244,43 +266,37 @@ describe('popup Calendar access', () => {
             { id: 'hide-upgrade', settingKey: 'hideUpgrade' },
             { id: 'hide-gemini', settingKey: 'hideGemini' },
             { id: 'hide-file-moves', settingKey: 'hideFileMoves' },
-        ])('saves $id under its own settings key, leaving the others untouched', async ({ id, settingKey }) => {
+        ])('sends only the $id choice to the settings writer', async ({ id, settingKey }) => {
             await loadPopup();
 
             toggleCheckbox(id, false);
 
             await vi.waitFor(() => {
-                expect(storageSetMock).toHaveBeenCalledWith({
-                    settings: {
-                        hideUpgrade: true,
-                        hideGemini: true,
-                        hideFileMoves: true,
-                        [settingKey]: false,
-                    },
+                expect(sendMessageMock).toHaveBeenCalledWith({
+                    type: 'save-settings',
+                    patch: { [settingKey]: false },
                 });
             });
         });
 
         it('counts a change right away, before storage answers', async () => {
             await loadPopup();
-            storageGetMock.mockReturnValue(new Promise(() => {}));
+            sendMessageMock.mockReturnValue(new Promise(() => {}));
 
             toggleCheckbox('hide-file-moves', false);
 
-            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(2,3)');
+            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(2,4)');
         });
 
         it('keeps every change of quick successive edits and shows them on reopening', async () => {
-            let stored: Record<string, unknown> = {};
-            storageGetMock.mockImplementation(async () => {
-                const snapshot = structuredClone(stored);
-                await new Promise((resolve) => {
-                    setTimeout(resolve, 5);
-                });
-                return snapshot;
-            });
-            storageSetMock.mockImplementation(async (items: Record<string, unknown>) => {
-                stored = { ...stored, ...structuredClone(items) };
+            let settings = { ...ALL_ENABLED, hideAskYouTube: false };
+            storageGetMock.mockResolvedValue({ settings });
+            sendMessageMock.mockImplementation(async ({ type, patch }: { type: string; patch: Partial<Settings> }) => {
+                if (type === 'open-youtube-announcement') {
+                    return false;
+                }
+                settings = { ...settings, ...patch };
+                return { ok: true, settings };
             });
             await loadPopup();
 
@@ -289,9 +305,14 @@ describe('popup Calendar access', () => {
             toggleCheckbox('hide-upgrade', true);
             toggleCheckbox('hide-gemini', false);
 
-            const expected = { hideUpgrade: true, hideGemini: false, hideFileMoves: false };
+            const expected = {
+
+                ...ALL_ENABLED,
+                hideGemini: false,
+                hideFileMoves: false,
+                hideAskYouTube: false,
+            };
             await vi.waitFor(() => {
-                expect(stored).toEqual({ settings: expected });
                 expect(JSON.parse(localStorage.getItem('settings-cache') ?? '{}')).toEqual(expected);
             });
 
@@ -304,7 +325,7 @@ describe('popup Calendar access', () => {
             expect(checkbox('hide-upgrade').checked).toBe(true);
             expect(checkbox('hide-gemini').checked).toBe(false);
             expect(checkbox('hide-file-moves').checked).toBe(false);
-            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(1,3)');
+            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(1,4)');
         });
 
         it('does not touch Calendar access when a button changes', async () => {
@@ -313,7 +334,7 @@ describe('popup Calendar access', () => {
             toggleCheckbox('hide-upgrade', false);
 
             await vi.waitFor(() => {
-                expect(storageSetMock).toHaveBeenCalled();
+                expect(sendMessageMock).toHaveBeenCalled();
             });
             expect(requestMock).not.toHaveBeenCalled();
             expect(removeMock).not.toHaveBeenCalled();
@@ -373,6 +394,276 @@ describe('popup Calendar access', () => {
         });
     });
 
+    describe('Ask YouTube', () => {
+        const element = (id: string): HTMLElement => {
+            return document.getElementById(id) as HTMLElement;
+        };
+
+        const expectReady = async (): Promise<void> => {
+            await vi.waitFor(() => {
+                expect(checkbox('hide-ask-youtube').disabled).toBe(false);
+            });
+        };
+
+        it('leaves cached YouTube on hidden and non-interactive until it confirms the grant', async () => {
+            localStorage.setItem('settings-cache', JSON.stringify(ALL_ENABLED));
+            const access = deferred<boolean>();
+            containsYouTubeMock.mockReturnValue(access.promise);
+
+            await loadPopup();
+            const toggle = checkbox('hide-ask-youtube');
+            const row = toggle.closest('label');
+            expect(row?.hasAttribute('data-pending')).toBe(true);
+            expect(toggle.checked).toBe(false);
+            expect(toggle.disabled).toBe(true);
+            expect(element('buttons-count').hasAttribute('data-pending')).toBe(true);
+
+            access.resolve(true);
+            await expectReady();
+            expect(row?.hasAttribute('data-pending')).toBe(false);
+            expect(toggle.checked).toBe(true);
+            expect(element('buttons-count').textContent).toBe('popup_buttons_count(4,4)');
+            expect(element('buttons-count').hasAttribute('data-pending')).toBe(false);
+        });
+
+        it('keeps an open instance stable until dismissed or enabled', async () => {
+            const announcement = deferred<boolean>();
+            const start = vi.spyOn(Date, 'now').mockReturnValue(10_000);
+            sendMessageMock.mockImplementation(async ({ type }) => {
+                if (type === 'open-youtube-announcement') {
+                    return announcement.promise;
+                }
+                if (type === 'finish-youtube-announcement') {
+                    return { ok: true };
+                }
+                return null;
+            });
+            await import('../../../src/popup');
+            expect(sendMessageMock).toHaveBeenCalledWith({ type: 'open-youtube-announcement', openedAtMs: 10_000 });
+            start.mockReturnValue(45_000);
+            announcement.resolve(true);
+            try {
+                await vi.waitFor(() => {
+                    expect(element('youtube-announcement').hidden).toBe(false);
+                });
+                element('buttons-open').click();
+                element('buttons-back').click();
+                expect(element('youtube-announcement').hidden).toBe(false);
+                expect(sendMessageMock.mock.calls.filter(([{ type }]) => type === 'open-youtube-announcement'))
+                    .toHaveLength(1);
+                expect(element('youtube-announcement-dismiss').getAttribute('aria-label'))
+                    .toBe('youtube_announcement_dismiss');
+                element('youtube-announcement-dismiss').focus();
+                element('youtube-announcement-dismiss').click();
+                await vi.waitFor(() => {
+                    expect(element('youtube-announcement').hidden).toBe(true);
+                    expect(document.activeElement).toBe(element('buttons-open'));
+                });
+            } finally {
+                start.mockRestore();
+            }
+        });
+
+        it('holds both controls pending for the same direct request and announces a decline', async () => {
+            const result = deferred<string>();
+            sendMessageMock.mockImplementation(async ({ type }) => {
+                if (type === 'open-youtube-announcement') {
+                    return true;
+                }
+                if (type === 'request-youtube-enable') {
+                    return result.promise;
+                }
+                return null;
+            });
+            await loadPopup();
+            await expectReady();
+
+            const enable = element('youtube-announcement-enable') as HTMLButtonElement;
+            enable.click();
+            expect(sendMessageMock).toHaveBeenCalledWith({ type: 'request-youtube-enable' });
+            expect(enable.disabled).toBe(true);
+            const toggle = checkbox('hide-ask-youtube');
+            expect(toggle.disabled).toBe(true);
+            expect(toggle.checked).toBe(false);
+            expect(element('buttons-count').textContent).toBe('popup_buttons_count(3,4)');
+            expect(checkbox('calendar-access').disabled).toBe(false);
+            enable.click();
+            expect(sendMessageMock.mock.calls.filter(([{ type }]) => type === 'request-youtube-enable'))
+                .toHaveLength(1);
+
+            result.resolve('declined');
+            await expectReady();
+            expect(element('youtube-announcement-status').getAttribute('role')).toBe('status');
+            expect(element('youtube-announcement-status').textContent).toBe('youtube_access_declined');
+            expect(toggle.checked).toBe(false);
+            expect(element('youtube-announcement').hidden).toBe(false);
+        });
+
+        it('clears a declined-access hint after a grant when hiding stays off', async () => {
+            storageGetMock.mockResolvedValue({ settings: { ...ALL_ENABLED, hideAskYouTube: false } });
+            sendMessageMock.mockImplementation(async ({ type }) => {
+                return type === 'request-youtube-enable' ? 'declined' : null;
+            });
+            await loadPopup();
+            await expectReady();
+            element('buttons-open').click();
+
+            toggleCheckbox('hide-ask-youtube', true);
+            await expectReady();
+            expect(element('hide-ask-youtube-status').textContent).toBe('youtube_access_declined');
+
+            containsYouTubeMock.mockResolvedValue(true);
+            for (const listener of addedListeners) {
+                listener({ origins: [YOUTUBE_URL_PATTERN] });
+            }
+
+            await vi.waitFor(() => {
+                expect(element('hide-ask-youtube-scope').textContent).toBe('popup_button_ask_youtube_scope');
+                expect(element('hide-ask-youtube-status').textContent).toBe('');
+            });
+            expect(checkbox('hide-ask-youtube').checked).toBe(false);
+        });
+
+        it('uses the accepted choice from the checkbox and removes the announcement after activation', async () => {
+            const result = deferred<string>();
+            sendMessageMock.mockImplementation(async ({ type }) => {
+                if (type === 'open-youtube-announcement') {
+                    return true;
+                }
+                if (type === 'request-youtube-enable') {
+                    return result.promise;
+                }
+                return null;
+            });
+            await loadPopup();
+            await expectReady();
+            element('buttons-open').click();
+            const toggle = checkbox('hide-ask-youtube');
+            toggle.focus();
+
+            toggleCheckbox('hide-ask-youtube', true);
+
+            expect(sendMessageMock).toHaveBeenCalledWith({ type: 'request-youtube-enable' });
+            expect(toggle.checked).toBe(false);
+            expect(toggle.disabled).toBe(true);
+            containsYouTubeMock.mockResolvedValue(true);
+            for (const listener of addedListeners) {
+                listener({ origins: [YOUTUBE_URL_PATTERN] });
+            }
+            for (const [listener] of runtimeOnMessage.mock.calls) {
+                listener({ type: 'youtube-announcement-finished' }, { id: 'test-id' });
+            }
+            result.resolve('applied');
+
+            await expectReady();
+            expect(toggle.checked).toBe(true);
+            expect(document.activeElement).toBe(toggle);
+            expect(element('hide-ask-youtube-scope').textContent).toBe('popup_button_ask_youtube_scope');
+            expect(element('buttons-count').textContent).toBe('popup_buttons_count(4,4)');
+            element('buttons-back').click();
+            expect(element('youtube-announcement').hidden).toBe(true);
+        });
+
+        it('reopening after a failed write offers a retry for the original choice', async () => {
+            const failure = { enabled: false, previous: true };
+            containsYouTubeMock.mockResolvedValue(true);
+            readPreferenceFailureMock.mockResolvedValue({ ok: true, failure });
+            sendMessageMock.mockImplementation(async ({ type }) => {
+                if (type === 'save-youtube-preference') {
+                    storageGetMock.mockResolvedValue({ settings: { ...ALL_ENABLED, hideAskYouTube: false } });
+                    readPreferenceFailureMock.mockResolvedValue({ ok: true, failure: null });
+                    return 'applied';
+                }
+                return false;
+            });
+            await loadPopup();
+            await expectReady();
+            element('buttons-open').click();
+
+            expect(checkbox('hide-ask-youtube').checked).toBe(true);
+            expect(element('hide-ask-youtube-status').textContent).toBe('youtube_access_failed');
+            expect(element('hide-ask-youtube-retry').textContent).toBe('youtube_retry');
+            element('hide-ask-youtube-retry').focus();
+            element('hide-ask-youtube-retry').click();
+
+            expect(sendMessageMock).toHaveBeenCalledWith({
+                type: 'save-youtube-preference',
+                enabled: false,
+                retry: failure,
+            });
+            await expectReady();
+            expect(checkbox('hide-ask-youtube').checked).toBe(false);
+            expect(element('hide-ask-youtube-retry').hidden).toBe(true);
+            expect(document.activeElement).toBe(checkbox('hide-ask-youtube'));
+        });
+
+        it('ignores a failed write whose previous preference has already changed', async () => {
+            containsYouTubeMock.mockResolvedValue(true);
+            storageGetMock.mockResolvedValue({ settings: { ...ALL_ENABLED, hideAskYouTube: false } });
+            readPreferenceFailureMock.mockResolvedValue({
+                ok: true,
+                failure: { enabled: false, previous: true },
+            });
+            await loadPopup();
+            await expectReady();
+            element('buttons-open').click();
+
+            expect(checkbox('hide-ask-youtube').checked).toBe(false);
+            expect(element('hide-ask-youtube-status').textContent).toBe('');
+            expect(element('hide-ask-youtube-retry').hidden).toBe(true);
+        });
+
+        it('retries registration without prompting or changing the preference', async () => {
+            const key = 'optionalSiteFailure:youtube';
+            containsYouTubeMock.mockResolvedValue(true);
+            storageGetMock.mockResolvedValue({ [key]: true });
+            sendMessageMock.mockImplementation(async ({ type }) => {
+                if (type === 'reconcile-optional-site') {
+                    storageGetMock.mockResolvedValue({});
+                    return { ok: true };
+                }
+                return null;
+            });
+            await loadPopup();
+            await expectReady();
+            element('buttons-open').click();
+
+            expect(element('hide-ask-youtube-status').textContent).toBe('youtube_access_failed');
+            element('hide-ask-youtube-retry').click();
+
+            expect(sendMessageMock).toHaveBeenCalledWith({
+                type: 'reconcile-optional-site',
+                site: 'youtube',
+                retry: true,
+            });
+            await expectReady();
+            expect(element('hide-ask-youtube-retry').hidden).toBe(true);
+            expect(checkbox('hide-ask-youtube').checked).toBe(true);
+            expect(requestMock).not.toHaveBeenCalled();
+        });
+
+        it('follows settings from another view without accepting an older permission snapshot', async () => {
+            const first = deferred<boolean>();
+            containsYouTubeMock.mockReturnValueOnce(first.promise).mockResolvedValue(true);
+            await loadPopup();
+
+            storageGetMock.mockResolvedValue({ settings: { ...ALL_ENABLED, hideAskYouTube: false } });
+            for (const [listener] of storageOnChanged.mock.calls) {
+                listener({
+                    settings: { oldValue: ALL_ENABLED, newValue: { ...ALL_ENABLED, hideAskYouTube: false } },
+                }, 'local');
+            }
+            await expectReady();
+            expect(checkbox('hide-ask-youtube').checked).toBe(false);
+            first.resolve(false);
+            await new Promise((resolve) => {
+                setTimeout(resolve, 0);
+            });
+            expect(element('hide-ask-youtube-scope').textContent).toBe('popup_button_ask_youtube_scope');
+            expect(element('buttons-count').textContent).toBe('popup_buttons_count(3,4)');
+        });
+    });
+
     it('renders granted access from the browser permission state', async () => {
         containsMock.mockResolvedValue(true);
 
@@ -407,20 +698,28 @@ describe('popup Calendar access', () => {
         await loadPopup();
         const toggle = document.getElementById('calendar-access') as HTMLInputElement;
 
+        containsMock.mockResolvedValue(true);
         for (const listener of addedListeners) {
             listener({ origins: [CALENDAR_URL_PATTERN] });
         }
-        expect(toggle.checked).toBe(true);
+        await vi.waitFor(() => {
+            expect(toggle.checked).toBe(true);
+        });
 
+        containsMock.mockResolvedValue(false);
+        const readCount = containsMock.mock.calls.length;
         for (const listener of removedListeners) {
             listener({ origins: ['https://example.com/*'] });
         }
+        expect(containsMock).toHaveBeenCalledTimes(readCount);
         expect(toggle.checked).toBe(true);
 
         for (const listener of removedListeners) {
             listener({ origins: [CALENDAR_URL_PATTERN] });
         }
-        expect(toggle.checked).toBe(false);
+        await vi.waitFor(() => {
+            expect(toggle.checked).toBe(false);
+        });
     });
 
     it('reveals async access only after applying its authoritative state', async () => {

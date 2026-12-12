@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Features
+
+* Hide Ask YouTube next to search and Ask below videos on desktop YouTube after granting optional access ([#44](https://github.com/maximtop/hide-gmail-upgrade-button/issues/44)).
+
 ## [0.5.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.4.1...v0.5.0) (2026-11-29)
 
 

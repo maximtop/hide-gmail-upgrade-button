@@ -1,0 +1,44 @@
+/**
+ * @file Activates and restores the YouTube page in the extension's isolated world.
+ */
+
+import { YOUTUBE_HOSTNAME } from '../common/constants';
+
+import { startYouTubeHiding } from './hiding';
+
+import type { ExtensionMessage } from '../common/messages';
+
+declare global {
+    /**
+     * Extension-world state shared by programmatic and registered injections.
+     */
+    interface Window {
+        /**
+         * Set only while the YouTube content script owns this document.
+         */
+        hgubYouTubeContentScriptLoaded?: boolean;
+    }
+}
+
+if (window.location.hostname === YOUTUBE_HOSTNAME && !window.hgubYouTubeContentScriptLoaded) {
+    const stop = startYouTubeHiding(document);
+    window.hgubYouTubeContentScriptLoaded = true;
+
+    const handleMessage = (
+        message: ExtensionMessage | null | undefined,
+        sender: chrome.runtime.MessageSender,
+    ): void => {
+        if (
+            sender.id === chrome.runtime.id
+            && message?.type === 'disable-optional-site'
+            && message.site === 'youtube'
+            && window.location.hostname === YOUTUBE_HOSTNAME
+        ) {
+            stop();
+            chrome.runtime.onMessage.removeListener(handleMessage);
+            delete window.hgubYouTubeContentScriptLoaded;
+        }
+    };
+
+    chrome.runtime.onMessage.addListener(handleMessage);
+}

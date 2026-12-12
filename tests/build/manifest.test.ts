@@ -53,10 +53,30 @@ describe('updateManifest', () => {
             expect(result.manifest_version).toBe(3);
             expect(result.default_locale).toBe('en');
             expect(result.version).toBe(VERSION);
-            expect(result.background).toBeDefined();
-            expect(result.optional_host_permissions).toContain('https://calendar.google.com/*');
-            expect(result.host_permissions).not.toContain('https://calendar.google.com/*');
-            expect(result.content_scripts[0].matches).not.toContain('https://calendar.google.com/*');
+            const optionalHosts = ['https://calendar.google.com/*', 'https://www.youtube.com/*'];
+            const requiredHosts = [
+                'https://mail.google.com/*',
+                'https://drive.google.com/*',
+                'https://docs.google.com/*',
+            ];
+            expect(result.optional_host_permissions).toEqual(optionalHosts);
+            expect(result.host_permissions).toEqual(requiredHosts);
+            expect(result.content_scripts).toEqual([{
+                matches: requiredHosts,
+                js: ['content-script.js'],
+                css: ['prehide.css'],
+                run_at: 'document_start',
+            }]);
+            expect(result.permissions).toEqual(['storage', 'scripting']);
+            if (browser === BROWSER_TARGETS.FIREFOX) {
+                expect(result.background).toEqual({ scripts: ['background.js'] });
+                expect(result.browser_specific_settings.gecko.strict_min_version).toBe('128.0');
+                expect(result.minimum_chrome_version).toBeUndefined();
+            } else {
+                expect(result.background).toEqual({ service_worker: 'background.js' });
+                expect(result.minimum_chrome_version).toBe('102');
+                expect(result.browser_specific_settings).toBeUndefined();
+            }
         }
     });
 });

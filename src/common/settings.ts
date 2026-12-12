@@ -1,12 +1,9 @@
 /**
- * @file Typed extension settings: contract, safe defaults, validation and a
- * storage adapter over `chrome.storage.local`.
- *
- * The adapter is the single read/write point for settings — popup and
- * content script never touch raw storage keys directly, and change
- * propagation relies on `chrome.storage.onChanged`, so there is no separate
- * messaging layer to keep in sync.
+ * @file Typed extension settings with local storage reads and change
+ * notifications. All writes go through the background worker.
  */
+
+import type { SaveSettingsMessage, SaveSettingsResponse } from './messages';
 
 /**
  * User-facing settings of the extension.
@@ -29,19 +26,27 @@ export interface Settings {
      * Whether the Suggest file moves chip in the My Drive toolbar is hidden.
      */
     hideFileMoves: boolean;
+
+    /**
+     * Whether Ask YouTube and Ask below videos are hidden when YouTube access is granted.
+     */
+    hideAskYouTube: boolean;
 }
 
 /**
- * Safe defaults: the extension hides every button out of the box — that is
- * its single purpose; the user can switch each off in the popup.
+ * Default hiding preferences. Optional sites still require browser access.
  */
 export const DEFAULT_SETTINGS: Settings = {
     hideUpgrade: true,
     hideGemini: true,
     hideFileMoves: true,
+    hideAskYouTube: true,
 };
 
-const STORAGE_KEY = 'settings';
+/**
+ * Local storage entry shared by the settings reader and background writer.
+ */
+export const SETTINGS_STORAGE_KEY = 'settings';
 
 /**
  * Validates a raw storage value into a complete settings object: unknown
@@ -64,6 +69,9 @@ export const validateSettings = (raw: unknown): Settings => {
         hideUpgrade: typeof source.hideUpgrade === 'boolean' ? source.hideUpgrade : DEFAULT_SETTINGS.hideUpgrade,
         hideGemini,
         hideFileMoves: typeof source.hideFileMoves === 'boolean' ? source.hideFileMoves : hideGemini,
+        hideAskYouTube: typeof source.hideAskYouTube === 'boolean'
+            ? source.hideAskYouTube
+            : DEFAULT_SETTINGS.hideAskYouTube,
     };
 };
 
@@ -73,50 +81,46 @@ export const validateSettings = (raw: unknown): Settings => {
  * @returns Validated settings, defaults when nothing is stored.
  */
 export const loadSettings = async (): Promise<Settings> => {
-    const stored = await chrome.storage.local.get(STORAGE_KEY);
-    return validateSettings(stored[STORAGE_KEY]);
+    const stored = await chrome.storage.local.get(SETTINGS_STORAGE_KEY);
+    return validateSettings(stored[SETTINGS_STORAGE_KEY]);
 };
 
-let pendingSave: Promise<unknown> = Promise.resolve();
-
 /**
- * Merges a partial update into the stored settings and persists the result.
- *
- * Saves run one after another: each read-merge-write starts only after the
- * previous one has written, so quick successive edits of different fields
- * never overwrite each other with a stale read.
+ * Sends a partial update to the background worker, which serializes writes
+ * from all extension views.
  *
  * @param patch Fields to change.
  *
  * @returns The complete settings that were persisted.
+ *
+ * @throws If the write is not confirmed by the worker.
  */
-export const saveSettings = (patch: Partial<Settings>): Promise<Settings> => {
-    const write = async (): Promise<Settings> => {
-        const current = await loadSettings();
-        const next: Settings = { ...current, ...patch };
-        await chrome.storage.local.set({ [STORAGE_KEY]: next });
-        return next;
-    };
-
-    const result = pendingSave.then(write);
-    pendingSave = result.catch(() => undefined);
-    return result;
+export const saveSettings = async (patch: Partial<Settings>): Promise<Settings> => {
+    const response = await chrome.runtime.sendMessage<SaveSettingsMessage, SaveSettingsResponse | undefined>({
+        type: 'save-settings',
+        patch,
+    });
+    if (!response?.ok) {
+        throw new Error('Could not save settings.');
+    }
+    return response.settings;
 };
 
 /**
  * Subscribes to settings changes made anywhere in the extension.
  *
- * @param onChange Called with the new validated settings.
+ * @param onChange Called with the validated new and previous settings.
  *
  * @returns Unsubscribe function.
  */
-export const subscribeToSettings = (onChange: (settings: Settings) => void): () => void => {
+export const subscribeToSettings = (onChange: (next: Settings, previous: Settings) => void): () => void => {
     const listener = (
         changes: Record<string, chrome.storage.StorageChange>,
         area: string,
     ): void => {
-        if (area === 'local' && changes[STORAGE_KEY]) {
-            onChange(validateSettings(changes[STORAGE_KEY].newValue));
+        const change = changes[SETTINGS_STORAGE_KEY];
+        if (area === 'local' && change) {
+            onChange(validateSettings(change.newValue), validateSettings(change.oldValue));
         }
     };
 

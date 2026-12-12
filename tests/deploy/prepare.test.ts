@@ -264,7 +264,12 @@ describe('Firefox approval notes', () => {
         prepare(envFor(Store.Firefox, DeployMode.Submit));
         const notes = writtenNotes() ?? '';
         expect(notes).toContain(`https://github.com/fixture/repository/blob/v1.2.3/${AMO_REVIEW_NOTES_PATH}`);
+        expect(notes).toContain('Ask YouTube next to search');
+        expect(notes).toContain('Ask below videos');
+        expect(notes).toContain('optional YouTube access');
+        expect(notes).toContain('optional Calendar access');
         expect(notes).toContain('no remote code');
+        expect(notes).toContain('no network requests');
         expect(notes).not.toContain(REVIEW_INSTRUCTIONS);
         expect(amoNotesLength(notes)).toBeLessThanOrEqual(AMO_APPROVAL_NOTES_OWN_LIMIT);
     });

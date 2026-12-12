@@ -1,3 +1,7 @@
+/**
+ * @file Settings validation and extension settings adapter tests.
+ */
+
 import {
     beforeEach,
     describe,
@@ -27,16 +31,23 @@ describe('validateSettings', () => {
             hideUpgrade: false,
             hideGemini: DEFAULT_SETTINGS.hideGemini,
             hideFileMoves: false,
+            hideAskYouTube: true,
         });
         expect(validateSettings({ hideGemini: false, hideFileMoves: true })).toEqual({
             hideUpgrade: DEFAULT_SETTINGS.hideUpgrade,
             hideGemini: false,
             hideFileMoves: true,
+            hideAskYouTube: true,
         });
     });
 
     it('rejects non-boolean field values', () => {
-        expect(validateSettings({ hideUpgrade: 'yes', hideGemini: 1, hideFileMoves: 'no' })).toEqual(DEFAULT_SETTINGS);
+        expect(validateSettings({
+            hideUpgrade: 'yes',
+            hideGemini: 1,
+            hideFileMoves: 'no',
+            hideAskYouTube: 'no',
+        })).toEqual(DEFAULT_SETTINGS);
     });
 
     it('drops unknown fields', () => {
@@ -46,6 +57,7 @@ describe('validateSettings', () => {
             hideUpgrade: false,
             hideGemini: DEFAULT_SETTINGS.hideGemini,
             hideFileMoves: DEFAULT_SETTINGS.hideFileMoves,
+            hideAskYouTube: true,
         });
         expect('legacyField' in result).toBe(false);
     });
@@ -57,6 +69,7 @@ describe('validateSettings', () => {
                 hideUpgrade: false,
                 hideGemini,
                 hideFileMoves: hideGemini,
+                hideAskYouTube: true,
             });
         },
     );
@@ -64,18 +77,19 @@ describe('validateSettings', () => {
 
 describe('settings storage adapter', () => {
     const getMock = vi.fn();
-    const setMock = vi.fn();
+    const sendMessageMock = vi.fn();
     const addListenerMock = vi.fn();
     const removeListenerMock = vi.fn();
 
     beforeEach(() => {
         getMock.mockReset().mockResolvedValue({});
-        setMock.mockReset().mockResolvedValue(undefined);
+        sendMessageMock.mockReset();
         addListenerMock.mockReset();
         removeListenerMock.mockReset();
         vi.stubGlobal('chrome', {
+            runtime: { sendMessage: sendMessageMock },
             storage: {
-                local: { get: getMock, set: setMock },
+                local: { get: getMock },
                 onChanged: { addListener: addListenerMock, removeListener: removeListenerMock },
             },
         });
@@ -90,86 +104,51 @@ describe('settings storage adapter', () => {
     it('loadSettings validates whatever was actually stored', async () => {
         getMock.mockResolvedValue({ settings: { hideUpgrade: false, legacyField: true } });
 
-        await expect(loadSettings()).resolves.toEqual({ hideUpgrade: false, hideGemini: true, hideFileMoves: true });
-    });
-
-    it('saveSettings merges the patch onto the currently stored settings, keeping the other fields', async () => {
-        getMock.mockResolvedValue({ settings: { hideUpgrade: false, hideGemini: true, hideFileMoves: true } });
-
-        const result = await saveSettings({ hideGemini: false });
-
-        expect(result).toEqual({ hideUpgrade: false, hideGemini: false, hideFileMoves: true });
-        expect(setMock).toHaveBeenCalledWith({
-            settings: { hideUpgrade: false, hideGemini: false, hideFileMoves: true },
+        await expect(loadSettings()).resolves.toEqual({
+            hideUpgrade: false,
+            hideGemini: true,
+            hideFileMoves: true,
+            hideAskYouTube: true,
         });
     });
 
-    describe('with settings saved before Suggest file moves existed', () => {
-        let stored: Record<string, unknown>;
+    it('defaults YouTube on independently of Gemini when migrating', async () => {
+        getMock.mockResolvedValue({ settings: { hideUpgrade: true, hideGemini: false } });
 
-        beforeEach(() => {
-            stored = { settings: { hideUpgrade: true, hideGemini: false } };
-            getMock.mockImplementation(async () => structuredClone(stored));
-            setMock.mockImplementation(async (items: Record<string, unknown>) => {
-                stored = { ...stored, ...structuredClone(items) };
-            });
-        });
-
-        it('keeps both saved choices and starts file moves from the saved Gemini choice', async () => {
-            await expect(loadSettings()).resolves.toEqual({
-                hideUpgrade: true,
-                hideGemini: false,
-                hideFileMoves: false,
-            });
-        });
-
-        it('initializes file moves once: a later Gemini change leaves it alone', async () => {
-            await saveSettings({ hideGemini: true });
-
-            expect(stored).toEqual({ settings: { hideUpgrade: true, hideGemini: true, hideFileMoves: false } });
-            await expect(loadSettings()).resolves.toEqual({
-                hideUpgrade: true,
-                hideGemini: true,
-                hideFileMoves: false,
-            });
-        });
-    });
-
-    it('saveSettings keeps every change of quick successive saves of different fields', async () => {
-        let stored: Record<string, unknown> = {};
-        getMock.mockImplementation(async () => {
-            const snapshot = structuredClone(stored);
-            await new Promise((resolve) => {
-                setTimeout(resolve, 5);
-            });
-            return snapshot;
-        });
-        setMock.mockImplementation(async (items: Record<string, unknown>) => {
-            stored = { ...stored, ...structuredClone(items) };
-        });
-
-        const results = await Promise.all([
-            saveSettings({ hideUpgrade: false }),
-            saveSettings({ hideGemini: false }),
-            saveSettings({ hideFileMoves: false }),
-        ]);
-
-        expect(stored).toEqual({ settings: { hideUpgrade: false, hideGemini: false, hideFileMoves: false } });
-        expect(results[2]).toEqual({ hideUpgrade: false, hideGemini: false, hideFileMoves: false });
-    });
-
-    it('saveSettings still runs after a previous save failed', async () => {
-        setMock.mockRejectedValueOnce(new Error('quota exceeded'));
-
-        await expect(saveSettings({ hideUpgrade: false })).rejects.toThrow('quota exceeded');
-        await expect(saveSettings({ hideGemini: false })).resolves.toEqual({
+        await expect(loadSettings()).resolves.toEqual({
             hideUpgrade: true,
             hideGemini: false,
-            hideFileMoves: true,
+            hideFileMoves: false,
+            hideAskYouTube: true,
         });
     });
 
-    it('subscribeToSettings reports the new value, validated, for a local settings change', () => {
+    it('preserves a saved YouTube preference', async () => {
+        getMock.mockResolvedValue({ settings: { hideGemini: true, hideAskYouTube: false } });
+
+        await expect(loadSettings()).resolves.toMatchObject({ hideGemini: true, hideAskYouTube: false });
+    });
+
+    it('saveSettings sends a patch and returns the settings persisted by the worker', async () => {
+        const settings = {
+            hideUpgrade: false,
+            hideGemini: false,
+            hideFileMoves: true,
+            hideAskYouTube: false,
+        };
+        sendMessageMock.mockResolvedValue({ ok: true, settings });
+
+        await expect(saveSettings({ hideGemini: false })).resolves.toEqual(settings);
+        expect(sendMessageMock).toHaveBeenCalledWith({ type: 'save-settings', patch: { hideGemini: false } });
+    });
+
+    it.each([{ ok: false }, undefined])('saveSettings rejects when the write is not confirmed (%s)', async (reply) => {
+        sendMessageMock.mockResolvedValue(reply);
+
+        await expect(saveSettings({ hideGemini: false })).rejects.toThrow('Could not save settings.');
+    });
+
+    it('subscribeToSettings validates the new and previous values for a local settings change', () => {
         const onChange = vi.fn();
         subscribeToSettings(onChange);
         const listener = addListenerMock.mock.calls[0]?.[0] as (
@@ -177,9 +156,29 @@ describe('settings storage adapter', () => {
             area: string,
         ) => void;
 
-        listener({ settings: { newValue: { hideUpgrade: false, hideGemini: 'not-a-boolean' } } }, 'local');
+        listener({
+            settings: {
+                oldValue: { hideGemini: false, hideAskYouTube: false },
+                newValue: { hideUpgrade: false, hideGemini: 'not-a-boolean' },
+            },
+        }, 'local');
 
-        expect(onChange).toHaveBeenCalledWith({ hideUpgrade: false, hideGemini: true, hideFileMoves: true });
+        expect(onChange).toHaveBeenCalledWith(
+            {
+
+                hideUpgrade: false,
+                hideGemini: true,
+                hideFileMoves: true,
+                hideAskYouTube: true,
+            },
+            {
+
+                hideUpgrade: true,
+                hideGemini: false,
+                hideFileMoves: false,
+                hideAskYouTube: false,
+            },
+        );
     });
 
     it.each([
