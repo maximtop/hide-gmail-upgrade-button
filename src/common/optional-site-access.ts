@@ -2,6 +2,7 @@
  * @file Exact optional host permission requests, confirmation and event notifications.
  */
 
+import { OPTIONAL_SITE, SITE_RESULT } from './constants';
 import { OPTIONAL_SITE_FAILURE_KEYS, OPTIONAL_SITES } from './optional-sites';
 
 import type { OptionalSite } from './messages';
@@ -32,7 +33,7 @@ export const changeOptionalSiteAccess = async (site: OptionalSite, enabled: bool
     try {
         if (enabled) {
             await chrome.permissions.request(request);
-        } else if (site === 'calendar') {
+        } else if (site === OPTIONAL_SITE.CALENDAR) {
             await chrome.permissions.remove(request);
         }
     } catch {
@@ -40,6 +41,11 @@ export const changeOptionalSiteAccess = async (site: OptionalSite, enabled: bool
     }
     return readOptionalSiteAccess(site);
 };
+
+/**
+ * An access request can be declined even if a separate grant arrives concurrently.
+ */
+type PermissionRequestResult = typeof SITE_RESULT.GRANTED | typeof SITE_RESULT.DECLINED | typeof SITE_RESULT.FAILED;
 
 /**
  * Requests the exact origin from a user gesture and classifies the result
@@ -50,7 +56,7 @@ export const changeOptionalSiteAccess = async (site: OptionalSite, enabled: bool
  *
  * @returns Confirmed access, a definite decline or an unconfirmed request.
  */
-export const requestOptionalSiteAccess = async (site: OptionalSite): Promise<'granted' | 'declined' | 'failed'> => {
+export const requestOptionalSiteAccess = async (site: OptionalSite): Promise<PermissionRequestResult> => {
     let declined = false;
     try {
         declined = !await chrome.permissions.request({ origins: [OPTIONAL_SITES[site].origin] });
@@ -60,9 +66,9 @@ export const requestOptionalSiteAccess = async (site: OptionalSite): Promise<'gr
 
     const granted = await readOptionalSiteAccess(site).catch(() => false);
     if (declined) {
-        return 'declined';
+        return SITE_RESULT.DECLINED;
     }
-    return granted ? 'granted' : 'failed';
+    return granted ? SITE_RESULT.GRANTED : SITE_RESULT.FAILED;
 };
 
 /**

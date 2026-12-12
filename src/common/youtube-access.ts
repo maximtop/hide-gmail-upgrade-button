@@ -2,7 +2,7 @@
  * @file Client actions for the optional YouTube grant, preference and discovery.
  */
 
-import { MESSAGE_TYPE } from './constants';
+import { MESSAGE_TYPE, OPTIONAL_SITE, SITE_RESULT } from './constants';
 import { requestOptionalSiteAccess } from './optional-site-access';
 
 import type {
@@ -19,9 +19,10 @@ import type {
  */
 const sendAction = async (message: YouTubeMessage): Promise<YouTubeActionResult> => {
     try {
-        return await chrome.runtime.sendMessage<YouTubeMessage, YouTubeActionResult | undefined>(message) ?? 'failed';
+        const result = await chrome.runtime.sendMessage<YouTubeMessage, YouTubeActionResult | undefined>(message);
+        return result ?? SITE_RESULT.FAILED;
     } catch {
-        return 'failed';
+        return SITE_RESULT.FAILED;
     }
 };
 
@@ -39,8 +40,8 @@ export const setYouTubeHiding = async (enabled: boolean, hasAccess: boolean): Pr
         if (!chrome.runtime.getURL('').startsWith('moz-extension://')) {
             return sendAction({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE });
         }
-        const result = await requestOptionalSiteAccess('youtube');
-        if (result !== 'granted') {
+        const result = await requestOptionalSiteAccess(OPTIONAL_SITE.YOUTUBE);
+        if (result !== SITE_RESULT.GRANTED) {
             return result;
         }
     }

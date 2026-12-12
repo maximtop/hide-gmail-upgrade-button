@@ -2,7 +2,12 @@
  * @file Coordinates confirmed YouTube state and retries for an open extension view.
  */
 
-import { MESSAGE_TYPE, YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY } from './constants';
+import {
+    MESSAGE_TYPE,
+    OPTIONAL_SITE,
+    SITE_RESULT,
+    YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY,
+} from './constants';
 import {
     readOptionalSiteAccess,
     readOptionalSiteFailure,
@@ -119,9 +124,9 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
     const refresh = (): Promise<void> => {
         const snapshot = Promise.allSettled([
             loadSettings(),
-            readOptionalSiteAccess('youtube'),
+            readOptionalSiteAccess(OPTIONAL_SITE.YOUTUBE),
             readYouTubePreferenceFailure(),
-            readOptionalSiteFailure('youtube'),
+            readOptionalSiteFailure(OPTIONAL_SITE.YOUTUBE),
         ]);
         const current: Promise<void> = snapshot.then(([settings, access, failure, site]): Promise<void> | undefined => {
             if (latestRefresh !== current) {
@@ -168,11 +173,11 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
         pending = true;
         publish();
         // Calling the operation before the first await preserves the browser's user gesture.
-        const result = await operation().catch((): YouTubeActionResult => 'failed');
+        const result = await operation().catch((): YouTubeActionResult => SITE_RESULT.FAILED);
         actionFeedback = undefined;
-        if (result === 'declined' || result === 'failed') {
+        if (result === SITE_RESULT.DECLINED || result === SITE_RESULT.FAILED) {
             actionFeedback = {
-                key: result === 'declined' ? 'youtube_access_declined' : 'youtube_access_failed',
+                key: result === SITE_RESULT.DECLINED ? 'youtube_access_declined' : 'youtube_access_failed',
                 previousAccess,
                 previousPreference,
             };
@@ -182,14 +187,14 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
         publish();
     };
 
-    subscribeToOptionalSiteAccess('youtube', () => {
+    subscribeToOptionalSiteAccess(OPTIONAL_SITE.YOUTUBE, () => {
         void refresh();
     });
     chrome.storage.onChanged.addListener((changes, area) => {
         if (area === 'local' && (
             SETTINGS_STORAGE_KEY in changes
             || YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY in changes
-            || OPTIONAL_SITE_FAILURE_KEYS.youtube in changes
+            || OPTIONAL_SITE_FAILURE_KEYS[OPTIONAL_SITE.YOUTUBE] in changes
         )) {
             void refresh();
         }
@@ -210,11 +215,11 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
                 await run(async () => {
                     const response = await chrome.runtime.sendMessage<
                         ReconcileOptionalSiteMessage, { ok: boolean } | undefined
-                    >({ type: MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE, site: 'youtube', retry: true });
-                    return response?.ok ? 'applied' : 'failed';
+                    >({ type: MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE, site: OPTIONAL_SITE.YOUTUBE, retry: true });
+                    return response?.ok ? SITE_RESULT.APPLIED : SITE_RESULT.FAILED;
                 });
             } else if (readFailed) {
-                await run(() => Promise.resolve('applied'));
+                await run(() => Promise.resolve(SITE_RESULT.APPLIED));
             }
         },
     };

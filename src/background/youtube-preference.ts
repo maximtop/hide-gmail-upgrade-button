@@ -2,7 +2,7 @@
  * @file Commits explicit YouTube choices and protects reopened views from stale retries.
  */
 
-import { YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY } from '../common/constants';
+import { OPTIONAL_SITE, SITE_RESULT, YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY } from '../common/constants';
 import { readOptionalSiteAccess } from '../common/optional-site-access';
 
 import { reconcileOptionalSite } from './optional-site-support';
@@ -43,6 +43,11 @@ export const readYouTubePreferenceFailure = async (): Promise<YouTubePreferenceF
 };
 
 /**
+ * A write can fail or be superseded by a more recent user choice.
+ */
+type WriteFailure = typeof SITE_RESULT.FAILED | typeof SITE_RESULT.SUPERSEDED;
+
+/**
  * Applies a YouTube choice, optionally together with other settings from the same patch.
  *
  * @param patch Requested changes, including the YouTube choice.
@@ -53,10 +58,10 @@ export const readYouTubePreferenceFailure = async (): Promise<YouTubePreferenceF
 const commitChoice = (
     patch: YouTubeSettingsPatch,
     retry?: YouTubePreferenceFailure,
-): Promise<Settings | 'failed' | 'superseded'> => {
+): Promise<Settings | WriteFailure> => {
     const enabled = patch.hideAskYouTube;
     const operation = pendingChoice.then(async () => {
-        let outcome: 'failed' | 'superseded' = 'failed';
+        let outcome: WriteFailure = SITE_RESULT.FAILED;
         let attempted: YouTubePreferenceFailure | undefined;
         let settings: Settings;
         try {
@@ -68,11 +73,11 @@ const commitChoice = (
                         || failure?.enabled !== enabled
                         || failure.previous !== retry.previous
                         || previous !== retry.previous) {
-                        outcome = 'superseded';
+                        outcome = SITE_RESULT.SUPERSEDED;
                         throw new Error('The YouTube preference retry no longer matches the stored choice.');
                     }
                 }
-                if (enabled && !await readOptionalSiteAccess('youtube')) {
+                if (enabled && !await readOptionalSiteAccess(OPTIONAL_SITE.YOUTUBE)) {
                     throw new Error('YouTube access is required to enable hiding.');
                 }
                 attempted = { enabled, previous };
@@ -91,7 +96,7 @@ const commitChoice = (
         }
 
         unsavedFailure = undefined;
-        await reconcileOptionalSite('youtube').catch((error: unknown) => {
+        await reconcileOptionalSite(OPTIONAL_SITE.YOUTUBE).catch((error: unknown) => {
             console.debug('Could not reconcile the saved YouTube preference:', error);
         });
         return settings;
@@ -113,7 +118,7 @@ export const saveYouTubePreference = async (
     retry?: YouTubePreferenceFailure,
 ): Promise<YouTubeActionResult> => {
     const result = await commitChoice({ hideAskYouTube: enabled }, retry);
-    return typeof result === 'string' ? result : 'applied';
+    return typeof result === 'string' ? result : SITE_RESULT.APPLIED;
 };
 
 /**

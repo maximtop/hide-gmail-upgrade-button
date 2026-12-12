@@ -2,7 +2,7 @@
  * @file Persistent optional-site registrations and restoration of open tabs.
  */
 
-import { MESSAGE_TYPE } from '../common/constants';
+import { MESSAGE_TYPE, OPTIONAL_SITE } from '../common/constants';
 import { readOptionalSiteAccess, readOptionalSiteFailure } from '../common/optional-site-access';
 import { OPTIONAL_SITE_FAILURE_KEYS, OPTIONAL_SITES } from '../common/optional-sites';
 import { loadSettings } from '../common/settings';
@@ -13,8 +13,8 @@ import { finishYouTubeAnnouncement } from './youtube-announcement';
 import type { CalendarDisableMessage, OptionalSite, OptionalSiteDisableMessage } from '../common/messages';
 
 const pending: Record<OptionalSite, Promise<void>> = {
-    calendar: Promise.resolve(),
-    youtube: Promise.resolve(),
+    [OPTIONAL_SITE.CALENDAR]: Promise.resolve(),
+    [OPTIONAL_SITE.YOUTUBE]: Promise.resolve(),
 };
 const unsavedRestorations = new Set<string>();
 
@@ -62,7 +62,7 @@ const restoreOpenTabs = async (site: OptionalSite): Promise<boolean> => {
 
     const disable: OptionalSiteDisableMessage = { type: MESSAGE_TYPE.DISABLE_OPTIONAL_SITE, site };
     const legacy: CalendarDisableMessage = { type: MESSAGE_TYPE.DISABLE_GOOGLE_CALENDAR };
-    const messages = site === 'calendar' ? [disable, legacy] : [disable];
+    const messages = site === OPTIONAL_SITE.CALENDAR ? [disable, legacy] : [disable];
     await Promise.all(tabs.map(async ({ id }) => {
         if (typeof id === 'number') {
             await Promise.allSettled(messages.map(async (message) => {
@@ -211,7 +211,7 @@ export const reconcileOptionalSite = (site: OptionalSite, options: Reconciliatio
     const operation = pending[site].then(async () => {
         try {
             const active = await reconcile(site, options);
-            if (site === 'youtube' && active) {
+            if (site === OPTIONAL_SITE.YOUTUBE && active) {
                 await finishYouTubeAnnouncement().catch((error: unknown) => {
                     console.debug('Could not retire the YouTube announcement:', error);
                 });

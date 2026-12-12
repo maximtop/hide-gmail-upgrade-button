@@ -8,7 +8,7 @@
  */
 
 import { getButtonReportUrl } from '../common/button-report';
-import { ONBOARDING_PAGE_FILE } from '../common/constants';
+import { ONBOARDING_PAGE_FILE, OPTIONAL_SITE } from '../common/constants';
 import {
     changeOptionalSiteAccess,
     readOptionalSiteAccess,
@@ -170,7 +170,7 @@ const renderCalendarAccess = (enabled: boolean): void => {
 const refreshCalendarAccess = async (): Promise<void> => {
     calendarAccessRevision += 1;
     const revision = calendarAccessRevision;
-    const granted = await readOptionalSiteAccess('calendar').catch(() => undefined);
+    const granted = await readOptionalSiteAccess(OPTIONAL_SITE.CALENDAR).catch(() => undefined);
     if (revision === calendarAccessRevision && granted !== undefined) {
         renderCalendarAccess(granted);
     }
@@ -187,7 +187,7 @@ const updateCalendarAccess = async (toggle: HTMLInputElement): Promise<void> => 
     calendarAccessRevision += 1;
     const revision = calendarAccessRevision;
     toggle.toggleAttribute('disabled', true);
-    const granted = await changeOptionalSiteAccess('calendar', requestedEnabled).catch(() => undefined);
+    const granted = await changeOptionalSiteAccess(OPTIONAL_SITE.CALENDAR, requestedEnabled).catch(() => undefined);
     if (revision === calendarAccessRevision) {
         renderCalendarAccess(granted ?? !requestedEnabled);
     }
@@ -478,7 +478,7 @@ const initSync = (): void => {
     });
 
     // Access may also change on the onboarding page while the popup is open.
-    subscribeToOptionalSiteAccess('calendar', () => {
+    subscribeToOptionalSiteAccess(OPTIONAL_SITE.CALENDAR, () => {
         // The gesture will re-read access once the prompt or removal completes.
         if (!getToggle(CALENDAR_ACCESS_TOGGLE_ID)?.disabled
             || document.getElementById(CALENDAR_ACCESS_ROW_ID)?.hasAttribute('data-pending')) {

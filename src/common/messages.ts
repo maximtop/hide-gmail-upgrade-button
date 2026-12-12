@@ -2,7 +2,7 @@
  * @file Typed contracts for messages exchanged between extension contexts.
  */
 
-import type { MESSAGE_TYPE } from './constants';
+import type { MESSAGE_TYPE, OPTIONAL_SITE, SITE_RESULT } from './constants';
 import type { Settings } from './settings';
 
 /**
@@ -39,7 +39,7 @@ export type SaveSettingsResponse = { ok: true; settings: Settings } | { ok: fals
 /**
  * Host integrations managed through optional extension access.
  */
-export type OptionalSite = 'calendar' | 'youtube';
+export type OptionalSite = typeof OPTIONAL_SITE[keyof typeof OPTIONAL_SITE];
 
 /**
  * Requests that the current optional site stop observing and restore native controls.
@@ -79,7 +79,10 @@ export interface ReconcileOptionalSiteMessage {
 /**
  * Outcome of a deliberate attempt to change the YouTube preference.
  */
-export type YouTubeActionResult = 'applied' | 'declined' | 'failed' | 'superseded';
+export type YouTubeActionResult = typeof SITE_RESULT.APPLIED
+    | typeof SITE_RESULT.DECLINED
+    | typeof SITE_RESULT.FAILED
+    | typeof SITE_RESULT.SUPERSEDED;
 
 /**
  * An unresolved write and the preference active when it was attempted.

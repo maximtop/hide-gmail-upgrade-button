@@ -172,6 +172,25 @@ export const CALENDAR_HOSTNAME = 'calendar.google.com';
 export const CALENDAR_CONTENT_SCRIPT_ID = 'google-calendar';
 
 /**
+ * Site identifiers shared by permission checks, registrations and cleanup messages.
+ */
+export const OPTIONAL_SITE = {
+    CALENDAR: 'calendar',
+    YOUTUBE: 'youtube',
+} as const;
+
+/**
+ * Outcomes of optional host requests and the preference changes they enable.
+ */
+export const SITE_RESULT = {
+    GRANTED: 'granted',
+    DECLINED: 'declined',
+    FAILED: 'failed',
+    APPLIED: 'applied',
+    SUPERSEDED: 'superseded',
+} as const;
+
+/**
  * Message identifiers shared by extension views, the worker and content scripts.
  */
 export const MESSAGE_TYPE = {

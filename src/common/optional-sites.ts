@@ -7,6 +7,7 @@ import {
     CALENDAR_HOSTNAME,
     CALENDAR_URL_PATTERN,
     CONTENT_SCRIPT_FILE,
+    OPTIONAL_SITE,
     PREHIDE_STYLESHEET_FILE,
     YOUTUBE_CONTENT_SCRIPT_FILE,
     YOUTUBE_HOSTNAME,
@@ -56,14 +57,14 @@ interface OptionalSiteDefinition {
  * The permission gates and distinct script registrations for each optional site.
  */
 export const OPTIONAL_SITES: Readonly<Record<OptionalSite, OptionalSiteDefinition>> = {
-    calendar: {
+    [OPTIONAL_SITE.CALENDAR]: {
         host: CALENDAR_HOSTNAME,
         origin: CALENDAR_URL_PATTERN,
         id: CALENDAR_CONTENT_SCRIPT_ID,
         scriptFile: CONTENT_SCRIPT_FILE,
         stylesheetFile: PREHIDE_STYLESHEET_FILE,
     },
-    youtube: {
+    [OPTIONAL_SITE.YOUTUBE]: {
         host: YOUTUBE_HOSTNAME,
         origin: YOUTUBE_URL_PATTERN,
         id: 'youtube-ask',
@@ -77,6 +78,6 @@ export const OPTIONAL_SITES: Readonly<Record<OptionalSite, OptionalSiteDefinitio
  * Local storage entries for unresolved registration or open-tab work.
  */
 export const OPTIONAL_SITE_FAILURE_KEYS: Readonly<Record<OptionalSite, string>> = {
-    calendar: 'optionalSiteFailure:calendar',
-    youtube: 'optionalSiteFailure:youtube',
+    [OPTIONAL_SITE.CALENDAR]: 'optionalSiteFailure:calendar',
+    [OPTIONAL_SITE.YOUTUBE]: 'optionalSiteFailure:youtube',
 };

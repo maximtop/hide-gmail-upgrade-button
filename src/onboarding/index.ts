@@ -11,6 +11,7 @@
  */
 
 import { getButtonReportUrl } from '../common/button-report';
+import { OPTIONAL_SITE } from '../common/constants';
 import {
     changeOptionalSiteAccess,
     readOptionalSiteAccess,
@@ -83,7 +84,7 @@ const renderCalendarAccess = (enabled: boolean): void => {
 const refreshCalendarAccess = async (): Promise<void> => {
     calendarAccessRevision += 1;
     const revision = calendarAccessRevision;
-    const granted = await readOptionalSiteAccess('calendar').catch(() => undefined);
+    const granted = await readOptionalSiteAccess(OPTIONAL_SITE.CALENDAR).catch(() => undefined);
     if (revision === calendarAccessRevision && granted !== undefined) {
         renderCalendarAccess(granted);
     }
@@ -106,7 +107,7 @@ const updateCalendarAccess = async (enabled: boolean): Promise<void> => {
     disableButton.disabled = true;
     calendarDenied.hidden = true;
 
-    const granted = await changeOptionalSiteAccess('calendar', enabled).catch(() => undefined);
+    const granted = await changeOptionalSiteAccess(OPTIONAL_SITE.CALENDAR, enabled).catch(() => undefined);
     const access = granted ?? !enabled;
     renderCalendarAccess(access);
     calendarDenied.hidden = granted === undefined ? lastHintHidden : !enabled || granted;
@@ -209,7 +210,7 @@ enableButton.addEventListener('click', () => {
 disableButton.addEventListener('click', () => {
     void updateCalendarAccess(false);
 });
-subscribeToOptionalSiteAccess('calendar', () => {
+subscribeToOptionalSiteAccess(OPTIONAL_SITE.CALENDAR, () => {
     // A pending gesture reads access when it completes.
     if (!enableButton.disabled || calendarCard.hasAttribute('data-pending')) {
         void refreshCalendarAccess();

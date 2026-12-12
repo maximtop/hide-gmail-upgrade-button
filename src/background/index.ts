@@ -2,7 +2,13 @@
  * @file Background lifecycle, optional site maintenance and settings messages.
  */
 
-import { MESSAGE_TYPE, ONBOARDING_PAGE_FILE, POPUP_PAGE_FILE } from '../common/constants';
+import {
+    MESSAGE_TYPE,
+    ONBOARDING_PAGE_FILE,
+    OPTIONAL_SITE,
+    POPUP_PAGE_FILE,
+    SITE_RESULT,
+} from '../common/constants';
 import { requestOptionalSiteAccess } from '../common/optional-site-access';
 import { OPTIONAL_SITES } from '../common/optional-sites';
 import { subscribeToSettings } from '../common/settings';
@@ -31,7 +37,7 @@ import type {
     YouTubePreferenceFailureResponse,
 } from '../common/messages';
 
-const optionalSites = Object.keys(OPTIONAL_SITES) as OptionalSite[];
+const optionalSites = Object.values(OPTIONAL_SITE);
 
 let pendingYouTubeRequest: Promise<YouTubeActionResult> | undefined;
 
@@ -43,8 +49,8 @@ let pendingYouTubeRequest: Promise<YouTubeActionResult> | undefined;
  */
 const requestYouTubeEnable = (): Promise<YouTubeActionResult> => {
     if (!pendingYouTubeRequest) {
-        pendingYouTubeRequest = requestOptionalSiteAccess('youtube').then((result) => {
-            return result === 'granted' ? saveYouTubePreference(true) : result;
+        pendingYouTubeRequest = requestOptionalSiteAccess(OPTIONAL_SITE.YOUTUBE).then((result) => {
+            return result === SITE_RESULT.GRANTED ? saveYouTubePreference(true) : result;
         }).finally(() => {
             pendingYouTubeRequest = undefined;
         });
@@ -130,7 +136,7 @@ chrome.permissions.onRemoved.addListener((permissions) => {
 
 subscribeToSettings((next, previous) => {
     if (next.hideAskYouTube !== previous.hideAskYouTube) {
-        schedule('youtube');
+        schedule(OPTIONAL_SITE.YOUTUBE);
     }
 });
 
@@ -167,7 +173,7 @@ chrome.runtime.onMessage.addListener((
 
     switch (message?.type) {
         case MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE: {
-            if (message.site !== 'calendar' && message.site !== 'youtube') {
+            if (!optionalSites.includes(message.site)) {
                 return false;
             }
             const options = message.retry ? { refresh: true } : undefined;
@@ -179,13 +185,13 @@ chrome.runtime.onMessage.addListener((
             if (!sender.url?.startsWith('chrome-extension://')) {
                 return false;
             }
-            return respond(requestYouTubeEnable(), sendResponse, 'failed');
+            return respond(requestYouTubeEnable(), sendResponse, SITE_RESULT.FAILED);
         }
         case MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE: {
             if (typeof message.enabled !== 'boolean') {
                 return false;
             }
-            return respond(saveYouTubePreference(message.enabled, message.retry), sendResponse, 'failed');
+            return respond(saveYouTubePreference(message.enabled, message.retry), sendResponse, SITE_RESULT.FAILED);
         }
         case MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE: {
             const read = readYouTubePreferenceFailure().then<YouTubePreferenceFailureResponse>((failure) => ({
