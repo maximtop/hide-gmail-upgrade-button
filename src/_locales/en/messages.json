@@ -38,7 +38,7 @@
         }
     },
     "popup_buttons_hint": {
-        "message": "Hide each button you select.",
+        "message": "Check to hide. Uncheck to show again.",
         "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
     },
     "popup_back": {
@@ -50,24 +50,24 @@
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
-        "message": "Gmail, Drive, Docs · Calendar with access",
+        "message": "Gmail, Drive and Docs headers · Docs promo banner\nCalendar header with access",
         "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
     },
     "popup_button_gemini": {
-        "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
+        "message": "Gemini",
+        "description": "Group covering Gemini buttons and menu items."
     },
     "popup_button_gemini_scope": {
-        "message": "Gmail, Drive and Docs",
-        "description": "Popup: where the Ask Gemini button is hidden."
+        "message": "Gmail, Drive and Docs headers · Ask Gemini\nDrive toolbars · Ask Gemini and Catch me up\nDrive file rows · Catch up\nDocs menu bar · Gemini\nSheets right-click menu · Analyze with Gemini",
+        "description": "Supported Gemini placements. Keep Google action names in English."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "My Drive toolbar",
-        "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
+        "message": "My Drive and folder toolbars",
+        "description": "Drive toolbars above the file list, including folders."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -228,5 +228,17 @@
     "locale_dir": {
         "message": "ltr",
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
+    },
+    "popup_hide_all": {
+        "message": "Hide all supported buttons",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "You can still change each choice below.",
+        "description": "How to undo or customize the selection."
+    },
+    "popup_hide_all_no_youtube": {
+        "message": "YouTube requires separate access.",
+        "description": "Why the master checkbox excludes YouTube without access."
     }
 }

@@ -50,24 +50,24 @@
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
-        "message": "Gmail、云端硬盘、文档 · 已授权的日历",
+        "message": "顶部栏 · Gmail、云端硬盘、文档 · 已授权的日历\nDocs · 推广横幅",
         "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
     },
     "popup_button_gemini": {
-        "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
+        "message": "Gemini",
+        "description": "Group covering Gemini buttons and menu items."
     },
     "popup_button_gemini_scope": {
-        "message": "Gmail、云端硬盘和文档",
-        "description": "Popup: where the Ask Gemini button is hidden."
+        "message": "顶部栏 · Gmail, Drive, Docs — Ask Gemini\nDrive · 工具栏和文件行 — Ask Gemini, Catch me up, Catch up\nDocs · 菜单 Gemini\nSheets · 菜单 — Analyze with Gemini",
+        "description": "Supported Gemini placements. Keep Google action names in English."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "“我的云端硬盘”工具栏",
-        "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
+        "message": "“我的云端硬盘”和文件夹工具栏",
+        "description": "Drive toolbars above the file list, including folders."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -228,5 +228,17 @@
     "locale_dir": {
         "message": "ltr",
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
+    },
+    "popup_hide_all": {
+        "message": "隐藏所有支持的按钮",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "取消勾选可全部显示，也可单独调整。",
+        "description": "How to undo or customize the selection."
+    },
+    "popup_hide_all_no_youtube": {
+        "message": "请在下方单独授权访问 YouTube。",
+        "description": "Why the master checkbox excludes YouTube without access."
     }
 }

@@ -41,7 +41,7 @@
         }
 
         main {
-            width: 300px;
+            width: 344px;
             padding: 14px 14px 10px;
             box-sizing: border-box;
             /* Keep the initial layout reserved until the popup has its settings
@@ -382,6 +382,18 @@
             user-select: none;
         }
 
+        .choice-all {
+            background: var(--hover);
+        }
+
+        .choice-all .choice-text > :first-child {
+            font-weight: 600;
+        }
+
+        .choice-scope {
+            white-space: pre-line;
+        }
+
         .choice:last-child {
             border-bottom: 0;
         }
@@ -485,7 +497,7 @@
                 </label>
             </div>
             <footer>
-                <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Calendar &middot; YouTube</div>
+                <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Sheets &middot; Google Calendar &middot; YouTube</div>
                 <p class="note" id="markup-note"></p>
                 <div class="links">
                     <a id="onboarding-link" target="_blank"></a>
@@ -502,6 +514,14 @@
                 <h2 id="buttons-title"></h2>
                 <span class="muted detail-hint" id="buttons-hint"></span>
             </div>
+            <label class="choice choice-all" data-pending>
+                <span class="choice-text">
+                    <span id="hide-all-label"></span>
+                    <span class="muted choice-scope" id="hide-all-scope"></span>
+                </span>
+                <input id="hide-all" type="checkbox" disabled aria-labelledby="hide-all-label"
+                    aria-describedby="hide-all-scope" aria-controls="buttons-choices">
+            </label>
             <div role="group" aria-labelledby="buttons-title" id="buttons-choices"></div>
             <div class="detail-feedback">
                 <p class="youtube-feedback" id="hide-ask-youtube-status" role="status"></p>

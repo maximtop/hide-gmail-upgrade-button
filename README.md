@@ -6,7 +6,14 @@ A small browser extension (Manifest V3) that hides selected controls in Gmail, G
 
 ## What it does
 
-- Hides **Upgrade** and **Ask Gemini** in the headers of Gmail, Google Drive and Google Docs (including the Docs, Sheets and Slides editors and home screens). In My Drive, it also hides the **Ask Gemini** and **Suggest file moves** chips above the file list and the **Ask Gemini** action for selected files.
+Open **Buttons to hide** and check a choice to hide its controls. Uncheck it to show them again.
+**Hide all supported buttons** checks all available choices. You can then change any choice individually.
+A dash means some choices are checked. Clearing the full selection shows everything again.
+The group never requests site access. It includes YouTube only when access is already granted.
+
+- **Upgrade** covers the Gmail, Drive and Docs headers and the subscription banner in Docs.
+- **Gemini** covers Ask Gemini in those headers, the My Drive and folder chips, and file selection actions on Drive Home, My Drive and in folders. It includes Catch me up in the toolbar and Catch up in file rows. It also hides the Gemini menu in Google Docs and Analyze with Gemini in the Google Sheets range context menu. Browser controls outside the page are unaffected.
+- **Suggest file moves** covers both enabled and disabled chips in My Drive and folders.
 - Hides **Upgrade** in Google Calendar after you grant access with the separate **Enable in Google Calendar** switch. Turning that switch off also removes Calendar access.
 - Hides **Ask YouTube** next to search and **Ask** below videos on desktop YouTube after you grant access. Select **Ask YouTube** under **Buttons to hide** in the popup or use **Enable on YouTube** on the onboarding page. Uncheck the choice to restore both controls and their original layout. The browser keeps YouTube permission so you can re-enable hiding without another prompt. You can remove the permission in your browser’s extension settings.
 - Applies your choices to already-open tabs without reloading. Packaged styles and mutation watchers keep matching controls hidden as supported pages update or as you navigate within a site.

@@ -46,11 +46,46 @@ export const SUBSCRIPTION_PROMO_IMAGE_SELECTOR = 'img[src*="gstatic.com/subscrip
 export const DRIVE_HOSTNAME = 'drive.google.com';
 
 /**
- * Path of the My Drive page, with or without the account index segment
- * (`/drive/my-drive`, `/drive/u/1/my-drive`). The toolbar chips are hidden
- * only on this route; other Drive pages reuse the same toolbar.
+ * My Drive and individual folders share the prompt chips before the filters.
  */
-export const MY_DRIVE_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?my-drive\/?$/;
+export const DRIVE_FILES_PATH = /^\/drive\/(?:u\/\d+\/)?(?:my-drive|folders\/[^/]+)\/?$/;
+
+/**
+ * Home shares the selection toolbar but does not own folder prompt chips.
+ */
+export const DRIVE_HOME_PATH = /^\/drive\/(?:u\/\d+\/)?home\/?$/;
+
+/**
+ * The clock with a sparkle distinguishes Catch up from ordinary file actions.
+ */
+const CATCH_UP_ICON = 'path[d^="M480-480Zm0-400"][d*="M219-39q-6"]';
+
+/**
+ * Catch up can appear in multiple rows as well as the selection toolbar.
+ */
+const DRIVE_ACTION = ':is([role="toolbar"], [role="row"]) :is(button, [role="button"])';
+export const DRIVE_CATCH_UP_SELECTOR = [
+    `${DRIVE_ACTION}[aria-label="Catch me up"]`,
+    `${DRIVE_ACTION}[aria-label="Catch up"]`,
+    `${DRIVE_ACTION}:has(${CATCH_UP_ICON})`,
+].join(', ');
+
+/**
+ * The editor menu has a stable ID independent of the UI language.
+ */
+export const DOCS_GEMINI_MENU_SELECTOR = '#docs-menubar > #docs-gemini-menu[role="menuitem"]';
+
+/**
+ * Sheets uses a generated element ID but keeps the action name across menu
+ * openings. Fill columns with Gemini shares the class and icon, not the name.
+ */
+export const SHEETS_ANALYZE_SELECTOR = '[role="menu"] > .ai-standard-menu-item[role="menuitem"][name="w1074"]';
+
+/**
+ * Editor paths, including the account-specific variants.
+ */
+export const DOCUMENT_PATH = '/document/';
+export const SPREADSHEET_PATH = '/spreadsheets/';
 
 /**
  * Container of the My Drive chips and filters (Type, People, Modified).

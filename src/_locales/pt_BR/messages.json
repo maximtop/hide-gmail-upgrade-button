@@ -50,24 +50,24 @@
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
     "popup_button_upgrade_scope": {
-        "message": "Gmail, Drive, Documentos · Agenda com acesso",
+        "message": "Cabeçalhos · Gmail, Drive, Documentos · Agenda com acesso\nDocs · banner promocional",
         "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
     },
     "popup_button_gemini": {
-        "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
+        "message": "Gemini",
+        "description": "Group covering Gemini buttons and menu items."
     },
     "popup_button_gemini_scope": {
-        "message": "Gmail, Drive e Documentos",
-        "description": "Popup: where the Ask Gemini button is hidden."
+        "message": "Cabeçalhos · Gmail, Drive, Docs — Ask Gemini\nDrive · Barras de ferramentas e linhas de arquivos — Ask Gemini, Catch me up, Catch up\nDocs · Gemini menu\nSheets · menu — Analyze with Gemini",
+        "description": "Supported Gemini placements. Keep Google action names in English."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "Barra de ferramentas do Meu Drive",
-        "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
+        "message": "Barras do Meu Drive e das pastas",
+        "description": "Drive toolbars above the file list, including folders."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -228,5 +228,17 @@
     "locale_dir": {
         "message": "ltr",
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
+    },
+    "popup_hide_all": {
+        "message": "Ocultar todos os botões compatíveis",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "Desmarque para mostrar todos ou ajuste as opções individuais.",
+        "description": "How to undo or customize the selection."
+    },
+    "popup_hide_all_no_youtube": {
+        "message": "Autorize o YouTube separadamente abaixo.",
+        "description": "Why the master checkbox excludes YouTube without access."
     }
 }

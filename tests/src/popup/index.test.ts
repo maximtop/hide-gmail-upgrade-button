@@ -49,7 +49,7 @@ const BASE_MESSAGES: Record<string, string> = {
     locale_code: 'en',
     locale_dir: 'ltr',
     popup_button_upgrade: 'Upgrade',
-    popup_button_gemini: 'Ask Gemini',
+    popup_button_gemini: 'Gemini',
     popup_button_file_moves: 'Suggest file moves',
     popup_button_ask_youtube: 'Ask YouTube',
 };
@@ -189,12 +189,70 @@ describe('popup Calendar access', () => {
             expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(3,4)');
         });
 
+        it('changes authorized choices together and allows exceptions without requesting access', async () => {
+            await loadPopup();
+            const all = checkbox('hide-all');
+            expect(all.disabled).toBe(false);
+            expect(all.checked).toBe(true);
+            expect(document.getElementById('hide-all-scope')?.textContent).toContain('popup_hide_all_no_youtube');
+            all.click();
+            expect(sendMessageMock).toHaveBeenCalledWith({
+                type: MESSAGE_TYPE.SAVE_SETTINGS,
+                patch: { hideUpgrade: false, hideGemini: false, hideFileMoves: false },
+            });
+            expect(document.getElementById('buttons-count')?.textContent).toBe('popup_buttons_count(0,4)');
+            toggleCheckbox('hide-gemini', true);
+            expect(all.indeterminate).toBe(true);
+            all.click();
+            expect(all.indeterminate).toBe(false);
+            expect(CHECKBOX_IDS.every((id) => checkbox(id).checked)).toBe(true);
+            expect(checkbox('hide-ask-youtube').checked).toBe(false);
+            expect(requestMock).not.toHaveBeenCalled();
+            expect(removeMock).not.toHaveBeenCalled();
+            expect(sendMessageMock).not.toHaveBeenCalledWith({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE });
+        });
+
+        it('includes previously authorized YouTube through its own writer and restores all four', async () => {
+            containsYouTubeMock.mockResolvedValue(true);
+            const settings = { ...ALL_ENABLED };
+            storageGetMock.mockResolvedValue({ settings });
+            await loadPopup();
+            sendMessageMock.mockImplementation(async ({ type, enabled, patch }) => {
+                if (type === MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE) {
+                    settings.hideAskYouTube = enabled;
+                    return 'applied';
+                }
+                Object.assign(settings, patch);
+                return { ok: true, settings };
+            });
+            const all = checkbox('hide-all');
+            for (const next of [false, true]) {
+                all.click();
+                expect(all.disabled).toBe(true);
+                await vi.waitFor(() => expect(all.disabled).toBe(false));
+                expect(all.checked).toBe(next);
+                expect(all.indeterminate).toBe(false);
+                expect(checkbox('hide-ask-youtube').checked).toBe(next);
+                expect(Object.values(settings).every((value) => value === next)).toBe(true);
+            }
+            expect(requestMock).not.toHaveBeenCalled();
+            expect(removeMock).not.toHaveBeenCalled();
+        });
+
+        it('restores the confirmed choices when a bulk save fails', async () => {
+            await loadPopup();
+            sendMessageMock.mockResolvedValue({ ok: false });
+            checkbox('hide-all').click();
+            await vi.waitFor(() => expect(checkbox('hide-all').checked).toBe(true));
+            expect(CHECKBOX_IDS.every((id) => checkbox(id).checked)).toBe(true);
+        });
+
         it('previews every button name as a localized list on the main row', async () => {
             await loadPopup();
 
             expect(document.getElementById('buttons-open-label')?.textContent).toBe('popup_buttons_label');
             expect(document.getElementById('buttons-preview')?.textContent)
-                .toBe('Upgrade, Ask Gemini, Suggest file moves, Ask YouTube');
+                .toBe('Upgrade, Gemini, Suggest file moves, Ask YouTube');
             expect(document.getElementById('hide-file-moves-label')?.textContent).toBe('Suggest file moves');
             expect(document.getElementById('hide-file-moves-scope')?.textContent)
                 .toBe('popup_button_file_moves_scope');
@@ -216,7 +274,7 @@ describe('popup Calendar access', () => {
             });
             expect(described).toEqual([
                 ['hide-upgrade', 'Upgrade', 'popup_button_upgrade_scope'],
-                ['hide-gemini', 'Ask Gemini', 'popup_button_gemini_scope'],
+                ['hide-gemini', 'Gemini', 'popup_button_gemini_scope'],
                 ['hide-file-moves', 'Suggest file moves', 'popup_button_file_moves_scope'],
                 ['hide-ask-youtube', 'Ask YouTube', 'popup_button_ask_youtube_permission'],
             ].map(([id, name, description]) => ({
@@ -235,7 +293,7 @@ describe('popup Calendar access', () => {
             await loadPopup();
 
             expect(document.getElementById('buttons-preview')?.textContent)
-                .toBe('Upgrade、Ask Gemini、Suggest file moves、Ask YouTube');
+                .toBe('Upgrade、Gemini、Suggest file moves、Ask YouTube');
         });
 
         it('renders the authoritative stored settings once loaded, overriding the cache', async () => {
@@ -418,8 +476,14 @@ describe('popup Calendar access', () => {
             expect(toggle.disabled).toBe(true);
             expect(element('buttons-count').hasAttribute('data-pending')).toBe(true);
 
+            const master = checkbox('hide-all');
+            expect(master.disabled).toBe(true);
+            expect(master.closest('label')?.hasAttribute('data-pending')).toBe(true);
             access.resolve(true);
             await expectReady();
+            expect(master.disabled).toBe(false);
+            expect(master.checked).toBe(true);
+            expect(master.closest('label')?.hasAttribute('data-pending')).toBe(false);
             expect(row?.hasAttribute('data-pending')).toBe(false);
             expect(toggle.checked).toBe(true);
             expect(element('buttons-count').textContent).toBe('popup_buttons_count(4,4)');

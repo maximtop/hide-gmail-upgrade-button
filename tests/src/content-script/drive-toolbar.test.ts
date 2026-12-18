@@ -165,7 +165,9 @@ describe('My Drive toolbar chips', () => {
         expect(document.getElementById('toolbar')?.style.display).toBe('');
     });
 
-    it.each(['/drive/my-drive', '/drive/u/1/my-drive', '/drive/u/0/my-drive/'])('hides the chips on %s', (pathname) => {
+    it.each([
+        '/drive/my-drive', '/drive/u/1/my-drive', '/drive/u/0/my-drive/', '/drive/u/0/folders/abc', '/drive/folders/x/',
+    ])('hides the chips on %s', (pathname) => {
         location.pathname = pathname;
 
         watcher.start();
@@ -174,7 +176,7 @@ describe('My Drive toolbar chips', () => {
         expect(isHidden('moves')).toBe(true);
     });
 
-    it.each(['/drive/u/0/shared-with-me', '/drive/u/0/folders/abc', '/drive/home', '/drive/u/0/my-drive-copy'])(
+    it.each(['/drive/u/0/shared-with-me', '/drive/u/0/folders/', '/drive/home', '/drive/u/0/my-drive-copy'])(
         'leaves the toolbar alone on %s',
         (pathname) => {
             location.pathname = pathname;

@@ -20,6 +20,7 @@ import { createYouTubeViewState } from '../common/youtube-view-state';
 
 import { readCachedSettings, writeCachedSettings } from './settings-cache';
 
+import type { SaveSettingsMessage } from '../common/messages';
 import type { Settings } from '../common/settings';
 
 /**
@@ -66,6 +67,10 @@ interface ButtonChoice {
      */
     scopeKey: string;
 }
+
+const ALL_TOGGLE_ID = 'hide-all';
+
+let includeYouTube = false;
 
 const YOUTUBE_TOGGLE_ID = 'hide-ask-youtube';
 
@@ -193,10 +198,17 @@ const renderChoices = (): void => {
 };
 
 /**
- * Renders the "N of M hidden" count of the Buttons to hide row from the
- * checkboxes.
+ * Derives the master checkbox from authorized choices only. The count
+ * always refers to the full list and excludes the master checkbox.
  */
-const renderHiddenCount = (): void => {
+const renderSelection = (): void => {
+    const all = getToggle(ALL_TOGGLE_ID);
+    if (all) {
+        const available = includeYouTube ? BUTTON_CHOICES : CACHED_CHOICES;
+        const selected = available.filter(({ elementId }) => getToggle(elementId)?.checked).length;
+        all.checked = selected === available.length;
+        all.indeterminate = selected > 0 && !all.checked;
+    }
     const count = document.getElementById(BUTTONS_COUNT_ID);
     if (!count) {
         return;
@@ -221,7 +233,41 @@ const renderSettings = (settings: Settings): void => {
             toggle.checked = settings[settingKey];
         }
     }
-    renderHiddenCount();
+    renderSelection();
+};
+
+/**
+ * Reconcile rejected edits with storage once all outstanding writes settle.
+ * A later edit can overtake an asynchronous recovery read.
+ */
+let pendingWrites = 0;
+let revision = 0;
+let needsRefresh = false;
+
+/**
+ * Saves a single choice or the whole group through the background writer.
+ *
+ * @param patch Non-YouTube choices changed by this gesture.
+ */
+const persistChoices = async (patch: SaveSettingsMessage['patch']): Promise<void> => {
+    revision += 1;
+    pendingWrites += 1;
+    try {
+        writeCachedSettings(await saveSettings(patch));
+    } catch {
+        needsRefresh = true;
+    } finally {
+        pendingWrites -= 1;
+    }
+    if (pendingWrites === 0 && needsRefresh) {
+        const beforeRead = revision;
+        const saved = await loadSettings().catch(readCachedSettings);
+        if (saved && beforeRead === revision) {
+            needsRefresh = false;
+            renderSettings(saved);
+            writeCachedSettings(saved);
+        }
+    }
 };
 
 /**
@@ -252,6 +298,7 @@ const isButtonsViewOpen = (): boolean => {
 const localizeButtons = (): void => {
     localize(BUTTONS_OPEN_LABEL_ID, 'popup_buttons_label');
     localize(BUTTONS_TITLE_ID, 'popup_buttons_label');
+    localize('hide-all-label', 'popup_hide_all');
     localize(BUTTONS_HINT_ID, 'popup_buttons_hint');
     localize(BUTTONS_BACK_LABEL_ID, 'popup_back');
 
@@ -311,6 +358,7 @@ const initYouTube = async (openedAtMs: number): Promise<void> => {
     localize(announcementRetry.id, 'youtube_retry');
     dismiss.setAttribute('aria-label', chrome.i18n.getMessage('youtube_announcement_dismiss'));
 
+    const all = getToggle(ALL_TOGGLE_ID) as HTMLInputElement;
     const controls = createYouTubeViewState((state) => {
         const unresolved = state.enabled === undefined;
         toggle.checked = state.enabled === true;
@@ -318,7 +366,15 @@ const initYouTube = async (openedAtMs: number): Promise<void> => {
         scope.textContent = chrome.i18n.getMessage(state.hasAccess
             ? 'popup_button_ask_youtube_scope'
             : 'popup_button_ask_youtube_permission');
-        renderHiddenCount();
+        includeYouTube = state.hasAccess === true;
+        all.disabled = unresolved || state.pending;
+        const allScope = document.getElementById('hide-all-scope') as HTMLElement;
+        allScope.textContent = [
+            chrome.i18n.getMessage('popup_hide_all_scope'),
+            ...(includeYouTube ? [] : [chrome.i18n.getMessage('popup_hide_all_no_youtube')]),
+        ].join(' ');
+        renderSelection();
+        all.closest('label')?.toggleAttribute('data-pending', unresolved);
         row.toggleAttribute('data-pending', unresolved);
         count.toggleAttribute('data-pending', unresolved);
 
@@ -350,6 +406,21 @@ const initYouTube = async (openedAtMs: number): Promise<void> => {
             }
         }
     };
+
+    all.addEventListener('change', () => {
+        const next = all.checked;
+        const patch: SaveSettingsMessage['patch'] = {};
+        for (const { elementId, settingKey } of CACHED_CHOICES) {
+            const choice = getToggle(elementId) as HTMLInputElement;
+            choice.checked = next;
+            patch[settingKey] = next;
+        }
+        renderSelection();
+        void persistChoices(patch);
+        if (includeYouTube && toggle.checked !== next) {
+            void runAction(all, () => controls.setEnabled(next), all);
+        }
+    });
 
     toggle.addEventListener('change', () => {
         const next = toggle.checked;
@@ -407,8 +478,8 @@ const initSync = (): void => {
     for (const { elementId, settingKey } of CACHED_CHOICES) {
         getToggle(elementId)?.addEventListener('change', (event) => {
             const { checked } = event.target as HTMLInputElement;
-            renderHiddenCount();
-            void saveSettings({ [settingKey]: checked }).then(writeCachedSettings);
+            renderSelection();
+            void persistChoices({ [settingKey]: checked });
         });
     }
 

@@ -18,14 +18,13 @@ export interface Settings {
     hideUpgrade: boolean;
 
     /**
-     * Whether the Ask Gemini buttons are hidden: the header button in Gmail,
-     * Drive and Docs, the chip in the My Drive toolbar and the action of the
-     * My Drive selection toolbar.
+     * Hide Gemini in headers, Drive toolbars and rows, the Docs menu bar
+     * and the Sheets range context menu.
      */
     hideGemini: boolean;
 
     /**
-     * Whether the Suggest file moves chip in the My Drive toolbar is hidden.
+     * Whether the Suggest file moves chip in My Drive and folder toolbars is hidden.
      */
     hideFileMoves: boolean;
 

@@ -1,11 +1,9 @@
 /**
- * @file The My Drive part of the hiding watcher: hides the toolbar controls
- * on the My Drive route, follows that route, and decides which DOM changes
- * need a new pass.
+ * @file Follows the Drive route and watches for toolbar changes.
  *
  * The My Drive toolbar controls work differently from the header buttons:
  *
- * - They apply only on the My Drive route, and Drive changes routes with
+ * - Home only has selection actions. Drive changes routes with
  *   `history.pushState` while keeping the same toolbar, so the pass follows
  *   the route itself (Navigation API, `popstate`, and a poll where the
  *   Navigation API is missing).
@@ -25,11 +23,12 @@
 
 import {
     DRIVE_CHIP_DIVIDER_ID,
+    DRIVE_FILES_PATH,
+    DRIVE_HOME_PATH,
     DRIVE_HOSTNAME,
     DRIVE_TOOLBAR_SELECTOR,
     DRIVE_VISIBILITY_ATTRIBUTES,
     HIDDEN_MARKER_ATTRIBUTE,
-    MY_DRIVE_PATH_PATTERN,
     ORIGINAL_DISPLAY_ATTRIBUTE,
     ROUTE_POLL_INTERVAL_MS,
 } from '../common/constants';
@@ -52,13 +51,22 @@ const PROMPT_CHIPS = TOOLBAR_FEATURES.filter((feature) => feature.myDriveToolbar
 const OWN_ATTRIBUTES: readonly string[] = ['style', HIDDEN_MARKER_ATTRIBUTE, ORIGINAL_DISPLAY_ATTRIBUTE];
 
 /**
- * Checks whether the page is the My Drive route, where the toolbar controls
- * are hidden.
- *
- * @returns Whether the current location is My Drive.
+ * Toolbar scope of the current Drive view.
  */
-const isMyDriveRoute = (): boolean => {
-    return window.location.hostname === DRIVE_HOSTNAME && MY_DRIVE_PATH_PATTERN.test(window.location.pathname);
+type DriveRoute = 'home' | 'files' | null;
+
+/**
+ * Returns null on pages where neither toolbar is supported.
+ */
+const getRoute = (): DriveRoute => {
+    const { hostname, pathname } = window.location;
+    if (hostname !== DRIVE_HOSTNAME) {
+        return null;
+    }
+    if (DRIVE_HOME_PATH.test(pathname)) {
+        return 'home';
+    }
+    return DRIVE_FILES_PATH.test(pathname) ? 'files' : null;
 };
 
 /**
@@ -151,7 +159,7 @@ export interface DriveToolbarPass {
     stop(): void;
 
     /**
-     * Restores everything the pass hid, then, on My Drive, hides the unique
+     * Restores everything the pass hid, then, on supported pages, hides the unique
      * matches of the enabled features and what they leave behind, all
      * synchronously.
      *
@@ -188,7 +196,7 @@ export interface DriveToolbarPass {
  * @returns Pass handle, stopped.
  */
 export const createDriveToolbarPass = (doc: Document, requestCheck: () => void): DriveToolbarPass => {
-    let onMyDrive = false;
+    let route: DriveRoute = null;
     let stopFollowingRoute: (() => void) | null = null;
     const hiddenByFeature = new Map<string, HTMLElement>();
     const visibilityAncestors = new Set<Element>();
@@ -300,19 +308,19 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
     /**
      * Reads the route.
      *
-     * @returns Whether the page entered or left My Drive.
+     * @returns Whether the page changed toolbar scope.
      */
     const followRoute = (): boolean => {
-        const next = isMyDriveRoute();
-        if (next === onMyDrive) {
+        const next = getRoute();
+        if (next === route) {
             return false;
         }
-        onMyDrive = next;
+        route = next;
         return true;
     };
 
     /**
-     * Requests a pass when the page entered or left My Drive.
+     * Requests a pass when the page changed toolbar scope.
      */
     const handleRouteEvent = (): void => {
         if (followRoute()) {
@@ -351,7 +359,7 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
             if (stopFollowingRoute) {
                 return;
             }
-            onMyDrive = isMyDriveRoute();
+            route = getRoute();
             leftoversObserver = new MutationObserver(handleLeftoverMutations);
             stopFollowingRoute = startFollowingRoute();
         },
@@ -369,13 +377,14 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
                 releaseFeature(feature.id);
             });
             visibilityAncestors.clear();
-            if (!onMyDrive) {
+            if (!route) {
                 return;
             }
 
             trackCandidates();
             for (const feature of TOOLBAR_FEATURES) {
-                if (settings[feature.settingKey]) {
+                const supported = route === 'files' || feature.myDriveToolbar === 'selection';
+                if (supported && settings[feature.settingKey]) {
                     detectFeature(feature);
                 }
             }
@@ -388,9 +397,9 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
             if (followRoute()) {
                 return true;
             }
-            // Leaving My Drive or switching a feature off runs a pass right
+            // Leaving a supported route or switching a feature off runs a pass right
             // away, so nothing is hidden here unless a feature is on.
-            if (!onMyDrive || !TOOLBAR_FEATURES.some((feature) => settings[feature.settingKey])) {
+            if (!route || !TOOLBAR_FEATURES.some((feature) => settings[feature.settingKey])) {
                 return false;
             }
             const hidden = getHidden();

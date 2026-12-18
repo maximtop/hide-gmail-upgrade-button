@@ -22,7 +22,18 @@
  * toolbar pass ({@link createDriveToolbarPass}), which decides what they mean.
  */
 
-import { DRIVE_HOSTNAME, DRIVE_TOOLBAR_MATCHING_ATTRIBUTES } from '../common/constants';
+import {
+    DOCS_GEMINI_MENU_SELECTOR,
+    DOCS_HOSTNAME,
+    DOCUMENT_PATH,
+    DRIVE_CATCH_UP_SELECTOR,
+    DRIVE_FILES_PATH,
+    DRIVE_HOME_PATH,
+    DRIVE_HOSTNAME,
+    DRIVE_TOOLBAR_MATCHING_ATTRIBUTES,
+    SHEETS_ANALYZE_SELECTOR,
+    SPREADSHEET_PATH,
+} from '../common/constants';
 import { DEFAULT_SETTINGS } from '../common/settings';
 
 import { createDriveToolbarPass } from './drive-toolbar';
@@ -65,6 +76,29 @@ export interface HidingWatcher {
 
 const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.myDriveToolbar);
 
+const CONTEXT_STYLE_ID = 'hgub-gemini-actions';
+
+/**
+ * These actions have precise selectors and need no wrapper detection.
+ * CSS follows recycled rows and menus without saving their transient display
+ * values or scanning the file list on every selection change.
+ */
+const getContextSelector = (): string | null => {
+    const { hostname, pathname } = window.location;
+    if (hostname === DRIVE_HOSTNAME && (DRIVE_HOME_PATH.test(pathname) || DRIVE_FILES_PATH.test(pathname))) {
+        return DRIVE_CATCH_UP_SELECTOR;
+    }
+    if (hostname === DOCS_HOSTNAME) {
+        if (pathname?.startsWith(DOCUMENT_PATH)) {
+            return DOCS_GEMINI_MENU_SELECTOR;
+        }
+        if (pathname?.startsWith(SPREADSHEET_PATH)) {
+            return SHEETS_ANALYZE_SELECTOR;
+        }
+    }
+    return null;
+};
+
 /**
  * Creates a watcher that hides the enabled buttons and re-applies hiding
  * after DOM and route changes.
@@ -75,11 +109,33 @@ const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.myDriveToolba
  */
 export const createHidingWatcher = (doc: Document): HidingWatcher => {
     let observer: MutationObserver | null = null;
+    let settings: Settings = DEFAULT_SETTINGS;
+
+    const syncContextStyle = (): void => {
+        const selector = settings.hideGemini ? getContextSelector() : null;
+        const existing = doc.getElementById(CONTEXT_STYLE_ID);
+        if (existing && existing.localName !== 'style') {
+            return;
+        }
+        if (!selector) {
+            existing?.remove();
+            return;
+        }
+        const css = `${selector} { display: none !important; }`;
+        if (existing?.textContent === css) {
+            return;
+        }
+        const style = doc.createElement('style');
+        style.id = CONTEXT_STYLE_ID;
+        style.textContent = css;
+        existing?.remove();
+        (doc.head ?? doc.documentElement)?.appendChild(style);
+    };
+
     let checkQueued = false;
     let headerDirty = false;
     let toolbarDirty = false;
     let stopped = true;
-    let settings: Settings = DEFAULT_SETTINGS;
     const hiddenByFeature = new Map<string, HTMLElement>();
     // Created below, once the check it requests can be scheduled.
     let drive: DriveToolbarPass | null = null;
@@ -130,6 +186,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     const runPendingChecks = (): void => {
         if (observer) {
             noteMutations(observer.takeRecords());
+        }
+        if (headerDirty || toolbarDirty) {
+            syncContextStyle();
         }
         if (headerDirty) {
             headerDirty = false;
@@ -190,6 +249,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             }
             stopped = false;
             drive?.start();
+            syncContextStyle();
             checkHeader();
             drive?.check(settings);
             observer = new MutationObserver(handleMutations);
