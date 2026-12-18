@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "Minden kijelölt gomb el lesz rejtve.",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "Vissza",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,17 +45,9 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "Fejlécek · Gmail, Drive, Dokumentumok · Naptár hozzáféréssel\nDocs · reklámsáv",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
         "message": "Gemini",
         "description": "Group covering Gemini buttons and menu items."
-    },
-    "popup_button_gemini_scope": {
-        "message": "Fejlécek · Gmail, Drive, Docs — Ask Gemini\nDrive · Eszköztárak és fájlsorok — Ask Gemini, Catch me up, Catch up\nDocs · menü Gemini\nSheets · menü — Analyze with Gemini",
-        "description": "Supported Gemini placements. Keep Google action names in English."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -230,15 +218,67 @@
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
     },
     "popup_hide_all": {
-        "message": "Az összes támogatott gomb elrejtése",
+        "message": "Az összes elérhető gomb elrejtése",
         "description": "Master checkbox for all authorized choices."
     },
     "popup_hide_all_scope": {
-        "message": "Törölje a jelölést az összes megjelenítéséhez, vagy módosítsa egyenként a beállításokat.",
-        "description": "How to undo or customize the selection."
+        "message": "Csak a már engedélyezett webhelyeken.",
+        "description": "The master checkbox only affects sites with access."
     },
-    "popup_hide_all_no_youtube": {
-        "message": "A YouTube hozzáférése külön engedélyezhető lent.",
-        "description": "Why the master checkbox excludes YouTube without access."
+    "popup_more": {
+        "message": "Részletek",
+        "description": "Show details for a button choice."
+    },
+    "popup_less": {
+        "message": "Összecsukás",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokumentumok",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Naptár",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Táblázatok",
+        "description": "Short service name in the popup."
+    },
+    "popup_upgrade_header": {
+        "message": "Fejléc",
+        "description": "Upgrade in Gmail and Drive."
+    },
+    "popup_upgrade_docs": {
+        "message": "Fejléc · reklámsáv",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Fejléc · A hozzáférés engedélyezése után",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_gmail": {
+        "message": "Fejléc · Ask Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Eszköztárak és fájlsorok · Ask Gemini, Catch me up, Catch up",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Fejléc · Ask Gemini, menü · Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Tartomány helyi menüje · Analyze with Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
     }
 }

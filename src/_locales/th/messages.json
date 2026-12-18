@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "ซ่อนทุกปุ่มที่คุณเลือก",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "กลับ",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,17 +45,9 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "แถบด้านบน · Gmail, ไดรฟ์, เอกสาร · ปฏิทินที่ได้รับสิทธิ์เข้าถึง\nDocs · แบนเนอร์โปรโมชัน",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
         "message": "Gemini",
         "description": "Group covering Gemini buttons and menu items."
-    },
-    "popup_button_gemini_scope": {
-        "message": "แถบด้านบน · Gmail, Drive, Docs — Ask Gemini\nDrive · แถบเครื่องมือและแถวไฟล์ — Ask Gemini, Catch me up, Catch up\nDocs · เมนู Gemini\nSheets · เมนู — Analyze with Gemini",
-        "description": "Supported Gemini placements. Keep Google action names in English."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -230,15 +218,67 @@
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
     },
     "popup_hide_all": {
-        "message": "ซ่อนปุ่มที่รองรับทั้งหมด",
+        "message": "ซ่อนปุ่มที่ใช้ได้ทั้งหมด",
         "description": "Master checkbox for all authorized choices."
     },
     "popup_hide_all_scope": {
-        "message": "ยกเลิกการเลือกเพื่อแสดงทั้งหมดหรือปรับแต่ละรายการ",
-        "description": "How to undo or customize the selection."
+        "message": "เฉพาะเว็บไซต์ที่ได้รับอนุญาตให้เข้าถึงแล้ว",
+        "description": "The master checkbox only affects sites with access."
     },
-    "popup_hide_all_no_youtube": {
-        "message": "อนุญาตการเข้าถึง YouTube แยกต่างหากด้านล่าง",
-        "description": "Why the master checkbox excludes YouTube without access."
+    "popup_more": {
+        "message": "รายละเอียด",
+        "description": "Show details for a button choice."
+    },
+    "popup_less": {
+        "message": "ยุบ",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "ไดรฟ์",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "เอกสาร",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "ปฏิทิน",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "ชีต",
+        "description": "Short service name in the popup."
+    },
+    "popup_upgrade_header": {
+        "message": "แถบด้านบน",
+        "description": "Upgrade in Gmail and Drive."
+    },
+    "popup_upgrade_docs": {
+        "message": "แถบด้านบน · แบนเนอร์โปรโมชัน",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "แถบด้านบน · เมื่ออนุญาตให้เข้าถึง",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_gmail": {
+        "message": "แถบด้านบน · Ask Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "แถบเครื่องมือและแถวไฟล์ · Ask Gemini, Catch me up, Catch up",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "แถบด้านบน · Ask Gemini, เมนู · Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "เมนูคลิกขวาของช่วง · Analyze with Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
     }
 }

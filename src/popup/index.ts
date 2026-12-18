@@ -49,6 +49,11 @@ const getToggle = (elementId: string): HTMLInputElement | null => {
 };
 
 /**
+ * Localized service names paired with descriptions of the controls hidden there.
+ */
+type ServiceDetails = readonly (readonly [serviceKey: string, descriptionKey: string])[];
+
+/**
  * A hideable button as listed in the popup.
  */
 interface ButtonChoice {
@@ -63,9 +68,9 @@ interface ButtonChoice {
     nameKey: string;
 
     /**
-     * Message key of where the button appears.
+     * Message key for a short hint or a list of services and their placement descriptions.
      */
-    scopeKey: string;
+    scope: string | ServiceDetails;
 }
 
 const ALL_TOGGLE_ID = 'hide-all';
@@ -79,19 +84,29 @@ const CACHED_CHOICES = [
         elementId: 'hide-upgrade',
         settingKey: 'hideUpgrade',
         nameKey: 'popup_button_upgrade',
-        scopeKey: 'popup_button_upgrade_scope',
+        scope: [
+            ['popup_gmail', 'popup_upgrade_header'],
+            ['popup_drive', 'popup_upgrade_header'],
+            ['popup_docs', 'popup_upgrade_docs'],
+            ['popup_calendar', 'popup_upgrade_calendar'],
+        ],
     },
     {
         elementId: 'hide-gemini',
         settingKey: 'hideGemini',
         nameKey: 'popup_button_gemini',
-        scopeKey: 'popup_button_gemini_scope',
+        scope: [
+            ['popup_gmail', 'popup_gemini_gmail'],
+            ['popup_drive', 'popup_gemini_drive'],
+            ['popup_docs', 'popup_gemini_docs'],
+            ['popup_sheets', 'popup_gemini_sheets'],
+        ],
     },
     {
         elementId: 'hide-file-moves',
         settingKey: 'hideFileMoves',
         nameKey: 'popup_button_file_moves',
-        scopeKey: 'popup_button_file_moves_scope',
+        scope: 'popup_button_file_moves_scope',
     },
 ] as const;
 
@@ -100,7 +115,7 @@ const BUTTON_CHOICES: readonly ButtonChoice[] = [
     {
         elementId: YOUTUBE_TOGGLE_ID,
         nameKey: 'popup_button_ask_youtube',
-        scopeKey: 'popup_button_ask_youtube_scope',
+        scope: 'popup_button_ask_youtube_scope',
     },
 ];
 
@@ -121,8 +136,6 @@ const BUTTONS_BACK_ID = 'buttons-back';
 const BUTTONS_BACK_LABEL_ID = 'buttons-back-label';
 
 const BUTTONS_TITLE_ID = 'buttons-title';
-
-const BUTTONS_HINT_ID = 'buttons-hint';
 
 const BUTTONS_CHOICES_ID = 'buttons-choices';
 
@@ -164,6 +177,54 @@ const renderCalendarAccess = (enabled: boolean): void => {
 const calendarAccess = createCalendarAccess(renderCalendarAccess);
 
 /**
+ * Groups the service summary and its expandable descriptions with a checkbox.
+ * The disclosure is a sibling of the label so opening it never changes settings.
+ *
+ * @param row Checkbox label.
+ * @param summary Element describing the checkbox.
+ * @param services Service name and placement message keys.
+ *
+ * @returns A self-contained row with a disclosure button and a definition list.
+ */
+const withDetails = (
+    row: HTMLLabelElement,
+    summary: HTMLElement,
+    services: ServiceDetails,
+): HTMLElement => {
+    const item = document.createElement('div');
+    item.className = 'choice-with-details';
+    const details = document.createElement('dl');
+    details.id = `${row.htmlFor}-details`;
+    details.hidden = true;
+    const names = services.map(([serviceKey, descriptionKey]) => {
+        const term = document.createElement('dt');
+        term.textContent = chrome.i18n.getMessage(serviceKey);
+        const description = document.createElement('dd');
+        description.textContent = chrome.i18n.getMessage(descriptionKey);
+        details.append(term, description);
+        return term.textContent;
+    });
+    summary.append(new Intl.ListFormat(document.documentElement.lang).format(names));
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = `${row.htmlFor}-more`;
+    button.setAttribute('aria-controls', details.id);
+    button.setAttribute('aria-labelledby', `${button.id} ${row.htmlFor}-label`);
+    const render = (): void => {
+        button.setAttribute('aria-expanded', String(!details.hidden));
+        button.textContent = chrome.i18n.getMessage(details.hidden ? 'popup_more' : 'popup_less');
+    };
+    render();
+    button.addEventListener('click', () => {
+        details.hidden = !details.hidden;
+        render();
+    });
+    item.append(row, button, details);
+    return item;
+};
+
+/**
  * Builds a checkbox row per button in the Buttons to hide view: the button
  * name labels the checkbox, and where it appears describes it.
  */
@@ -172,13 +233,15 @@ const renderChoices = (): void => {
     if (!group) {
         return;
     }
-    for (const { elementId } of BUTTON_CHOICES) {
+    for (const { elementId, nameKey, scope: placement } of BUTTON_CHOICES) {
         const row = document.createElement('label');
         row.className = 'choice';
+        row.htmlFor = elementId;
         const text = document.createElement('span');
         text.className = 'choice-text';
         const name = document.createElement('span');
         name.id = `${elementId}-label`;
+        name.textContent = chrome.i18n.getMessage(nameKey);
         const scope = document.createElement('span');
         scope.className = 'muted choice-scope';
         scope.id = `${elementId}-scope`;
@@ -193,7 +256,12 @@ const renderChoices = (): void => {
         input.setAttribute('aria-describedby', scope.id);
         text.append(name, scope);
         row.append(text, input);
-        group.append(row);
+        if (typeof placement === 'string') {
+            scope.textContent = chrome.i18n.getMessage(placement);
+            group.append(row);
+        } else {
+            group.append(withDetails(row, scope, placement));
+        }
     }
 };
 
@@ -299,14 +367,10 @@ const localizeButtons = (): void => {
     localize(BUTTONS_OPEN_LABEL_ID, 'popup_buttons_label');
     localize(BUTTONS_TITLE_ID, 'popup_buttons_label');
     localize('hide-all-label', 'popup_hide_all');
-    localize(BUTTONS_HINT_ID, 'popup_buttons_hint');
+    localize('hide-all-scope', 'popup_hide_all_scope');
     localize(BUTTONS_BACK_LABEL_ID, 'popup_back');
 
     const names = BUTTON_CHOICES.map(({ nameKey }) => chrome.i18n.getMessage(nameKey));
-    for (const { elementId, nameKey, scopeKey } of BUTTON_CHOICES) {
-        localize(`${elementId}-label`, nameKey);
-        localize(`${elementId}-scope`, scopeKey);
-    }
     const preview = document.getElementById(BUTTONS_PREVIEW_ID);
     if (preview) {
         // A conjunction list has a visible separator in every locale; the
@@ -368,11 +432,6 @@ const initYouTube = async (openedAtMs: number): Promise<void> => {
             : 'popup_button_ask_youtube_permission');
         includeYouTube = state.hasAccess === true;
         all.disabled = unresolved || state.pending;
-        const allScope = document.getElementById('hide-all-scope') as HTMLElement;
-        allScope.textContent = [
-            chrome.i18n.getMessage('popup_hide_all_scope'),
-            ...(includeYouTube ? [] : [chrome.i18n.getMessage('popup_hide_all_no_youtube')]),
-        ].join(' ');
         renderSelection();
         all.closest('label')?.toggleAttribute('data-pending', unresolved);
         row.toggleAttribute('data-pending', unresolved);

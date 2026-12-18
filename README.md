@@ -1,13 +1,14 @@
 # Hide Upgrade Button for Gmail, Drive & More
 
-A small browser extension (Manifest V3) that hides selected controls in Gmail, Google Drive, Google Docs, Google Calendar and desktop YouTube. No analytics, network requests or data collection.
+A small browser extension (Manifest V3) that hides selected controls in Gmail, Google Drive, Google Docs, Google Sheets, Google Calendar and desktop YouTube. No analytics, network requests or data collection.
 
 ![Gmail header before and after](assets/screenshots/before-after.png)
 
 ## What it does
 
 Open **Buttons to hide** and check a choice to hide its controls. Uncheck it to show them again.
-**Hide all supported buttons** checks all available choices. You can then change any choice individually.
+Select **Details** next to **Upgrade** or **Gemini** to see the controls hidden in each app.
+**Hide all available buttons** checks all choices with site access. You can then change any choice individually.
 A dash means some choices are checked. Clearing the full selection shows everything again.
 The group never requests site access. It includes YouTube only when access is already granted.
 

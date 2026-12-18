@@ -48,6 +48,13 @@ let messages: Record<string, string> = {};
 const BASE_MESSAGES: Record<string, string> = {
     locale_code: 'en',
     locale_dir: 'ltr',
+    popup_gmail: 'Gmail',
+    popup_drive: 'Drive',
+    popup_docs: 'Docs',
+    popup_sheets: 'Sheets',
+    popup_calendar: 'Calendar',
+    popup_more: 'Details',
+    popup_less: 'Collapse',
     popup_button_upgrade: 'Upgrade',
     popup_button_gemini: 'Gemini',
     popup_button_file_moves: 'Suggest file moves',
@@ -194,7 +201,7 @@ describe('popup Calendar access', () => {
             const all = checkbox('hide-all');
             expect(all.disabled).toBe(false);
             expect(all.checked).toBe(true);
-            expect(document.getElementById('hide-all-scope')?.textContent).toContain('popup_hide_all_no_youtube');
+            expect(document.getElementById('hide-all-scope')?.textContent).toBe('popup_hide_all_scope');
             all.click();
             expect(sendMessageMock).toHaveBeenCalledWith({
                 type: MESSAGE_TYPE.SAVE_SETTINGS,
@@ -273,8 +280,8 @@ describe('popup Calendar access', () => {
                 };
             });
             expect(described).toEqual([
-                ['hide-upgrade', 'Upgrade', 'popup_button_upgrade_scope'],
-                ['hide-gemini', 'Gemini', 'popup_button_gemini_scope'],
+                ['hide-upgrade', 'Upgrade', 'Gmail, Drive, Docs, and Calendar'],
+                ['hide-gemini', 'Gemini', 'Gmail, Drive, Docs, and Sheets'],
                 ['hide-file-moves', 'Suggest file moves', 'popup_button_file_moves_scope'],
                 ['hide-ask-youtube', 'Ask YouTube', 'popup_button_ask_youtube_permission'],
             ].map(([id, name, description]) => ({
@@ -285,6 +292,44 @@ describe('popup Calendar access', () => {
                 nameInRow: true,
                 description,
             })));
+        });
+
+        it.each([
+            ['hide-gemini', ['Gmail', 'Drive', 'Docs', 'Sheets'], 'popup_gemini_sheets'],
+            ['hide-upgrade', ['Gmail', 'Drive', 'Docs', 'Calendar'], 'popup_upgrade_calendar'],
+        ] as const)('expands %s without changing the selection or requesting access', async (id, sites, last) => {
+            await loadPopup();
+            document.getElementById('buttons-open')?.click();
+            sendMessageMock.mockClear();
+            const buttons = document.querySelectorAll<HTMLButtonElement>('#buttons-choices button');
+            expect(buttons).toHaveLength(2);
+            const button = document.getElementById(`${id}-more`) as HTMLButtonElement;
+            const panel = document.getElementById(button.getAttribute('aria-controls') ?? '') as HTMLElement;
+            expect(panel.hidden).toBe(true);
+            expect(button.getAttribute('aria-expanded')).toBe('false');
+            expect(button.textContent).toBe('Details');
+            button.focus();
+            button.click();
+            expect(document.activeElement).toBe(button);
+            expect(panel.hidden).toBe(false);
+            expect(button.getAttribute('aria-expanded')).toBe('true');
+            expect(button.textContent).toBe('Collapse');
+            expect(Array.from(panel.querySelectorAll('dt'), (term) => term.textContent)).toEqual(sites);
+            expect(panel.querySelector('dd:last-child')?.textContent).toBe(last);
+            panel.querySelector('dd')?.click();
+            expect(checkbox(id).checked).toBe(true);
+            expect(checkbox('hide-all').checked).toBe(true);
+            expect(sendMessageMock).not.toHaveBeenCalled();
+            expect(requestMock).not.toHaveBeenCalled();
+
+            document.getElementById(`${id}-label`)?.click();
+            expect(checkbox(id).checked).toBe(false);
+            expect(checkbox('hide-all').indeterminate).toBe(true);
+            expect(panel.hidden).toBe(false);
+            button.click();
+            expect(panel.hidden).toBe(true);
+            expect(button.getAttribute('aria-expanded')).toBe('false');
+            expect(checkbox(id).checked).toBe(false);
         });
 
         it('separates the previewed names in a locale whose unit list would join them', async () => {

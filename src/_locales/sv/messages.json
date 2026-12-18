@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "Dölj varje knapp du väljer.",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "Tillbaka",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,17 +45,9 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "Sidhuvuden · Gmail, Drive, Dokument · Kalender med åtkomst\nDocs · kampanjbanner",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
         "message": "Gemini",
         "description": "Group covering Gemini buttons and menu items."
-    },
-    "popup_button_gemini_scope": {
-        "message": "Sidhuvuden · Gmail, Drive, Docs — Ask Gemini\nDrive · Verktygsfält och filrader — Ask Gemini, Catch me up, Catch up\nDocs · meny Gemini\nSheets · meny — Analyze with Gemini",
-        "description": "Supported Gemini placements. Keep Google action names in English."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -230,15 +218,67 @@
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
     },
     "popup_hide_all": {
-        "message": "Dölj alla knappar som stöds",
+        "message": "Dölj alla tillgängliga knappar",
         "description": "Master checkbox for all authorized choices."
     },
     "popup_hide_all_scope": {
-        "message": "Avmarkera för att visa alla eller ändra enskilda val.",
-        "description": "How to undo or customize the selection."
+        "message": "Bara på webbplatser där åtkomst redan har beviljats.",
+        "description": "The master checkbox only affects sites with access."
     },
-    "popup_hide_all_no_youtube": {
-        "message": "Ge separat åtkomst till YouTube nedan.",
-        "description": "Why the master checkbox excludes YouTube without access."
+    "popup_more": {
+        "message": "Detaljer",
+        "description": "Show details for a button choice."
+    },
+    "popup_less": {
+        "message": "Dölj detaljer",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokument",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Kalender",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Kalkylark",
+        "description": "Short service name in the popup."
+    },
+    "popup_upgrade_header": {
+        "message": "Sidhuvud",
+        "description": "Upgrade in Gmail and Drive."
+    },
+    "popup_upgrade_docs": {
+        "message": "Sidhuvud · kampanjbanner",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Sidhuvud · När åtkomst har beviljats",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_gmail": {
+        "message": "Sidhuvud · Ask Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Verktygsfält och filrader · Ask Gemini, Catch me up, Catch up",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Sidhuvud · Ask Gemini, meny · Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Snabbmeny för området · Analyze with Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
     }
 }

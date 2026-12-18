@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "Oculte cada botão que selecionar.",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "Voltar",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,17 +45,9 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "Cabeçalhos · Gmail, Drive, Docs · Calendário com acesso\nDocs · faixa promocional",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
         "message": "Gemini",
         "description": "Group covering Gemini buttons and menu items."
-    },
-    "popup_button_gemini_scope": {
-        "message": "Cabeçalhos · Gmail, Drive, Docs — Ask Gemini\nDrive · Barras de ferramentas e linhas de ficheiros — Ask Gemini, Catch me up, Catch up\nDocs · Gemini menu\nSheets · menu — Analyze with Gemini",
-        "description": "Supported Gemini placements. Keep Google action names in English."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -230,15 +218,67 @@
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
     },
     "popup_hide_all": {
-        "message": "Ocultar todos os botões compatíveis",
+        "message": "Ocultar todos os botões disponíveis",
         "description": "Master checkbox for all authorized choices."
     },
     "popup_hide_all_scope": {
-        "message": "Desmarque para mostrar todos ou ajuste as opções individuais.",
-        "description": "How to undo or customize the selection."
+        "message": "Apenas em sites com acesso já autorizado.",
+        "description": "The master checkbox only affects sites with access."
     },
-    "popup_hide_all_no_youtube": {
-        "message": "Autorize o YouTube em separado abaixo.",
-        "description": "Why the master checkbox excludes YouTube without access."
+    "popup_more": {
+        "message": "Detalhes",
+        "description": "Show details for a button choice."
+    },
+    "popup_less": {
+        "message": "Fechar",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Documentos",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Calendário",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Folhas de cálculo",
+        "description": "Short service name in the popup."
+    },
+    "popup_upgrade_header": {
+        "message": "Cabeçalho",
+        "description": "Upgrade in Gmail and Drive."
+    },
+    "popup_upgrade_docs": {
+        "message": "Cabeçalho · faixa promocional",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Cabeçalho · Após autorizar o acesso",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_gmail": {
+        "message": "Cabeçalho · Ask Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Barras de ferramentas e linhas de ficheiros · Ask Gemini, Catch me up, Catch up",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Cabeçalho · Ask Gemini, menu · Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Menu de contexto do intervalo · Analyze with Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
     }
 }

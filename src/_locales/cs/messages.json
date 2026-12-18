@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "Skryje každé vybrané tlačítko.",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "Zpět",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,17 +45,9 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "Záhlaví · Gmail, Disk Google, Dokumenty · Kalendář s přístupem\nDocs · reklamní banner",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
         "message": "Gemini",
         "description": "Group covering Gemini buttons and menu items."
-    },
-    "popup_button_gemini_scope": {
-        "message": "Záhlaví · Gmail, Drive, Docs — Ask Gemini\nDrive · Panely nástrojů a řádky souborů — Ask Gemini, Catch me up, Catch up\nDocs · nabídka Gemini\nSheets · nabídka — Analyze with Gemini",
-        "description": "Supported Gemini placements. Keep Google action names in English."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -230,15 +218,67 @@
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
     },
     "popup_hide_all": {
-        "message": "Skrýt všechna podporovaná tlačítka",
+        "message": "Skrýt všechna dostupná tlačítka",
         "description": "Master checkbox for all authorized choices."
     },
     "popup_hide_all_scope": {
-        "message": "Zrušte zaškrtnutí pro zobrazení všech nebo změňte jednotlivé volby.",
-        "description": "How to undo or customize the selection."
+        "message": "Pouze na webech s již povoleným přístupem.",
+        "description": "The master checkbox only affects sites with access."
     },
-    "popup_hide_all_no_youtube": {
-        "message": "Přístup k YouTube povolte zvlášť níže.",
-        "description": "Why the master checkbox excludes YouTube without access."
+    "popup_more": {
+        "message": "Podrobnosti",
+        "description": "Show details for a button choice."
+    },
+    "popup_less": {
+        "message": "Sbalit",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Disk",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokumenty",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Kalendář",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Tabulky",
+        "description": "Short service name in the popup."
+    },
+    "popup_upgrade_header": {
+        "message": "Záhlaví",
+        "description": "Upgrade in Gmail and Drive."
+    },
+    "popup_upgrade_docs": {
+        "message": "Záhlaví · reklamní banner",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Záhlaví · Po povolení přístupu",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_gmail": {
+        "message": "Záhlaví · Ask Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Panely nástrojů a řádky souborů · Ask Gemini, Catch me up, Catch up",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Záhlaví · Ask Gemini, nabídka · Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Místní nabídka rozsahu · Analyze with Gemini",
+        "description": "Gemini placements. Keep Google action names in English."
     }
 }
