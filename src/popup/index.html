@@ -41,7 +41,7 @@
         }
 
         main {
-            width: 300px;
+            width: 344px;
             padding: 14px 14px 10px;
             box-sizing: border-box;
             /* Keep the initial layout reserved until the popup has its settings
@@ -311,7 +311,8 @@
 
         .nav-row:hover,
         .back:hover,
-        .choice:hover {
+        .choice:hover,
+        .choice-with-details button:hover {
             background: var(--hover);
         }
 
@@ -339,8 +340,7 @@
         }
 
         .nav-preview,
-        .choice-scope,
-        .detail-hint {
+        .choice-scope {
             display: block;
             margin-top: 3px;
             line-height: 1.4;
@@ -380,6 +380,91 @@
             border-bottom: 1px solid var(--divider);
             cursor: pointer;
             user-select: none;
+        }
+
+        .choice-all {
+            background: var(--hover);
+        }
+
+        .choice-all .choice-text > :first-child {
+            font-weight: 600;
+        }
+
+        .choice-with-details {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto 16px;
+            align-items: center;
+            column-gap: 12px;
+            padding: 5px 8px 9px;
+            border-bottom: 1px solid var(--divider);
+            overflow-wrap: anywhere;
+        }
+
+        .choice-with-details .choice,
+        .choice-with-details .choice-text {
+            display: contents;
+        }
+
+        .choice-with-details:has(label:hover) {
+            background: var(--hover);
+        }
+
+        .choice-with-details .choice-scope {
+            grid-area: 2 / 1 / 3 / 3;
+            margin-top: 0;
+            text-wrap: balance;
+        }
+
+        .choice-with-details input {
+            grid-area: 1 / 3 / 3 / 4;
+        }
+
+        .choice-with-details button {
+            grid-area: 1 / 2;
+            min-height: 25px;
+            border-radius: 5px;
+            padding: 3px 6px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 500;
+            outline-offset: -1px;
+        }
+
+        .choice-with-details button::after {
+            content: "";
+            display: inline-block;
+            margin-inline-start: 8px;
+            width: 6px;
+            height: 6px;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: translateY(-2px) rotate(45deg);
+        }
+
+        .choice-with-details button[aria-expanded="true"]::after {
+            transform: translateY(1px) rotate(225deg);
+        }
+
+        .choice-with-details dl:not([hidden]) {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: fit-content(32%) 1fr;
+            gap: 4px 9px;
+            background: var(--hover);
+            margin: 8px 0 0;
+            border-radius: 7px;
+            padding: 8px;
+            font-size: 11.5px;
+            line-height: 1.4;
+            cursor: text;
+        }
+
+        .choice-with-details dt {
+            font-weight: 600;
+        }
+
+        .choice-with-details dd {
+            margin: 0;
         }
 
         .choice:last-child {
@@ -485,7 +570,7 @@
                 </label>
             </div>
             <footer>
-                <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Calendar &middot; YouTube</div>
+                <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Sheets &middot; Google Calendar &middot; YouTube</div>
                 <p class="note" id="markup-note"></p>
                 <div class="links">
                     <a id="onboarding-link" target="_blank"></a>
@@ -500,8 +585,15 @@
             </button>
             <div class="detail-heading">
                 <h2 id="buttons-title"></h2>
-                <span class="muted detail-hint" id="buttons-hint"></span>
             </div>
+            <label class="choice choice-all" data-pending>
+                <span class="choice-text">
+                    <span id="hide-all-label"></span>
+                    <span class="muted choice-scope" id="hide-all-scope"></span>
+                </span>
+                <input id="hide-all" type="checkbox" disabled aria-labelledby="hide-all-label"
+                    aria-describedby="hide-all-scope" aria-controls="buttons-choices">
+            </label>
             <div role="group" aria-labelledby="buttons-title" id="buttons-choices"></div>
             <div class="detail-feedback">
                 <p class="youtube-feedback" id="hide-ask-youtube-status" role="status"></p>

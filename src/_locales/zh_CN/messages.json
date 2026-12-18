@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "隐藏所选的每个按钮。",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "返回",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,25 +45,17 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "Gmail、云端硬盘、文档 · 已授权的日历",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
-        "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
-    },
-    "popup_button_gemini_scope": {
-        "message": "Gmail、云端硬盘和文档",
-        "description": "Popup: where the Ask Gemini button is hidden."
+        "message": "Gemini",
+        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "“我的云端硬盘”工具栏",
-        "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
+        "message": "“我的云端硬盘”和文件夹工具栏",
+        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -80,6 +68,78 @@
     "popup_button_ask_youtube_permission": {
         "message": "选择此选项以允许访问 YouTube。",
         "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
+    "popup_hide_all": {
+        "message": "隐藏所有可用按钮",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "仅限已获访问权限的网站。",
+        "description": "The master checkbox only affects sites with access."
+    },
+    "popup_details": {
+        "message": "详情",
+        "description": "Show details for a button choice."
+    },
+    "popup_collapse": {
+        "message": "收起",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "云端硬盘",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "文档",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "日历",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar_with_access": {
+        "message": "日历（已授权时）",
+        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
+    },
+    "popup_sheets": {
+        "message": "表格",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "幻灯片",
+        "description": "Short name of Google Slides."
+    },
+    "popup_upgrade_header": {
+        "message": "顶部栏",
+        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
+    },
+    "popup_upgrade_docs": {
+        "message": "顶部栏 · 推广横幅",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "顶部栏 · 授予访问权限后生效",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_header": {
+        "message": "顶部栏 · Ask Gemini",
+        "description": "Gmail and Slides headers. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "顶部栏 · 工具栏和文件行 · Ask Gemini, Catch me up, Catch up",
+        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "顶部栏 · Ask Gemini, 菜单 · Gemini",
+        "description": "Docs header and menu bar. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "顶部栏 · Ask Gemini · 选区右键菜单 · Analyze with Gemini",
+        "description": "Sheets header and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "在 Google 日历中启用",
@@ -142,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Upgrade 和 Ask Gemini 按钮现已在 Gmail、Google 云端硬盘、文档、表格和幻灯片中隐藏。“我的云端硬盘”中的 Suggest file moves 也已隐藏。无需重新加载已打开的标签页。",
+        "message": "Upgrade 和 Ask Gemini 按钮现已在 Gmail、Google 云端硬盘、文档、表格和幻灯片中隐藏。“我的云端硬盘”和文件夹中的 Suggest file moves 也已隐藏。无需重新加载已打开的标签页。",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

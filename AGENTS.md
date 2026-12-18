@@ -4,13 +4,11 @@ Build commands, structure and environment setup live in [DEVELOPMENT.md](DEVELOP
 
 ## Scope boundary
 
-The extension hides Upgrade and Ask Gemini in the headers of Gmail, Google Drive
-and Google Docs. In My Drive it also hides Ask Gemini and Suggest file moves
-in the toolbar and Ask Gemini in the selection toolbar. After separate optional
-host grants it can hide Upgrade in Google Calendar and both desktop YouTube
-controls, Ask YouTube next to search and Ask below videos. Unchecking Ask YouTube
-restores the controls while the browser retains the host grant. The background is the only writer
-of button choices in `chrome.storage.local`. The popup keeps a separate display cache.
+[What it does](README.md#what-it-does) lists the supported sites, controls and
+optional grants. Keep that list current whenever coverage changes.
+
+The background is the only writer of button choices in `chrome.storage.local`.
+The popup keeps a separate display cache.
 
 The mutation watchers keep controls hidden across re-renders. The background
 applies the relevant packaged assets to already-open tabs after a grant. The

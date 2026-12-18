@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "Sembunyikan setiap tombol yang Anda pilih.",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "Kembali",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,25 +45,17 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "Gmail, Drive, Docs · Kalender dengan akses",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
-        "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
-    },
-    "popup_button_gemini_scope": {
-        "message": "Gmail, Drive, dan Docs",
-        "description": "Popup: where the Ask Gemini button is hidden."
+        "message": "Gemini",
+        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "Toolbar Drive Saya",
-        "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
+        "message": "Toolbar Drive Saya dan folder",
+        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -80,6 +68,78 @@
     "popup_button_ask_youtube_permission": {
         "message": "Pilih opsi ini untuk mengizinkan akses ke YouTube.",
         "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
+    "popup_hide_all": {
+        "message": "Sembunyikan semua tombol yang tersedia",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "Hanya di situs yang sudah diberi izin akses.",
+        "description": "The master checkbox only affects sites with access."
+    },
+    "popup_details": {
+        "message": "Detail",
+        "description": "Show details for a button choice."
+    },
+    "popup_collapse": {
+        "message": "Ciutkan",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokumen",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Kalender",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar_with_access": {
+        "message": "Kalender dengan izin",
+        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
+    },
+    "popup_sheets": {
+        "message": "Spreadsheet",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Slide",
+        "description": "Short name of Google Slides."
+    },
+    "popup_upgrade_header": {
+        "message": "Header",
+        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
+    },
+    "popup_upgrade_docs": {
+        "message": "Header · banner promosi",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Header · Setelah akses diizinkan",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_header": {
+        "message": "Header · Ask Gemini",
+        "description": "Gmail and Slides headers. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Header · Toolbar dan baris file · Ask Gemini, Catch me up, Catch up",
+        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Header · Ask Gemini, menu · Gemini",
+        "description": "Docs header and menu bar. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Header · Ask Gemini · Menu klik kanan rentang · Analyze with Gemini",
+        "description": "Sheets header and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Aktifkan di Google Kalender",
@@ -142,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Tombol Upgrade dan Ask Gemini kini disembunyikan di Gmail, Google Drive, Docs, Sheets, dan Slides. Di Drive Saya, Suggest file moves juga disembunyikan. Tab yang terbuka tidak perlu dimuat ulang.",
+        "message": "Tombol Upgrade dan Ask Gemini kini disembunyikan di Gmail, Google Drive, Docs, Sheets, dan Slides. Di Drive Saya dan folder, Suggest file moves juga disembunyikan. Tab yang terbuka tidak perlu dimuat ulang.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

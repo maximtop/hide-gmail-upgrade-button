@@ -41,24 +41,67 @@ export const DOCS_HOSTNAME = 'docs.google.com';
 export const SUBSCRIPTION_PROMO_IMAGE_SELECTOR = 'img[src*="gstatic.com/subscriptions/"]';
 
 /**
- * Google Drive hostname: the My Drive toolbar chips are hidden only there.
+ * Google Drive hostname: the toolbar controls are hidden only there.
  */
 export const DRIVE_HOSTNAME = 'drive.google.com';
 
 /**
- * Path of the My Drive page, with or without the account index segment
- * (`/drive/my-drive`, `/drive/u/1/my-drive`). The toolbar chips are hidden
- * only on this route; other Drive pages reuse the same toolbar.
+ * My Drive and individual folders share the prompt chips before the filters.
  */
-export const MY_DRIVE_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?my-drive\/?$/;
+export const DRIVE_FILES_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?(?:my-drive|folders\/[^/]+)\/?$/;
 
 /**
- * Container of the My Drive chips and filters (Type, People, Modified).
+ * Home shares the selection toolbar but does not own folder prompt chips.
+ */
+export const DRIVE_HOME_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?home\/?$/;
+
+/**
+ * The clock with a sparkle distinguishes Catch up from ordinary file actions.
+ */
+const CATCH_UP_ICON_SELECTOR = 'path[d^="M480-480Zm0-400"][d*="M219-39q-6"]';
+
+/**
+ * Catch up can appear in multiple rows as well as the selection toolbar.
+ */
+const DRIVE_ACTION_SELECTOR = ':is([role="toolbar"], [role="row"]) :is(button, [role="button"])';
+
+/**
+ * Matches both English labels and the locale-independent Catch up icon.
+ */
+export const DRIVE_CATCH_UP_SELECTOR = [
+    `${DRIVE_ACTION_SELECTOR}[aria-label="Catch me up"]`,
+    `${DRIVE_ACTION_SELECTOR}[aria-label="Catch up"]`,
+    `${DRIVE_ACTION_SELECTOR}:has(${CATCH_UP_ICON_SELECTOR})`,
+].join(', ');
+
+/**
+ * The editor menu has a stable ID independent of the UI language.
+ */
+export const DOCS_GEMINI_MENU_SELECTOR = '#docs-menubar > #docs-gemini-menu[role="menuitem"]';
+
+/**
+ * Sheets uses a generated element ID but keeps the action name across menu
+ * openings. Fill columns with Gemini shares the class and icon, not the name.
+ */
+export const SHEETS_ANALYZE_SELECTOR = '[role="menu"] > .ai-standard-menu-item[role="menuitem"][name="w1074"]';
+
+/**
+ * Document editor prefix, including account-specific paths.
+ */
+export const DOCUMENT_PATH_PREFIX = '/document/';
+
+/**
+ * Spreadsheet editor prefix, including account-specific paths.
+ */
+export const SPREADSHEET_PATH_PREFIX = '/spreadsheets/';
+
+/**
+ * Drive toolbar containing prompts and filters or selection actions.
  */
 export const DRIVE_TOOLBAR_SELECTOR = '[role="toolbar"]';
 
 /**
- * Ask Gemini chip in the My Drive toolbar. Verified on live My Drive: one
+ * Ask Gemini chip in the My Drive and folder toolbars. Verified on live My Drive: one
  * match each in English, French, Spanish and German.
  */
 export const DRIVE_GEMINI_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} [data-onramp="1459"] `
@@ -89,7 +132,7 @@ export const DRIVE_SELECTION_GEMINI_MIN_SIGNALS = 2;
 export const DRIVE_SELECTION_GEMINI_ICON_SELECTOR = 'svg path[d^="M480-80q0-83-31.5-156T363-363"]';
 
 /**
- * Primary chips of the My Drive toolbar; the filters are not primary.
+ * Primary chips of My Drive and folder toolbars; the filters are not primary.
  */
 export const DRIVE_PRIMARY_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} button[data-is-primary="true"]`;
 
@@ -122,7 +165,7 @@ export const DRIVE_TOOLBAR_MATCHING_ATTRIBUTES: readonly string[] = [
 ];
 
 /**
- * Feature id used to hide what the hidden My Drive chips leave behind: their
+ * Feature id used to hide what the hidden Drive chips leave behind: their
  * emptied containers and the divider.
  */
 export const DRIVE_CHIP_DIVIDER_ID = 'drive-chip-divider';

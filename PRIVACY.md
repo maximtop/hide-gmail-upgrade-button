@@ -12,7 +12,7 @@ state described below stay on your device.
 
 ## What the extension processes
 
-- **Button choices.** Your on/off choices for Upgrade, Ask Gemini, Suggest
+- **Button choices.** Your on/off choices for Upgrade, Gemini, Suggest
   file moves and Ask YouTube are stored in `chrome.storage.local` in your
   browser profile. The extension keeps a local copy of your preferences so
   the popup can display them promptly.
@@ -23,11 +23,14 @@ state described below stay on your device.
   optional-site access failures and pending restoration, plus the unsuccessful
   on/off choice if saving a YouTube preference fails. The markers help restore
   the controls or retry the operation.
-- **Page markup in memory.** The extension inspects the header controls in
-  Gmail, Google Drive, Google Docs and, with optional access, Google Calendar,
-  plus the toolbars in My Drive. With optional YouTube access and hiding
-  enabled, it inspects markup around search and the actions below videos to
-  find the two Ask controls. It never stores page HTML, viewed URLs, search
+- **Page markup in memory.** The extension checks controls in the headers of
+  Gmail, Google Drive, Docs, Sheets, Slides and, with permission, Google Calendar.
+  On Drive Home, in My Drive and in folders, it matches toolbar and file-row
+  actions. It also matches the Docs subscription banner and Gemini menu and
+  the Analyze with Gemini command in the Sheets range menu.
+  With optional YouTube access and hiding enabled, it inspects markup around
+  search and the actions below videos to find the two Ask controls.
+  It never stores page HTML, viewed URLs, search
   queries, video titles or account details.
 
 The extension uses device-local storage. It leaves email, file, document and
@@ -72,5 +75,5 @@ Questions or concerns: open an issue at
 ## Affiliation
 
 This project is independent. It is not affiliated with, endorsed by, or
-sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini and YouTube
+sponsored by Google. Gmail, Google Drive, Google Docs, Google Sheets, Google Slides, Google Calendar, Gemini and YouTube
 are trademarks of Google LLC, referenced only to describe compatibility.

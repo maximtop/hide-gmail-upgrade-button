@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "Oculte cada botão selecionado.",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "Voltar",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,25 +45,17 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "Gmail, Drive, Documentos · Agenda com acesso",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
-        "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
-    },
-    "popup_button_gemini_scope": {
-        "message": "Gmail, Drive e Documentos",
-        "description": "Popup: where the Ask Gemini button is hidden."
+        "message": "Gemini",
+        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "Barra de ferramentas do Meu Drive",
-        "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
+        "message": "Barras do Meu Drive e das pastas",
+        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -80,6 +68,78 @@
     "popup_button_ask_youtube_permission": {
         "message": "Selecione esta opção para permitir o acesso ao YouTube.",
         "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
+    "popup_hide_all": {
+        "message": "Ocultar todos os botões disponíveis",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "Apenas em sites com acesso já autorizado.",
+        "description": "The master checkbox only affects sites with access."
+    },
+    "popup_details": {
+        "message": "Detalhes",
+        "description": "Show details for a button choice."
+    },
+    "popup_collapse": {
+        "message": "Recolher",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Documentos",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Agenda",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar_with_access": {
+        "message": "Agenda com acesso",
+        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
+    },
+    "popup_sheets": {
+        "message": "Planilhas",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Apresentações",
+        "description": "Short name of Google Slides."
+    },
+    "popup_upgrade_header": {
+        "message": "Cabeçalho",
+        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
+    },
+    "popup_upgrade_docs": {
+        "message": "Cabeçalho · banner promocional",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Cabeçalho · Após autorizar o acesso",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_header": {
+        "message": "Cabeçalho · Ask Gemini",
+        "description": "Gmail and Slides headers. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Cabeçalho · Barras de ferramentas e linhas de arquivos · Ask Gemini, Catch me up, Catch up",
+        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Cabeçalho · Ask Gemini, menu · Gemini",
+        "description": "Docs header and menu bar. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Cabeçalho · Ask Gemini · Menu de contexto do intervalo · Analyze with Gemini",
+        "description": "Sheets header and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Ativar no Google Agenda",
@@ -142,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Os botões Upgrade e Ask Gemini agora estão ocultos no Gmail, Google Drive, Documentos, Planilhas e Apresentações. No Meu Drive, Suggest file moves também fica oculto. Não é preciso recarregar as guias abertas.",
+        "message": "Os botões Upgrade e Ask Gemini agora estão ocultos no Gmail, Google Drive, Documentos, Planilhas e Apresentações. No Meu Drive e nas pastas, Suggest file moves também fica oculto. Não é preciso recarregar as guias abertas.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

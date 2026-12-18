@@ -37,10 +37,6 @@
             }
         }
     },
-    "popup_buttons_hint": {
-        "message": "Вибрані кнопки буде приховано.",
-        "description": "Popup hint under the \"Buttons to hide\" heading: each checked button is hidden."
-    },
     "popup_back": {
         "message": "Назад",
         "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
@@ -49,25 +45,17 @@
         "message": "Upgrade",
         "description": "Do not translate: the Upgrade button's English name in Google's interface."
     },
-    "popup_button_upgrade_scope": {
-        "message": "Gmail, Диск, Документи · Календар з доступом",
-        "description": "Popup: where the Upgrade button is hidden. Google Calendar only after the user allows access to it."
-    },
     "popup_button_gemini": {
-        "message": "Ask Gemini",
-        "description": "Do not translate: the Ask Gemini button's English name in Google's interface."
-    },
-    "popup_button_gemini_scope": {
-        "message": "Gmail, Диск і Документи",
-        "description": "Popup: where the Ask Gemini button is hidden."
+        "message": "Gemini",
+        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "Панель інструментів «Мій диск»",
-        "description": "Popup: where the Suggest file moves button is hidden — the toolbar of the My Drive page in Google Drive. Use Google Drive's own name for \"My Drive\"."
+        "message": "Панелі «Мого диска» й папок",
+        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -80,6 +68,78 @@
     "popup_button_ask_youtube_permission": {
         "message": "Виберіть цей пункт, щоб дозволити доступ до YouTube.",
         "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
+    "popup_hide_all": {
+        "message": "Приховати всі доступні кнопки",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "Лише на сайтах, до яких уже надано доступ.",
+        "description": "The master checkbox only affects sites with access."
+    },
+    "popup_details": {
+        "message": "Докладніше",
+        "description": "Show details for a button choice."
+    },
+    "popup_collapse": {
+        "message": "Згорнути",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Диск",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Документи",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Календар",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar_with_access": {
+        "message": "Календар із доступом",
+        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
+    },
+    "popup_sheets": {
+        "message": "Таблиці",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Презентації",
+        "description": "Short name of Google Slides."
+    },
+    "popup_upgrade_header": {
+        "message": "Верхня панель",
+        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
+    },
+    "popup_upgrade_docs": {
+        "message": "Верхня панель · рекламний банер",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Верхня панель · Після надання доступу",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_header": {
+        "message": "Верхня панель · Ask Gemini",
+        "description": "Gmail and Slides headers. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Верхня панель · Панелі та рядки файлів · Ask Gemini, Catch me up, Catch up",
+        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Верхня панель · Ask Gemini, меню · Gemini",
+        "description": "Docs header and menu bar. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Верхня панель · Ask Gemini · Контекстне меню діапазону · Analyze with Gemini",
+        "description": "Sheets header and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Увімкнути в Google Календарі",
@@ -142,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Кнопки Upgrade і Ask Gemini тепер приховано в Gmail, Google Диску, Документах, Таблицях і Презентаціях. У «Моєму диску» приховано й кнопку Suggest file moves. Відкриті вкладки не потрібно перезавантажувати.",
+        "message": "Кнопки Upgrade і Ask Gemini тепер приховано в Gmail, Google Диску, Документах, Таблицях і Презентаціях. У «Моєму диску» та папках приховано й кнопку Suggest file moves. Відкриті вкладки не потрібно перезавантажувати.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {
