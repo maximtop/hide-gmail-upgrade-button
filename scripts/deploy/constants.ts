@@ -59,8 +59,10 @@ export const AMO_APPROVAL_NOTES_FILENAME = 'approval-notes.txt';
  * Opening of the approval notes sent to AMO: what the extension does and what it does not do.
  * The full reviewer instructions are linked after it, so the notes stay short.
  */
-export const AMO_APPROVAL_NOTES_SUMMARY = 'Hides the Upgrade and Ask Gemini promotional controls in '
-    + 'Gmail, Google Drive and Google Docs, plus the Ask Gemini and Suggest file moves controls in My Drive. '
+export const AMO_APPROVAL_NOTES_SUMMARY = 'Hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and Slides '
+    + 'headers. On Drive Home, in My Drive and in folders it hides Ask Gemini and Catch me up for selections '
+    + 'and Catch up in file rows. It hides Ask Gemini and Suggest file moves prompts in My Drive and folders, '
+    + 'the Docs subscription banner and Gemini menu, and Analyze with Gemini in the Sheets range menu. '
     + 'After the user grants optional Calendar access, it hides Upgrade in Google Calendar. '
     + 'After the user grants optional YouTube access, it hides Ask YouTube next to search and Ask below videos. '
     + 'No extension account, no remote code, no network requests.';

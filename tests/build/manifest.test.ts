@@ -43,6 +43,8 @@ describe.each(ALL_BROWSER_TARGETS)('updateManifest for %s', (browser) => {
         } else {
             expect(result.background).toEqual({ service_worker: 'background.js' });
             expect(result.minimum_chrome_version).toBe(CHROMIUM_STRICT_MIN_VERSION);
+            // The Drive action selector relies on :has().
+            expect(Number(result.minimum_chrome_version)).toBeGreaterThanOrEqual(105);
             expect(result.browser_specific_settings).toBeUndefined();
         }
     });

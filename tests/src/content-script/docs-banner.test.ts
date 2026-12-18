@@ -85,7 +85,7 @@ const isHidden = (id: string): boolean => {
 
 describe('findSubscriptionPromoBanner', () => {
     beforeEach(() => {
-        vi.stubGlobal('location', { hostname: DOCS_HOSTNAME });
+        vi.stubGlobal('location', { hostname: DOCS_HOSTNAME, pathname: '/document/d/example/edit' });
     });
 
     it('finds the Gemini offer banner region in Docs', () => {
@@ -107,7 +107,7 @@ describe('findSubscriptionPromoBanner', () => {
     });
 
     it('does nothing outside Docs', () => {
-        vi.stubGlobal('location', { hostname: 'mail.google.com' });
+        vi.stubGlobal('location', { hostname: 'mail.google.com', pathname: '/mail/u/0/' });
         renderDocs(PROMO_BANNER_HTML);
 
         expect(findSubscriptionPromoBanner(document)).toBeNull();
@@ -116,7 +116,7 @@ describe('findSubscriptionPromoBanner', () => {
 
 describe('findBannerHideTarget', () => {
     beforeEach(() => {
-        vi.stubGlobal('location', { hostname: DOCS_HOSTNAME });
+        vi.stubGlobal('location', { hostname: DOCS_HOSTNAME, pathname: '/document/d/example/edit' });
     });
 
     it('resolves the banner container so the reserved space collapses', () => {
@@ -145,7 +145,7 @@ describe('hiding the promo banner with the watcher', () => {
     let watcher: HidingWatcher;
 
     beforeEach(() => {
-        vi.stubGlobal('location', { hostname: DOCS_HOSTNAME });
+        vi.stubGlobal('location', { hostname: DOCS_HOSTNAME, pathname: '/document/d/example/edit' });
         watcher = createHidingWatcher(document);
     });
 

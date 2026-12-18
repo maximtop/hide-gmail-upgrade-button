@@ -1,9 +1,10 @@
 /**
- * @file Follows the Drive route and watches for toolbar changes.
+ * @file Hides Drive prompts and selection actions as the toolbar or route changes.
  *
- * The My Drive toolbar controls work differently from the header buttons:
+ * The Drive toolbar controls work differently from the header buttons:
  *
- * - Home only has selection actions. Drive changes routes with
+ * - Of the two toolbars, only the selection toolbar applies on Home.
+ *   Drive changes routes with
  *   `history.pushState` while keeping the same toolbar, so the pass follows
  *   the route itself (Navigation API, `popstate`, and a poll where the
  *   Navigation API is missing).
@@ -23,9 +24,6 @@
 
 import {
     DRIVE_CHIP_DIVIDER_ID,
-    DRIVE_FILES_PATH,
-    DRIVE_HOME_PATH,
-    DRIVE_HOSTNAME,
     DRIVE_TOOLBAR_SELECTOR,
     DRIVE_VISIBILITY_ATTRIBUTES,
     HIDDEN_MARKER_ATTRIBUTE,
@@ -34,15 +32,17 @@ import {
 } from '../common/constants';
 
 import { findToolbarLeftovers } from './detector';
+import { getDriveRoute } from './drive-route';
 import { HIDE_FEATURES } from './features';
 import { hideElement, restoreAllHidden, restoreElement } from './visibility';
 
+import type { DriveRoute } from './drive-route';
 import type { HideFeature } from './features';
 import type { Settings } from '../common/settings';
 
-const TOOLBAR_FEATURES = HIDE_FEATURES.filter((feature) => feature.myDriveToolbar);
+const TOOLBAR_FEATURES = HIDE_FEATURES.filter((feature) => feature.driveToolbar);
 
-const PROMPT_CHIPS = TOOLBAR_FEATURES.filter((feature) => feature.myDriveToolbar === 'prompts');
+const PROMPT_CHIPS = TOOLBAR_FEATURES.filter((feature) => feature.driveToolbar === 'prompts');
 
 /**
  * Attributes this extension writes itself. The leftovers observer ignores
@@ -51,22 +51,15 @@ const PROMPT_CHIPS = TOOLBAR_FEATURES.filter((feature) => feature.myDriveToolbar
 const OWN_ATTRIBUTES: readonly string[] = ['style', HIDDEN_MARKER_ATTRIBUTE, ORIGINAL_DISPLAY_ATTRIBUTE];
 
 /**
- * Toolbar scope of the current Drive view.
+ * Checks whether the current view can display this toolbar feature.
+ *
+ * @param route Current Drive view.
+ * @param feature Toolbar entry to check.
+ *
+ * @returns Whether the feature belongs on this route.
  */
-type DriveRoute = 'home' | 'files' | null;
-
-/**
- * Returns null on pages where neither toolbar is supported.
- */
-const getRoute = (): DriveRoute => {
-    const { hostname, pathname } = window.location;
-    if (hostname !== DRIVE_HOSTNAME) {
-        return null;
-    }
-    if (DRIVE_HOME_PATH.test(pathname)) {
-        return 'home';
-    }
-    return DRIVE_FILES_PATH.test(pathname) ? 'files' : null;
+const isSupported = (route: DriveRoute, feature: HideFeature): boolean => {
+    return route === 'files' || (route === 'home' && feature.driveToolbar === 'selection');
 };
 
 /**
@@ -144,7 +137,7 @@ export const touchesToolbar = (
 };
 
 /**
- * Lifecycle handle of the My Drive toolbar pass.
+ * Lifecycle handle of the Drive toolbar pass.
  */
 export interface DriveToolbarPass {
     /**
@@ -186,7 +179,7 @@ export interface DriveToolbarPass {
 }
 
 /**
- * Creates the My Drive toolbar pass.
+ * Creates the Drive toolbar pass.
  *
  * @param doc Document to work on.
  * @param requestCheck Called when the route changes or a hidden container
@@ -254,7 +247,9 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
     const trackCandidates = (): void => {
         // Displayed or not: keep watching the panels even while Drive hides
         // every candidate in them.
-        const candidates = TOOLBAR_FEATURES.flatMap((feature) => feature.findCandidates?.(doc) ?? []);
+        const candidates = TOOLBAR_FEATURES
+            .filter((feature) => isSupported(route, feature))
+            .flatMap((feature) => feature.findCandidates?.(doc) ?? []);
         for (const candidate of candidates) {
             let node: Element | null = candidate;
             while (node && !visibilityAncestors.has(node)) {
@@ -311,7 +306,7 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
      * @returns Whether the page changed toolbar scope.
      */
     const followRoute = (): boolean => {
-        const next = getRoute();
+        const next = getDriveRoute(window.location);
         if (next === route) {
             return false;
         }
@@ -359,7 +354,7 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
             if (stopFollowingRoute) {
                 return;
             }
-            route = getRoute();
+            route = getDriveRoute(window.location);
             leftoversObserver = new MutationObserver(handleLeftoverMutations);
             stopFollowingRoute = startFollowingRoute();
         },
@@ -383,8 +378,7 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
 
             trackCandidates();
             for (const feature of TOOLBAR_FEATURES) {
-                const supported = route === 'files' || feature.myDriveToolbar === 'selection';
-                if (supported && settings[feature.settingKey]) {
+                if (isSupported(route, feature) && settings[feature.settingKey]) {
                     detectFeature(feature);
                 }
             }
@@ -399,7 +393,7 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
             }
             // Leaving a supported route or switching a feature off runs a pass right
             // away, so nothing is hidden here unless a feature is on.
-            if (!route || !TOOLBAR_FEATURES.some((feature) => settings[feature.settingKey])) {
+            if (!TOOLBAR_FEATURES.some((feature) => isSupported(route, feature) && settings[feature.settingKey])) {
                 return false;
             }
             const hidden = getHidden();

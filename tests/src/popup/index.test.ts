@@ -18,17 +18,11 @@ import {
 
 import { CALENDAR_URL_PATTERN, MESSAGE_TYPE, YOUTUBE_URL_PATTERN } from '../../../src/common/constants';
 
+import { deferred } from './deferred';
+
 import type { Settings } from '../../../src/common/settings';
 
 type PermissionsListener = (permissions: chrome.permissions.Permissions) => void;
-
-const deferred = <T>(): { promise: Promise<T>; resolve: (value: T) => void } => {
-    let resolve!: (value: T) => void;
-    const promise = new Promise<T>((complete) => {
-        resolve = complete;
-    });
-    return { promise, resolve };
-};
 
 const containsMock = vi.fn();
 const containsYouTubeMock = vi.fn();
@@ -53,8 +47,10 @@ const BASE_MESSAGES: Record<string, string> = {
     popup_docs: 'Docs',
     popup_sheets: 'Sheets',
     popup_calendar: 'Calendar',
-    popup_more: 'Details',
-    popup_less: 'Collapse',
+    popup_slides: 'Slides',
+    popup_calendar_with_access: 'Calendar (with access)',
+    popup_details: 'Details',
+    popup_collapse: 'Collapse',
     popup_button_upgrade: 'Upgrade',
     popup_button_gemini: 'Gemini',
     popup_button_file_moves: 'Suggest file moves',
@@ -236,6 +232,8 @@ describe('popup Calendar access', () => {
             for (const next of [false, true]) {
                 all.click();
                 expect(all.disabled).toBe(true);
+                expect(all.indeterminate).toBe(false);
+                expect(all.checked).toBe(next);
                 await vi.waitFor(() => expect(all.disabled).toBe(false));
                 expect(all.checked).toBe(next);
                 expect(all.indeterminate).toBe(false);
@@ -244,6 +242,36 @@ describe('popup Calendar access', () => {
             }
             expect(requestMock).not.toHaveBeenCalled();
             expect(removeMock).not.toHaveBeenCalled();
+        });
+
+        it('preserves the group target until YouTube fails, then reflects the confirmed split', async () => {
+            containsYouTubeMock.mockResolvedValue(true);
+            const settings = { ...ALL_ENABLED };
+            storageGetMock.mockResolvedValue({ settings });
+            const pending = deferred<string>();
+            await loadPopup();
+            sendMessageMock.mockImplementation(async ({ type, patch }) => {
+                if (type === MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE) {
+                    return pending.promise;
+                }
+                Object.assign(settings, patch);
+                return { ok: true, settings };
+            });
+            const all = checkbox('hide-all');
+            all.click();
+            expect(all.checked).toBe(false);
+            expect(all.indeterminate).toBe(false);
+            expect(all.disabled).toBe(true);
+            expect(checkbox('hide-ask-youtube').checked).toBe(true);
+            checkbox('hide-gemini').click();
+            expect(all.indeterminate).toBe(true);
+            checkbox('hide-gemini').click();
+            expect(all.indeterminate).toBe(false);
+            pending.resolve('failed');
+            await vi.waitFor(() => expect(all.disabled).toBe(false));
+            expect(all.indeterminate).toBe(true);
+            expect(checkbox('hide-ask-youtube').checked).toBe(true);
+            expect(requestMock).not.toHaveBeenCalled();
         });
 
         it('restores the confirmed choices when a bulk save fails', async () => {
@@ -280,12 +308,11 @@ describe('popup Calendar access', () => {
                 };
             });
             expect(described).toEqual([
-                ['hide-upgrade', 'Upgrade', 'Gmail, Drive, Docs, and Calendar'],
-                ['hide-gemini', 'Gemini', 'Gmail, Drive, Docs, and Sheets'],
+                ['hide-upgrade', 'Upgrade', 'Gmail, Drive, Docs, Sheets, Slides, Calendar (with access)'],
+                ['hide-gemini', 'Gemini', 'Gmail, Drive, Docs, Sheets, Slides'],
                 ['hide-file-moves', 'Suggest file moves', 'popup_button_file_moves_scope'],
                 ['hide-ask-youtube', 'Ask YouTube', 'popup_button_ask_youtube_permission'],
             ].map(([id, name, description]) => ({
-
                 id,
                 type: 'checkbox',
                 name,
@@ -295,8 +322,8 @@ describe('popup Calendar access', () => {
         });
 
         it.each([
-            ['hide-gemini', ['Gmail', 'Drive', 'Docs', 'Sheets'], 'popup_gemini_sheets'],
-            ['hide-upgrade', ['Gmail', 'Drive', 'Docs', 'Calendar'], 'popup_upgrade_calendar'],
+            ['hide-gemini', ['Gmail', 'Drive', 'Docs', 'Sheets', 'Slides'], 'popup_gemini_header'],
+            ['hide-upgrade', ['Gmail', 'Drive', 'Docs', 'Sheets', 'Slides', 'Calendar'], 'popup_upgrade_calendar'],
         ] as const)('expands %s without changing the selection or requesting access', async (id, sites, last) => {
             await loadPopup();
             document.getElementById('buttons-open')?.click();

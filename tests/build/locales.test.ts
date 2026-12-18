@@ -89,6 +89,21 @@ describe('locale files', () => {
         }
     });
 
+    it.each(locales)('%s identifies the affected services and actions in the popup', (locale) => {
+        const filePath = path.join(localesDir, locale, 'messages.json');
+        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        expect(catalog.popup_calendar_with_access.message).not.toBe(catalog.popup_calendar.message);
+        expect(catalog.popup_details.message).not.toBe(catalog.popup_collapse.message);
+        expect(catalog.popup_slides.message).toBeTruthy();
+        expect(catalog.popup_button_gemini.message).toBe('Gemini');
+        expect(catalog.popup_gemini_header.message).toContain('Ask Gemini');
+        for (const action of ['Ask Gemini', 'Catch me up', 'Catch up']) {
+            expect(catalog.popup_gemini_drive.message).toContain(action);
+        }
+        expect(catalog.popup_gemini_sheets.message).toContain('Ask Gemini');
+        expect(catalog.popup_gemini_sheets.message).toContain('Analyze with Gemini');
+    });
+
     it.each(locales)('%s provides the YouTube controls, hints and announcement', (locale) => {
         const filePath = path.join(localesDir, locale, 'messages.json');
         const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));

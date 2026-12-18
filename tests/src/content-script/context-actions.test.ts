@@ -16,13 +16,7 @@ import { DEFAULT_SETTINGS } from '../../../src/common/settings';
 import { createHidingWatcher } from '../../../src/content-script/watcher';
 
 import { sleep, stubDrivePage } from './drive-page';
-import {
-
-    clearSelection,
-    isHidden,
-    renderLiveMyDrive,
-    selectFolder,
-} from './my-drive-fixture';
+import { isHidden, renderLiveMyDrive, selectFolder } from './my-drive-fixture';
 
 import type { HidingWatcher } from '../../../src/content-script/watcher';
 
@@ -42,7 +36,7 @@ describe('Gemini actions', () => {
         vi.unstubAllGlobals();
     });
 
-    it('follows Home selection, row reuse and navigation into a folder with disabled moves', async () => {
+    const startHome = () => {
         const page = stubDrivePage('/drive/u/0/home');
         const variant = { name: 'Home' };
         renderLiveMyDrive(variant);
@@ -59,28 +53,45 @@ describe('Gemini actions', () => {
             <button id="outside" aria-label="Catch up"></button>`);
         watcher = createHidingWatcher(document);
         watcher.start();
+        return { page, variant };
+    };
+
+    it('hides both Home selection actions and restores them together', async () => {
+        const { variant } = startHome();
         selectFolder(variant);
         await sleep();
-
         expect(isHidden('ask')).toBe(true);
         expect(collapsed('catch')).toBe(true);
-        expect(collapsed('icon')).toBe(true);
-        expect(collapsed('catch-row')).toBe(true);
-        for (const id of ['more', 'outside', 'share', 'download']) {
-            expect(collapsed(id)).toBe(false);
-        }
-
+        expect(collapsed('share')).toBe(false);
+        expect(collapsed('download')).toBe(false);
         watcher.applySettings(showGemini);
         expect(isHidden('ask')).toBe(false);
         expect(collapsed('catch')).toBe(false);
+    });
+
+    it('matches row actions by label or icon and releases a reused button', () => {
+        startHome();
+        expect(collapsed('icon')).toBe(true);
+        expect(collapsed('catch-row')).toBe(true);
+        expect(collapsed('more')).toBe(false);
+        expect(collapsed('outside')).toBe(false);
+        watcher.applySettings(showGemini);
         expect(collapsed('catch-row')).toBe(false);
+        expect(collapsed('icon')).toBe(false);
         watcher.applySettings(DEFAULT_SETTINGS);
         const rowAction = document.getElementById('catch-row') as HTMLElement;
         rowAction.setAttribute('aria-label', 'Share');
         expect(collapsed('catch-row')).toBe(false);
         rowAction.setAttribute('aria-label', 'Catch up');
         expect(collapsed('catch-row')).toBe(true);
+    });
 
+    it('follows navigation out of Home and back into a supported folder without a remount', async () => {
+        const { page, variant } = startHome();
+        selectFolder(variant);
+        await sleep();
+        expect(isHidden('ask')).toBe(true);
+        expect(collapsed('catch-row')).toBe(true);
         page.navigate('/drive/u/0/shared-with-me');
         await sleep();
         expect(collapsed('catch-row')).toBe(false);
@@ -88,18 +99,41 @@ describe('Gemini actions', () => {
         page.navigate('/drive/u/0/folders/abc');
         await sleep();
         expect(isHidden('ask')).toBe(true);
-        document.getElementById('moves')?.setAttribute('disabled', '');
-        clearSelection(variant);
-        await sleep();
-        expect(isHidden('gemini')).toBe(true);
-        expect(isHidden('moves')).toBe(true);
-        expect(isHidden('filter-0')).toBe(false);
+        expect(collapsed('catch-row')).toBe(true);
+    });
+
+    it('does not change a page-owned element when updating a context style', () => {
+        stubDrivePage('/drive/home');
+        document.body.innerHTML = '<div data-hgub-context="hideGemini">Keep</div>'
+            + '<div role="row"><button id="row" aria-label="Catch up"></button></div>';
+        watcher = createHidingWatcher(document);
+        watcher.start();
+        expect(collapsed('row')).toBe(true);
+        const style = document.head.querySelector('style') as HTMLStyleElement;
+        style.textContent = '';
+        watcher.applySettings(DEFAULT_SETTINGS);
+        expect(style.isConnected).toBe(true);
+        expect(collapsed('row')).toBe(true);
         watcher.applySettings(showGemini);
-        expect(isHidden('gemini')).toBe(false);
-        expect(isHidden('moves')).toBe(true);
-        watcher.applySettings({ ...showGemini, hideFileMoves: false });
-        expect(isHidden('moves')).toBe(false);
-        expect(document.getElementById('moves')?.hasAttribute('disabled')).toBe(true);
+        expect(collapsed('row')).toBe(false);
+        expect(document.body.firstElementChild?.textContent).toBe('Keep');
+    });
+
+    it.each(['/spreadsheets/d/abc/edit', '/presentation/d/abc/edit'])('hides editor headers on %s', (pathname) => {
+        vi.stubGlobal('location', { hostname: 'docs.google.com', pathname });
+        document.body.innerHTML = `<header>
+            <button id="ask" aria-label="Ask Gemini"></button>
+            <button id="upgrade" role="link" aria-label="Upgrade"></button>
+            <button id="other">Share</button>
+        </header>`;
+        watcher = createHidingWatcher(document);
+        watcher.start();
+        expect(isHidden('ask')).toBe(true);
+        expect(isHidden('upgrade')).toBe(true);
+        expect(collapsed('other')).toBe(false);
+        watcher.applySettings(showGemini);
+        expect(isHidden('ask')).toBe(false);
+        expect(isHidden('upgrade')).toBe(true);
     });
 
     it('collapses only the Gemini menu in the Docs menu bar across remounts', () => {

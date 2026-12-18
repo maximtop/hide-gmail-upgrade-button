@@ -18,26 +18,16 @@
  *   the records of each pass right after it, and the leftovers observer
  *   ignores the attributes the watcher writes.
  *
- * On Drive the same observer also watches attributes for the My Drive
+ * On Drive the same observer also watches attributes for the Drive
  * toolbar pass ({@link createDriveToolbarPass}), which decides what they mean.
+ * Route-specific styles hide file actions and editor menus as the page reuses them.
  */
 
-import {
-    DOCS_GEMINI_MENU_SELECTOR,
-    DOCS_HOSTNAME,
-    DOCUMENT_PATH,
-    DRIVE_CATCH_UP_SELECTOR,
-    DRIVE_FILES_PATH,
-    DRIVE_HOME_PATH,
-    DRIVE_HOSTNAME,
-    DRIVE_TOOLBAR_MATCHING_ATTRIBUTES,
-    SHEETS_ANALYZE_SELECTOR,
-    SPREADSHEET_PATH,
-} from '../common/constants';
+import { DRIVE_HOSTNAME, DRIVE_TOOLBAR_MATCHING_ATTRIBUTES } from '../common/constants';
 import { DEFAULT_SETTINGS } from '../common/settings';
 
 import { createDriveToolbarPass } from './drive-toolbar';
-import { HIDE_FEATURES } from './features';
+import { CONTEXT_FEATURES, HIDE_FEATURES } from './features';
 import { syncPrehideOverrides } from './prehide';
 import {
     ensureHidden,
@@ -74,30 +64,9 @@ export interface HidingWatcher {
     applySettings(next: Settings): void;
 }
 
-const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.myDriveToolbar);
+const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.driveToolbar);
 
-const CONTEXT_STYLE_ID = 'hgub-gemini-actions';
-
-/**
- * These actions have precise selectors and need no wrapper detection.
- * CSS follows recycled rows and menus without saving their transient display
- * values or scanning the file list on every selection change.
- */
-const getContextSelector = (): string | null => {
-    const { hostname, pathname } = window.location;
-    if (hostname === DRIVE_HOSTNAME && (DRIVE_HOME_PATH.test(pathname) || DRIVE_FILES_PATH.test(pathname))) {
-        return DRIVE_CATCH_UP_SELECTOR;
-    }
-    if (hostname === DOCS_HOSTNAME) {
-        if (pathname?.startsWith(DOCUMENT_PATH)) {
-            return DOCS_GEMINI_MENU_SELECTOR;
-        }
-        if (pathname?.startsWith(SPREADSHEET_PATH)) {
-            return SHEETS_ANALYZE_SELECTOR;
-        }
-    }
-    return null;
-};
+const CONTEXT_ATTRIBUTE = 'data-hgub-context';
 
 /**
  * Creates a watcher that hides the enabled buttons and re-applies hiding
@@ -110,26 +79,38 @@ const getContextSelector = (): string | null => {
 export const createHidingWatcher = (doc: Document): HidingWatcher => {
     let observer: MutationObserver | null = null;
     let settings: Settings = DEFAULT_SETTINGS;
+    // Reuse a sheet left by an earlier injection without querying the DOM on every mutation.
+    const contexts = CONTEXT_FEATURES.map((feature) => ({
+        ...feature,
+        style: doc.querySelector<HTMLStyleElement>(`style[${CONTEXT_ATTRIBUTE}="${feature.settingKey}"]`),
+    }));
 
-    const syncContextStyle = (): void => {
-        const selector = settings.hideGemini ? getContextSelector() : null;
-        const existing = doc.getElementById(CONTEXT_STYLE_ID);
-        if (existing && existing.localName !== 'style') {
-            return;
+    /**
+     * Keeps one stylesheet per active setting and releases it on unsupported routes.
+     * At document_start the observer can retry when the root first appears.
+     */
+    const syncContextStyles = (): void => {
+        for (const context of contexts) {
+            const { settingKey, rules, style } = context;
+            const css = settings[settingKey] ? rules
+                .filter(({ appliesTo }) => appliesTo(window.location))
+                .map(({ selector }) => `${selector} { display: none !important; }`)
+                .join('\n') : '';
+            if (!css) {
+                style?.remove();
+                context.style = null;
+            } else if (style?.isConnected) {
+                if (style.textContent !== css) {
+                    style.textContent = css;
+                }
+            } else if (doc.documentElement) {
+                const sheet = doc.createElement('style');
+                sheet.setAttribute(CONTEXT_ATTRIBUTE, settingKey);
+                sheet.textContent = css;
+                (doc.head ?? doc.documentElement).appendChild(sheet);
+                context.style = sheet;
+            }
         }
-        if (!selector) {
-            existing?.remove();
-            return;
-        }
-        const css = `${selector} { display: none !important; }`;
-        if (existing?.textContent === css) {
-            return;
-        }
-        const style = doc.createElement('style');
-        style.id = CONTEXT_STYLE_ID;
-        style.textContent = css;
-        existing?.remove();
-        (doc.head ?? doc.documentElement)?.appendChild(style);
     };
 
     let checkQueued = false;
@@ -188,7 +169,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             noteMutations(observer.takeRecords());
         }
         if (headerDirty || toolbarDirty) {
-            syncContextStyle();
+            syncContextStyles();
         }
         if (headerDirty) {
             headerDirty = false;
@@ -249,7 +230,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             }
             stopped = false;
             drive?.start();
-            syncContextStyle();
+            syncContextStyles();
             checkHeader();
             drive?.check(settings);
             observer = new MutationObserver(handleMutations);

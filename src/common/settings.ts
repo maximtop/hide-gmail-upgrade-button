@@ -12,8 +12,8 @@ import type { SaveSettingsMessage, SaveSettingsResponse } from './messages';
  */
 export interface Settings {
     /**
-     * Whether the Upgrade button is hidden: in the Gmail, Drive, Docs and
-     * Calendar headers, plus the subscription promo banner in Docs.
+     * Whether the Upgrade button is hidden: in the Gmail, Drive, Docs,
+     * Sheets, Slides and Calendar headers, plus the subscription promo banner in Docs.
      */
     hideUpgrade: boolean;
 

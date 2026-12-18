@@ -47,7 +47,7 @@
     },
     "popup_button_gemini": {
         "message": "Gemini",
-        "description": "Group covering Gemini buttons and menu items."
+        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -55,7 +55,7 @@
     },
     "popup_button_file_moves_scope": {
         "message": "Thanh công cụ của Drive của tôi và thư mục",
-        "description": "Drive toolbars above the file list, including folders."
+        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -68,6 +68,78 @@
     "popup_button_ask_youtube_permission": {
         "message": "Chọn để cho phép truy cập YouTube.",
         "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
+    "popup_hide_all": {
+        "message": "Ẩn tất cả nút có sẵn",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "Chỉ trên những trang web đã được cấp quyền truy cập.",
+        "description": "The master checkbox only affects sites with access."
+    },
+    "popup_details": {
+        "message": "Chi tiết",
+        "description": "Show details for a button choice."
+    },
+    "popup_collapse": {
+        "message": "Thu gọn",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Tài liệu",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Lịch",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar_with_access": {
+        "message": "Lịch khi có quyền truy cập",
+        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
+    },
+    "popup_sheets": {
+        "message": "Trang tính",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Trang trình bày",
+        "description": "Short name of Google Slides."
+    },
+    "popup_upgrade_header": {
+        "message": "Thanh trên cùng",
+        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
+    },
+    "popup_upgrade_docs": {
+        "message": "Thanh trên cùng · biểu ngữ quảng cáo",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Thanh trên cùng · Sau khi cấp quyền truy cập",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_header": {
+        "message": "Thanh trên cùng · Ask Gemini",
+        "description": "Gmail and Slides headers. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Thanh trên cùng · Thanh công cụ và hàng tệp · Ask Gemini, Catch me up, Catch up",
+        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Thanh trên cùng · Ask Gemini, trình đơn · Gemini",
+        "description": "Docs header and menu bar. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Thanh trên cùng · Ask Gemini · Trình đơn chuột phải của dải ô · Analyze with Gemini",
+        "description": "Sheets header and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Bật trong Lịch Google",
@@ -130,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Các nút Upgrade và Ask Gemini giờ đã được ẩn trong Gmail, Google Drive, Tài liệu, Trang tính và Trang trình bày. Trong Drive của tôi, Suggest file moves cũng được ẩn. Không cần tải lại các thẻ đang mở.",
+        "message": "Các nút Upgrade và Ask Gemini giờ đã được ẩn trong Gmail, Google Drive, Tài liệu, Trang tính và Trang trình bày. Trong Drive của tôi và các thư mục, Suggest file moves cũng được ẩn. Không cần tải lại các thẻ đang mở.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {
@@ -216,69 +288,5 @@
     "locale_dir": {
         "message": "ltr",
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
-    },
-    "popup_hide_all": {
-        "message": "Ẩn tất cả nút có sẵn",
-        "description": "Master checkbox for all authorized choices."
-    },
-    "popup_hide_all_scope": {
-        "message": "Chỉ trên những trang web đã được cấp quyền truy cập.",
-        "description": "The master checkbox only affects sites with access."
-    },
-    "popup_more": {
-        "message": "Chi tiết",
-        "description": "Show details for a button choice."
-    },
-    "popup_less": {
-        "message": "Thu gọn",
-        "description": "Collapse the details for a button choice."
-    },
-    "popup_gmail": {
-        "message": "Gmail",
-        "description": "Short service name in the popup."
-    },
-    "popup_drive": {
-        "message": "Drive",
-        "description": "Short service name in the popup."
-    },
-    "popup_docs": {
-        "message": "Tài liệu",
-        "description": "Short service name in the popup."
-    },
-    "popup_calendar": {
-        "message": "Lịch",
-        "description": "Short service name in the popup."
-    },
-    "popup_sheets": {
-        "message": "Trang tính",
-        "description": "Short service name in the popup."
-    },
-    "popup_upgrade_header": {
-        "message": "Thanh trên cùng",
-        "description": "Upgrade in Gmail and Drive."
-    },
-    "popup_upgrade_docs": {
-        "message": "Thanh trên cùng · biểu ngữ quảng cáo",
-        "description": "Upgrade in Docs."
-    },
-    "popup_upgrade_calendar": {
-        "message": "Thanh trên cùng · Sau khi cấp quyền truy cập",
-        "description": "Upgrade in Calendar requires permission."
-    },
-    "popup_gemini_gmail": {
-        "message": "Thanh trên cùng · Ask Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_drive": {
-        "message": "Thanh công cụ và hàng tệp · Ask Gemini, Catch me up, Catch up",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_docs": {
-        "message": "Thanh trên cùng · Ask Gemini, trình đơn · Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_sheets": {
-        "message": "Trình đơn chuột phải của dải ô · Analyze with Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
     }
 }

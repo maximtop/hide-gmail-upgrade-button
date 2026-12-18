@@ -47,7 +47,7 @@
     },
     "popup_button_gemini": {
         "message": "Gemini",
-        "description": "Group covering Gemini buttons and menu items."
+        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -55,7 +55,7 @@
     },
     "popup_button_file_moves_scope": {
         "message": "내 드라이브 및 폴더 도구 모음",
-        "description": "Drive toolbars above the file list, including folders."
+        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -68,6 +68,78 @@
     "popup_button_ask_youtube_permission": {
         "message": "선택하여 YouTube 액세스를 허용하세요.",
         "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
+    "popup_hide_all": {
+        "message": "사용 가능한 모든 버튼 숨기기",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "이미 액세스를 허용한 사이트에만 적용됩니다.",
+        "description": "The master checkbox only affects sites with access."
+    },
+    "popup_details": {
+        "message": "자세히",
+        "description": "Show details for a button choice."
+    },
+    "popup_collapse": {
+        "message": "접기",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "드라이브",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "문서",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "캘린더",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar_with_access": {
+        "message": "캘린더(액세스 허용 시)",
+        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
+    },
+    "popup_sheets": {
+        "message": "스프레드시트",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "프레젠테이션",
+        "description": "Short name of Google Slides."
+    },
+    "popup_upgrade_header": {
+        "message": "상단 바",
+        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
+    },
+    "popup_upgrade_docs": {
+        "message": "상단 바 · 홍보 배너",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "상단 바 · 액세스 허용 후",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_header": {
+        "message": "상단 바 · Ask Gemini",
+        "description": "Gmail and Slides headers. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "상단 바 · 도구 모음 및 파일 행 · Ask Gemini, Catch me up, Catch up",
+        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "상단 바 · Ask Gemini, 메뉴 · Gemini",
+        "description": "Docs header and menu bar. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "상단 바 · Ask Gemini · 범위의 마우스 오른쪽 버튼 메뉴 · Analyze with Gemini",
+        "description": "Sheets header and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Google Calendar에서 사용 설정하기",
@@ -130,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "이제 Gmail, Google Drive, Docs, Sheets, Slides에서 Upgrade 및 Ask Gemini 버튼이 숨겨집니다. 내 드라이브에서는 Suggest file moves도 숨겨집니다. 열려 있는 탭을 새로고침할 필요가 없습니다.",
+        "message": "이제 Gmail, Google Drive, Docs, Sheets, Slides에서 Upgrade 및 Ask Gemini 버튼이 숨겨집니다. 내 드라이브와 폴더에서는 Suggest file moves도 숨겨집니다. 열려 있는 탭을 새로고침할 필요가 없습니다.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {
@@ -216,69 +288,5 @@
     "locale_dir": {
         "message": "ltr",
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
-    },
-    "popup_hide_all": {
-        "message": "사용 가능한 모든 버튼 숨기기",
-        "description": "Master checkbox for all authorized choices."
-    },
-    "popup_hide_all_scope": {
-        "message": "이미 액세스를 허용한 사이트에만 적용됩니다.",
-        "description": "The master checkbox only affects sites with access."
-    },
-    "popup_more": {
-        "message": "자세히",
-        "description": "Show details for a button choice."
-    },
-    "popup_less": {
-        "message": "접기",
-        "description": "Collapse the details for a button choice."
-    },
-    "popup_gmail": {
-        "message": "Gmail",
-        "description": "Short service name in the popup."
-    },
-    "popup_drive": {
-        "message": "드라이브",
-        "description": "Short service name in the popup."
-    },
-    "popup_docs": {
-        "message": "문서",
-        "description": "Short service name in the popup."
-    },
-    "popup_calendar": {
-        "message": "캘린더",
-        "description": "Short service name in the popup."
-    },
-    "popup_sheets": {
-        "message": "스프레드시트",
-        "description": "Short service name in the popup."
-    },
-    "popup_upgrade_header": {
-        "message": "상단 바",
-        "description": "Upgrade in Gmail and Drive."
-    },
-    "popup_upgrade_docs": {
-        "message": "상단 바 · 홍보 배너",
-        "description": "Upgrade in Docs."
-    },
-    "popup_upgrade_calendar": {
-        "message": "상단 바 · 액세스 허용 후",
-        "description": "Upgrade in Calendar requires permission."
-    },
-    "popup_gemini_gmail": {
-        "message": "상단 바 · Ask Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_drive": {
-        "message": "도구 모음 및 파일 행 · Ask Gemini, Catch me up, Catch up",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_docs": {
-        "message": "상단 바 · Ask Gemini, 메뉴 · Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_sheets": {
-        "message": "범위의 마우스 오른쪽 버튼 메뉴 · Analyze with Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
     }
 }

@@ -1,5 +1,5 @@
 name: A button came back
-description: Report an Upgrade, Ask Gemini or Suggest file moves button that reappeared.
+description: Report a button or menu item that reappeared.
 body:
   - type: dropdown
     id: service
@@ -12,16 +12,23 @@ body:
         - Google Sheets
         - Google Slides
         - Google Calendar
+        - YouTube
     validations:
       required: true
   - type: dropdown
     id: button
     attributes:
-      label: Which button?
+      label: Which button or menu item?
       options:
         - Upgrade
         - Ask Gemini
         - Suggest file moves
+        - Catch me up (Drive selection)
+        - Catch up (Drive file row)
+        - Gemini menu (Docs)
+        - Analyze with Gemini (Sheets)
+        - Ask YouTube (search)
+        - Ask (below videos)
         - Several
     validations:
       required: true

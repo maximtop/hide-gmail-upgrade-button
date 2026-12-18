@@ -47,7 +47,7 @@
     },
     "popup_button_gemini": {
         "message": "Gemini",
-        "description": "Group covering Gemini buttons and menu items."
+        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -55,7 +55,7 @@
     },
     "popup_button_file_moves_scope": {
         "message": "Alatne trake Mojeg diska i mapa",
-        "description": "Drive toolbars above the file list, including folders."
+        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -68,6 +68,78 @@
     "popup_button_ask_youtube_permission": {
         "message": "Odaberite za dopuštanje pristupa YouTubeu.",
         "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
+    "popup_hide_all": {
+        "message": "Sakrij sve dostupne gumbe",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "Samo na web-lokacijama s već odobrenim pristupom.",
+        "description": "The master checkbox only affects sites with access."
+    },
+    "popup_details": {
+        "message": "Pojedinosti",
+        "description": "Show details for a button choice."
+    },
+    "popup_collapse": {
+        "message": "Sažmi",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Disk",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokumenti",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Kalendar",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar_with_access": {
+        "message": "Kalendar s pristupom",
+        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
+    },
+    "popup_sheets": {
+        "message": "Tablice",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Prezentacije",
+        "description": "Short name of Google Slides."
+    },
+    "popup_upgrade_header": {
+        "message": "Zaglavlje",
+        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
+    },
+    "popup_upgrade_docs": {
+        "message": "Zaglavlje · promotivni natpis",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "Zaglavlje · Uz dopušten pristup",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_header": {
+        "message": "Zaglavlje · Ask Gemini",
+        "description": "Gmail and Slides headers. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "Zaglavlje · Alatne trake i retci datoteka · Ask Gemini, Catch me up, Catch up",
+        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "Zaglavlje · Ask Gemini, izbornik · Gemini",
+        "description": "Docs header and menu bar. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "Zaglavlje · Ask Gemini · Kontekstni izbornik raspona · Analyze with Gemini",
+        "description": "Sheets header and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Uključi u Google kalendaru",
@@ -130,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Gumbi Upgrade i Ask Gemini sada su skriveni u Gmailu, Google Driveu te Google dokumentima, tablicama i prezentacijama. U Mojem disku skriven je i Suggest file moves. Otvorene kartice ne treba ponovno učitavati.",
+        "message": "Gumbi Upgrade i Ask Gemini sada su skriveni u Gmailu, Google Driveu te Google dokumentima, tablicama i prezentacijama. Na Mojem disku i u mapama skriven je i Suggest file moves. Otvorene kartice ne treba ponovno učitavati.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {
@@ -216,69 +288,5 @@
     "locale_dir": {
         "message": "ltr",
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
-    },
-    "popup_hide_all": {
-        "message": "Sakrij sve dostupne gumbe",
-        "description": "Master checkbox for all authorized choices."
-    },
-    "popup_hide_all_scope": {
-        "message": "Samo na web-lokacijama s već odobrenim pristupom.",
-        "description": "The master checkbox only affects sites with access."
-    },
-    "popup_more": {
-        "message": "Pojedinosti",
-        "description": "Show details for a button choice."
-    },
-    "popup_less": {
-        "message": "Sažmi",
-        "description": "Collapse the details for a button choice."
-    },
-    "popup_gmail": {
-        "message": "Gmail",
-        "description": "Short service name in the popup."
-    },
-    "popup_drive": {
-        "message": "Disk",
-        "description": "Short service name in the popup."
-    },
-    "popup_docs": {
-        "message": "Dokumenti",
-        "description": "Short service name in the popup."
-    },
-    "popup_calendar": {
-        "message": "Kalendar",
-        "description": "Short service name in the popup."
-    },
-    "popup_sheets": {
-        "message": "Tablice",
-        "description": "Short service name in the popup."
-    },
-    "popup_upgrade_header": {
-        "message": "Zaglavlje",
-        "description": "Upgrade in Gmail and Drive."
-    },
-    "popup_upgrade_docs": {
-        "message": "Zaglavlje · promotivni natpis",
-        "description": "Upgrade in Docs."
-    },
-    "popup_upgrade_calendar": {
-        "message": "Zaglavlje · Uz dopušten pristup",
-        "description": "Upgrade in Calendar requires permission."
-    },
-    "popup_gemini_gmail": {
-        "message": "Zaglavlje · Ask Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_drive": {
-        "message": "Alatne trake i retci datoteka · Ask Gemini, Catch me up, Catch up",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_docs": {
-        "message": "Zaglavlje · Ask Gemini, izbornik · Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_sheets": {
-        "message": "Kontekstni izbornik raspona · Analyze with Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
     }
 }

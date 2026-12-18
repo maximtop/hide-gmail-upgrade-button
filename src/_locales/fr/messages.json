@@ -47,7 +47,7 @@
     },
     "popup_button_gemini": {
         "message": "Gemini",
-        "description": "Group covering Gemini buttons and menu items."
+        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
     },
     "popup_button_file_moves": {
         "message": "Suggest file moves",
@@ -55,7 +55,7 @@
     },
     "popup_button_file_moves_scope": {
         "message": "Barres de Mon Drive et des dossiers",
-        "description": "Drive toolbars above the file list, including folders."
+        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
         "message": "Ask YouTube",
@@ -68,6 +68,78 @@
     "popup_button_ask_youtube_permission": {
         "message": "Sélectionnez cette option pour autoriser l’accès à YouTube.",
         "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
+    },
+    "popup_hide_all": {
+        "message": "Masquer tous les boutons disponibles",
+        "description": "Master checkbox for all authorized choices."
+    },
+    "popup_hide_all_scope": {
+        "message": "Uniquement sur les sites déjà autorisés.",
+        "description": "The master checkbox only affects sites with access."
+    },
+    "popup_details": {
+        "message": "Détails",
+        "description": "Show details for a button choice."
+    },
+    "popup_collapse": {
+        "message": "Réduire",
+        "description": "Collapse the details for a button choice."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Docs",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Agenda",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar_with_access": {
+        "message": "Agenda avec autorisation",
+        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
+    },
+    "popup_sheets": {
+        "message": "Sheets",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Slides",
+        "description": "Short name of Google Slides."
+    },
+    "popup_upgrade_header": {
+        "message": "En-tête",
+        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
+    },
+    "popup_upgrade_docs": {
+        "message": "En-tête · bannière promotionnelle",
+        "description": "Upgrade in Docs."
+    },
+    "popup_upgrade_calendar": {
+        "message": "En-tête · Une fois l’accès autorisé",
+        "description": "Upgrade in Calendar requires permission."
+    },
+    "popup_gemini_header": {
+        "message": "En-tête · Ask Gemini",
+        "description": "Gmail and Slides headers. Keep Google action names in English."
+    },
+    "popup_gemini_drive": {
+        "message": "En-tête · Barres d’outils et lignes de fichiers · Ask Gemini, Catch me up, Catch up",
+        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
+    },
+    "popup_gemini_docs": {
+        "message": "En-tête · Ask Gemini, menu · Gemini",
+        "description": "Docs header and menu bar. Keep Google action names in English."
+    },
+    "popup_gemini_sheets": {
+        "message": "En-tête · Ask Gemini · Menu contextuel de la plage · Analyze with Gemini",
+        "description": "Sheets header and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Activer dans Google Agenda",
@@ -130,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Les boutons Upgrade et Ask Gemini sont désormais masqués dans Gmail, Google Drive, Docs, Sheets et Slides. Dans Mon Drive, Suggest file moves est aussi masqué. Inutile de recharger les onglets ouverts.",
+        "message": "Les boutons Upgrade et Ask Gemini sont désormais masqués dans Gmail, Google Drive, Docs, Sheets et Slides. Dans Mon Drive et les dossiers, Suggest file moves est aussi masqué. Inutile de recharger les onglets ouverts.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {
@@ -216,69 +288,5 @@
     "locale_dir": {
         "message": "ltr",
         "description": "Do not translate: this catalog's text direction, ltr or rtl."
-    },
-    "popup_hide_all": {
-        "message": "Masquer tous les boutons disponibles",
-        "description": "Master checkbox for all authorized choices."
-    },
-    "popup_hide_all_scope": {
-        "message": "Uniquement sur les sites déjà autorisés.",
-        "description": "The master checkbox only affects sites with access."
-    },
-    "popup_more": {
-        "message": "Détails",
-        "description": "Show details for a button choice."
-    },
-    "popup_less": {
-        "message": "Réduire",
-        "description": "Collapse the details for a button choice."
-    },
-    "popup_gmail": {
-        "message": "Gmail",
-        "description": "Short service name in the popup."
-    },
-    "popup_drive": {
-        "message": "Drive",
-        "description": "Short service name in the popup."
-    },
-    "popup_docs": {
-        "message": "Docs",
-        "description": "Short service name in the popup."
-    },
-    "popup_calendar": {
-        "message": "Agenda",
-        "description": "Short service name in the popup."
-    },
-    "popup_sheets": {
-        "message": "Sheets",
-        "description": "Short service name in the popup."
-    },
-    "popup_upgrade_header": {
-        "message": "En-tête",
-        "description": "Upgrade in Gmail and Drive."
-    },
-    "popup_upgrade_docs": {
-        "message": "En-tête · bannière promotionnelle",
-        "description": "Upgrade in Docs."
-    },
-    "popup_upgrade_calendar": {
-        "message": "En-tête · Une fois l’accès autorisé",
-        "description": "Upgrade in Calendar requires permission."
-    },
-    "popup_gemini_gmail": {
-        "message": "En-tête · Ask Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_drive": {
-        "message": "Barres d’outils et lignes de fichiers · Ask Gemini, Catch me up, Catch up",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_docs": {
-        "message": "En-tête · Ask Gemini, menu · Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
-    },
-    "popup_gemini_sheets": {
-        "message": "Menu contextuel de la plage · Analyze with Gemini",
-        "description": "Gemini placements. Keep Google action names in English."
     }
 }
