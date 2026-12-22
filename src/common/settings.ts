@@ -12,20 +12,19 @@ import type { SaveSettingsMessage, SaveSettingsResponse } from './messages';
  */
 export interface Settings {
     /**
-     * Whether the Upgrade button is hidden: in the Gmail, Drive, Docs and
-     * Calendar headers, plus the subscription promo banner in Docs.
+     * Whether the Upgrade button is hidden: in the Gmail, Drive, Docs,
+     * Sheets, Slides and Calendar headers, plus the subscription promo banner in Docs.
      */
     hideUpgrade: boolean;
 
     /**
-     * Whether the Ask Gemini buttons are hidden: the header button in Gmail,
-     * Drive and Docs, the chip in the My Drive toolbar and the action of the
-     * My Drive selection toolbar.
+     * Hide Gemini in headers, Drive toolbars and rows, the Docs and Sheets
+     * menu bars and the Sheets range context menu.
      */
     hideGemini: boolean;
 
     /**
-     * Whether the Suggest file moves chip in the My Drive toolbar is hidden.
+     * Whether the Suggest file moves chip in My Drive and folder toolbars is hidden.
      */
     hideFileMoves: boolean;
 

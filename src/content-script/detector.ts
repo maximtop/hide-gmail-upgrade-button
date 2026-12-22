@@ -1,5 +1,5 @@
 /**
- * @file Detectors for header buttons, the Docs promo banner and My Drive controls.
+ * @file Detectors for header buttons, the Docs promo banner and Drive controls.
  *
  * Gmail's CSS classes are obfuscated and unstable, and (verified on live
  * Gmail, July 2026) the header buttons carry no href and no semantic data
@@ -15,13 +15,13 @@
  * - Docs subscription promo banner: a `role="complementary"` region whose
  *   graphic comes from gstatic's subscriptions path, on docs.google.com only.
  *   Ordinary informational and error banners have no such graphic.
- * - My Drive toolbar chips (Ask Gemini, Suggest file moves): primary chip
+ * - Drive toolbar chips (Ask Gemini, Suggest file moves): primary chip
  *   buttons in the toolbar next to the filters, told apart by a data
  *   attribute and an icon path rather than by translated labels. The watcher
- *   limits them to the My Drive route.
- * - My Drive selection action: a toolbar action carrying at least two of
- *   three Gemini signals (AI badge reference, sparkle icon, brand name in the
- *   label). No generated class or controller id takes part.
+ *   limits them to My Drive and folder views.
+ * - Selection action on Home, My Drive and in folders: requires at least
+ *   two of three Gemini signals (AI badge reference, sparkle icon, brand name
+ *   in the label). No generated class or controller id takes part.
  * - What the hidden chips leave behind: containers proven to hold nothing
  *   but hidden chips and bare decoration, found by structure alone.
  *
@@ -338,7 +338,7 @@ export const findHideTarget = (button: HTMLElement): HTMLElement => {
 };
 
 /**
- * Resolves the element to hide for a detected My Drive toolbar chip: its
+ * Resolves the element to hide for a detected Drive toolbar chip: its
  * single-purpose layout wrapper, so the neighboring chips and filters close
  * the gap. The climb never reaches the toolbar itself and stops below a
  * wrapper holding another primary chip even when Drive does not display that
@@ -380,7 +380,7 @@ const singleDisplayedOrNull = (candidates: HTMLElement[]): HTMLElement | null =>
 };
 
 /**
- * Finds the Ask Gemini chip in the My Drive toolbar.
+ * Finds the Ask Gemini chip in a Drive toolbar.
  *
  * @param root Document or element to search in.
  *
@@ -425,7 +425,7 @@ export const findDriveSelectionGeminiCandidates = (root: Document | HTMLElement)
 };
 
 /**
- * Finds the Gemini action of a My Drive toolbar, as the selection toolbar
+ * Finds the Gemini action of a Drive toolbar, as the selection toolbar
  * shows it. Only the displayed actions with the most signals compete, so a
  * weaker look-alike neither replaces nor blocks a full match.
  *
@@ -447,7 +447,7 @@ export const findDriveSelectionGemini = (root: Document | HTMLElement): HTMLElem
 };
 
 /**
- * Finds the Suggest file moves chip in the My Drive toolbar: the primary
+ * Finds the Suggest file moves chip in a Drive toolbar: the primary
  * chip drawn with the file-moves icon.
  *
  * @param root Document or element to search in.

@@ -18,9 +18,12 @@ import {
 } from '../common/youtube-access';
 import { createYouTubeViewState } from '../common/youtube-view-state';
 
+import { createChoiceWriter } from './choice-writer';
 import { readCachedSettings, writeCachedSettings } from './settings-cache';
 
+import type { SaveSettingsMessage } from '../common/messages';
 import type { Settings } from '../common/settings';
+import type { YouTubeViewState } from '../common/youtube-view-state';
 
 /**
  * Sets the localized text of an element.
@@ -48,6 +51,11 @@ const getToggle = (elementId: string): HTMLInputElement | null => {
 };
 
 /**
+ * Message keys for the service name, placement details and optional short summary.
+ */
+type ServiceDetails = readonly (readonly [serviceKey: string, descriptionKey: string, summaryKey?: string])[];
+
+/**
  * A hideable button as listed in the popup.
  */
 interface ButtonChoice {
@@ -62,10 +70,12 @@ interface ButtonChoice {
     nameKey: string;
 
     /**
-     * Message key of where the button appears.
+     * Message key for a short hint or a list of services and their placement descriptions.
      */
-    scopeKey: string;
+    placement: string | ServiceDetails;
 }
+
+const ALL_TOGGLE_ID = 'hide-all';
 
 const YOUTUBE_TOGGLE_ID = 'hide-ask-youtube';
 
@@ -74,19 +84,32 @@ const CACHED_CHOICES = [
         elementId: 'hide-upgrade',
         settingKey: 'hideUpgrade',
         nameKey: 'popup_button_upgrade',
-        scopeKey: 'popup_button_upgrade_scope',
+        placement: [
+            ['popup_gmail', 'popup_upgrade_header'],
+            ['popup_drive', 'popup_upgrade_header'],
+            ['popup_docs', 'popup_upgrade_docs'],
+            ['popup_sheets', 'popup_upgrade_header'],
+            ['popup_slides', 'popup_upgrade_header'],
+            ['popup_calendar', 'popup_upgrade_calendar', 'popup_calendar_with_access'],
+        ],
     },
     {
         elementId: 'hide-gemini',
         settingKey: 'hideGemini',
         nameKey: 'popup_button_gemini',
-        scopeKey: 'popup_button_gemini_scope',
+        placement: [
+            ['popup_gmail', 'popup_gemini_header'],
+            ['popup_drive', 'popup_gemini_drive'],
+            ['popup_docs', 'popup_gemini_docs'],
+            ['popup_sheets', 'popup_gemini_sheets'],
+            ['popup_slides', 'popup_gemini_header'],
+        ],
     },
     {
         elementId: 'hide-file-moves',
         settingKey: 'hideFileMoves',
         nameKey: 'popup_button_file_moves',
-        scopeKey: 'popup_button_file_moves_scope',
+        placement: 'popup_button_file_moves_scope',
     },
 ] as const;
 
@@ -95,7 +118,7 @@ const BUTTON_CHOICES: readonly ButtonChoice[] = [
     {
         elementId: YOUTUBE_TOGGLE_ID,
         nameKey: 'popup_button_ask_youtube',
-        scopeKey: 'popup_button_ask_youtube_scope',
+        placement: 'popup_button_ask_youtube_scope',
     },
 ];
 
@@ -116,8 +139,6 @@ const BUTTONS_BACK_ID = 'buttons-back';
 const BUTTONS_BACK_LABEL_ID = 'buttons-back-label';
 
 const BUTTONS_TITLE_ID = 'buttons-title';
-
-const BUTTONS_HINT_ID = 'buttons-hint';
 
 const BUTTONS_CHOICES_ID = 'buttons-choices';
 
@@ -159,6 +180,64 @@ const renderCalendarAccess = (enabled: boolean): void => {
 const calendarAccess = createCalendarAccess(renderCalendarAccess);
 
 /**
+ * Groups the service summary and its expandable descriptions with a checkbox.
+ * The disclosure is a sibling of the label so opening it never changes settings.
+ *
+ * @param row Checkbox label.
+ * @param services Service name and placement message keys.
+ *
+ * @returns A self-contained row with a disclosure button and a definition list.
+ */
+const withDetails = (
+    row: HTMLLabelElement,
+    services: ServiceDetails,
+): HTMLElement => {
+    const item = document.createElement('div');
+    item.className = 'choice-with-details';
+    const details = document.createElement('dl');
+    details.id = `${row.htmlFor}-details`;
+    details.hidden = true;
+    for (const [serviceKey, descriptionKey] of services) {
+        const term = document.createElement('dt');
+        term.textContent = chrome.i18n.getMessage(serviceKey);
+        const description = document.createElement('dd');
+        description.textContent = chrome.i18n.getMessage(descriptionKey);
+        details.append(term, description);
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = `${row.htmlFor}-more`;
+    button.setAttribute('aria-controls', details.id);
+    button.setAttribute('aria-labelledby', `${button.id} ${row.htmlFor}-label`);
+    const render = (): void => {
+        button.setAttribute('aria-expanded', String(!details.hidden));
+        button.textContent = chrome.i18n.getMessage(details.hidden ? 'popup_details' : 'popup_collapse');
+    };
+    render();
+    button.addEventListener('click', () => {
+        details.hidden = !details.hidden;
+        render();
+    });
+    item.append(row, button, details);
+    return item;
+};
+
+/**
+ * Formats both previews with the same localized separators. Conjunction
+ * lists keep neighboring names distinct even in languages with compact units.
+ *
+ * @param keys Message keys to display.
+ *
+ * @returns Localized list of names.
+ */
+const formatNames = (keys: string[]): string => {
+    const locale = chrome.i18n.getMessage('locale_code');
+    const list = new Intl.ListFormat(locale, { style: 'narrow', type: 'conjunction' });
+    return list.format(keys.map((key) => chrome.i18n.getMessage(key)));
+};
+
+/**
  * Builds a checkbox row per button in the Buttons to hide view: the button
  * name labels the checkbox, and where it appears describes it.
  */
@@ -167,13 +246,15 @@ const renderChoices = (): void => {
     if (!group) {
         return;
     }
-    for (const { elementId } of BUTTON_CHOICES) {
+    for (const { elementId, nameKey, placement } of BUTTON_CHOICES) {
         const row = document.createElement('label');
         row.className = 'choice';
+        row.htmlFor = elementId;
         const text = document.createElement('span');
         text.className = 'choice-text';
         const name = document.createElement('span');
         name.id = `${elementId}-label`;
+        name.textContent = chrome.i18n.getMessage(nameKey);
         const scope = document.createElement('span');
         scope.className = 'muted choice-scope';
         scope.id = `${elementId}-scope`;
@@ -188,26 +269,105 @@ const renderChoices = (): void => {
         input.setAttribute('aria-describedby', scope.id);
         text.append(name, scope);
         row.append(text, input);
-        group.append(row);
+        if (typeof placement === 'string') {
+            scope.textContent = chrome.i18n.getMessage(placement);
+            group.append(row);
+        } else {
+            scope.textContent = formatNames(placement.map(([service, , summary]) => summary ?? service));
+            group.append(withDetails(row, placement));
+        }
     }
 };
 
 /**
- * Renders the "N of M hidden" count of the Buttons to hide row from the
- * checkboxes.
+ * Coordinates the master checkbox with the independently authorized YouTube
+ * choice. Only a group gesture projects its target while YouTube is saving.
+ *
+ * @returns Handlers for choice updates, authorization changes and group clicks.
  */
-const renderHiddenCount = (): void => {
-    const count = document.getElementById(BUTTONS_COUNT_ID);
-    if (!count) {
-        return;
-    }
-    const numbers = new Intl.NumberFormat(chrome.i18n.getMessage('locale_code'));
-    const hidden = BUTTON_CHOICES.filter(({ elementId }) => getToggle(elementId)?.checked === true).length;
-    count.textContent = chrome.i18n.getMessage('popup_buttons_count', [
-        numbers.format(hidden),
-        numbers.format(BUTTON_CHOICES.length),
-    ]);
+const createSelection = () => {
+    let includeYouTube = false;
+    let requestedYouTube: boolean | undefined;
+
+    /**
+     * Counts confirmed YouTube state in the preview. Individual edits to other
+     * choices remain possible while the group action is in flight.
+     */
+    const render = (): void => {
+        const all = getToggle(ALL_TOGGLE_ID);
+        if (all) {
+            const available = includeYouTube ? BUTTON_CHOICES : CACHED_CHOICES;
+            const selected = available.filter(({ elementId }) => {
+                if (elementId === YOUTUBE_TOGGLE_ID && requestedYouTube !== undefined) {
+                    return requestedYouTube;
+                }
+                return getToggle(elementId)?.checked;
+            }).length;
+            all.checked = selected === available.length;
+            all.indeterminate = selected > 0 && !all.checked;
+        }
+        const count = document.getElementById(BUTTONS_COUNT_ID);
+        if (count) {
+            const numbers = new Intl.NumberFormat(chrome.i18n.getMessage('locale_code'));
+            const hidden = BUTTON_CHOICES.filter(({ elementId }) => getToggle(elementId)?.checked).length;
+            count.textContent = chrome.i18n.getMessage('popup_buttons_count', [
+                numbers.format(hidden),
+                numbers.format(BUTTON_CHOICES.length),
+            ]);
+        }
+    };
+
+    /**
+     * Reconciles group availability and pending intent with the confirmed state.
+     *
+     * @param state Latest YouTube state.
+     */
+    const updateYouTube = (state: YouTubeViewState): void => {
+        const unresolved = state.enabled === undefined;
+        includeYouTube = state.hasAccess === true;
+        if (!state.pending || !includeYouTube) {
+            requestedYouTube = undefined;
+        }
+        const all = getToggle(ALL_TOGGLE_ID) as HTMLInputElement;
+        all.disabled = unresolved || state.pending;
+        render();
+        all.closest('label')?.toggleAttribute('data-pending', unresolved);
+        document.getElementById(BUTTONS_COUNT_ID)?.toggleAttribute('data-pending', unresolved);
+    };
+
+    /**
+     * Wires a single gesture to the general writer and the optional YouTube action.
+     *
+     * @param save Saves the regular choices.
+     * @param setYouTube Changes YouTube only when already authorized.
+     */
+    const initMaster = (
+        save: ReturnType<typeof createChoiceWriter>,
+        setYouTube: (control: HTMLInputElement, next: boolean) => void,
+    ): void => {
+        const all = getToggle(ALL_TOGGLE_ID) as HTMLInputElement;
+        all.addEventListener('change', () => {
+            const next = all.checked;
+            const patch: SaveSettingsMessage['patch'] = {};
+            for (const { elementId, settingKey } of CACHED_CHOICES) {
+                const choice = getToggle(elementId) as HTMLInputElement;
+                choice.checked = next;
+                patch[settingKey] = next;
+            }
+            const changeYouTube = includeYouTube && getToggle(YOUTUBE_TOGGLE_ID)?.checked !== next;
+            requestedYouTube = changeYouTube ? next : undefined;
+            render();
+            void save(patch);
+            if (changeYouTube) {
+                setYouTube(all, next);
+            }
+        });
+    };
+
+    return { render, updateYouTube, initMaster };
 };
+
+const selection = createSelection();
 
 /**
  * Applies a settings object to the checkboxes and the hidden count.
@@ -221,8 +381,19 @@ const renderSettings = (settings: Settings): void => {
             toggle.checked = settings[settingKey];
         }
     }
-    renderHiddenCount();
+    selection.render();
 };
+
+const persistChoices = createChoiceWriter({
+    save: async (patch) => {
+        writeCachedSettings(await saveSettings(patch));
+    },
+    load: () => loadSettings().catch(readCachedSettings),
+    onRecovered: (settings) => {
+        renderSettings(settings);
+        writeCachedSettings(settings);
+    },
+});
 
 /**
  * Switches between the main view and the Buttons to hide view, moving focus
@@ -252,26 +423,18 @@ const isButtonsViewOpen = (): boolean => {
 const localizeButtons = (): void => {
     localize(BUTTONS_OPEN_LABEL_ID, 'popup_buttons_label');
     localize(BUTTONS_TITLE_ID, 'popup_buttons_label');
-    localize(BUTTONS_HINT_ID, 'popup_buttons_hint');
+    localize(`${ALL_TOGGLE_ID}-label`, 'popup_hide_all');
+    localize(`${ALL_TOGGLE_ID}-scope`, 'popup_hide_all_scope');
     localize(BUTTONS_BACK_LABEL_ID, 'popup_back');
 
-    const names = BUTTON_CHOICES.map(({ nameKey }) => chrome.i18n.getMessage(nameKey));
-    for (const { elementId, nameKey, scopeKey } of BUTTON_CHOICES) {
-        localize(`${elementId}-label`, nameKey);
-        localize(`${elementId}-scope`, scopeKey);
-    }
     const preview = document.getElementById(BUTTONS_PREVIEW_ID);
     if (preview) {
-        // A conjunction list has a visible separator in every locale; the
-        // unit list joins names with nothing or a plain space in some.
-        const locale = chrome.i18n.getMessage('locale_code');
-        const list = new Intl.ListFormat(locale, { style: 'narrow', type: 'conjunction' });
-        preview.textContent = list.format(names);
+        preview.textContent = formatNames(BUTTON_CHOICES.map(({ nameKey }) => nameKey));
     }
 };
 
 /**
- * Connects the row and one-time announcement to the same confirmed YouTube state.
+ * Connects the YouTube row, announcement and master checkbox to confirmed YouTube state.
  *
  * @param openedAtMs Time this popup instance opened.
  */
@@ -286,7 +449,6 @@ const initYouTube = async (openedAtMs: number): Promise<void> => {
     const dismiss = document.getElementById('youtube-announcement-dismiss') as HTMLButtonElement;
     const announcementRetry = document.getElementById('youtube-announcement-retry') as HTMLButtonElement;
     const announcementStatus = document.getElementById('youtube-announcement-status') as HTMLElement;
-    const count = document.getElementById(BUTTONS_COUNT_ID) as HTMLElement;
     const navigation = document.getElementById(BUTTONS_OPEN_ID) as HTMLButtonElement;
     let finished = false;
 
@@ -318,9 +480,8 @@ const initYouTube = async (openedAtMs: number): Promise<void> => {
         scope.textContent = chrome.i18n.getMessage(state.hasAccess
             ? 'popup_button_ask_youtube_scope'
             : 'popup_button_ask_youtube_permission');
-        renderHiddenCount();
+        selection.updateYouTube(state);
         row.toggleAttribute('data-pending', unresolved);
-        count.toggleAttribute('data-pending', unresolved);
 
         enable.disabled = unresolved || state.pending || state.enabled === true;
         detailRetry.hidden = !state.retryAvailable;
@@ -350,6 +511,10 @@ const initYouTube = async (openedAtMs: number): Promise<void> => {
             }
         }
     };
+
+    selection.initMaster(persistChoices, (all, next) => {
+        void runAction(all, () => controls.setEnabled(next), all);
+    });
 
     toggle.addEventListener('change', () => {
         const next = toggle.checked;
@@ -407,8 +572,8 @@ const initSync = (): void => {
     for (const { elementId, settingKey } of CACHED_CHOICES) {
         getToggle(elementId)?.addEventListener('change', (event) => {
             const { checked } = event.target as HTMLInputElement;
-            renderHiddenCount();
-            void saveSettings({ [settingKey]: checked }).then(writeCachedSettings);
+            selection.render();
+            void persistChoices({ [settingKey]: checked });
         });
     }
 

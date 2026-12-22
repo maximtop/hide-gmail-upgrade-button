@@ -18,15 +18,18 @@
  *   the records of each pass right after it, and the leftovers observer
  *   ignores the attributes the watcher writes.
  *
- * On Drive the same observer also watches attributes for the My Drive
+ * On Drive the same observer also watches attributes for the Drive
  * toolbar pass ({@link createDriveToolbarPass}), which decides what they mean.
+ * Route-specific styles hide file actions and editor menus as the page reuses them.
+ * In the editors {@link skipHiddenMenuItems} keeps arrow keys off the hidden menu items.
  */
 
-import { DRIVE_HOSTNAME, DRIVE_TOOLBAR_MATCHING_ATTRIBUTES } from '../common/constants';
+import { DOCS_HOSTNAME, DRIVE_HOSTNAME, DRIVE_TOOLBAR_MATCHING_ATTRIBUTES } from '../common/constants';
 import { DEFAULT_SETTINGS } from '../common/settings';
 
 import { createDriveToolbarPass } from './drive-toolbar';
-import { HIDE_FEATURES } from './features';
+import { CONTEXT_FEATURES, HIDE_FEATURES } from './features';
+import { skipHiddenMenuItems } from './menu-keys';
 import { syncPrehideOverrides } from './prehide';
 import {
     ensureHidden,
@@ -63,7 +66,9 @@ export interface HidingWatcher {
     applySettings(next: Settings): void;
 }
 
-const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.myDriveToolbar);
+const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.driveToolbar);
+
+const CONTEXT_ATTRIBUTE = 'data-hgub-context';
 
 /**
  * Creates a watcher that hides the enabled buttons and re-applies hiding
@@ -75,14 +80,49 @@ const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.myDriveToolba
  */
 export const createHidingWatcher = (doc: Document): HidingWatcher => {
     let observer: MutationObserver | null = null;
+    let settings: Settings = DEFAULT_SETTINGS;
+    // Reuse a sheet left by an earlier injection without querying the DOM on every mutation.
+    const contexts = CONTEXT_FEATURES.map((feature) => ({
+        ...feature,
+        style: doc.querySelector<HTMLStyleElement>(`style[${CONTEXT_ATTRIBUTE}="${feature.settingKey}"]`),
+    }));
+
+    /**
+     * Keeps one stylesheet per active setting and releases it on unsupported routes.
+     * At document_start the observer can retry when the root first appears.
+     */
+    const syncContextStyles = (): void => {
+        for (const context of contexts) {
+            const { settingKey, rules, style } = context;
+            const css = settings[settingKey] ? rules
+                .filter(({ appliesTo }) => appliesTo(window.location))
+                .map(({ selector }) => `${selector} { display: none !important; }`)
+                .join('\n') : '';
+            if (!css) {
+                style?.remove();
+                context.style = null;
+            } else if (style?.isConnected) {
+                if (style.textContent !== css) {
+                    style.textContent = css;
+                }
+            } else if (doc.documentElement) {
+                const sheet = doc.createElement('style');
+                sheet.setAttribute(CONTEXT_ATTRIBUTE, settingKey);
+                sheet.textContent = css;
+                (doc.head ?? doc.documentElement).appendChild(sheet);
+                context.style = sheet;
+            }
+        }
+    };
+
     let checkQueued = false;
     let headerDirty = false;
     let toolbarDirty = false;
     let stopped = true;
-    let settings: Settings = DEFAULT_SETTINGS;
     const hiddenByFeature = new Map<string, HTMLElement>();
     // Created below, once the check it requests can be scheduled.
     let drive: DriveToolbarPass | null = null;
+    let stopMenuKeys: (() => void) | undefined;
 
     /**
      * Runs one hiding pass over the enabled header features: cheap
@@ -130,6 +170,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     const runPendingChecks = (): void => {
         if (observer) {
             noteMutations(observer.takeRecords());
+        }
+        if (headerDirty || toolbarDirty) {
+            syncContextStyles();
         }
         if (headerDirty) {
             headerDirty = false;
@@ -190,6 +233,10 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             }
             stopped = false;
             drive?.start();
+            if (window.location.hostname === DOCS_HOSTNAME) {
+                stopMenuKeys = skipHiddenMenuItems(doc);
+            }
+            syncContextStyles();
             checkHeader();
             drive?.check(settings);
             observer = new MutationObserver(handleMutations);
@@ -211,6 +258,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
                 observer = null;
             }
             drive?.stop();
+            stopMenuKeys?.();
         },
 
         applySettings: (next: Settings): void => {

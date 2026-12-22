@@ -165,7 +165,9 @@ describe('My Drive toolbar chips', () => {
         expect(document.getElementById('toolbar')?.style.display).toBe('');
     });
 
-    it.each(['/drive/my-drive', '/drive/u/1/my-drive', '/drive/u/0/my-drive/'])('hides the chips on %s', (pathname) => {
+    it.each([
+        '/drive/my-drive', '/drive/u/1/my-drive', '/drive/u/0/my-drive/', '/drive/u/0/folders/abc', '/drive/folders/x/',
+    ])('hides the chips on %s', (pathname) => {
         location.pathname = pathname;
 
         watcher.start();
@@ -174,7 +176,23 @@ describe('My Drive toolbar chips', () => {
         expect(isHidden('moves')).toBe(true);
     });
 
-    it.each(['/drive/u/0/shared-with-me', '/drive/u/0/folders/abc', '/drive/home', '/drive/u/0/my-drive-copy'])(
+    it('hides a disabled Suggest file moves in a folder independently of Gemini', () => {
+        location.pathname = '/drive/u/0/folders/abc';
+        const moves = document.getElementById('moves') as HTMLButtonElement;
+        moves.disabled = true;
+        watcher.start();
+        expect(isHidden('gemini')).toBe(true);
+        expect(isHidden('moves')).toBe(true);
+        expect(isHidden('type')).toBe(false);
+        watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini: false });
+        expect(isHidden('gemini')).toBe(false);
+        expect(isHidden('moves')).toBe(true);
+        watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini: false, hideFileMoves: false });
+        expect(isHidden('moves')).toBe(false);
+        expect(moves.disabled).toBe(true);
+    });
+
+    it.each(['/drive/u/0/shared-with-me', '/drive/u/0/folders/', '/drive/home', '/drive/u/0/my-drive-copy'])(
         'leaves the toolbar alone on %s',
         (pathname) => {
             location.pathname = pathname;
@@ -846,6 +864,24 @@ describe('createDriveToolbarPass', () => {
 
         expect(pass.needsCheck([], DEFAULT_SETTINGS)).toBe(true);
         expect(pass.needsCheck([], DEFAULT_SETTINGS)).toBe(false);
+        pass.stop();
+    });
+
+    it('skips Home toolbar changes when only folder prompts are enabled', () => {
+        page.location.pathname = '/drive/u/0/home';
+        const pass = createDriveToolbarPass(document, vi.fn());
+        pass.start();
+        const records = [{
+            type: 'childList',
+            target: document.getElementById('toolbar'),
+            addedNodes: [],
+            removedNodes: [],
+        }] as unknown as MutationRecord[];
+        const settings = { ...DEFAULT_SETTINGS, hideGemini: false, hideFileMoves: true };
+        expect(pass.needsCheck(records, settings)).toBe(false);
+        expect(pass.needsCheck(records, DEFAULT_SETTINGS)).toBe(true);
+        page.navigate('/drive/u/0/folders/example');
+        expect(pass.needsCheck(records, settings)).toBe(true);
         pass.stop();
     });
 
