@@ -54,7 +54,7 @@
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "Barele din Drive-ul meu și din dosare",
+        "message": "Barele din Contul meu Drive și din dosare",
         "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Antet · Ask Gemini · Meniul contextual al intervalului · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Antet · Ask Gemini, meniu · Gemini, meniul contextual al intervalului · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Activează în Google Calendar",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Butoanele Upgrade și Ask Gemini sunt acum ascunse în Gmail, Google Drive, Docs, Sheets și Slides. În Drive-ul meu și în dosare este ascuns și Suggest file moves. Nu e nevoie să reîncarci filele deschise.",
+        "message": "Butoanele Upgrade și Ask Gemini sunt acum ascunse în Gmail, Google Drive, Documente, Foi de calcul și Prezentări. În Contul meu Drive și în dosare este ascuns și Suggest file moves. Nu e nevoie să reîncarci filele deschise.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

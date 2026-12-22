@@ -54,7 +54,7 @@
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "Barras de O meu Drive e das pastas",
+        "message": "Barras de «O meu disco» e das pastas",
         "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
@@ -94,7 +94,7 @@
         "description": "Short service name in the popup."
     },
     "popup_docs": {
-        "message": "Documentos",
+        "message": "Docs",
         "description": "Short service name in the popup."
     },
     "popup_calendar": {
@@ -106,11 +106,11 @@
         "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
     },
     "popup_sheets": {
-        "message": "Folhas de cálculo",
+        "message": "Sheets",
         "description": "Short service name in the popup."
     },
     "popup_slides": {
-        "message": "Apresentações",
+        "message": "Slides",
         "description": "Short name of Google Slides."
     },
     "popup_upgrade_header": {
@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Cabeçalho · Ask Gemini · Menu de contexto do intervalo · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Cabeçalho · Ask Gemini, menu · Gemini, menu de contexto do intervalo · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Ativar no Calendário Google",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Os botões Upgrade e Ask Gemini estão agora ocultos no Gmail, Google Drive, Docs, Sheets e Slides. Em O meu Drive e nas pastas, Suggest file moves também fica oculto. Não é preciso recarregar os separadores abertos.",
+        "message": "Os botões Upgrade e Ask Gemini estão agora ocultos no Gmail, Google Drive, Docs, Sheets e Slides. Em «O meu disco» e nas pastas, Suggest file moves também fica oculto. Não é preciso recarregar os separadores abertos.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

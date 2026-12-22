@@ -14,7 +14,7 @@ Titles and summaries come from `name` and `description` in
 
 ## English (en)
 
-Hide Upgrade and Ask Gemini in the headers of Gmail, Google Drive and Google Docs. In My Drive, hide Ask Gemini and Suggest file moves in the toolbar and the Ask Gemini action for selected files.
+Hide Upgrade and Ask Gemini in the headers of Gmail, Google Drive and Google Docs. In My Drive and folders, hide Ask Gemini and Suggest file moves in the toolbar. There and on the Drive home page, hide the AI actions for selected files and Catch up in file rows. The Gemini menu in Docs and Sheets, and Analyze with Gemini in the Sheets range context menu, are hidden too.
 
 #### Optional sites
 
@@ -43,7 +43,7 @@ This extension is not affiliated with, endorsed by, or sponsored by Google.
 
 ## Russian (ru)
 
-Расширение скрывает кнопки Upgrade и Ask Gemini в шапке Gmail, Google Диска и Google Документов. В разделе «Мой диск» оно скрывает Ask Gemini и Suggest file moves на панели над списком файлов, а также действие Ask Gemini для выбранных файлов.
+Расширение скрывает кнопки Upgrade и Ask Gemini в шапке Gmail, Google Диска и Google Документов. В «Моём диске» и папках оно скрывает Ask Gemini и Suggest file moves на панели над списком файлов. Там же и на главной странице Диска скрываются действия ИИ для выбранных файлов и Catch up в строках файлов. В Документах и Таблицах скрывается меню Gemini, а в Таблицах ещё и команда Analyze with Gemini в контекстном меню диапазона.
 
 #### Дополнительные сайты
 
@@ -72,7 +72,7 @@ This extension is not affiliated with, endorsed by, or sponsored by Google.
 
 ## German (de)
 
-Blenden Sie Upgrade und Ask Gemini in der Kopfzeile von Gmail, Google Drive und Google Docs aus. In „Meine Ablage“ lassen sich Ask Gemini und Suggest file moves in der Symbolleiste ausblenden. Das gilt auch für die Aktion Ask Gemini bei ausgewählten Dateien.
+Blenden Sie Upgrade und Ask Gemini in der Kopfzeile von Gmail, Google Drive und Google Docs aus. In „Meine Ablage“ und in Ordnern lassen sich Ask Gemini und Suggest file moves in der Symbolleiste ausblenden. Dort und auf der Startseite von Drive verschwinden auch die KI-Aktionen für ausgewählte Dateien und Catch up in den Dateizeilen. Außerdem werden das Menü Gemini in Docs und Google Sheets sowie Analyze with Gemini im Kontextmenü eines Bereichs in Google Sheets ausgeblendet.
 
 #### Optionale Websites
 
@@ -101,7 +101,7 @@ Die Erweiterung ist unabhängig von Google und wird weder von Google empfohlen n
 
 ## French (fr)
 
-Masquez Upgrade et Ask Gemini dans l’en-tête de Gmail, Google Drive et Google Docs. Dans Mon Drive, masquez Ask Gemini et Suggest file moves dans la barre d’outils, ainsi que l’action Ask Gemini qui apparaît lorsque vous sélectionnez des fichiers.
+Masquez Upgrade et Ask Gemini dans l’en-tête de Gmail, Google Drive et Google Docs. Dans Mon Drive et les dossiers, masquez Ask Gemini et Suggest file moves dans la barre d’outils. À ces endroits et sur la page d’accueil de Drive, masquez aussi les actions d’IA pour les fichiers sélectionnés et Catch up sur les lignes de fichiers. Le menu Gemini dans Docs et Sheets ainsi qu’Analyze with Gemini dans le menu contextuel d’une plage Sheets sont également masqués.
 
 #### Sites facultatifs
 
@@ -130,7 +130,7 @@ Cette extension est indépendante de Google et n’est ni approuvée ni parrain�
 
 ## Spanish (es)
 
-Oculta Upgrade y Ask Gemini en la cabecera de Gmail, Google Drive y Google Docs. En Mi unidad, también puedes ocultar Ask Gemini y Suggest file moves en la barra de herramientas, y la acción Ask Gemini que aparece al seleccionar archivos.
+Oculta Upgrade y Ask Gemini en la cabecera de Gmail, Google Drive y Google Docs. En Mi unidad y en las carpetas, también puedes ocultar Ask Gemini y Suggest file moves en la barra de herramientas. Ahí y en la página principal de Drive se ocultan además las acciones de IA para los archivos seleccionados y Catch up en las filas de archivos. También se ocultan el menú Gemini en Documentos y Hojas de cálculo, y Analyze with Gemini en el menú contextual de un intervalo en Hojas de cálculo.
 
 #### Sitios opcionales
 
@@ -159,7 +159,7 @@ Esta extensión es independiente de Google y no cuenta con su respaldo ni patroc
 
 ## Spanish, Latin America (es_419)
 
-Oculta Upgrade y Ask Gemini en el encabezado de Gmail, Google Drive y Google Docs. En Mi unidad, puedes ocultar Ask Gemini y Suggest file moves en la barra de herramientas, además de la acción Ask Gemini que aparece al seleccionar archivos.
+Oculta Upgrade y Ask Gemini en el encabezado de Gmail, Google Drive y Google Docs. En Mi unidad y en las carpetas, puedes ocultar Ask Gemini y Suggest file moves en la barra de herramientas. Ahí y en la página principal de Drive también se ocultan las acciones de IA para los archivos seleccionados y Catch up en las filas de archivos. Además, se ocultan el menú Gemini en Documentos y Hojas de cálculo, y Analyze with Gemini en el menú contextual de un rango en Hojas de cálculo.
 
 #### Sitios opcionales
 
@@ -193,7 +193,8 @@ Scegli quali pulsanti nascondere in Gmail, Google Drive e Google Docs. Puoi atti
 #### Funzionalità principali
 
 - Nasconde Upgrade e Ask Gemini nell’intestazione di Gmail, Google Drive e Google Docs.
-- In Il mio Drive nasconde Ask Gemini e Suggest file moves dalla barra sopra l’elenco dei file. Nasconde anche Ask Gemini nella barra che compare quando selezioni un file.
+- In Il mio Drive e nelle cartelle nasconde Ask Gemini e Suggest file moves dalla barra sopra l’elenco dei file. Qui e nella home page di Drive nasconde anche le azioni IA per i file selezionati e Catch up nelle righe dei file.
+- Nasconde il menu Gemini in Documenti e Fogli, e Analyze with Gemini nel menu contestuale di un intervallo in Fogli.
 - Per nascondere Upgrade in Calendar, attiva «Attiva in Google Calendar» nella finestra dell’estensione.
 - Una sola casella nel pannello dell’estensione nasconde Ask YouTube accanto al campo di ricerca e Ask sotto i video. Quando la deselezioni, tornano entrambi i pulsanti e la disposizione originale. L’accesso a YouTube resta autorizzato.
 - Le modifiche si applicano alle schede supportate già aperte, senza ricaricarle. L’interfaccia è disponibile in 40 lingue.
@@ -229,7 +230,8 @@ Escolha quais botões ocultar no Gmail, no Google Drive e no Google Docs. O supo
 #### Principais recursos
 
 - Oculta Upgrade e Ask Gemini no cabeçalho do Gmail, do Google Drive e do Google Docs.
-- No Meu Drive, oculta Ask Gemini e Suggest file moves na barra acima da lista de arquivos. Também oculta Ask Gemini na barra de ferramentas que aparece ao selecionar um arquivo.
+- No Meu Drive e nas pastas, oculta Ask Gemini e Suggest file moves na barra acima da lista de arquivos. Nesses locais e na página inicial do Drive, também oculta as ações de IA para arquivos selecionados e Catch up nas linhas de arquivos.
+- Oculta o menu Gemini no Docs e no Planilhas, e Analyze with Gemini no menu de contexto de um intervalo no Planilhas.
 - Para ocultar Upgrade no Google Agenda, marque «Ativar no Google Agenda» no painel da extensão.
 - Uma única opção oculta Ask YouTube ao lado da barra de pesquisa e Ask abaixo dos vídeos. Ao desmarcá-la, os dois botões voltam à posição original e a permissão de acesso é mantida.
 - As alterações valem para as abas compatíveis já abertas, sem precisar recarregar. Interface em 40 idiomas.
@@ -265,7 +267,8 @@ Escolha os botões a ocultar no Gmail, no Google Drive e no Google Docs. Pode at
 #### Funcionalidades principais
 
 - Oculta Upgrade e Ask Gemini no cabeçalho do Gmail, do Google Drive e do Google Docs.
-- Em O meu Drive, oculta Ask Gemini e Suggest file moves na barra acima da lista de ficheiros. Também oculta Ask Gemini na barra de ferramentas que surge ao selecionar um ficheiro.
+- Em «O meu disco» e nas pastas, oculta Ask Gemini e Suggest file moves na barra acima da lista de ficheiros. Nesses locais e na página inicial do Drive, também oculta as ações de IA para ficheiros selecionados e Catch up nas linhas de ficheiros.
+- Oculta o menu Gemini no Docs e no Sheets, e Analyze with Gemini no menu de contexto de um intervalo no Sheets.
 - Para ocultar Upgrade no Calendário Google, selecione «Ativar no Calendário Google» no painel da extensão.
 - Uma única opção oculta Ask YouTube junto ao campo de pesquisa e Ask por baixo dos vídeos. Ao desmarcá-la, os dois botões voltam à posição original e a permissão de acesso mantém-se.
 - As alterações aplicam-se aos separadores compatíveis já abertos, sem os recarregar. A interface está disponível em 40 idiomas.
@@ -301,7 +304,8 @@ Kies welke knoppen u wilt verbergen in Gmail, Google Drive en Google Docs. Onder
 #### Belangrijkste functies
 
 - Verbergt Upgrade en Ask Gemini bovenaan in Gmail, Google Drive en Google Docs.
-- Verbergt Ask Gemini en Suggest file moves in de werkbalk boven de bestanden in Mijn Drive. Verbergt ook Ask Gemini in de werkbalk die verschijnt wanneer u een bestand selecteert.
+- Verbergt Ask Gemini en Suggest file moves in de werkbalk boven de bestanden in Mijn Drive en in mappen. Verbergt daar en op de startpagina van Drive ook de AI-acties voor geselecteerde bestanden en Catch up in bestandsrijen.
+- Verbergt het menu Gemini in Documenten en Spreadsheets, en Analyze with Gemini in het contextmenu van een bereik in Spreadsheets.
 - Vink «Inschakelen in Google Agenda» aan in het extensievenster om Upgrade in Google Agenda te verbergen.
 - Met één selectievakje verbergt u Ask YouTube naast het zoekveld en Ask onder video’s. Schakelt u de optie uit, dan keren beide knoppen terug op hun oorspronkelijke plek en blijft de toegang tot YouTube behouden.
 - Wijzigingen gelden meteen voor geopende tabbladen op ondersteunde sites, zonder ze opnieuw te laden. De interface is beschikbaar in 40 talen.
@@ -337,7 +341,8 @@ Vælg, hvilke knapper du vil skjule i Gmail, Google Drev og Google Docs. Du kan 
 #### Vigtigste funktioner
 
 - Skjuler Upgrade og Ask Gemini øverst i Gmail, Google Drev og Google Docs.
-- Skjuler Ask Gemini og Suggest file moves i værktøjslinjen over listen med filer i Mit drev. Den skjuler også Ask Gemini i værktøjslinjen, der vises, når du vælger en fil.
+- Skjuler Ask Gemini og Suggest file moves i værktøjslinjen over listen med filer i Mit drev og i mapper. Der og på startsiden i Drev skjuler den også AI-handlinger for valgte filer og Catch up i filrækker.
+- Skjuler menuen Gemini i Docs og Sheets samt Analyze with Gemini i genvejsmenuen for et område i Sheets.
 - Slå «Aktivér i Google Kalender» til i udvidelsens vindue for at skjule Upgrade i Google Kalender.
 - Ét afkrydsningsfelt skjuler Ask YouTube ved siden af søgefeltet og Ask under videoer. Fjerner du markeringen, vender begge knapper tilbage til deres oprindelige placering, og adgangen til YouTube bevares.
 - Ændringerne træder i kraft i åbne faner på understøttede websteder uden genindlæsning. Brugerfladen findes på 40 sprog.
@@ -373,7 +378,8 @@ Välj vilka knappar du vill dölja i Gmail, Google Drive och Google Dokument. Du
 #### Viktigaste funktionerna
 
 - Döljer Upgrade och Ask Gemini högst upp i Gmail, Google Drive och Google Dokument.
-- Döljer Ask Gemini och Suggest file moves i verktygsfältet ovanför fillistan i Min enhet. Tillägget döljer även Ask Gemini i verktygsfältet som visas när du markerar en fil.
+- Döljer Ask Gemini och Suggest file moves i verktygsfältet ovanför fillistan i Min enhet och i mappar. Där och på startsidan i Drive döljer tillägget även AI-åtgärder för markerade filer och Catch up på filraderna.
+- Döljer menyn Gemini i Dokument och Kalkylark samt Analyze with Gemini i snabbmenyn för ett område i Kalkylark.
 - Slå på «Aktivera i Google Kalender» i tilläggets fönster för att dölja Upgrade i Google Kalender.
 - En kryssruta döljer Ask YouTube bredvid sökfältet och Ask under videor. När du avmarkerar rutan återgår båda knapparna till sina ursprungliga platser och behörigheten för YouTube finns kvar.
 - Ändringar gäller direkt i öppna flikar på webbplatser som stöds, utan att du behöver läsa in sidan på nytt. Gränssnittet finns på 40 språk.
@@ -409,7 +415,8 @@ Velg hvilke knapper du vil skjule i Gmail, Google Disk og Google Dokumenter. Du 
 #### Hovedfunksjoner
 
 - Skjuler Upgrade og Ask Gemini øverst i Gmail, Google Disk og Google Dokumenter.
-- Skjuler Ask Gemini og Suggest file moves i verktøylinjen over fillisten i Min disk. Utvidelsen skjuler også Ask Gemini i verktøylinjen som vises når du velger en fil.
+- Skjuler Ask Gemini og Suggest file moves i verktøylinjen over fillisten i Min disk og i mapper. Der og på startsiden i Disk skjuler utvidelsen også KI-handlinger for valgte filer og Catch up i filradene.
+- Skjuler menyen Gemini i Dokumenter og Regneark samt Analyze with Gemini i hurtigmenyen for et område i Regneark.
 - Slå på «Aktiver i Google Kalender» i utvidelsesvinduet for å skjule Upgrade i Google Kalender.
 - Én avmerkingsboks skjuler Ask YouTube ved siden av søkefeltet og Ask under videoer. Hvis du fjerner avmerkingen, kommer begge knappene tilbake på sin opprinnelige plass, og YouTube-tilgangen beholdes.
 - Endringer trer i kraft i åpne faner på støttede nettsteder uten at siden må lastes inn på nytt. Grensesnittet finnes på 40 språk.
@@ -445,7 +452,8 @@ Valitse, mitkä painikkeet haluat piilottaa Gmailissa, Google Drivessa ja Google
 #### Tärkeimmät ominaisuudet
 
 - Piilottaa Upgrade- ja Ask Gemini -painikkeet Gmailin, Google Driven ja Google Docsin yläpalkista.
-- Piilottaa Ask Gemini- ja Suggest file moves -painikkeet Oman Driven tiedostoluettelon yläpuolella olevasta työkalupalkista. Piilottaa Ask Gemini -painikkeen myös työkalupalkista, joka näkyy, kun valitset tiedoston.
+- Piilottaa Ask Gemini- ja Suggest file moves -painikkeet tiedostoluettelon yläpuolella olevasta työkalupalkista Omassa Drivessa ja kansioissa. Piilottaa niissä ja Driven etusivulla myös valittujen tiedostojen tekoälytoiminnot ja tiedostorivien Catch up -painikkeen.
+- Piilottaa Docsissa ja Sheetsissä Gemini-valikon sekä Sheetsissä alueen pikavalikosta Analyze with Gemini -komennon.
 - Voit piilottaa Upgrade-painikkeen Google Kalenterissa valitsemalla laajennuksen ikkunassa «Ota käyttöön Google Kalenterissa».
 - Yksi valintaruutu piilottaa Ask YouTube -painikkeen hakukentän vierestä ja Ask-painikkeen videoiden alta. Kun poistat valinnan, molemmat painikkeet palaavat alkuperäisille paikoilleen ja YouTuben käyttöoikeus säilyy.
 - Muutokset tulevat voimaan tuettujen sivustojen avoimilla välilehdillä ilman sivun uudelleenlatausta. Käyttöliittymä on saatavilla 40 kielellä.
@@ -481,7 +489,8 @@ Wybierz, które przyciski ukryć w Gmailu, na Dysku Google i w Dokumentach Googl
 #### Najważniejsze funkcje
 
 - Ukrywa przyciski Upgrade i Ask Gemini u góry Gmaila, Dysku Google i Dokumentów Google.
-- W sekcji Mój dysk ukrywa Ask Gemini i Suggest file moves na pasku nad listą plików. Ukrywa też Ask Gemini na pasku narzędzi, który pojawia się po zaznaczeniu pliku.
+- W sekcji Mój dysk i w folderach ukrywa Ask Gemini i Suggest file moves na pasku nad listą plików. Tam oraz na stronie głównej Dysku ukrywa też działania AI dla zaznaczonych plików i Catch up w wierszach plików.
+- Ukrywa menu Gemini w Dokumentach i Arkuszach oraz Analyze with Gemini w menu kontekstowym zakresu w Arkuszach.
 - Aby ukryć Upgrade w Kalendarzu Google, wybierz „Włącz w Kalendarzu Google” w oknie rozszerzenia.
 - Jedno pole wyboru ukrywa Ask YouTube obok pola wyszukiwania i Ask pod filmami. Po jego odznaczeniu oba przyciski wracają na swoje miejsca, a uprawnienie dostępu do YouTube pozostaje aktywne.
 - Zmiany działają od razu w otwartych kartach obsługiwanych witryn, bez odświeżania strony. Interfejs jest dostępny w 40 językach.
@@ -517,7 +526,8 @@ Vyberte si, která tlačítka chcete skrýt v Gmailu, na Disku Google a v Dokume
 #### Hlavní funkce
 
 - Skrývá Upgrade a Ask Gemini v záhlaví Gmailu, Disku Google a Dokumentů Google.
-- V části Můj disk skrývá Ask Gemini a Suggest file moves na panelu nad seznamem souborů. Ask Gemini skryje i na panelu nástrojů, který se zobrazí po výběru souboru.
+- V části Můj disk a ve složkách skrývá Ask Gemini a Suggest file moves na panelu nad seznamem souborů. Tam i na domovské stránce Disku skrývá také akce AI pro vybrané soubory a Catch up v řádcích souborů.
+- Skrývá nabídku Gemini v Dokumentech a Tabulkách a také Analyze with Gemini v místní nabídce rozsahu v Tabulkách.
 - Chcete-li skrýt Upgrade v Kalendáři Google, zvolte v nabídce rozšíření „Zapnout v Kalendáři Google“.
 - Jedno zaškrtávací políčko skryje Ask YouTube vedle vyhledávacího pole i Ask pod videi. Po zrušení zaškrtnutí se obě tlačítka vrátí na původní místo a oprávnění k přístupu na YouTube zůstane platné.
 - Změny se projeví v otevřených kartách podporovaných webů bez opětovného načtení. Rozhraní je k dispozici ve 40 jazycích.
@@ -553,7 +563,8 @@ Vyberte si, ktoré tlačidlá chcete skryť v Gmaile, na Disku Google a v Dokume
 #### Hlavné funkcie
 
 - Skrýva Upgrade a Ask Gemini v hlavičke Gmailu, Disku Google a Dokumentov Google.
-- V časti Môj disk skrýva Ask Gemini a Suggest file moves na paneli nad zoznamom súborov. Ask Gemini skryje aj na paneli s nástrojmi, ktorý sa zobrazí po výbere súboru.
+- V časti Môj disk a v priečinkoch skrýva Ask Gemini a Suggest file moves na paneli nad zoznamom súborov. Tam a na domovskej stránke Disku skrýva aj akcie AI pre vybrané súbory a Catch up v riadkoch súborov.
+- Skrýva ponuku Gemini v Dokumentoch a Tabuľkách a tiež Analyze with Gemini v kontextovej ponuke rozsahu v Tabuľkách.
 - Ak chcete skryť Upgrade v Kalendári Google, v okne rozšírenia vyberte „Zapnúť v Kalendári Google“.
 - Jedno začiarkavacie políčko skryje Ask YouTube vedľa vyhľadávacieho poľa aj Ask pod videami. Po zrušení začiarknutia sa obe tlačidlá vrátia na pôvodné miesto a povolenie prístupu k YouTube zostane platné.
 - Zmeny sa prejavia v otvorených kartách podporovaných webov bez opätovného načítania. Rozhranie je dostupné v 40 jazykoch.
@@ -589,7 +600,8 @@ Válassza ki, mely gombokat szeretné elrejteni a Gmailben, a Google Drive-ban �
 #### Fő funkciók
 
 - Elrejti az Upgrade és az Ask Gemini gombot a Gmail, a Google Drive és a Google Dokumentumok fejlécében.
-- A Saját meghajtón elrejti az Ask Gemini és a Suggest file moves gombot a fájllista feletti eszköztáron. Fájl kijelölésekor a megjelenő eszköztáron is elrejti az Ask Gemini gombot.
+- A Saját meghajtón és a mappákban elrejti az Ask Gemini és a Suggest file moves gombot a fájllista feletti eszköztáron. Ezeken a helyeken és a Drive kezdőlapján elrejti a kijelölt fájlok MI-műveleteit és a fájlsorok Catch up gombját is.
+- Elrejti a Gemini menüt a Dokumentumokban és a Táblázatokban, valamint az Analyze with Gemini parancsot a tartományok helyi menüjében a Táblázatokban.
 - A Google Naptár Upgrade gombjának elrejtéséhez válassza a „Bekapcsolás a Google Naptárban” lehetőséget a bővítmény ablakában.
 - Egy jelölőnégyzet rejti el az Ask YouTube gombot a keresőmező mellett és az Ask gombot a videók alatt. A jelölés törlésekor mindkét gomb visszakerül a helyére, a YouTube-hozzáférés pedig megmarad.
 - A módosítások az oldal újratöltése nélkül érvényesülnek a támogatott webhelyek megnyitott lapjain. A felület 40 nyelven érhető el.
@@ -625,7 +637,8 @@ Alege ce butoane să ascunzi în Gmail, Google Drive și Google Docs. Poți acti
 #### Funcții principale
 
 - Ascunde Upgrade și Ask Gemini din antetul Gmail, Google Drive și Google Docs.
-- În Drive-ul meu, ascunde Ask Gemini și Suggest file moves din bara de deasupra listei de fișiere. Ascunde și Ask Gemini din bara de instrumente care apare când selectezi un fișier.
+- În Contul meu Drive și în dosare, ascunde Ask Gemini și Suggest file moves din bara de deasupra listei de fișiere. Acolo și pe pagina principală din Drive, ascunde și acțiunile AI pentru fișierele selectate și Catch up din rândurile de fișiere.
+- Ascunde meniul Gemini din Documente și Foi de calcul, precum și Analyze with Gemini din meniul contextual al unui interval din Foi de calcul.
 - Pentru a ascunde Upgrade în Google Calendar, alege „Activează în Google Calendar” în fereastra extensiei.
 - O singură casetă ascunde Ask YouTube de lângă câmpul de căutare și Ask de sub videoclipuri. Când o debifezi, ambele butoane revin la locul lor, iar permisiunea de acces la YouTube rămâne activă.
 - Modificările se aplică în filele deja deschise pe site-urile acceptate, fără reîncărcare. Interfața este disponibilă în 40 de limbi.
@@ -661,7 +674,8 @@ Extensia este independentă de Google.
 #### Основни функции
 
 - Скрива Upgrade и Ask Gemini в горната част на Gmail, Google Диск и Google Документи.
-- В „Моят диск“ скрива Ask Gemini и Suggest file moves от лентата над списъка с файлове. Скрива Ask Gemini и от лентата с инструменти, която се показва при избор на файл.
+- В „Моят диск“ и в папките скрива Ask Gemini и Suggest file moves от лентата над списъка с файлове. Там и на началната страница на Диск скрива и действията с ИИ за избрани файлове, както и Catch up в редовете с файлове.
+- Скрива менюто Gemini в Документи и Таблици, както и Analyze with Gemini в контекстното меню на диапазон в Таблици.
 - За да скриете Upgrade в Google Календар, изберете „Включване в Google Календар“ в прозореца на разширението.
 - Една отметка скрива Ask YouTube до полето за търсене и Ask под видеоклиповете. Когато я махнете, двата бутона се връщат на местата си, а разрешението за достъп до YouTube се запазва.
 - Промените се прилагат в отворените раздели на поддържаните сайтове без презареждане. Интерфейсът е достъпен на 40 езика.
@@ -697,7 +711,8 @@ Extensia este independentă de Google.
 #### Κύριες λειτουργίες
 
 - Κρύβει τα κουμπιά Upgrade και Ask Gemini στο επάνω μέρος του Gmail, του Google Drive και των Google Docs.
-- Στον Δίσκο μου, κρύβει τα Ask Gemini και Suggest file moves από τη γραμμή πάνω από τη λίστα αρχείων. Κρύβει επίσης το Ask Gemini από τη γραμμή εργαλείων που εμφανίζεται όταν επιλέγετε ένα αρχείο.
+- Στο Drive μου και στους φακέλους, κρύβει τα Ask Gemini και Suggest file moves από τη γραμμή εργαλείων πάνω από τη λίστα αρχείων. Εκεί και στην αρχική σελίδα του Drive, κρύβει επίσης τις ενέργειες AI για επιλεγμένα αρχεία και το Catch up στις γραμμές αρχείων.
+- Κρύβει το μενού Gemini στα Έγγραφα και στα Υπολογιστικά φύλλα, καθώς και το Analyze with Gemini στο μενού περιβάλλοντος μιας περιοχής κελιών στα Υπολογιστικά φύλλα.
 - Για να κρύψετε το Upgrade στο Ημερολόγιο Google, επιλέξτε «Ενεργοποίηση στο Ημερολόγιο Google» στο παράθυρο της επέκτασης.
 - Ένα πλαίσιο επιλογής κρύβει το Ask YouTube δίπλα στο πεδίο αναζήτησης και το Ask κάτω από τα βίντεο. Αν καταργήσετε την επιλογή, και τα δύο κουμπιά επανέρχονται στην αρχική τους θέση και η άδεια πρόσβασης στο YouTube παραμένει ενεργή.
 - Οι αλλαγές εφαρμόζονται στις ανοιχτές καρτέλες των υποστηριζόμενων ιστοτόπων χωρίς επαναφόρτωση. Το περιβάλλον είναι διαθέσιμο σε 40 γλώσσες.
@@ -733,7 +748,8 @@ Extensia este independentă de Google.
 #### Основні можливості
 
 - Приховує Upgrade та Ask Gemini у верхній частині Gmail, Google Диска й Google Документів.
-- У розділі «Мій диск» приховує Ask Gemini та Suggest file moves на панелі над списком файлів. Приховує Ask Gemini і на панелі інструментів, що з’являється, коли ви вибираєте файл.
+- У «Моєму диску» та папках приховує Ask Gemini та Suggest file moves на панелі над списком файлів. Там і на головній сторінці Диска приховує також дії ШІ для вибраних файлів і Catch up у рядках файлів.
+- Приховує меню Gemini в Документах і Таблицях, а також Analyze with Gemini в контекстному меню діапазону в Таблицях.
 - Щоб приховати Upgrade в Google Календарі, виберіть «Увімкнути в Google Календарі» у вікні розширення.
 - Один прапорець приховує Ask YouTube поруч із полем пошуку й Ask під відео. Якщо зняти прапорець, обидві кнопки повернуться на свої місця, а дозвіл на доступ до YouTube залишиться чинним.
 - Зміни одразу діють у відкритих вкладках підтримуваних сайтів без перезавантаження. Інтерфейс доступний 40 мовами.
@@ -769,7 +785,8 @@ Odaberite gumbe koje želite sakriti u Gmailu, Google Driveu i Google dokumentim
 #### Glavne značajke
 
 - Skriva Upgrade i Ask Gemini u zaglavlju Gmaila, Google Drivea i Google dokumenata.
-- U odjeljku Moj disk skriva Ask Gemini i Suggest file moves s alatne trake iznad popisa datoteka. Skriva i Ask Gemini s alatne trake koja se prikazuje kada odaberete datoteku.
+- Na Mojem disku i u mapama skriva Ask Gemini i Suggest file moves s alatne trake iznad popisa datoteka. Ondje i na početnoj stranici Drivea skriva i radnje umjetne inteligencije za odabrane datoteke te Catch up u recima datoteka.
+- Skriva izbornik Gemini u Dokumentima i Tablicama te Analyze with Gemini u kontekstnom izborniku raspona u Tablicama.
 - Kako biste sakrili Upgrade u Google kalendaru, u prozoru proširenja odaberite „Uključi u Google kalendaru”.
 - Jedan potvrdni okvir skriva Ask YouTube pokraj polja za pretraživanje i Ask ispod videozapisa. Kada poništite odabir, oba se gumba vraćaju na izvorno mjesto, a dopuštenje za pristup YouTubeu ostaje na snazi.
 - Promjene se primjenjuju na otvorene kartice podržanih web-mjesta bez ponovnog učitavanja. Sučelje je dostupno na 40 jezika.
@@ -805,7 +822,8 @@ Razširitev skrije izbrane gumbe v Googlovih storitvah. Sosednji elementi zapoln
 #### Glavne funkcije
 
 - Skrije gumba Upgrade in Ask Gemini v Gmailu, Googlovem Drivu in Googlovih Dokumentih.
-- V Mojem disku skrije predloga Ask Gemini in Suggest file moves v orodni vrstici ter ukaz Ask Gemini v orodni vrstici ob izbiri datotek.
+- V Mojem disku in mapah skrije predloga Ask Gemini in Suggest file moves v orodni vrstici. Tam in na domači strani Driva skrije tudi dejanja z umetno inteligenco za izbrane datoteke in Catch up v vrsticah datotek.
+- Skrije meni Gemini v Dokumentih in Preglednicah ter Analyze with Gemini v kontekstnem meniju obsega v Preglednicah.
 - Za skrivanje gumba Upgrade v Google Koledarju v pojavnem oknu izberite »Vklopi v Google Koledarju«.
 - V YouTubu za računalnike ena možnost skrije gumb Ask YouTube ob iskalnem polju in gumb Ask pod videoposnetki. Če odstranite kljukico, se oba gumba znova prikažeta, dovoljenje pa ostane veljavno. Odvzamete ga lahko v nastavitvah brskalnika.
 - Vmesnik je na voljo v 40 jezikih.
@@ -841,7 +859,8 @@ Razširitev je neodvisna in je Google ne podpira ali sponzorira.
 #### Главне функције
 
 - Скрива дугмад Upgrade и Ask Gemini у Gmail-у, Google диску и Google документима.
-- У Мом диску скрива предлоге Ask Gemini и Suggest file moves на траци са алаткама, као и команду Ask Gemini на траци која се приказује када изаберете датотеке.
+- На Мом диску и у директоријумима скрива предлоге Ask Gemini и Suggest file moves на траци са алаткама. Тамо и на почетној страници Диска скрива и радње вештачке интелигенције за изабране датотеке и Catch up у редовима датотека.
+- Скрива мени Gemini у Документима и Табелама, као и Analyze with Gemini у контекстуалном менију опсега у Табелама.
 - Да сакријете и дугме Upgrade у Google календару, изаберите „Укључи у Google календару” у искачућем прозору.
 - На рачунарској верзији YouTube-а једна опција скрива дугме Ask YouTube поред поља за претрагу и дугме Ask испод видео снимака. Када опозовете избор, оба дугмета се враћају, а дозвола остаје. Дозволу можете да опозовете у подешавањима прегледача.
 - Интерфејс је доступан на 40 језика.
@@ -877,7 +896,8 @@ Plėtinys paslepia pasirinktus „Google“ paslaugų mygtukus. Greta esantys el
 #### Pagrindinės funkcijos
 
 - Paslepia mygtukus „Upgrade“ ir „Ask Gemini“ paslaugose „Gmail“, „Google“ diske ir „Google“ dokumentuose.
-- Mano disko įrankių juostoje paslepia pasiūlymus „Ask Gemini“ ir „Suggest file moves“, o pasirinkus failus — ir pasirinkimo įrankių juostoje rodomą veiksmą „Ask Gemini“.
+- Mano disko ir aplankų įrankių juostoje paslepia pasiūlymus „Ask Gemini“ ir „Suggest file moves“. Ten ir Disko pagrindiniame puslapyje taip pat paslepia pasirinktų failų DI veiksmus ir „Catch up“ failų eilutėse.
+- Paslepia meniu „Gemini“ Dokumentuose ir Skaičiuoklėse, taip pat „Analyze with Gemini“ diapazono kontekstiniame meniu Skaičiuoklėse.
 - Norėdami paslėpti „Upgrade“ mygtuką „Google“ kalendoriuje, iškylančiajame lange pasirinkite «Įgalinti „Google“ kalendoriuje».
 - Kompiuteriams skirtoje „YouTube“ svetainėje viena parinktis paslepia „Ask YouTube“ šalia paieškos laukelio ir „Ask“ po vaizdo įrašais. Atžymėjus parinktį abu mygtukai vėl rodomi, o leidimas lieka galioti. Leidimą galite atšaukti naršyklės nustatymuose.
 - Sąsaja išversta į 40 kalbų.
@@ -913,7 +933,8 @@ Uzantı, Google hizmetlerinde seçtiğiniz düğmeleri gizler. Yanındaki öğel
 #### Başlıca özellikler
 
 - Gmail, Google Drive ve Google Dokümanlar’daki Upgrade ve Ask Gemini düğmelerini gizler.
-- Drive’ım araç çubuğundaki Ask Gemini ve Suggest file moves önerileri ile dosya seçildiğinde seçim araç çubuğunda beliren Ask Gemini işlemini gizler.
+- Drive’ım ve klasörlerin araç çubuğundaki Ask Gemini ve Suggest file moves önerilerini gizler. Bu konumlarda ve Drive ana sayfasında, seçili dosyalara yönelik yapay zeka işlemlerini ve dosya satırlarındaki Catch up düğmesini de gizler.
+- Dokümanlar ve E-Tablolar’daki Gemini menüsünü ve E-Tablolar’da aralığın sağ tıklama menüsündeki Analyze with Gemini komutunu gizler.
 - Google Takvim’deki Upgrade düğmesini gizlemek için açılır penceredeki “Google Takvim’de etkinleştir” seçeneğini açın.
 - YouTube’un masaüstü sitesinde tek seçenek arama kutusunun yanındaki Ask YouTube düğmesini ve videoların altındaki Ask düğmesini gizler. İşareti kaldırınca iki düğme de geri gelir, ancak izin kalır. İzni tarayıcınızın ayarlarından kaldırabilirsiniz.
 - Arayüz 40 dilde kullanılabilir.
@@ -949,7 +970,8 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez.
 #### الميزات الرئيسية
 
 - تخفي زرّي Upgrade وAsk Gemini في Gmail وGoogle Drive وGoogle Docs.
-- تخفي اقتراحَي Ask Gemini وSuggest file moves في شريط أدوات «ملفاتي»، وكذلك إجراء Ask Gemini في شريط الأدوات الذي يظهر عند تحديد ملفات.
+- تخفي اقتراحَي Ask Gemini وSuggest file moves في شريط أدوات «ملفاتي» والمجلدات. وتخفي هناك وفي الصفحة الرئيسية في Drive أيضًا إجراءات الذكاء الاصطناعي للملفات المحددة وزر Catch up في صفوف الملفات.
+- تخفي قائمة Gemini في المستندات وجداول البيانات، وخيار Analyze with Gemini في قائمة سياق النطاق في جداول البيانات.
 - لإخفاء زر Upgrade في تقويم Google، شغّل خيار «التفعيل في تقويم Google» في نافذة الإضافة.
 - في موقع YouTube لأجهزة الكمبيوتر، يخفي خيار واحد زر Ask YouTube بجانب حقل البحث وزر Ask أسفل الفيديوهات. عند إلغاء تحديد الخيار، يظهر الزرّان من جديد ويظل إذن الوصول ساريًا. يمكنك إلغاء الإذن من إعدادات المتصفح.
 - الواجهة متاحة بـ 40 لغة.
@@ -985,7 +1007,8 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez.
 #### תכונות עיקריות
 
 - מסתיר את הכפתורים Upgrade ו‑Ask Gemini ב‑Gmail, ב‑Google Drive וב‑Google Docs.
-- מסתיר את ההצעות Ask Gemini ו‑Suggest file moves בסרגל הכלים של ״האחסון שלי״, ואת הפעולה Ask Gemini בסרגל שמופיע כשבוחרים קבצים.
+- מסתיר את ההצעות Ask Gemini ו‑Suggest file moves בסרגל הכלים של ״האחסון שלי״ ושל תיקיות. שם ובדף הבית של Drive הוא מסתיר גם את פעולות ה‑AI לקבצים שנבחרו ואת Catch up בשורות הקבצים.
+- מסתיר את התפריט Gemini ב‑Docs וב‑Sheets ואת Analyze with Gemini בתפריט ההקשר של טווח ב‑Sheets.
 - כדי להסתיר את הכפתור Upgrade ביומן Google, הפעילו את ״הפעלה ביומן Google״ בחלונית התוסף.
 - באתר YouTube למחשב הגדרה אחת מסתירה את הכפתור Ask YouTube ליד שדה החיפוש ואת הכפתור Ask מתחת לסרטונים. ביטול הסימון מחזיר את שני הכפתורים ומשאיר את הרשאת הגישה בתוקף. אפשר לבטל את ההרשאה בהגדרות הדפדפן.
 - הממשק זמין ב‑40 שפות.
@@ -1021,7 +1044,8 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez.
 #### ویژگی‌های اصلی
 
 - دکمه‌های Upgrade و Ask Gemini را در Gmail، Google Drive و Google Docs پنهان می‌کند.
-- پیشنهادهای Ask Gemini و Suggest file moves را در نوار ابزار «درایو من» و گزینهٔ Ask Gemini را در نوار ابزاری که با انتخاب فایل‌ها ظاهر می‌شود پنهان می‌کند.
+- پیشنهادهای Ask Gemini و Suggest file moves را در نوار ابزار «درایو من» و پوشه‌ها پنهان می‌کند. در آنجا و در صفحهٔ اصلی Drive، کنش‌های هوش مصنوعی برای فایل‌های انتخاب‌شده و Catch up در ردیف فایل‌ها را هم پنهان می‌کند.
+- منوی Gemini را در سندنگار و کاربرگ‌نگار، و Analyze with Gemini را در منوی راست‌کلیک محدوده در کاربرگ‌نگار پنهان می‌کند.
 - برای پنهان کردن دکمهٔ Upgrade در تقویم Google، گزینهٔ «فعال کردن در تقویم Google» را در پنجرهٔ افزونه روشن کنید.
 - در نسخهٔ رایانهٔ YouTube، یک گزینه دکمهٔ Ask YouTube کنار کادر جست‌وجو و دکمهٔ Ask زیر ویدیوها را پنهان می‌کند. با برداشتن تیک، هر دو دکمه برمی‌گردند و مجوز دسترسی باقی می‌ماند. برای لغو مجوز به تنظیمات مرورگر بروید.
 - رابط کاربری به ۴۰ زبان در دسترس است.
@@ -1057,7 +1081,8 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez.
 #### मुख्य सुविधाएँ
 
 - Gmail, Google Drive और Google Docs में Upgrade और Ask Gemini बटन छिपाता है।
-- मेरी ड्राइव के टूलबार में Ask Gemini और Suggest file moves सुझाव छिपाता है। फ़ाइलें चुनने पर दिखने वाले टूलबार में Ask Gemini विकल्प भी छिपाता है।
+- मेरी ड्राइव और फ़ोल्डर के टूलबार में Ask Gemini और Suggest file moves सुझाव छिपाता है। वहाँ और Drive के होम पेज पर, चुनी गई फ़ाइलों के लिए एआई वाले विकल्प और फ़ाइलों की सूची की पंक्तियों में Catch up भी छिपाता है।
+- Docs और Sheets में Gemini मेन्यू छिपाता है। Sheets में रेंज के राइट-क्लिक मेन्यू में Analyze with Gemini विकल्प भी छिपाता है।
 - Google Calendar में Upgrade बटन छिपाने के लिए पॉपअप में «Google Calendar में चालू करें» विकल्प चुनें।
 - कंप्यूटर पर YouTube की साइट में एक ही विकल्प से खोज बॉक्स के पास का Ask YouTube बटन और वीडियो के नीचे का Ask बटन छिपता है। सही का निशान हटाने पर दोनों बटन फिर दिखते हैं और ऐक्सेस की अनुमति बनी रहती है। अनुमति ब्राउज़र की सेटिंग से हटा सकते हैं।
 - इंटरफ़ेस 40 भाषाओं में उपलब्ध है।
@@ -1093,7 +1118,8 @@ Bu bağımsız uzantı Google tarafından onaylanmaz veya desteklenmez.
 #### คุณสมบัติหลัก
 
 - ซ่อนปุ่ม Upgrade และ Ask Gemini ใน Gmail, Google ไดรฟ์ และ Google เอกสาร
-- ซ่อนคำแนะนำ Ask Gemini และ Suggest file moves บนแถบเครื่องมือในไดรฟ์ของฉัน รวมถึงคำสั่ง Ask Gemini บนแถบเครื่องมือที่ปรากฏเมื่อเลือกไฟล์
+- ซ่อนคำแนะนำ Ask Gemini และ Suggest file moves บนแถบเครื่องมือในไดรฟ์ของฉันและโฟลเดอร์ นอกจากนี้ ทั้งในตำแหน่งเหล่านี้และในหน้าแรกของไดรฟ์ ส่วนขยายยังซ่อนปุ่มคำสั่ง AI สำหรับไฟล์ที่เลือกและ Catch up ในแถวไฟล์ด้วย
+- ซ่อนเมนู Gemini ในเอกสารและชีต รวมถึง Analyze with Gemini ในเมนูคลิกขวาของช่วงในชีต
 - หากต้องการซ่อนปุ่ม Upgrade ใน Google ปฏิทิน ให้เปิดตัวเลือก «เปิดใช้ใน Google ปฏิทิน» ในป๊อปอัป
 - บนเว็บไซต์ YouTube สำหรับคอมพิวเตอร์ ตัวเลือกเดียวซ่อนทั้งปุ่ม Ask YouTube ข้างช่องค้นหาและปุ่ม Ask ใต้วิดีโอ เมื่อเอาเครื่องหมายถูกออก ปุ่มทั้งสองจะกลับมาและสิทธิ์เข้าถึงยังคงอยู่ เพิกถอนสิทธิ์ได้ในการตั้งค่าเบราว์เซอร์
 - อินเทอร์เฟซรองรับ 40 ภาษา
@@ -1129,7 +1155,8 @@ Ekstensi ini menyembunyikan tombol yang Anda pilih di layanan Google. Ikon di se
 #### Fitur utama
 
 - Menyembunyikan tombol Upgrade dan Ask Gemini di Gmail, Google Drive, dan Google Docs.
-- Menyembunyikan saran Ask Gemini dan Suggest file moves di toolbar Drive Saya, serta tindakan Ask Gemini di toolbar yang muncul saat Anda memilih file.
+- Menyembunyikan saran Ask Gemini dan Suggest file moves di toolbar Drive Saya dan folder. Di sana dan di halaman beranda Drive, ekstensi juga menyembunyikan tindakan AI untuk file yang dipilih dan Catch up di baris file.
+- Menyembunyikan menu Gemini di Dokumen dan Spreadsheet, serta Analyze with Gemini di menu klik kanan rentang di Spreadsheet.
 - Untuk menyembunyikan tombol Upgrade di Google Kalender, nyalakan opsi «Aktifkan di Google Kalender» di jendela ekstensi.
 - Di situs desktop YouTube, satu opsi menyembunyikan tombol Ask YouTube di samping kolom pencarian dan tombol Ask di bawah video. Hapus centang untuk menampilkan kembali kedua tombol. Izin akses tetap berlaku dan dapat dicabut lewat setelan browser.
 - Antarmuka tersedia dalam 40 bahasa.
@@ -1165,7 +1192,8 @@ Itinatago ng extension ang mga button na pinili mo sa mga serbisyo ng Google. Pi
 #### Mga pangunahing tampok
 
 - Itinatago ang Upgrade at Ask Gemini sa Gmail, Google Drive, at Google Docs.
-- Itinatago ang mga mungkahing Ask Gemini at Suggest file moves sa toolbar ng Aking Drive, pati ang opsyong Ask Gemini sa toolbar na lumalabas kapag pumili ka ng mga file.
+- Itinatago ang mga mungkahing Ask Gemini at Suggest file moves sa toolbar ng Aking Drive at ng mga folder. Doon at sa home page ng Drive, itinatago rin ang mga pagkilos ng AI para sa mga napiling file at ang Catch up sa mga hilera ng file.
+- Itinatago ang menu na Gemini sa Docs at Sheets, pati ang Analyze with Gemini sa menu ng right-click sa range sa Sheets.
 - Para itago ang Upgrade sa Google Calendar, i-on ang «I-enable sa Google Calendar» sa popup.
 - Sa desktop site ng YouTube, isang opsyon ang nagtatago sa Ask YouTube sa tabi ng search box at Ask sa ilalim ng mga video. Kapag inalis mo ang check, babalik ang dalawang button. Mananatili ang pahintulot at puwede mo itong bawiin sa settings ng browser.
 - Available ang interface sa 40 wika.
@@ -1201,7 +1229,8 @@ Tiện ích ẩn các nút bạn chọn trong dịch vụ của Google. Các bi�
 #### Tính năng chính
 
 - Ẩn các nút Upgrade và Ask Gemini trong Gmail, Google Drive và Google Tài liệu.
-- Ẩn các đề xuất Ask Gemini và Suggest file moves trên thanh công cụ của Drive của tôi, cùng mục Ask Gemini trên thanh công cụ xuất hiện khi bạn chọn tệp.
+- Ẩn các đề xuất Ask Gemini và Suggest file moves trên thanh công cụ của Drive của tôi và thư mục. Tại đó và trên trang chủ Drive, tiện ích cũng ẩn các thao tác AI cho tệp đã chọn và Catch up trong hàng tệp.
+- Ẩn trình đơn Gemini trong Tài liệu và Trang tính, cùng với Analyze with Gemini trong trình đơn chuột phải của dải ô trong Trang tính.
 - Để ẩn nút Upgrade trong Lịch Google, hãy bật tùy chọn «Bật trong Lịch Google» trong cửa sổ bật lên.
 - Trên trang YouTube dành cho máy tính, một tùy chọn ẩn cả nút Ask YouTube cạnh ô tìm kiếm và nút Ask bên dưới video. Khi bỏ chọn, cả hai nút hiện lại và quyền truy cập vẫn còn hiệu lực. Bạn có thể thu hồi quyền trong phần cài đặt trình duyệt.
 - Giao diện hỗ trợ 40 ngôn ngữ.
@@ -1237,7 +1266,8 @@ Google のサービスで、選択したボタンを非表示にする拡張機�
 #### 主な機能
 
 - Gmail、Google ドライブ、Google ドキュメントの Upgrade ボタンと Ask Gemini ボタンを非表示にします。
-- マイドライブのツールバーに表示される Ask Gemini と Suggest file moves の提案や、ファイルを選択したときのツールバーに表示される Ask Gemini のアクションを非表示にします。
+- マイドライブとフォルダのツールバーに表示される Ask Gemini と Suggest file moves の提案を非表示にします。これらの画面とドライブのホーム画面では、選択したファイルに対する AI のアクションと、ファイルの行の Catch up も非表示にします。
+- ドキュメントとスプレッドシートの Gemini メニューと、スプレッドシートのセル範囲の右クリックメニューにある Analyze with Gemini を非表示にします。
 - Google カレンダーの Upgrade ボタンを非表示にするには、ポップアップで「Google カレンダーで有効にする」をオンにします。
 - パソコン版の YouTube では、1 つの設定で検索欄の横の Ask YouTube ボタンと動画の下の Ask ボタンを非表示にします。チェックを外すと両方のボタンが再表示され、アクセス許可は保持されます。許可はブラウザーの設定で取り消せます。
 - インターフェースは 40 言語に対応しています。
@@ -1273,7 +1303,8 @@ Google のサービスで、選択したボタンを非表示にする拡張機�
 #### 주요 기능
 
 - Gmail, Google Drive, Google Docs에서 Upgrade 버튼과 Ask Gemini 버튼을 숨깁니다.
-- 내 드라이브 도구 모음의 Ask Gemini와 Suggest file moves 제안, 파일을 선택할 때 표시되는 도구 모음의 Ask Gemini 작업을 숨깁니다.
+- 내 드라이브와 폴더 도구 모음의 Ask Gemini와 Suggest file moves 제안을 숨깁니다. 이 두 곳과 Drive 홈 화면에서는 선택한 파일의 AI 작업과 파일 행의 Catch up도 숨깁니다.
+- Docs와 Sheets의 Gemini 메뉴를 숨기고, Sheets에서 셀 범위를 마우스 오른쪽 버튼으로 클릭하면 나오는 메뉴의 Analyze with Gemini도 숨깁니다.
 - Google Calendar의 Upgrade 버튼을 숨기려면 팝업에서 “Google Calendar에서 사용 설정하기”를 켜세요.
 - 컴퓨터용 YouTube 사이트에서 하나의 설정으로 검색창 옆 Ask YouTube 버튼과 동영상 아래 Ask 버튼을 숨깁니다. 체크를 해제하면 두 버튼이 다시 표시되고 액세스 권한은 유지됩니다. 권한은 브라우저 설정에서 취소할 수 있습니다.
 - 인터페이스는 40개 언어로 제공됩니다.
@@ -1309,7 +1340,8 @@ Google のサービスで、選択したボタンを非表示にする拡張機�
 #### 主要功能
 
 - 隐藏 Gmail、Google 云端硬盘和 Google 文档中的 Upgrade 和 Ask Gemini 按钮。
-- 隐藏“我的云端硬盘”工具栏中的 Ask Gemini 和 Suggest file moves 建议，以及选择文件后出现的工具栏中的 Ask Gemini 操作。
+- 隐藏“我的云端硬盘”和文件夹工具栏中的 Ask Gemini 和 Suggest file moves 建议。在这些位置和云端硬盘首页，还会隐藏针对所选文件的 AI 操作以及文件行中的 Catch up。
+- 隐藏 Google 文档和 Google 表格中的 Gemini 菜单，以及 Google 表格选区右键菜单中的 Analyze with Gemini。
 - 要隐藏 Google 日历中的 Upgrade 按钮，请在弹窗中开启“在 Google 日历中启用”。
 - 在桌面版 YouTube 网页上，一个选项即可隐藏搜索框旁的 Ask YouTube 按钮和视频下方的 Ask 按钮。取消勾选后，两个按钮会重新显示，访问权限会保留。你可以在浏览器设置中撤销权限。
 - 界面支持 40 种语言。
@@ -1345,7 +1377,8 @@ Google のサービスで、選択したボタンを非表示にする拡張機�
 #### 主要功能
 
 - 隱藏 Gmail、Google 雲端硬碟和 Google 文件中的 Upgrade 和 Ask Gemini 按鈕。
-- 隱藏「我的雲端硬碟」工具列上的 Ask Gemini 和 Suggest file moves 建議，以及選取檔案後出現的工具列上的 Ask Gemini 動作。
+- 隱藏「我的雲端硬碟」和資料夾工具列上的 Ask Gemini 和 Suggest file moves 建議。在這些位置和雲端硬碟首頁，也會隱藏針對所選檔案的 AI 動作，以及檔案列中的 Catch up。
+- 隱藏文件和試算表中的 Gemini 選單，以及試算表選取範圍右鍵選單中的 Analyze with Gemini。
 - 若要隱藏 Google 日曆中的 Upgrade 按鈕，請在彈出視窗中開啟「在 Google 日曆中啟用」。
 - 在電腦版 YouTube 網站上，一個選項就能隱藏搜尋欄旁的 Ask YouTube 按鈕和影片下方的 Ask 按鈕。取消勾選後，兩個按鈕都會恢復顯示，存取權限會保留。你可以在瀏覽器設定中撤銷權限。
 - 介面支援 40 種語言。
@@ -1381,7 +1414,8 @@ Aquesta extensió amaga els botons que trieu als serveis de Google. Les icones v
 #### Funcions principals
 
 - Amaga els botons Upgrade i Ask Gemini a Gmail, Google Drive i Google Docs.
-- Amaga els suggeriments Ask Gemini i Suggest file moves de la barra d’eines d’«El meu Drive» i l’acció Ask Gemini de la barra que apareix quan seleccioneu fitxers.
+- Amaga els suggeriments Ask Gemini i Suggest file moves de la barra d’eines de «La meva unitat» i de les carpetes. Allà i a la pàgina d’inici de Drive també amaga les accions d’IA per als fitxers seleccionats i Catch up a les files de fitxers.
+- Amaga el menú Gemini a Documents i a Fulls de càlcul, i Analyze with Gemini al menú contextual d’un interval a Fulls de càlcul.
 - Per amagar el botó Upgrade a Google Calendar, marqueu «Activa a Google Calendar» a la finestra emergent.
 - Al web de YouTube per a ordinadors, una sola opció amaga el botó Ask YouTube al costat del cercador i el botó Ask sota els vídeos. Si desmarqueu la casella, tots dos botons tornen a aparèixer i el permís es manté. Podeu revocar-lo des de la configuració del navegador.
 - Interfície disponible en 40 idiomes.

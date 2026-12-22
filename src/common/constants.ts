@@ -75,7 +75,7 @@ export const DRIVE_CATCH_UP_SELECTOR = [
 ].join(', ');
 
 /**
- * The editor menu has a stable ID independent of the UI language.
+ * Gemini in the menu bar. Docs and Sheets share this ID in every UI language.
  */
 export const DOCS_GEMINI_MENU_SELECTOR = '#docs-menubar > #docs-gemini-menu[role="menuitem"]';
 

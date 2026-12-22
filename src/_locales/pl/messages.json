@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Nagłówek · Ask Gemini · Menu kontekstowe zakresu · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Nagłówek · Ask Gemini, menu · Gemini, menu kontekstowe zakresu · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Włącz w Kalendarzu Google",

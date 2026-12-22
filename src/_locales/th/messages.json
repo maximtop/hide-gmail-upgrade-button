@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "แถบด้านบน · Ask Gemini · เมนูคลิกขวาของช่วง · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "แถบด้านบน · Ask Gemini, เมนู · Gemini, เมนูคลิกขวาของช่วง · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "เปิดใช้ใน Google ปฏิทิน",

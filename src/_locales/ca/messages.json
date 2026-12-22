@@ -54,7 +54,7 @@
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "Barres d’El meu Drive i de les carpetes",
+        "message": "Barres de «La meva unitat» i de les carpetes",
         "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Capçalera · Ask Gemini · Menú contextual de l’interval · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Capçalera · Ask Gemini, menú · Gemini, menú contextual de l’interval · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Activa a Google Calendar",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Els botons Upgrade i Ask Gemini ja estan amagats a Gmail, Google Drive, Docs, Sheets i Slides. A El meu Drive i a les carpetes també s'amaga Suggest file moves. No cal recarregar les pestanyes obertes.",
+        "message": "Els botons Upgrade i Ask Gemini ja estan amagats a Gmail, Google Drive, Documents, Fulls de càlcul i Presentacions. A «La meva unitat» i a les carpetes també s'amaga Suggest file moves. No cal recarregar les pestanyes obertes.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

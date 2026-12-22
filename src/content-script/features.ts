@@ -166,6 +166,18 @@ interface ContextFeature {
 }
 
 /**
+ * Checks whether the page belongs to one of the given editors.
+ *
+ * @param page Current location.
+ * @param prefixes Path prefixes of the editors.
+ *
+ * @returns Whether one of the prefixes matches.
+ */
+const isEditor = (page: Location, ...prefixes: string[]): boolean => {
+    return page.hostname === DOCS_HOSTNAME && prefixes.some((prefix) => page.pathname.startsWith(prefix));
+};
+
+/**
  * CSS follows reused file rows and menus without tracking their inline display values.
  */
 export const CONTEXT_FEATURES: readonly ContextFeature[] = [
@@ -178,15 +190,11 @@ export const CONTEXT_FEATURES: readonly ContextFeature[] = [
             },
             {
                 selector: DOCS_GEMINI_MENU_SELECTOR,
-                appliesTo: ({ hostname, pathname }) => {
-                    return hostname === DOCS_HOSTNAME && pathname.startsWith(DOCUMENT_PATH_PREFIX);
-                },
+                appliesTo: (page) => isEditor(page, DOCUMENT_PATH_PREFIX, SPREADSHEET_PATH_PREFIX),
             },
             {
                 selector: SHEETS_ANALYZE_SELECTOR,
-                appliesTo: ({ hostname, pathname }) => {
-                    return hostname === DOCS_HOSTNAME && pathname.startsWith(SPREADSHEET_PATH_PREFIX);
-                },
+                appliesTo: (page) => isEditor(page, SPREADSHEET_PATH_PREFIX),
             },
         ],
     },

@@ -15,7 +15,8 @@ import {
 import { DEFAULT_SETTINGS } from '../../../src/common/settings';
 import { createHidingWatcher } from '../../../src/content-script/watcher';
 
-import { sleep, stubDrivePage } from './drive-page';
+import { sleep, StrongRef, stubDrivePage } from './drive-page';
+import { currentItem, enableMenuKeys, pressKey } from './editor-menu';
 import { isHidden, renderLiveMyDrive, selectFolder } from './my-drive-fixture';
 
 import type { HidingWatcher } from '../../../src/content-script/watcher';
@@ -136,17 +137,25 @@ describe('Gemini actions', () => {
         expect(isHidden('upgrade')).toBe(true);
     });
 
-    it('collapses only the Gemini menu in the Docs menu bar across remounts', () => {
-        vi.stubGlobal('location', { hostname: 'docs.google.com', pathname: '/document/d/example/edit' });
+    const renderMenuBar = (geminiName: string): HTMLElement => {
+        document.body.innerHTML = `
+            <div id="docs-menubar" role="menubar">
+                <div id="tools" role="menuitem">Tools</div>
+                <div id="docs-gemini-menu" role="menuitem" style="display:inline-block">${geminiName}</div>
+                <div id="extensions" role="menuitem">Extensions</div>
+            </div>`;
+        return document.getElementById('docs-menubar') as HTMLElement;
+    };
+
+    it.each([
+        '/document/d/example/edit',
+        '/spreadsheets/u/1/d/example/edit',
+    ])('collapses only the Gemini menu in the menu bar of %s across remounts', (pathname) => {
+        vi.stubGlobal('location', { hostname: 'docs.google.com', pathname });
         watcher = createHidingWatcher(document);
         watcher.start();
         for (const name of ['Gemini', 'ジェミニ']) {
-            document.body.innerHTML = `
-                <div id="docs-menubar" role="menubar">
-                    <div id="tools" role="menuitem">Tools</div>
-                    <div id="docs-gemini-menu" role="menuitem" style="display:inline-block">${name}</div>
-                    <div id="extensions" role="menuitem">Extensions</div>
-                </div>`;
+            renderMenuBar(name);
             expect(collapsed('docs-gemini-menu')).toBe(true);
             expect(collapsed('tools')).toBe(false);
             expect(collapsed('extensions')).toBe(false);
@@ -155,6 +164,49 @@ describe('Gemini actions', () => {
                 .toBe('inline-block');
             watcher.applySettings(DEFAULT_SETTINGS);
         }
+    });
+
+    it('moves arrow keys past the Gemini menu only while it is hidden and the watcher runs', async () => {
+        vi.stubGlobal('WeakRef', StrongRef);
+        vi.stubGlobal('location', { hostname: 'docs.google.com', pathname: '/document/d/example/edit' });
+        const menuBar = renderMenuBar('Gemini');
+        enableMenuKeys(menuBar, 'tools');
+        watcher = createHidingWatcher(document);
+        watcher.start();
+        pressKey(menuBar, 'ArrowRight');
+        await sleep();
+        expect(currentItem(menuBar)).toBe('extensions');
+
+        watcher.applySettings(showGemini);
+        pressKey(menuBar, 'ArrowLeft');
+        await sleep();
+        expect(currentItem(menuBar)).toBe('docs-gemini-menu');
+
+        watcher.applySettings(DEFAULT_SETTINGS);
+        pressKey(menuBar, 'ArrowLeft');
+        await sleep();
+        expect(currentItem(menuBar)).toBe('tools');
+
+        watcher.stop();
+        pressKey(menuBar, 'ArrowRight');
+        await sleep();
+        expect(currentItem(menuBar)).toBe('docs-gemini-menu');
+    });
+
+    it('leaves arrow keys alone outside docs.google.com', async () => {
+        vi.stubGlobal('WeakRef', StrongRef);
+        vi.stubGlobal('location', { hostname: 'mail.google.com', pathname: '/mail/u/0/' });
+        const menuBar = renderMenuBar('Gemini');
+        document.getElementById('docs-gemini-menu')?.style.setProperty('display', 'none');
+        const received = enableMenuKeys(menuBar, 'tools');
+        watcher = createHidingWatcher(document);
+        watcher.start();
+
+        pressKey(menuBar, 'ArrowRight');
+        await sleep();
+
+        expect(currentItem(menuBar)).toBe('docs-gemini-menu');
+        expect(received).toHaveLength(1);
     });
 
     it('isolates Analyze from Fill columns, Delete cells and Convert to table on each reopening', () => {

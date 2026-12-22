@@ -29,7 +29,7 @@ export const sleep = (ms: number = WAIT_MS): Promise<void> => {
  * garbage collection in the middle of a test silences the observer. A strong
  * stand-in keeps the listener alive.
  */
-class StrongRef<T> {
+export class StrongRef<T> {
     readonly #value: T;
 
     constructor(value: T) {

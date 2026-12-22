@@ -54,7 +54,7 @@
         "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
     },
     "popup_button_file_moves_scope": {
-        "message": "Γραμμές εργαλείων στον Δίσκο μου και στους φακέλους",
+        "message": "Γραμμές εργαλείων στο Drive μου και στους φακέλους",
         "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube": {
@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Κεφαλίδα · Ask Gemini · Μενού περιβάλλοντος περιοχής · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Κεφαλίδα · Ask Gemini, μενού · Gemini, μενού περιβάλλοντος περιοχής · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Ενεργοποίηση στο Ημερολόγιο Google",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Τα κουμπιά Upgrade και Ask Gemini είναι πλέον κρυφά στο Gmail, στο Google Drive και στα Docs, Sheets και Slides. Στον Δίσκο μου και στους φακέλους κρύβεται επίσης το Suggest file moves. Δεν χρειάζεται να επαναφορτώσετε τις ανοιχτές καρτέλες.",
+        "message": "Τα κουμπιά Upgrade και Ask Gemini είναι πλέον κρυφά στο Gmail, στο Google Drive, στα Έγγραφα, στα Υπολογιστικά φύλλα και στις Παρουσιάσεις. Στο Drive μου και στους φακέλους κρύβεται επίσης το Suggest file moves. Δεν χρειάζεται να επαναφορτώσετε τις ανοιχτές καρτέλες.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

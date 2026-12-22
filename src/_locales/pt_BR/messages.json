@@ -94,7 +94,7 @@
         "description": "Short service name in the popup."
     },
     "popup_docs": {
-        "message": "Documentos",
+        "message": "Docs",
         "description": "Short service name in the popup."
     },
     "popup_calendar": {
@@ -110,7 +110,7 @@
         "description": "Short service name in the popup."
     },
     "popup_slides": {
-        "message": "Apresentações",
+        "message": "Slides",
         "description": "Short name of Google Slides."
     },
     "popup_upgrade_header": {
@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Cabeçalho · Ask Gemini · Menu de contexto do intervalo · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Cabeçalho · Ask Gemini, menu · Gemini, menu de contexto do intervalo · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Ativar no Google Agenda",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Os botões Upgrade e Ask Gemini agora estão ocultos no Gmail, Google Drive, Documentos, Planilhas e Apresentações. No Meu Drive e nas pastas, Suggest file moves também fica oculto. Não é preciso recarregar as guias abertas.",
+        "message": "Os botões Upgrade e Ask Gemini agora estão ocultos no Gmail, Google Drive, Docs, Planilhas e Slides. No Meu Drive e nas pastas, Suggest file moves também fica oculto. Não é preciso recarregar as guias abertas.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

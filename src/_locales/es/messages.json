@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Cabecera · Ask Gemini · Menú contextual del intervalo · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Cabecera · Ask Gemini, menú · Gemini, menú contextual del intervalo · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Activar en Google Calendar",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Los botones Upgrade y Ask Gemini ya están ocultos en Gmail, Google Drive, Docs, Sheets y Slides. En Mi unidad y en las carpetas también se oculta Suggest file moves. No hace falta recargar las pestañas abiertas.",
+        "message": "Los botones Upgrade y Ask Gemini ya están ocultos en Gmail, Google Drive, Documentos, Hojas de cálculo y Presentaciones. En Mi unidad y en las carpetas también se oculta Suggest file moves. No hace falta recargar las pestañas abiertas.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

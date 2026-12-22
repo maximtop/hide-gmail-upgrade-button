@@ -102,6 +102,11 @@ describe('locale files', () => {
         }
         expect(catalog.popup_gemini_sheets.message).toContain('Ask Gemini');
         expect(catalog.popup_gemini_sheets.message).toContain('Analyze with Gemini');
+        for (const key of ['popup_gemini_docs', 'popup_gemini_sheets']) {
+            // The Gemini menu is listed next to the actions that have Gemini in their names.
+            const menu = catalog[key].message.replace(/Ask Gemini|Analyze with Gemini/g, '');
+            expect(menu, key).toContain('Gemini');
+        }
     });
 
     it.each(locales)('%s provides the YouTube controls, hints and announcement', (locale) => {

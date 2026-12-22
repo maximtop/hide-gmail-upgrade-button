@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Thanh trên cùng · Ask Gemini · Trình đơn chuột phải của dải ô · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Thanh trên cùng · Ask Gemini, trình đơn · Gemini, trình đơn chuột phải của dải ô · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Bật trong Lịch Google",

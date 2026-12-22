@@ -90,27 +90,27 @@
         "description": "Short service name in the popup."
     },
     "popup_drive": {
-        "message": "드라이브",
+        "message": "Drive",
         "description": "Short service name in the popup."
     },
     "popup_docs": {
-        "message": "문서",
+        "message": "Docs",
         "description": "Short service name in the popup."
     },
     "popup_calendar": {
-        "message": "캘린더",
+        "message": "Calendar",
         "description": "Short service name in the popup."
     },
     "popup_calendar_with_access": {
-        "message": "캘린더(액세스 허용 시)",
+        "message": "Calendar(액세스 허용 시)",
         "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
     },
     "popup_sheets": {
-        "message": "스프레드시트",
+        "message": "Sheets",
         "description": "Short service name in the popup."
     },
     "popup_slides": {
-        "message": "프레젠테이션",
+        "message": "Slides",
         "description": "Short name of Google Slides."
     },
     "popup_upgrade_header": {
@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "상단 바 · Ask Gemini · 범위의 마우스 오른쪽 버튼 메뉴 · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "상단 바 · Ask Gemini, 메뉴 · Gemini, 범위의 마우스 오른쪽 버튼 메뉴 · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Google Calendar에서 사용 설정하기",

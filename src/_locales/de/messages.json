@@ -106,7 +106,7 @@
         "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
     },
     "popup_sheets": {
-        "message": "Tabellen",
+        "message": "Sheets",
         "description": "Short service name in the popup."
     },
     "popup_slides": {
@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Kopfzeile · Ask Gemini · Kontextmenü des Bereichs · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Kopfzeile · Ask Gemini, Menü · Gemini, Kontextmenü des Bereichs · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "In Google Kalender aktivieren",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Die Schaltflächen „Upgrade“ und „Ask Gemini“ sind jetzt in Gmail, Google Drive, Docs, Tabellen und Präsentationen ausgeblendet. In „Meine Ablage“ und in Ordnern ist auch „Suggest file moves“ ausgeblendet. Offene Tabs müssen nicht neu geladen werden.",
+        "message": "Die Schaltflächen „Upgrade“ und „Ask Gemini“ sind jetzt in Gmail, Google Drive, Docs, Sheets und Präsentationen ausgeblendet. In „Meine Ablage“ und in Ordnern ist auch „Suggest file moves“ ausgeblendet. Offene Tabs müssen nicht neu geladen werden.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

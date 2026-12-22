@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Header · Ask Gemini · Menu klik kanan rentang · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Header · Ask Gemini, menu · Gemini, menu klik kanan rentang · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Aktifkan di Google Kalender",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Tombol Upgrade dan Ask Gemini kini disembunyikan di Gmail, Google Drive, Docs, Sheets, dan Slides. Di Drive Saya dan folder, Suggest file moves juga disembunyikan. Tab yang terbuka tidak perlu dimuat ulang.",
+        "message": "Tombol Upgrade dan Ask Gemini kini disembunyikan di Gmail, Google Drive, Dokumen, Spreadsheet, dan Slide. Di Drive Saya dan folder, Suggest file moves juga disembunyikan. Tab yang terbuka tidak perlu dimuat ulang.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

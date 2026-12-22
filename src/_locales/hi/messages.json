@@ -130,7 +130,7 @@
         "description": "Gmail and Slides headers. Keep Google action names in English."
     },
     "popup_gemini_drive": {
-        "message": "हेडर · टूलबार और फ़ाइल की पंक्तियाँ · Ask Gemini, Catch me up, Catch up",
+        "message": "हेडर · टूलबार और फ़ाइल सूची की पंक्तियाँ · Ask Gemini, Catch me up, Catch up",
         "description": "Drive header, toolbars and file rows. Keep Google action names in English."
     },
     "popup_gemini_docs": {
@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "हेडर · Ask Gemini · रेंज का राइट-क्लिक मेन्यू · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "हेडर · Ask Gemini, मेन्यू · Gemini, रेंज का राइट-क्लिक मेन्यू · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Google Calendar में चालू करें",

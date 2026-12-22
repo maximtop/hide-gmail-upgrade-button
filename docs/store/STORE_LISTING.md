@@ -154,7 +154,8 @@ Single purpose
 > On Drive Home, in My Drive and in folders it hides selection actions and
 > file-row shortcuts, including Catch me up and Catch up. It hides Ask Gemini
 > and Suggest file moves prompts in My Drive and folders, the Docs subscription
-> banner and Gemini menu, and Analyze with Gemini in the Sheets range menu.
+> banner, the Gemini menu in Docs and Sheets, and Analyze with Gemini in the
+> Sheets range menu.
 > Separate optional grants let users hide
 > Upgrade in Google Calendar and hide Ask YouTube next to search and Ask below
 > videos on desktop YouTube. Choices are stored locally.
@@ -179,8 +180,10 @@ Host permissions for `mail.google.com`, `drive.google.com` and `docs.google.com`
 > Finds header controls in Gmail, Drive and the editors at docs.google.com.
 > On Drive Home, in My Drive and in folders it checks selection toolbars and
 > file-row actions. It also checks prompt chips in My Drive and folders.
-> On docs.google.com it matches the Docs banner and Gemini menu and the
-> Analyze with Gemini action in the Sheets range context menu.
+> On docs.google.com it matches the Docs banner, the Gemini menu in Docs and
+> Sheets and the Analyze with Gemini action in the Sheets range context menu.
+> It listens for arrow keys there so that menus skip hidden items. It ignores
+> all other keys and records none.
 > Page markup is processed locally. The extension leaves email, file and
 > document contents alone.
 
@@ -204,7 +207,8 @@ Remote code answer **No, I am not using remote code.**
 For data usage, select no data category. The extension collects, transmits
 and sells no data. If the older combined question "accesses, collects, or
 transmits personal information" is shown, answer Yes for host access, provide
-the privacy policy URL and describe the local processing of page markup as above.
+the privacy policy URL and describe the local processing of page markup and arrow
+keys as above.
 
 ### Notes for certification (copy-ready)
 
@@ -213,7 +217,7 @@ The extension requires no extension account, payment or paid feature.
 
 Test steps
 1. Open Gmail, Drive, Docs, Sheets and Slides, then install the extension. Already-open tabs are handled without reloading once the browser grants access. The local onboarding page opens once on install and can be reopened from "How it works" in the popup.
-2. Check Upgrade and Ask Gemini in the headers where present. In My Drive and a folder, check the Ask Gemini and Suggest file moves prompts. In both views and on Drive Home, check Catch up in file rows and select a file to check Ask Gemini and Catch me up. Check the Gemini menu in Docs and Analyze with Gemini after right-clicking a range in Sheets.
+2. Check Upgrade and Ask Gemini in the headers where present. In My Drive and a folder, check the Ask Gemini and Suggest file moves prompts. In both views and on Drive Home, check Catch up in file rows and select a file to check Ask Gemini and Catch me up. Check the Gemini menu in Docs and Sheets and Analyze with Gemini after right-clicking a range in Sheets. Open "Tools" in Docs or Sheets and press the Right arrow key. It skips the hidden Gemini menu and opens "Extensions".
 3. Open "Buttons to hide". Expand "Details" and verify the checkboxes stay unchanged. Uncheck Gemini and confirm the actions return. Recheck it and verify neighboring controls remain usable with no blank slots. "Hide all available buttons" should only change authorized choices. Check persistence after navigation.
 4. In Calendar, confirm Upgrade is visible before granting access. Select "Enable in Google Calendar" in the popup or on the onboarding page and accept the prompt. Upgrade hides in the existing tab. Turn off Calendar access using the switch or "Turn off" on the onboarding page. Upgrade returns and Calendar permission is removed.
 5. On desktop www.youtube.com, sign in with YouTube hiding off. Confirm that Ask YouTube next to search and Ask below a video are visible before enabling hiding. YouTube varies availability by account and rollout. If a control is missing, try another eligible watch page or account to establish a visible baseline.

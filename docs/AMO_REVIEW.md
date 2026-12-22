@@ -4,10 +4,14 @@ The extension hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and
 Slides headers. On Drive Home, in My Drive and in folders, it hides Ask Gemini
 and Catch me up for selected files and Catch up in file rows. My Drive and
 folders also support hiding Ask Gemini and Suggest file moves prompts. It hides the
-Docs subscription banner and Gemini menu and the Sheets range command
-Analyze with Gemini. Separate optional permissions
+Docs subscription banner, the Gemini menu in Docs and Sheets and the Sheets range
+command Analyze with Gemini. Separate optional permissions
 enable Upgrade hiding in Google Calendar and hide Ask YouTube next to search and
 Ask below videos on desktop YouTube.
+
+On docs.google.com a `keydown` listener makes arrow keys skip hidden menu items.
+When an arrow key stops on a hidden item, the script sends the same key to that
+menu once more. It ignores all other keys and stores nothing.
 
 No extension account, payment, analytics, telemetry, remote code or network
 requests. Preferences, announcement state and access recovery flags remain local.
@@ -47,8 +51,10 @@ require no permission.
 2. Where Google shows Upgrade or Ask Gemini in the header, confirm they hide.
    Check Ask Gemini and Suggest file moves in My Drive and a folder. In both
    views and on Drive Home, look for Catch up on file rows. Select a file and
-   check Ask Gemini and Catch me up. Check the Gemini menu in Docs and
-   Analyze with Gemini when right-clicking a selected range in Sheets.
+   check Ask Gemini and Catch me up. Check the Gemini menu in Docs and Sheets and
+   Analyze with Gemini when right-clicking a selected range in Sheets. Open
+   **Tools** in Docs or Sheets and press the Right arrow key. It skips the hidden
+   Gemini menu and opens **Extensions**.
 3. Open **Buttons to hide** and expand **Details** without changing the selection.
    Uncheck Gemini to restore these actions. Check it again and verify adjacent
    controls remain usable with no empty spaces. **Hide all available buttons**

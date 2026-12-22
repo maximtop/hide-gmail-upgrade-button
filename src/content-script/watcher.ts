@@ -21,13 +21,15 @@
  * On Drive the same observer also watches attributes for the Drive
  * toolbar pass ({@link createDriveToolbarPass}), which decides what they mean.
  * Route-specific styles hide file actions and editor menus as the page reuses them.
+ * In the editors {@link skipHiddenMenuItems} keeps arrow keys off the hidden menu items.
  */
 
-import { DRIVE_HOSTNAME, DRIVE_TOOLBAR_MATCHING_ATTRIBUTES } from '../common/constants';
+import { DOCS_HOSTNAME, DRIVE_HOSTNAME, DRIVE_TOOLBAR_MATCHING_ATTRIBUTES } from '../common/constants';
 import { DEFAULT_SETTINGS } from '../common/settings';
 
 import { createDriveToolbarPass } from './drive-toolbar';
 import { CONTEXT_FEATURES, HIDE_FEATURES } from './features';
+import { skipHiddenMenuItems } from './menu-keys';
 import { syncPrehideOverrides } from './prehide';
 import {
     ensureHidden,
@@ -120,6 +122,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     const hiddenByFeature = new Map<string, HTMLElement>();
     // Created below, once the check it requests can be scheduled.
     let drive: DriveToolbarPass | null = null;
+    let stopMenuKeys: (() => void) | undefined;
 
     /**
      * Runs one hiding pass over the enabled header features: cheap
@@ -230,6 +233,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             }
             stopped = false;
             drive?.start();
+            if (window.location.hostname === DOCS_HOSTNAME) {
+                stopMenuKeys = skipHiddenMenuItems(doc);
+            }
             syncContextStyles();
             checkHeader();
             drive?.check(settings);
@@ -252,6 +258,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
                 observer = null;
             }
             drive?.stop();
+            stopMenuKeys?.();
         },
 
         applySettings: (next: Settings): void => {

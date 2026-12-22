@@ -130,16 +130,16 @@
         "description": "Gmail and Slides headers. Keep Google action names in English."
     },
     "popup_gemini_drive": {
-        "message": "الشريط العلوي · أشرطة الأدوات وصفوف الملفات · Ask Gemini, Catch me up, Catch up",
+        "message": "الشريط العلوي · أشرطة الأدوات وصفوف الملفات · Ask Gemini، Catch me up، Catch up",
         "description": "Drive header, toolbars and file rows. Keep Google action names in English."
     },
     "popup_gemini_docs": {
-        "message": "الشريط العلوي · Ask Gemini, قائمة · Gemini",
+        "message": "الشريط العلوي · Ask Gemini، قائمة · Gemini",
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "الشريط العلوي · Ask Gemini · قائمة سياق النطاق · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "الشريط العلوي · Ask Gemini، قائمة · Gemini، قائمة سياق النطاق · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "التفعيل في تقويم Google",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "أصبح زرّا Upgrade وAsk Gemini مخفيين الآن في Gmail وGoogle Drive وDocs وSheets وSlides. كما أصبح زر Suggest file moves مخفيًا في ملفاتي والمجلدات. لا حاجة إلى إعادة تحميل علامات التبويب المفتوحة.",
+        "message": "أصبح زرّا Upgrade وAsk Gemini مخفيين الآن في Gmail وGoogle Drive والمستندات وجداول البيانات والعروض التقديمية. كما أصبح زر Suggest file moves مخفيًا في ملفاتي والمجلدات. لا حاجة إلى إعادة تحميل علامات التبويب المفتوحة.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {

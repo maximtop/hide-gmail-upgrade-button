@@ -138,8 +138,8 @@
         "description": "Docs header and menu bar. Keep Google action names in English."
     },
     "popup_gemini_sheets": {
-        "message": "Горна лента · Ask Gemini · Контекстно меню на диапазон · Analyze with Gemini",
-        "description": "Sheets header and range context menu. Keep Google action names in English."
+        "message": "Горна лента · Ask Gemini, меню · Gemini, контекстно меню на диапазон · Analyze with Gemini",
+        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
     },
     "popup_calendar_access_label": {
         "message": "Включване в Google Календар",
@@ -202,7 +202,7 @@
         "description": "Onboarding page title and heading, shown after installation."
     },
     "onboarding_intro": {
-        "message": "Бутоните Upgrade и Ask Gemini вече са скрити в Gmail, Google Drive, Docs, Sheets и Slides. В „Моят диск“ и папките е скрит и Suggest file moves. Не е нужно да презареждате отворените раздели.",
+        "message": "Бутоните Upgrade и Ask Gemini вече са скрити в Gmail, Google Диск, Документи, Таблици и Презентации. В „Моят диск“ и папките е скрит и Suggest file moves. Не е нужно да презареждате отворените раздели.",
         "description": "Onboarding lead line under the title."
     },
     "onboarding_before": {
