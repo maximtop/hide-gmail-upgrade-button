@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.6.0...v0.7.0) (2026-12-22)
+
+
+### Features
+
+* expand Gemini hiding and group popup choices (MT-1624) ([#48](https://github.com/maximtop/hide-gmail-upgrade-button/issues/48)) ([d4985fb](https://github.com/maximtop/hide-gmail-upgrade-button/commit/d4985fbcc532ff2b718eddb052880c40990ebc27))
+
 ## [0.6.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.5.0...v0.6.0) (2026-12-12)
 
 
