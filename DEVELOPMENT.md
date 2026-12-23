@@ -122,7 +122,7 @@ The onboarding page's store link is resolved per build target (`STORE_LISTING_UR
   is published by Microsoft after certification and offers an upload-only
   mode for releases that need listing or privacy changes in Partner Center.
   Firefox publishes after Mozilla approval and offers a separate read-only
-  status mode.
+  status mode and two modes that compare and update the listing texts.
 - To cut a release, run `Please release` with the desired `X.Y.Z` and merge its
   PR. The manual version-and-tag path remains available. Full process, store
   configuration and the failure playbook: [docs/RELEASE.md](docs/RELEASE.md).

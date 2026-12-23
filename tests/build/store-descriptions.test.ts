@@ -16,7 +16,7 @@ import {
 
 import { STORE_TARGETS, Store } from '../../scripts/deploy/constants';
 import { convertMarkdownToPlainText, extractLanguageSections } from '../../scripts/store/convert';
-import { generateStoreDescriptions } from '../../scripts/store/convert-descriptions';
+import { generateStoreDescriptions, resolveDescriptions } from '../../scripts/store/convert-descriptions';
 import { OPTIONAL_SITES } from '../../src/common/optional-sites';
 
 describe('convertMarkdownToPlainText', () => {
@@ -50,6 +50,35 @@ describe('extractLanguageSections', () => {
         expect(Object.keys(sections).sort()).toEqual(['en', 'ru']);
         expect(sections.en).toBe('hello');
         expect(sections.ru).toBe('привет');
+    });
+});
+
+describe('resolveDescriptions', () => {
+    const files: Record<string, string> = {
+        'STORE_DESCRIPTIONS.md': '## English (en)\n**Shared**\n## French (fr)\nPartagé',
+        'overrides/firefox.md': '## English (en)\n- Firefox only',
+    };
+    const readFrom = (source: Record<string, string | undefined>) => {
+        return (name: string): string | null => {
+            return source[name] ?? null;
+        };
+    };
+
+    it('replaces the overridden locales of the requested store only', () => {
+        expect(resolveDescriptions(readFrom(files), Store.Firefox)).toEqual({ en: '• Firefox only', fr: 'Partagé' });
+        expect(resolveDescriptions(readFrom(files), Store.Chrome)).toEqual({ en: 'Shared', fr: 'Partagé' });
+        expect(resolveDescriptions(readFrom(files))).toEqual({ en: 'Shared', fr: 'Partagé' });
+    });
+
+    it.each([
+        ['STORE_DESCRIPTIONS.md', undefined, 'No language sections found in STORE_DESCRIPTIONS.md'],
+        ['STORE_DESCRIPTIONS.md', 'No headings', 'No language sections found in STORE_DESCRIPTIONS.md'],
+        ['overrides/firefox.md', '', 'No language sections found in overrides/firefox.md'],
+        ['overrides/firefox.md', '## Basque (eu)\nTestua', 'Unknown locale eu in overrides/firefox.md'],
+        ['overrides/firefox.md', '## French (fr)\n', 'Empty description for fr in firefox'],
+    ])('rejects %s with content %j', (file, content, message) => {
+        const readFile = readFrom({ ...files, [file]: content });
+        expect(() => resolveDescriptions(readFile, Store.Firefox)).toThrow(message);
     });
 });
 

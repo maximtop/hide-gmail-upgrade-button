@@ -7,6 +7,7 @@ The deploy files and the values specific to this repository are described in [St
   - [Chrome Web Store](#chrome-web-store)
   - [Edge Add-ons](#edge-add-ons)
   - [Firefox Add-ons](#firefox-add-ons)
+    - [Firefox listing texts](#firefox-listing-texts)
 - [Store configuration](#store-configuration)
 - [Local store commands](#local-store-commands)
 - [Failure playbook](#failure-playbook)
@@ -131,9 +132,12 @@ and verify that the single-purpose and privacy answers match
 Center. The Microsoft Edge Add-ons API can neither create a product nor change
 listing metadata, so the first submission, and every later change to
 Availability, Properties, Privacy or Store listings, is done by hand in Partner
-Center. The first-submission checklist and the copy-ready privacy answers and
-certification notes live in
-[docs/store/STORE_LISTING.md](store/STORE_LISTING.md). **Before every submission, check the submission form's credentials question is set to "No" and verify the single-purpose / privacy text matches STORE_LISTING.md.**
+Center. The first-submission checklist and the copy-ready privacy answers live
+in [docs/store/STORE_LISTING.md](store/STORE_LISTING.md). **Before every
+submission in Partner Center, set the
+[question about credentials and other info](store/STORE_LISTING.md#submission-form-credentials-question)
+to "No" and verify that the single-purpose and privacy text matches
+STORE_LISTING.md.**
 
 Modes:
 
@@ -160,11 +164,10 @@ to the listing's availability settings.
 There is no deferred publishing on Edge. The manual gates are running the
 workflow itself, the `upload` mode for releases that need listing or privacy
 changes, and the account owner's confirmations inside Partner Center.
-Add the reviewer notes from STORE_LISTING.md in Partner Center. If a release
-changes the test steps, deploy it in `upload` mode and finish the submission
-there.
-Microsoft accepts one submission at a time, and each update needs a higher
-package version than the one in the store.
+No certification notes are sent: `go-webext` does not pass them in `submit`
+mode, and "No" locks the field in the form. Microsoft accepts one submission at
+a time, and each update needs a higher package version than the one in the
+store.
 
 The initial Edge v0.2.0 was submitted through Partner Center on 2026-09-05
 and certified on 2026-09-06; it is listed at
@@ -173,7 +176,7 @@ Later versions go through the workflow.
 
 ### Firefox Add-ons
 
-`deploy-firefox-amo.yml` has two store modes:
+`deploy-firefox-amo.yml` has four store modes:
 
 - `submit` (default): validate the Firefox archive and the matching source
   archive, check the authenticated AMO API for that exact version, then
@@ -185,6 +188,10 @@ Later versions go through the workflow.
   ID and Mozilla signature envelope, then retain it as an Actions artifact
   for 14 days. The AMO hash authenticates the download; this is not a separate
   cryptographic verification of Mozilla's signing certificate chain.
+- `listing-diff`: show how the summary and description on AMO differ from the
+  release. Nothing is sent.
+- `listing`: show the same, then update the texts that differ. See
+  [Firefox listing texts](#firefox-listing-texts).
 
 Firefox publishes automatically after Mozilla approval. The summary separates
 submission, pending review, approval and current publication. Signing does not
@@ -207,12 +214,53 @@ pinned to the release tag, and says the same file is in the source archive.
 AMO rejects notes longer than 3000 characters, so the generated notes are
 checked against our own limit of 2500 (surrounding whitespace trimmed, Unicode
 code points counted). `validate` and `submit` enforce it and the tests check
-it; `status` does not.
+it; the other modes never send notes and skip it.
 
 The initial Firefox v0.2.0 was submitted through the Developer Hub on
 2026-09-05 with matching sources and is awaiting review. Its source archive
 predates `AMO_REVIEW.md`; status checks and duplicate detection support it.
 Do not submit it again. The next release can use the workflow.
+
+#### Firefox listing texts
+
+AMO has an API for listing texts, so they need no browser. Update them after
+Mozilla approves the version:
+
+```sh
+gh workflow run deploy-firefox-amo.yml -f tag=vX.Y.Z -f mode=listing-diff
+gh workflow run deploy-firefox-amo.yml -f tag=vX.Y.Z -f mode=listing
+```
+
+`listing` first prints the changed lines to the log, then sends only the texts
+that differ, reads the listing again and fails if AMO has anything else. It
+refuses to run unless the selected version is the one AMO offers to users.
+`listing-diff` stops after printing and also works before the approval.
+
+The texts come from the source archive of the selected release, never from
+`master`, which may already describe the next version. Descriptions are built
+from `docs/store` with the Firefox overrides, exactly as
+`pnpm store:descriptions` does, and summaries come from `src/_locales`. To
+correct a text between releases, edit it in the Developer Hub and in the
+repository, or ship a patch release.
+
+- Only languages that AMO already has are updated. New ones are never added:
+  on 2026-12-22 AMO had 33 languages, without ar, bg, ca, da, fil, hi, id, lt
+  and th. The run names the ones that are missing.
+- es-AR, es-CL and es-MX use the `es_419` text. The other language names that
+  differ on AMO are in `AMO_LANGUAGE_CATALOGS` in `scripts/deploy/constants.ts`.
+- AMO turns addresses into links, escapes HTML and drops invisible characters,
+  such as the joiners in Persian. The comparison ignores all of these.
+- The name, the screenshots and their descriptions are still changed by hand in
+  the Developer Hub.
+
+To compare on your own computer, download the source archive of the release and
+run the same check with the [local credentials](#local-store-commands):
+
+```sh
+gh release download vX.Y.Z --dir store-upload --pattern '*-source.zip'
+op run --env-file=.env.1password -- env VERSION=X.Y.Z AMO_OPERATION=listing-diff \
+  pnpm exec tsx scripts/deploy/firefox-cli.ts
+```
 
 ## Store configuration
 
@@ -343,6 +391,15 @@ Firefox Add-ons:
   to follow the review, or ship a new version.
 - **Status endpoint unavailable after a successful upload:** the submission
   stands; re-run in `status` mode later.
+- **`Listing not changed: … is not the current public version`:** the version
+  is still in review, or the tag is not the newest approved release. Follow the
+  review with `status`, then run `listing` again.
+- **`AMO listing update failed: HTTP 400`:** AMO refused a text and changed
+  nothing; the message repeats its reason.
+- **`AMO listing update failed` with 429 or 5xx, or no answer from AMO:** run
+  `listing` again later. It sends only what still differs.
+- **`AMO still has other texts after the update`:** run `listing-diff` to see
+  the lines that differ and check them in the Developer Hub.
 
 ## CI and branch protection
 
@@ -374,6 +431,6 @@ successful submissions are not rolled back if another store later fails.
 gh workflow run deploy-stores.yml -f target=all -f tag=vX.Y.Z -f mode=submit
 ```
 
-The individual store workflows remain available, including Edge upload-only
-and Firefox status. To defer Chrome publishing for either the `chrome` or
-`all` target, set `chrome_publish_policy=staged`.
+The individual store workflows remain available, including Edge upload-only,
+Firefox status and the Firefox listing modes. To defer Chrome publishing for
+either the `chrome` or `all` target, set `chrome_publish_policy=staged`.

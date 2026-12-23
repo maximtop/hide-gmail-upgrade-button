@@ -14,6 +14,7 @@ import {
     AMO_APPROVAL_NOTES_OWN_LIMIT,
     AMO_REVIEW_NOTES_PATH,
     GECKO_ID,
+    RELEASE_ASSET_PREFIX,
     RELEASE_TAG_PATTERN,
     SOURCE_REQUIRED_FILES,
 } from '../../scripts/deploy/constants';
@@ -21,6 +22,7 @@ import {
     amoNotesLength,
     releaseVersion,
     requireConfiguration,
+    sourceArchiveName,
     verifyAmoNotes,
     verifyChecksum,
     verifyManifest,
@@ -71,6 +73,9 @@ describe('published release contract', () => {
         invalid.forEach((change) => {
             expect(() => releaseVersion({ ...release, ...change })).toThrow();
         });
+    });
+    it('names the source archive after the version', () => {
+        expect(sourceArchiveName('1.2.3')).toBe(`${RELEASE_ASSET_PREFIX}-1.2.3-source.zip`);
     });
     it('reports missing names without disclosing present credentials', () => {
         expect(() => {

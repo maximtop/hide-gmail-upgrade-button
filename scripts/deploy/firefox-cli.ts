@@ -1,5 +1,5 @@
 /**
- * @file Read-only Firefox deployment preflight and post-submit/status reporting.
+ * @file Firefox deployment preflight, post-submit/status reporting and listing text updates.
  * Repository specifics live in ./constants.
  */
 
@@ -23,30 +23,113 @@ import {
     AMO_STATUS,
     amoToken,
     describeAmoStatus,
+    isPublished,
     readAmo,
     shouldSubmit,
+    updateAmo,
     verifySignedXpi,
 } from './firefox';
-import { requireConfiguration } from './release';
+import {
+    describeDifferences,
+    findDifferences,
+    listLanguages,
+    matchLanguages,
+    readListing,
+    readReleaseTexts,
+} from './firefox-listing';
+import { requireConfiguration, sourceArchiveName } from './release';
 
 import type { AmoAddon, AmoVersion } from './firefox';
 
 const HUB_URL = 'https://addons.mozilla.org/en-US/developers/addon/';
 
 /**
- * Supported AMO_OPERATION values; omitted configuration defaults to status reporting.
+ * Supported AMO_OPERATION values; omitted configuration defaults to status reporting. Only
+ * `Listing` changes anything on AMO.
  */
 export const AMO_OPERATION = {
     Preflight: 'preflight',
     Status: 'status',
+    ListingDiff: 'listing-diff',
+    Listing: 'listing',
 } as const;
 
 /**
- * Check exact-version state, without ever submitting a second copy.
+ * Sign a token for one AMO request; it expires within a minute.
+ *
+ * @param env Deployment configuration.
+ *
+ * @returns Signed JWT.
+ */
+const createToken = (env: NodeJS.ProcessEnv): string => {
+    return amoToken(env.FIREFOX_CLIENT_ID ?? '', env.FIREFOX_CLIENT_SECRET ?? '');
+};
+
+/**
+ * Compare the listing texts with the release. When asked to update, send only the ones that differ,
+ * read the listing again and confirm that it has the release texts.
+ *
+ * @param env Deployment configuration.
+ * @param version Release version.
+ * @param status One-line review status of the version.
+ * @param update Whether to change the listing.
+ *
+ * @throws If AMO does not accept the update or has other texts after it.
+ */
+const compareListing = async (
+    env: NodeJS.ProcessEnv,
+    version: string,
+    status: string,
+    update: boolean,
+): Promise<void> => {
+    const id = env.FIREFOX_AMO_ID ?? '';
+    const report = (line: string): void => {
+        process.stdout.write(`${line}\n`);
+        if (env.GITHUB_STEP_SUMMARY) {
+            appendFileSync(env.GITHUB_STEP_SUMMARY, `- ${line}\n`);
+        }
+    };
+    if (env.GITHUB_STEP_SUMMARY) {
+        appendFileSync(env.GITHUB_STEP_SUMMARY, `## Firefox AMO listing — v${version}\n\n`);
+    }
+    report(status);
+    const source = readFileSync(path.join(STORE_UPLOAD_DIRECTORY, sourceArchiveName(version)));
+    const listing = await readListing(id, createToken(env));
+    const { expected, withoutText, notListed } = matchLanguages(listing, readReleaseTexts(source));
+    if (notListed.length) {
+        report(`Not on AMO, never added: ${notListed.join(', ')}`);
+    }
+    if (withoutText.length) {
+        report(`No text in the release, left unchanged: ${withoutText.join(', ')}`);
+    }
+    const differences = findDifferences(listing, expected);
+    if (Object.keys(differences).length === 0) {
+        report('AMO already has the release texts; nothing to update');
+        return;
+    }
+    process.stdout.write(`\n${describeDifferences(listing, differences)}\n\n`);
+    report(`Different on AMO: ${listLanguages(differences)}`);
+    if (!update) {
+        report('Nothing was sent to AMO');
+        return;
+    }
+    await updateAmo(id, differences, createToken(env));
+    report('AMO accepted the new texts');
+    const left = findDifferences(await readListing(id, createToken(env)), expected);
+    if (Object.keys(left).length) {
+        throw new Error(`AMO still has other texts after the update: ${listLanguages(left)}`);
+    }
+    report('Read again: AMO has the release texts');
+};
+
+/**
+ * Check exact-version state, without ever submitting a second copy, or bring the listing texts in
+ * line with the release.
  *
  * @param env Deployment configuration without logging credential values.
  *
- * @throws If identity cannot be established or a signed package fails verification.
+ * @throws If identity cannot be established, a signed package fails verification or the listing
+ * cannot be updated.
  */
 export const run = async (env: NodeJS.ProcessEnv = process.env): Promise<void> => {
     requireConfiguration(
@@ -63,12 +146,11 @@ export const run = async (env: NodeJS.ProcessEnv = process.env): Promise<void> =
         const expected = Object.values(AMO_OPERATION).join(' or ');
         throw new Error(`Invalid AMO_OPERATION; expected ${expected}`);
     }
-    const token = amoToken(env.FIREFOX_CLIENT_ID ?? '', env.FIREFOX_CLIENT_SECRET ?? '');
-    const addon = await readAmo<AmoAddon>(listing, '', token);
+    const addon = await readAmo<AmoAddon>(listing, '', createToken(env));
     if (!addon || addon.guid !== GECKO_ID || addon.is_disabled) {
         throw new Error('AMO listing missing, disabled, or Gecko ID mismatch');
     }
-    const result = await readAmo<AmoVersion>(listing, `versions/${version}/`, token);
+    const result = await readAmo<AmoVersion>(listing, `versions/${version}/`, createToken(env));
     if (result && (result.version !== version || result.channel !== 'listed')) {
         throw new Error('AMO returned a different version or channel');
     }
@@ -87,6 +169,14 @@ export const run = async (env: NodeJS.ProcessEnv = process.env): Promise<void> =
         return;
     }
     const status = describeAmoStatus(addon, result);
+    if (operation === AMO_OPERATION.Listing || operation === AMO_OPERATION.ListingDiff) {
+        const update = operation === AMO_OPERATION.Listing;
+        if (update && !isPublished(addon, result)) {
+            throw new Error(`Listing not changed: v${version} is not the current public version (${status})`);
+        }
+        await compareListing(env, version, status, update);
+        return;
+    }
     const hub = `${HUB_URL}${encodeURIComponent(addon.slug)}/versions`;
     const report = `## Firefox AMO — v${version}\n\n- ${status}\n- [Developer Hub](${hub})\n`
         + '- Firefox publishes automatically after approval. '

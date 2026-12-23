@@ -25,6 +25,7 @@ import {
 import {
     releaseVersion,
     requireConfiguration,
+    sourceArchiveName,
     verifyAmoNotes,
     verifyChecksum,
     verifyManifest,
@@ -52,12 +53,15 @@ const STORE_CONFIGURATION: Record<string, string[]> = {
 /**
  * Deployment modes of the store workflows. `Submit` is the default everywhere; `Validate`
  * resolves and verifies the release without touching the store; Edge `Upload` only fills the
- * draft and Firefox `Status` only reports the review state.
+ * draft. Firefox `Status` only reports the review state, `ListingDiff` only compares the listing
+ * texts with the release and `Listing` also updates the ones that differ.
  */
 export const DeployMode = {
     Submit: 'submit',
     Upload: 'upload',
     Status: 'status',
+    ListingDiff: 'listing-diff',
+    Listing: 'listing',
     Validate: 'validate',
 } as const;
 
@@ -67,8 +71,20 @@ export const DeployMode = {
 const STORE_MODES: Record<string, string[]> = {
     [Store.Chrome]: [DeployMode.Submit, DeployMode.Validate],
     [Store.Edge]: [DeployMode.Submit, DeployMode.Upload, DeployMode.Validate],
-    [Store.Firefox]: [DeployMode.Submit, DeployMode.Status, DeployMode.Validate],
+    [Store.Firefox]: [
+        DeployMode.Submit,
+        DeployMode.Status,
+        DeployMode.ListingDiff,
+        DeployMode.Listing,
+        DeployMode.Validate,
+    ],
 };
+
+/**
+ * Modes that send the AMO approval notes or check what would be sent. The others must not depend
+ * on notes that are never sent.
+ */
+const NOTES_MODES: string[] = [DeployMode.Submit, DeployMode.Validate];
 
 const CHECKSUMS_FILE = 'SHA256SUMS.txt';
 
@@ -146,7 +162,7 @@ export const prepare = (env: NodeJS.ProcessEnv = process.env): void => {
     }
     mkdirSync(STORE_UPLOAD_DIRECTORY, { recursive: true });
     const archive = `${RELEASE_ASSET_PREFIX}-${version}-${browser}.zip`;
-    const source = `${RELEASE_ASSET_PREFIX}-${version}-source.zip`;
+    const source = sourceArchiveName(version);
     const assets = [archive, ...(store === Store.Firefox ? [source] : [])];
     const patterns = [...assets, CHECKSUMS_FILE].flatMap((name) => ['--pattern', name]);
     execFileSync('gh', [
@@ -164,8 +180,7 @@ export const prepare = (env: NodeJS.ProcessEnv = process.env): void => {
         // Empty notes mark a release source without reviewer instructions; preflight refuses to
         // submit a new version with them.
         const notes = instructions.trim() ? approvalNotes(repository, release.tagName) : '';
-        // `status` only reads AMO, so it must not depend on notes that are never sent.
-        if (mode !== DeployMode.Status) {
+        if (NOTES_MODES.includes(mode)) {
             verifyAmoNotes(notes);
         }
         writeFileSync(path.join(STORE_UPLOAD_DIRECTORY, AMO_APPROVAL_NOTES_FILENAME), notes);
