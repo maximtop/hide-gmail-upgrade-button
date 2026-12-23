@@ -10,6 +10,7 @@ import {
     describe,
     expect,
     it,
+    onTestFinished,
     vi,
 } from 'vitest';
 
@@ -99,6 +100,51 @@ const afterMutations = (): Promise<void> => {
     });
 };
 
+/**
+ * Two scripts that keep undoing each other never let a timer run, so the old
+ * one gives up here. Otherwise the test would hang instead of failing.
+ */
+const MAX_ANSWERS = 20;
+
+/**
+ * Stands in for the script of 0.7.0, which an update leaves in the open tab.
+ * Like the real one, it hides the buttons it knows while they are visible,
+ * and takes off every other mark of the same name.
+ *
+ * @param known Surface names of the buttons it recognises, by element id.
+ *
+ * @returns Function that tells how many times it has answered a change of marks.
+ */
+const startOldScript = (known: Record<string, string>): (() => number) => {
+    const marker = 'data-hgub-youtube-hidden';
+    let answers = 0;
+    document.documentElement.setAttribute('data-hgub-youtube-active', '');
+    document.head.innerHTML = `<style>
+        :root[data-hgub-youtube-active] [${marker}] { display: none !important; }
+    </style>`;
+
+    const apply = (): void => {
+        document.querySelectorAll(`[${marker}]`).forEach((element) => element.removeAttribute(marker));
+        Object.entries(known).filter(([id]) => display(id) !== 'none').forEach(([id, surface]) => {
+            byId(id).setAttribute(marker, surface);
+        });
+    };
+    const observer = new MutationObserver(() => {
+        answers += 1;
+        if (answers === MAX_ANSWERS) {
+            observer.disconnect();
+        }
+        apply();
+        observer.takeRecords();
+    });
+    apply();
+    observer.observe(document, { subtree: true, attributes: true, attributeFilter: [marker] });
+    onTestFinished(() => {
+        observer.disconnect();
+    });
+    return () => answers;
+};
+
 describe('YouTube control hiding', () => {
     let stop: (() => void) | undefined;
 
@@ -110,6 +156,7 @@ describe('YouTube control hiding', () => {
         stop?.();
         stop = undefined;
         vi.unstubAllGlobals();
+        document.documentElement.removeAttribute('data-hgub-youtube-active');
         document.head.replaceChildren();
         document.body.replaceChildren();
     });
@@ -485,6 +532,53 @@ describe('YouTube control hiding', () => {
 
         expect(repairs).toBe(1);
         expect(cell.getAttribute(YOUTUBE_HIDDEN_MARKER)).toBe('search');
+    });
+
+    it.each([
+        { known: {} },
+        { known: { wide: 'search' } },
+        { known: { ask: 'watch' } },
+        { known: { wide: 'search', ask: 'watch' } },
+    ])('shares an open tab with the script of 0.7.0 that only knows $known', async ({ known }) => {
+        document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
+        const answers = startOldScript(known);
+        stop = startYouTubeHiding(document);
+        await afterMutations();
+
+        expect(answers()).toBeLessThan(MAX_ANSWERS);
+        expect(display('wide')).toBe('none');
+        expect(display('ask')).toBe('none');
+
+        stop();
+        await afterMutations();
+        expect(display('wide')).toBe('flex');
+        expect(display('ask')).toBe('inline-flex');
+    });
+
+    it('takes over the page from a script of 0.7.0 that is gone', async () => {
+        document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
+        document.documentElement.setAttribute('data-hgub-youtube-active', '');
+        document.head.innerHTML = `<style>
+            :root[data-hgub-youtube-active] [data-hgub-youtube-hidden] { display: none !important; }
+        </style>`;
+        byId('wide').setAttribute('data-hgub-youtube-hidden', 'search');
+        byId('ask').setAttribute('data-hgub-youtube-hidden', 'watch');
+        const saved = byId('ask').cloneNode(true) as HTMLElement;
+        saved.id = 'saved';
+        saved.querySelector('button')!.textContent = 'Another action';
+
+        stop = startYouTubeHiding(document);
+        expect(display('wide')).toBe('none');
+        expect(display('ask')).toBe('none');
+
+        // YouTube reuses a copy it made while the old script was still there.
+        byId('ask').after(saved);
+        await afterMutations();
+        expect(display('saved')).toBe('inline-flex');
+
+        stop();
+        expect(display('wide')).toBe('flex');
+        expect(display('ask')).toBe('inline-flex');
     });
 
     it('releases a wrapper when YouTube changes its native visibility or content', async () => {

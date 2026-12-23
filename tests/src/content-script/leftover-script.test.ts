@@ -12,6 +12,7 @@ import {
     describe,
     expect,
     it,
+    onTestFinished,
     vi,
 } from 'vitest';
 
@@ -103,6 +104,9 @@ const startOldScript = ({ id, featureId }: typeof GEMINI, rules: string): (() =>
         childList: true,
         attributes: true,
         attributeFilter: ['style'],
+    });
+    onTestFinished(() => {
+        observer.disconnect();
     });
     return () => answers;
 };
