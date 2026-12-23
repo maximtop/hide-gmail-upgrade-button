@@ -173,7 +173,14 @@ describe.each(STORE_TARGETS)('release preparation protocol for %s', (target) => 
         expect(views).toHaveLength(1);
         expect(views[0]?.[1] ?? []).not.toContain('v1.2.3');
         expect(downloadArguments()).toContain('v1.2.3');
-        expect(downloadArguments()).toContain(assetName(target));
+        // Nothing else of the release is downloaded, such as the Safari archive no store takes.
+        const patterns = (downloadArguments() ?? []).filter((_, index, all) => all[index - 1] === '--pattern');
+        const store: string = target;
+        expect(patterns).toEqual([
+            assetName(target),
+            ...store === Store.Firefox ? [assetName('source')] : [],
+            'SHA256SUMS.txt',
+        ]);
         const outputs = `asset=${assetName(target)}\nsource=${assetName('source')}\n`;
         expect(appendFileSync).toHaveBeenCalledWith(
             'fixture-output',
@@ -253,19 +260,6 @@ describe.each(STORE_TARGETS)('release preparation protocol for %s', (target) => 
     it('verifies the release in validate mode without a store-specific step', () => {
         prepare(envFor(target, 'validate'));
         expect(downloadArguments()).toContain(assetName(target));
-        expect(appendFileSync).toHaveBeenCalledTimes(1);
-    });
-    it('validates its named assets when the release also contains a Safari archive', () => {
-        assets[assetName('safari')] = pack({
-            'manifest.json': JSON.stringify({
-                manifest_version: 3,
-                version: '1.2.3',
-                background: { scripts: ['background.js'] },
-                browser_specific_settings: { safari: { strict_min_version: '16.4' } },
-            }),
-        });
-        prepare(envFor(target, 'validate'));
-        expect(downloadArguments()).not.toContain(assetName('safari'));
         expect(appendFileSync).toHaveBeenCalledTimes(1);
     });
 });
