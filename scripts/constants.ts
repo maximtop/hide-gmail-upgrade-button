@@ -31,7 +31,10 @@ export const ALL_CHANNEL_ENVS: ChannelEnv[] = Object.values(CHANNEL_ENVS);
 
 export const FIREFOX_STRICT_MIN_VERSION = '128.0';
 
-export const CHROMIUM_STRICT_MIN_VERSION = '102';
+/**
+ * Drive row actions and popup hover styles use the CSS :has() selector.
+ */
+export const CHROMIUM_STRICT_MIN_VERSION = '105';
 
 export const SAFARI_STRICT_MIN_VERSION = '16.4';
 

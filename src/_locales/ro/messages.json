@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Ascunde butoanele Upgrade și Ask Gemini din Gmail, Google Drive și Google Docs, precum și butonul Upgrade din Google Calendar",
+        "message": "Ascunde Ask YouTube de lângă căutare și Ask de sub videoclipuri. Ascunde Upgrade și Ask Gemini în Gmail, Drive și Documente.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Ascunde butonul Upgrade",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Ascunde butoanele",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Doar pe site-urile la care ai acordat deja acces.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Butoane de ascuns",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Ascunde butonul Upgrade",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Ascunde butonul Ask Gemini",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Activează în Google Calendar",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Ascunde butonul Suggest file moves",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Dacă un buton reapare, Google a schimbat interfața — remedierea va veni printr-o actualizare a extensiei.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Ascunde Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Raportează o problemă",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Detalii",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Banner promoțional",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Meniul Gemini",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Barele de instrumente din Contul meu Drive și din dosare",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Lângă caseta de căutare și sub videoclipuri",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Documente",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Calendar",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Foi de calcul",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Prezentări",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Cum funcționează",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Extensia Hide Upgrade Button a fost instalată",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Raportează o problemă",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Accesul nu a fost permis.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Setarea de ascundere a butoanelor de pe YouTube nu a putut fi actualizată. Încearcă din nou.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Permite accesul la YouTube pentru a ascunde „Ask YouTube” de lângă caseta de căutare și „Ask” de sub videoclipuri.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Butoanele Upgrade și Ask Gemini sunt acum ascunse în Gmail, Google Drive, Docs, Sheets și Slides. Nu e nevoie să reîncarci filele deschise.",
-        "description": "Onboarding lead line under the title."
+        "message": "Funcționează deja în Gmail, Google Drive, Documente, Foi de calcul și Prezentări.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Înainte",
@@ -55,64 +119,36 @@
         "message": "Antetul Google înainte și după: butoanele Upgrade și Ask Gemini au dispărut",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google Calendar",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Ascunde în Google Calendar",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Ascunde butonul Upgrade și în Calendar. Browserul îți va cere să permiți accesul la calendar.google.com.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Butonul Upgrade este ascuns și în Calendar.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "De ce este opțional?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Accesul la Calendar este solicitat doar celor care au nevoie de el. Dacă ar fi obligatoriu, browserul ar dezactiva extensia pentru toți cei care o au deja, până când aprobă noul acces.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Activat",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Dezactivează",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Accesul nu a fost permis. Poți încerca din nou oricând.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "Fixează extensia",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "Deschide meniul Extensii în formă de piesă de puzzle din bara de instrumente și fixează Hide Upgrade Button ca să ai setările mereu la un clic distanță.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Fixată",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "Setările se deschid din pictograma extensiei din bara de instrumente.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Un buton a reapărut? Raportează problema",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Ți-a fost utilă? Evaluează extensia în magazin",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "Evaluează extensia în magazin",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
-        "message": "Fără analize, fără solicitări de rețea.",
+        "message": "Fără instrumente de analiză, fără solicitări de rețea.",
         "description": "Onboarding one-line privacy summary."
     },
     "onboarding_privacy_link": {

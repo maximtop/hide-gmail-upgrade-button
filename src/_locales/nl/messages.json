@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Verbergt de knoppen Upgrade en Ask Gemini in Gmail, Google Drive en Google Documenten, plus de knop Upgrade in Google Agenda",
+        "message": "Verberg Ask YouTube naast het zoekveld en Ask onder video’s. Verberg Upgrade en Ask Gemini in Gmail, Drive en Documenten.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Upgrade-knop verbergen",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Knoppen verbergen",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Alleen op sites waartoe al toegang is verleend.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Te verbergen knoppen",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Upgrade-knop verbergen",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Ask Gemini-knop verbergen",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Inschakelen in Google Agenda",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Suggest file moves-knop verbergen",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Verschijnt een knop opnieuw, dan heeft Google de interface gewijzigd — een update van de extensie lost dit op.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Ask YouTube verbergen",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Een probleem melden",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Details",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Reclamebanner",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Gemini-menu",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Werkbalken in Mijn Drive en mappen",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Naast het zoekveld en onder video’s",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Documenten",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Agenda",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Spreadsheets",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Presentaties",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Hoe het werkt",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Hide Upgrade Button is geïnstalleerd",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Een probleem melden",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Toegang is niet verleend.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "De instelling om knoppen op YouTube te verbergen kon niet worden bijgewerkt. Probeer het opnieuw.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Sta toegang tot YouTube toe om ‘Ask YouTube’ naast het zoekveld en ‘Ask’ onder video’s te verbergen.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "De knoppen Upgrade en Ask Gemini zijn nu verborgen in Gmail, Google Drive, Documenten, Spreadsheets en Presentaties. Open tabbladen hoef je niet opnieuw te laden.",
-        "description": "Onboarding lead line under the title."
+        "message": "Werkt al in Gmail, Google Drive, Documenten, Spreadsheets en Presentaties.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Voor",
@@ -55,61 +119,33 @@
         "message": "Bovenbalk van Google voor en na: de knoppen Upgrade en Ask Gemini zijn weg",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google Agenda",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Verbergen in Google Agenda",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Verberg de knop Upgrade ook in Agenda. Je browser vraagt je om toegang tot calendar.google.com toe te staan.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "De knop Upgrade is ook in Agenda verborgen.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Waarom is dit optioneel?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Toegang tot Agenda wordt alleen gevraagd aan wie die nodig heeft. Als die verplicht zou zijn, zou de browser de extensie uitschakelen voor iedereen die hem al heeft, totdat die de nieuwe toegang goedkeurt.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Ingeschakeld",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Uitschakelen",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Toegang is niet toegestaan. Je kunt het altijd opnieuw proberen.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "Zet de extensie vast",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "Open het menu Extensies (het puzzelstukje) in de werkbalk en zet Hide Upgrade Button vast, zodat de instellingen altijd één klik verwijderd zijn.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Vastgezet",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "De instellingen open je via het pictogram van de extensie in de werkbalk.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Is een knop teruggekomen? Meld het",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Vind je het handig? Beoordeel de extensie in de store",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "De extensie beoordelen in de store",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "Geen analytics, geen netwerkverzoeken.",

@@ -1,396 +1,746 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hide Upgrade Button</title>
+    <title data-i18n="popup_title">Hide Upgrade Button</title>
+    <link rel="stylesheet" href="assets/controls.css">
     <style>
         :root {
-            --bg: #f6f7f8;
-            --surface: #ffffff;
-            --fg: #1b1b1f;
-            --muted: #6b7280;
-            --accent: #0f766e;
-            --accent-strong: #0d675f;
-            --on-accent: #ffffff;
-            --accent-soft: rgba(15, 118, 110, 0.08);
-            --divider: #e5e7eb;
-            /* Illustration tokens: a neutral "Google header" drawn in the page's
-               own theme, so dark mode needs no light frame. */
-            --bar: #ffffff;
-            --bar-border: #e5e7eb;
-            --glyph: #5f6368;
-            --field: #eef1f4;
-            --avatar: #c4c9d0;
-            --pill-bg: #dbeafe;
-            --pill-fg: #1d4ed8;
-            --removed: #dc2626;
+            --page: #f3f5f6;
+            --stage: #0f766e;
+            --caption: #dff1ee;
+            --tint: #e6f3f1;
+            --glyph: #7f8a98;
+            --field: #edf0f3;
+            --face: #c3cad3;
+            --ghost-page: #dfe4e8;
+            --rim: transparent;
+            --shadow-panel: 0 1px 2px rgb(20 24 31 / .05), 0 24px 60px -24px rgb(20 24 31 / .18);
+            --shadow-menu: 0 1px 2px rgb(20 24 31 / .08), 0 10px 28px -10px rgb(20 24 31 / .22);
+            --shadow-bar: 0 1px 2px rgb(20 24 31 / .07);
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #17181a;
-                --surface: #1e1f22;
-                --fg: #e6e6ea;
-                --muted: #9ca3af;
-                --accent: #14b8a6;
-                --accent-strong: #2dd4bf;
-                --on-accent: #0b1f1d;
-                --accent-soft: rgba(45, 212, 191, 0.1);
-                --divider: #33353a;
-                --bar: #26282c;
-                --bar-border: #3a3d42;
-                --glyph: #aeb3ba;
-                --field: #33363b;
-                --avatar: #5b616a;
-                --pill-bg: #1e3a5f;
-                --pill-fg: #93c5fd;
-                --removed: #f87171;
+                --page: #131518;
+                --stage: #0b4f49;
+                --caption: #b9dcd7;
+                --tint: #1c3b39;
+                --glyph: #8d97a4;
+                --field: #2a2e34;
+                --face: #4a5059;
+                --ghost-page: #2a2f35;
+                --rim: #3a3f46;
+                --shadow-panel: 0 0 0 1px #2c3036, 0 24px 60px -24px rgb(0 0 0 / .7);
+                --shadow-menu: 0 0 0 1px #3a3f46, 0 10px 28px -10px rgb(0 0 0 / .7);
+                --shadow-bar: 0 0 0 1px #2c3036;
             }
         }
 
-        * { box-sizing: border-box; }
-
         body {
-            margin: 0;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            font-size: 15px;
-            line-height: 1.5;
-            color: var(--fg);
-            background: var(--bg);
+            --panel-padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding: 40px clamp(16px, 5vw, 72px) 28px;
+            font-size: 16px;
+            line-height: 24px;
+            background: var(--page);
+        }
+
+        /* The browser may paint before the script has run, which sets the texts and the direction together. */
+        html:not([dir]) body {
+            visibility: hidden;
         }
 
         main {
-            max-width: 640px;
-            margin: 0 auto;
-            padding: 48px 24px 40px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+            align-items: start;
+            gap: 36px 56px;
+            width: 100%;
+            max-width: 1184px;
+            margin-block: auto;
         }
 
-        p { margin: 0; }
+        /* ---------- Start side: what it does, level with the picture; where the settings are,
+           level with the buttons ---------- */
 
-        /* ---------- Header ---------- */
-        header {
+        .head {
+            container-type: inline-size;
+            min-height: 224px;
+        }
+
+        h1 {
+            --behind: var(--page);
+            margin-inline-start: -.055em;
+            font-size: min(54px, 9.5cqi);
+            line-height: 1.24;
+            font-weight: 700;
+            letter-spacing: -.025em;
+            white-space: nowrap;
+        }
+
+        h1 .google-button {
+            --start: .42em;
+            --end: .42em;
+            --gap: .44em;
+            --gap-length: 1.98em;
+            --slash-shift: .01em;
+            --slash-length: 2.06em;
+            --slash-thickness: .115em;
+            height: 1.36em;
+            font-size: .88em;
+            letter-spacing: -.015em;
+        }
+
+        h1 .cut::before {
+            --thickness: .31em;
+        }
+
+        h1 .is-hidden .google-button {
+            background: var(--ghost-page);
+        }
+
+        .lede {
+            margin-block-start: 20px;
+            font-size: 18px;
+            line-height: 28px;
+            text-wrap: balance;
+        }
+
+        .pin {
+            max-width: 456px;
+        }
+
+        h2 {
+            font-size: 18px;
+            line-height: 26px;
+            font-weight: 600;
+            letter-spacing: -.01em;
+        }
+
+        .done {
             display: flex;
             align-items: center;
-            gap: 14px;
-        }
-        header svg { flex: none; border-radius: 9px; }
-        h1 {
-            margin: 0;
-            font-size: 24px;
-            font-weight: 600;
-            line-height: 1.3;
-        }
-        .intro {
-            margin: 10px 0 20px;
-            color: var(--muted);
+            gap: 6px;
+            color: var(--teal);
         }
 
-        /* ---------- Before/after illustration ---------- */
-        .compare {
-            margin: 0 0 16px;
-            padding: 16px 20px 18px;
-            border: 1px solid var(--divider);
-            border-radius: 12px;
-            background: var(--surface);
-        }
-        .compare-label {
-            margin: 0 0 6px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+        .why {
+            margin-block-start: 4px;
             color: var(--muted);
+            text-wrap: balance;
         }
-        .compare-label.after { margin-top: 14px; color: var(--accent); }
+
+        /* ---------- The panel: the picture, the four buttons, two settings ---------- */
+
+        .panel {
+            overflow: hidden;
+            border-radius: 24px;
+            background: var(--bg);
+            box-shadow: var(--shadow-panel);
+        }
+
+        /* The extension icon at large: white things on its teal tile. */
+        .stage {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 12px 18px;
+            padding: 32px var(--panel-padding);
+            background: var(--stage);
+        }
+
+        .caption {
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 500;
+            color: var(--caption);
+        }
+
+        .caption.is-now {
+            color: #fff;
+        }
+
+        .strip {
+            display: flex;
+            align-items: center;
+            height: 58px;
+            padding-inline: 14px;
+            border-radius: 14px;
+            background: var(--bg);
+            color: var(--glyph);
+            font-size: 14px;
+        }
+
+        .strip > svg {
+            flex: none;
+            margin-inline-start: 12px;
+        }
+
+        .strip > svg:first-child {
+            margin-inline-start: 0;
+        }
+
+        .strip .google-button {
+            --gap: 0em;
+        }
+
+        .search {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            min-width: 36px;
+            height: 32px;
+            margin-inline-start: 12px;
+            padding-inline-start: 10px;
+            border-radius: 16px;
+            background: var(--field);
+        }
+
+        .face {
+            flex: none;
+            width: 26px;
+            height: 26px;
+            margin-inline-start: 12px;
+            border-radius: 50%;
+            background: var(--face);
+        }
+
+        .slot {
+            display: grid;
+            grid-template-columns: 1fr;
+            margin-inline-start: 12px;
+        }
+
+        .slot > span {
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 99px;
+        }
+
+        .slot.is-gone {
+            grid-template-columns: 0fr;
+            margin-inline-start: 0;
+            opacity: 0;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px 14px;
+            margin: 0;
+            padding: 32px var(--panel-padding) 28px;
+            list-style: none;
+            font-size: 17px;
+        }
+
+        .buttons li {
+            --behind: var(--bg);
+            display: flex;
+        }
+
+        .buttons .file-moves {
+            --gap: .64em;
+        }
+
+        /* Two ordinary settings: the browser asks first. A refusal has its place in the row, so nothing moves. */
+        .settings {
+            margin: 0;
+            padding: 0 var(--panel-padding) 12px;
+            list-style: none;
+        }
+
+        .setting {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-height: 64px;
+            padding-block: 1px;
+            border-block-start: 1px solid var(--rule);
+        }
+
+        .words {
+            flex: 1;
+            min-width: 0;
+            line-height: 22px;
+            font-weight: 500;
+        }
+
+        .words label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .words label::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        .setting .switch {
+            --width: 44px;
+            --height: 26px;
+            --knob: 20px;
+            z-index: 1;
+        }
+
+        .setting:hover .switch:not(:checked) {
+            background: var(--tint);
+            box-shadow: inset 0 0 0 1.5px var(--teal);
+        }
+
+        .setting:hover .switch:not(:checked)::before {
+            background: var(--teal);
+        }
+
+        .setting:active .switch::before {
+            scale: .88;
+        }
+
+        .status {
+            font-size: 14px;
+            line-height: 19px;
+            font-weight: 400;
+            text-wrap: balance;
+            color: var(--warning);
+        }
+
+        /* ---------- Pinning, drawn at real size ---------- */
+
+        .art {
+            margin-block-start: 20px;
+        }
+
         .bar {
             display: flex;
             align-items: center;
             gap: 12px;
-            height: 44px;
-            padding: 0 12px;
-            border: 1px solid var(--bar-border);
-            border-radius: 10px;
-            background: var(--bar);
-        }
-        .bar svg { flex: none; display: block; }
-        .bar .logo { width: 22px; height: 22px; border-radius: 5px; background: var(--field); flex: none; }
-        .bar .search {
-            flex: 0 1 220px;
-            height: 28px;
-            border-radius: 14px;
-            background: var(--field);
-            display: flex;
-            align-items: center;
-            padding-inline-start: 10px;
-        }
-        .bar .spacer { flex: 1; }
-        .removed {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: -4px 0;
-            padding: 3px 6px;
-            border: 2px dashed var(--removed);
-            border-radius: 9px;
-        }
-        .pill {
-            padding: 2px 10px;
-            border-radius: 999px;
-            background: var(--pill-bg);
-            color: var(--pill-fg);
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        .avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--avatar); flex: none; }
-
-        /* ---------- Cards ---------- */
-        section {
-            display: flex;
-            align-items: center;
-            gap: 16px 24px;
-            flex-wrap: wrap;
-            padding: 20px 24px;
-            margin-bottom: 12px;
-            border: 1px solid var(--divider);
-            border-radius: 12px;
-            background: var(--surface);
-        }
-        section.primary-card { border-color: var(--accent); }
-        .card-body { flex: 1 1 280px; min-width: 0; }
-        h2 {
-            margin: 0 0 4px;
-            font-size: 16.5px;
-            font-weight: 600;
-        }
-        .card-text { color: var(--fg); }
-        .card-action { flex: none; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
-        .why { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
-        .why summary { cursor: pointer; color: var(--accent); width: fit-content; }
-        .why summary:hover { text-decoration: underline; }
-        .why p { margin-top: 4px; }
-        .hint {
-            margin-top: 8px;
-            font-size: 13.5px;
-            color: var(--muted);
-        }
-
-        button {
-            font: inherit;
-            font-weight: 600;
-            padding: 9px 18px;
-            border-radius: 9px;
-            cursor: pointer;
-            white-space: normal;
-        }
-        .primary { border: 1px solid var(--accent); color: var(--on-accent); background: var(--accent); }
-        .primary:hover { background: var(--accent-strong); }
-        .secondary { border: 1px solid var(--divider); color: var(--fg); background: transparent; padding: 7px 14px; }
-        .secondary:hover { background: var(--accent-soft); }
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 600;
-            color: var(--accent);
-        }
-
-        /* Pin illustration: toolbar end with the Extensions (puzzle) button and
-           its menu row. Icons only, no text. Laid out with flex, so it mirrors
-           itself in RTL; glyphs are not flipped. */
-        .pin-art {
-            flex: none;
-            width: 168px;
-            padding: 10px;
-            border-radius: 10px;
+            height: 50px;
+            padding-inline: 12px 14px;
+            border-radius: 15px;
             background: var(--bg);
-            border: 1px solid var(--divider);
-        }
-        .pin-art .toolbar {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 8px;
-            height: 26px;
-            padding: 0 6px;
-            border-radius: 7px;
-            background: var(--bar);
-            border: 1px solid var(--bar-border);
-        }
-        .pin-art .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--field); }
-        .pin-art .puzzle {
-            display: grid;
-            place-items: center;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            box-shadow: 0 0 0 2px var(--accent);
+            box-shadow: var(--shadow-bar);
             color: var(--glyph);
         }
-        .pin-art .menu {
-            margin-top: 6px;
-            margin-inline-start: 18px;
+
+        .art svg {
+            flex: none;
+        }
+
+        .address {
+            flex: 1;
+            height: 30px;
+            border-radius: 15px;
+            background: var(--field);
+        }
+
+        .ring {
+            display: grid;
+            flex: none;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--teal);
+            color: var(--ink);
+        }
+
+        .menu {
+            position: relative;
+            isolation: isolate;
             display: flex;
             align-items: center;
-            gap: 7px;
-            height: 30px;
-            padding: 0 8px;
-            border-radius: 7px;
-            background: var(--bar);
-            border: 1px solid var(--bar-border);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            gap: 11px;
+            width: min(100%, 410px);
+            margin-block-start: 12px;
+            margin-inline: auto 0;
+            padding-block: 12px;
+            padding-inline: 14px 10px;
+            border-radius: 15px;
+            background: var(--bg);
+            box-shadow: var(--shadow-menu);
+            font-size: 14px;
+            line-height: 18px;
+            font-weight: 500;
         }
-        .pin-art .menu svg { flex: none; }
-        .pin-art .name { flex: 1; height: 7px; border-radius: 4px; background: var(--field); }
-        .pin-art .pin { color: var(--accent); display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 2px var(--accent); }
+
+        .menu::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset-block-start: -5px;
+            inset-inline-end: 54px;
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            background: var(--bg);
+            box-shadow: -1px -1px 0 var(--rim);
+            transform: rotate(45deg);
+        }
+
+        .menu > [data-i18n] {
+            flex: 1;
+            text-wrap: balance;
+        }
 
         /* ---------- Footer ---------- */
+
         footer {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 20px;
-            margin-top: 20px;
-            padding: 0 4px;
-            font-size: 13.5px;
+            justify-content: space-between;
+            gap: 4px 32px;
+            width: 100%;
+            max-width: 1184px;
+            margin-block-start: 28px;
+            font-size: 14px;
+            line-height: 20px;
             color: var(--muted);
         }
-        footer .privacy { flex: 1 1 100%; }
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
 
-        /* ---------- Async-backed state ---------- */
-        /* Parts that depend on the browser's permission or toolbar state stay
-           hidden and non-interactive, with their layout preserved, until that
-           state is applied. */
-        [data-pending] .state {
-            visibility: hidden;
-            pointer-events: none;
+        footer div,
+        footer p {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0 28px;
         }
 
-        [hidden] {
-            display: none !important;
+        footer p {
+            column-gap: 6px;
         }
 
-        button:disabled {
-            cursor: wait;
-            opacity: 0.65;
+        footer a {
+            border-radius: 4px;
+            outline-offset: 3px;
         }
 
-        .primary:hover:disabled {
-            background: var(--accent);
+        /* ---------- Entrance: Google's buttons are there for a moment, then get cut one after another.
+           Every final look is the element's own ---------- */
+
+        @keyframes colour {
+            from {
+                background-color: var(--from-bg);
+                color: var(--from-ink);
+            }
         }
 
-        button:focus-visible,
-        summary:focus-visible,
-        a:focus-visible {
-            outline: 2px solid var(--accent-strong);
-            outline-offset: 2px;
+        @keyframes icon {
+            from {
+                color: var(--from-icon);
+            }
+        }
+
+        @keyframes narrow {
+            from {
+                padding-inline: calc(var(--start) + var(--gap) / 2) calc(var(--end) + var(--gap) / 2);
+            }
+        }
+
+        @keyframes open {
+            from {
+                width: 0;
+            }
+        }
+
+        @keyframes slash {
+            from {
+                transform: rotate(35deg) translateY(50%) scaleY(0) translateY(-50%);
+            }
+        }
+
+        @keyframes leave {
+            from {
+                grid-template-columns: 1fr;
+                margin-inline-start: 12px;
+                opacity: 1;
+            }
+        }
+
+        .is-intro h1 {
+            --delay: .3s;
+        }
+
+        .is-intro .buttons li:nth-child(1) {
+            --delay: .55s;
+        }
+
+        .is-intro .buttons li:nth-child(2) {
+            --delay: .67s;
+        }
+
+        .is-intro .buttons li:nth-child(3) {
+            --delay: .79s;
+        }
+
+        .is-intro .buttons li:nth-child(4) {
+            --delay: .91s;
+        }
+
+        .upgrade {
+            --from-bg: var(--upgrade-bg);
+            --from-ink: var(--upgrade-ink);
+        }
+
+        .gemini {
+            --from-bg: var(--gemini-bg);
+            --from-ink: var(--gemini-ink);
+            --from-icon: var(--gemini-ink);
+        }
+
+        .file-moves {
+            --from-bg: var(--file-moves-bg);
+            --from-ink: var(--file-moves-ink);
+            --from-icon: var(--file-moves-icon);
+        }
+
+        .youtube {
+            --from-bg: var(--youtube-bg);
+            --from-ink: var(--youtube-ink);
+            --from-icon: var(--youtube-icon);
+        }
+
+        .is-intro .is-hidden .google-button {
+            animation: colour .28s var(--delay) backwards, narrow .28s var(--delay) var(--ease) backwards;
+        }
+
+        /* The button in the heading grows with its cut. */
+        .is-intro h1 .is-hidden .google-button {
+            animation-name: colour;
+        }
+
+        .is-intro .is-hidden .google-button svg {
+            animation: icon .28s var(--delay) backwards;
+        }
+
+        .is-intro .is-hidden .cut {
+            animation: open .28s var(--delay) var(--ease) backwards;
+        }
+
+        .is-intro .is-hidden .cut::before,
+        .is-intro .is-hidden .cut::after {
+            animation: slash .28s var(--delay) cubic-bezier(.35, 0, .15, 1) backwards;
+        }
+
+        .is-intro .slot.is-gone {
+            animation: leave .4s .55s cubic-bezier(.35, 0, .15, 1) backwards;
+        }
+
+        .is-intro .slot.is-gone.is-second {
+            animation-delay: .67s;
+        }
+
+        /* ---------- Smaller windows ---------- */
+
+        @media (max-width: 1180px) {
+            body {
+                --panel-padding: 24px;
+                padding-block-end: 24px;
+            }
+
+            main {
+                column-gap: 40px;
+            }
+        }
+
+        @media (max-width: 1080px) {
+            /* At the top: nothing above the pinning section moves when that gets shorter. */
+            main {
+                grid-template-columns: minmax(0, 640px);
+                justify-content: center;
+                gap: 32px;
+                margin-block-start: 0;
+            }
+
+            .side {
+                display: contents;
+            }
+
+            .head {
+                min-height: 0;
+            }
+
+            .panel {
+                order: 1;
+            }
+
+            .pin {
+                order: 2;
+                max-width: none;
+            }
+
+            footer {
+                max-width: 640px;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .stage {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 6px;
+                padding-block: 18px 24px;
+            }
+
+            .caption.is-now {
+                margin-block-start: 8px;
+            }
+
+            .strip > svg {
+                display: none;
+            }
+
+            .search {
+                margin-inline-start: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                --panel-padding: 16px;
+            }
+
+            .strip {
+                padding-inline: 11px;
+            }
+
+            .slot {
+                margin-inline-start: 8px;
+            }
+        }
+
+        /* A phone at its narrowest, or a desktop at 400 %. */
+        @media (max-width: 380px) {
+            .search {
+                display: none;
+            }
+
+            .strip {
+                justify-content: flex-end;
+                font-size: 12px;
+            }
+        }
+
+        @media (forced-colors: active) {
+            .strip,
+            .bar,
+            .menu {
+                outline: 1px solid;
+            }
+
+            .ring {
+                outline: 2px solid Highlight;
+            }
         }
     </style>
 </head>
-<body>
+<body class="is-intro">
+    <svg hidden>
+        <symbol id="sparkle" viewBox="0 0 20 20"><path d="M10 1.2c.75 5 3.8 8.05 8.8 8.8-5 .75-8.05 3.8-8.8 8.8-.75-5-3.8-8.05-8.8-8.8 5-.75 8.05-3.8 8.8-8.8z" fill="currentColor"/></symbol>
+        <symbol id="lines" viewBox="0 0 20 20"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+        <symbol id="lens" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.3 10.3 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+        <symbol id="apps" viewBox="0 0 18 18"><g fill="currentColor"><circle cx="3.5" cy="3.5" r="1.6"/><circle cx="9" cy="3.5" r="1.6"/><circle cx="14.5" cy="3.5" r="1.6"/><circle cx="3.5" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="14.5" cy="9" r="1.6"/><circle cx="3.5" cy="14.5" r="1.6"/><circle cx="9" cy="14.5" r="1.6"/><circle cx="14.5" cy="14.5" r="1.6"/></g></symbol>
+        <symbol id="menu-chromium" viewBox="0 0 18 18"><g fill="currentColor"><circle cx="9" cy="3.8" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="9" cy="14.2" r="1.6"/></g></symbol>
+        <symbol id="menu-firefox" viewBox="0 0 18 18"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+        <symbol id="pin-chromium" viewBox="0 0 18 18"><path d="M6 2.5h6M7 2.5v5L5 10v1.2h8V10l-2-2.5v-5M9 11.2v4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="pin-firefox" viewBox="0 0 18 18"><g fill="currentColor"><circle cx="3.8" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="14.2" cy="9" r="1.6"/></g></symbol>
+    </svg>
     <main>
-        <header>
-            <svg width="40" height="40" viewBox="0 0 128 128" aria-hidden="true">
-                <rect width="128" height="128" rx="28" fill="#0F766E"/>
-                <rect x="26" y="52" width="76" height="24" rx="12" fill="#FFFFFF"/>
-                <line x1="34" y1="98" x2="94" y2="30" stroke="#0F766E" stroke-width="16" stroke-linecap="round"/>
-                <line x1="34" y1="98" x2="94" y2="30" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-            </svg>
-            <h1 data-i18n="onboarding_title"></h1>
-        </header>
-        <p class="intro" data-i18n="onboarding_intro"></p>
+        <div class="side">
+            <section class="head">
+                <h1>
+                    <span class="visually-hidden" data-i18n="popup_title"></span>
+                    <bdi lang="en" aria-hidden="true">Hide <span class="is-hidden"><span class="google-button upgrade"><span>Up<i class="cut"></i>grade</span></span></span> Button</bdi>
+                </h1>
+                <p class="lede" data-i18n="onboarding_intro"></p>
+            </section>
 
-        <figure class="compare" role="img" data-i18n-aria-label="onboarding_how_image_alt">
-            <p class="compare-label" data-i18n="onboarding_before"></p>
-            <div class="bar">
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="var(--glyph)" stroke-width="2.2" stroke-linecap="round"/></svg>
-                <span class="logo"></span>
-                <span class="search"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="var(--glyph)" stroke-width="2.4"/><path d="M15 15l5 5" stroke="var(--glyph)" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-                <span class="spacer"></span>
-                <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--glyph)" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="var(--glyph)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="var(--glyph)"/></svg>
-                <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="var(--glyph)" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="var(--glyph)" stroke-width="2" stroke-linecap="round"/></svg>
-                <span class="removed">
-                    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z" fill="var(--glyph)"/></svg>
-                    <span class="pill">Upgrade</span>
-                </span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--glyph)"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
-                <span class="avatar"></span>
-            </div>
-            <p class="compare-label after" data-i18n="onboarding_after"></p>
-            <div class="bar">
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="var(--glyph)" stroke-width="2.2" stroke-linecap="round"/></svg>
-                <span class="logo"></span>
-                <span class="search"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="var(--glyph)" stroke-width="2.4"/><path d="M15 15l5 5" stroke="var(--glyph)" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-                <span class="spacer"></span>
-                <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--glyph)" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="var(--glyph)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="var(--glyph)"/></svg>
-                <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="var(--glyph)" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="var(--glyph)" stroke-width="2" stroke-linecap="round"/></svg>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--glyph)"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
-                <span class="avatar"></span>
-            </div>
-        </figure>
-
-        <section class="primary-card" id="calendar-card" data-pending>
-            <div class="card-body">
-                <h2 data-i18n="onboarding_calendar_heading"></h2>
-                <div class="state">
-                    <p class="card-text" id="calendar-text-off" data-i18n="onboarding_calendar_text"></p>
-                    <p class="card-text" id="calendar-text-on" data-i18n="onboarding_calendar_text_on" hidden></p>
-                    <p class="hint" id="calendar-denied" data-i18n="onboarding_calendar_denied" hidden></p>
-                    <details class="why" id="calendar-why">
-                        <summary data-i18n="onboarding_calendar_why_toggle"></summary>
-                        <p data-i18n="onboarding_calendar_why"></p>
-                    </details>
-                </div>
-            </div>
-            <div class="card-action state">
-                <button type="button" class="primary" id="calendar-enable" data-i18n="popup_calendar_access_label" disabled></button>
-                <span class="status" id="calendar-enabled" hidden>
-                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span data-i18n="onboarding_calendar_enabled"></span>
-                </span>
-                <button type="button" class="secondary" id="calendar-disable" data-i18n="onboarding_calendar_disable" hidden disabled></button>
-            </div>
-        </section>
-
-        <section id="pin-card" data-pending>
-            <div class="card-body">
-                <h2 data-i18n="onboarding_pin_heading"></h2>
-                <div class="state">
-                    <p class="card-text" id="pin-text" data-i18n="onboarding_pin_text"></p>
-                    <p class="card-text" id="pin-done-text" data-i18n="onboarding_pin_done_text" hidden></p>
-                </div>
-            </div>
-            <div class="card-action state">
-                <div class="pin-art" id="pin-art" aria-hidden="true">
-                    <div class="toolbar">
-                        <span class="dot"></span>
-                        <span class="puzzle"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg></span>
-                        <span class="dot"></span>
-                    </div>
-                    <div class="menu">
-                        <svg width="16" height="16" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0F766E"/><rect x="26" y="52" width="76" height="24" rx="12" fill="#FFFFFF"/><line x1="34" y1="98" x2="94" y2="30" stroke="#0F766E" stroke-width="16" stroke-linecap="round"/><line x1="34" y1="98" x2="94" y2="30" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/></svg>
-                        <span class="name"></span>
-                        <span class="pin"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3l5 5-2 1-3.5 3.5.5 4.5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 4.5.5L15 5z"/></svg></span>
-                    </div>
-                </div>
-                <span class="status" id="pin-done" hidden>
-                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <section class="pin" id="pin" data-pending>
+                <h2 id="pin-heading" data-i18n="onboarding_pin_heading"></h2>
+                <h2 class="done" id="pin-done" hidden>
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span data-i18n="onboarding_pin_done"></span>
-                </span>
-            </div>
-        </section>
+                </h2>
+                <p class="why" data-i18n="onboarding_pin_done_text"></p>
+                <div id="pin-how">
+                    <p class="visually-hidden" data-i18n="onboarding_pin_text"></p>
+                    <div class="art" aria-hidden="true">
+                        <div class="bar">
+                            <span class="address"></span>
+                            <span class="ring"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.7 4.6a1.9 1.9 0 0 1 3.8 0v.6H14c.7 0 1.2.5 1.2 1.2v2.4h.5a1.9 1.9 0 0 1 0 3.8h-.5v2.6c0 .7-.5 1.2-1.2 1.2H5.2c-.7 0-1.2-.5-1.2-1.2v-2.5h.5a1.9 1.9 0 0 0 0-3.8H4V6.4c0-.7.5-1.2 1.2-1.2h2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                            <svg width="18" height="18"><use href="#menu-<%= toolbar %>"/></svg>
+                        </div>
+                        <div class="menu">
+                            <svg width="24" height="24" viewBox="0 0 128 128">
+                                <rect width="128" height="128" rx="28" fill="#0f766e"/>
+                                <rect x="26" y="52" width="76" height="24" rx="12" fill="#fff"/>
+                                <line x1="34" y1="98" x2="94" y2="30" stroke="#0f766e" stroke-width="16" stroke-linecap="round"/>
+                                <line x1="34" y1="98" x2="94" y2="30" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+                            </svg>
+                            <span data-i18n="name"></span>
+                            <span class="ring"><svg width="18" height="18"><use href="#pin-<%= toolbar %>"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
 
-        <footer>
-            <a href="https://github.com/maximtop/hide-gmail-upgrade-button/issues/new" target="_blank" rel="noreferrer" data-i18n="onboarding_report_link"></a>
-            <a href="<%= storeListingUrl %>" target="_blank" rel="noreferrer" data-i18n="onboarding_rate_link"></a>
-            <p class="privacy">
-                <span data-i18n="onboarding_privacy_text"></span>
-                <a href="https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md" target="_blank" rel="noreferrer" data-i18n="onboarding_privacy_link"></a>
-            </p>
-        </footer>
+        <section class="panel">
+            <div class="stage" role="img" data-i18n-aria-label="onboarding_how_image_alt">
+                <span class="caption" aria-hidden="true" data-i18n="onboarding_before"></span>
+                <div class="strip" aria-hidden="true">
+                    <svg width="20" height="20"><use href="#lines"/></svg>
+                    <span class="search"><svg width="16" height="16"><use href="#lens"/></svg></span>
+                    <span class="slot"><span><span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Ask Gemini</span></span></span></span>
+                    <span class="slot"><span><span class="google-button upgrade"><span>Upgrade</span></span></span></span>
+                    <svg width="18" height="18"><use href="#apps"/></svg>
+                    <i class="face"></i>
+                </div>
+                <span class="caption is-now" aria-hidden="true" data-i18n="onboarding_after"></span>
+                <div class="strip" aria-hidden="true">
+                    <svg width="20" height="20"><use href="#lines"/></svg>
+                    <span class="search"><svg width="16" height="16"><use href="#lens"/></svg></span>
+                    <span class="slot is-gone is-second"><span><span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Ask Gemini</span></span></span></span>
+                    <span class="slot is-gone"><span><span class="google-button upgrade"><span>Upgrade</span></span></span></span>
+                    <svg width="18" height="18"><use href="#apps"/></svg>
+                    <i class="face"></i>
+                </div>
+            </div>
+
+            <ul class="buttons" data-i18n-aria-label="popup_buttons_label">
+                <li class="is-hidden"><del class="visually-hidden" lang="en">Upgrade</del><span class="google-button upgrade" aria-hidden="true"><span>Up<i class="cut"></i>grade</span></span></li>
+                <li class="is-hidden"><del class="visually-hidden" lang="en">Ask Gemini</del><span class="google-button gemini" aria-hidden="true"><svg><use href="#sparkle"/></svg><span>Ask<i class="cut"></i> Gemini</span></span></li>
+                <li class="is-hidden"><del class="visually-hidden" lang="en">Suggest file moves</del><span class="google-button file-moves" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2.2 5.6c0-1 .8-1.8 1.8-1.8h3.3c.5 0 .9.2 1.3.5l1.2 1.2h6.2c1 0 1.8.8 1.8 1.8v7.1c0 1-.8 1.8-1.8 1.8H4c-1 0-1.8-.8-1.8-1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.6 11h6.2M10.6 8.7l2.3 2.3-2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suggest<i class="cut"></i> file moves</span></span></li>
+                <li id="ask-youtube" data-pending><span class="visually-hidden" lang="en">Ask YouTube</span><span class="google-button youtube" aria-hidden="true"><svg><use href="#sparkle"/></svg><span>Ask<i class="cut"></i> YouTube</span></span></li>
+            </ul>
+
+            <ul class="settings">
+                <li class="setting">
+                    <div class="words"><label for="calendar-access" data-i18n="onboarding_calendar_toggle"></label><p class="status" id="calendar-access-status" role="status"></p></div>
+                    <input type="checkbox" role="switch" class="switch" id="calendar-access" data-pending disabled>
+                </li>
+                <li class="setting">
+                    <div class="words"><label for="hide-ask-youtube" data-i18n="popup_toggle_youtube_label"></label><p class="status" id="hide-ask-youtube-status" role="status"></p></div>
+                    <input type="checkbox" role="switch" class="switch" id="hide-ask-youtube" data-pending disabled>
+                </li>
+            </ul>
+        </section>
     </main>
+
+    <footer>
+        <div>
+            <a id="report-link" target="_blank" rel="noreferrer" data-i18n="popup_report_link"></a>
+            <a href="<%= storeListingUrl %>" target="_blank" rel="noreferrer" data-i18n="onboarding_rate_link"></a>
+        </div>
+        <p>
+            <span data-i18n="onboarding_privacy_text"></span>
+            <a href="https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md" target="_blank" rel="noreferrer" data-i18n="onboarding_privacy_link"></a>
+        </p>
+    </footer>
 </body>
 </html>

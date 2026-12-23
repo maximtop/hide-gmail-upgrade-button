@@ -1,3 +1,7 @@
+/**
+ * @file Browser-specific manifest output and optional host boundaries.
+ */
+
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -8,75 +12,67 @@ import {
     ALL_BROWSER_TARGETS,
     BROWSER_TARGETS,
     CHROMIUM_STRICT_MIN_VERSION,
+    FIREFOX_STRICT_MIN_VERSION,
+    SAFARI_STRICT_MIN_VERSION,
 } from '../../scripts/constants';
+import { CONTENT_SCRIPT_FILE, PREHIDE_STYLESHEET_FILE, REQUIRED_URL_PATTERNS } from '../../src/common/constants';
+import { OPTIONAL_SITES } from '../../src/common/optional-sites';
 
 const VERSION = '1.2.3';
 
-const baseManifest = {
-    manifest_version: 3,
-    name: '__MSG_name__',
-    permissions: ['storage', 'scripting'],
-};
+const manifest = fs.readFileSync(path.join(import.meta.dirname, '../../src/manifest.json'), 'utf-8');
+const requiredHosts = new Set([
+    'https://mail.google.com/*',
+    'https://drive.google.com/*',
+    'https://docs.google.com/*',
+]);
+const optionalHosts = new Set(['https://calendar.google.com/*', 'https://www.youtube.com/*']);
 
-const transform = (browser: (typeof ALL_BROWSER_TARGETS)[number], manifest: object = baseManifest) => {
-    return JSON.parse(updateManifest(JSON.stringify(manifest), { browser, version: VERSION }));
-};
+describe.each(ALL_BROWSER_TARGETS)('updateManifest for %s', (browser) => {
+    const result = JSON.parse(updateManifest(manifest, { browser, version: VERSION }));
 
-describe('updateManifest', () => {
-    it.each([BROWSER_TARGETS.CHROME, BROWSER_TARGETS.EDGE])('%s: stamps version and service worker', (browser) => {
-        const result = transform(browser);
-
+    it('sets the MV3 version and browser-specific background', () => {
+        expect(result.manifest_version).toBe(3);
+        expect(result.default_locale).toBe('en');
         expect(result.version).toBe(VERSION);
-        expect(result.background).toEqual({ service_worker: 'background.js' });
-        expect(result.minimum_chrome_version).toBe(CHROMIUM_STRICT_MIN_VERSION);
-        expect(result.browser_specific_settings).toBeUndefined();
-        expect(result.permissions).toEqual(baseManifest.permissions);
-    });
 
-    it('firefox: uses background scripts and gecko settings', () => {
-        const result = transform(BROWSER_TARGETS.FIREFOX);
-
-        expect(result.version).toBe(VERSION);
-        expect(result.background.scripts).toContain('background.js');
-        expect(result.background.service_worker).toBeUndefined();
-        expect(result.browser_specific_settings.gecko.id).toContain('@');
-        expect(result.browser_specific_settings.gecko.strict_min_version).toBeTruthy();
-        expect(result.minimum_chrome_version).toBeUndefined();
-    });
-
-    it('safari: replaces Chromium and Gecko settings with a Safari 16.4 background page', () => {
-        const result = transform(BROWSER_TARGETS.SAFARI, {
-            ...baseManifest,
-            minimum_chrome_version: '102',
-            background: { service_worker: 'old-worker.js' },
-            browser_specific_settings: { gecko: { id: 'other@example.test' } },
-        });
-
-        expect(result.version).toBe(VERSION);
-        expect(result.background).toEqual({ scripts: ['background.js'] });
-        expect(result.browser_specific_settings).toEqual({ safari: { strict_min_version: '16.4' } });
-        expect(result.minimum_chrome_version).toBeUndefined();
-        expect(result.permissions).toEqual(baseManifest.permissions);
-    });
-
-    it('produces a valid MV3 manifest from the real src/manifest.json for every browser', () => {
-        const realManifest = fs.readFileSync(path.join(import.meta.dirname, '../../src/manifest.json'), 'utf-8');
-        const source = JSON.parse(realManifest);
-
-        for (const browser of ALL_BROWSER_TARGETS) {
-            const result = JSON.parse(updateManifest(realManifest, { browser, version: VERSION }));
-
-            expect(result.manifest_version).toBe(3);
-            expect(result.default_locale).toBe('en');
-            expect(result.version).toBe(VERSION);
-            expect(result.background).toBeDefined();
-            expect(result.permissions).toEqual(source.permissions);
-            expect(result.host_permissions).toEqual(source.host_permissions);
-            expect(result.optional_host_permissions).toEqual(source.optional_host_permissions);
-            expect(result.content_scripts).toEqual(source.content_scripts);
-            expect(result.optional_host_permissions).toContain('https://calendar.google.com/*');
-            expect(result.host_permissions).not.toContain('https://calendar.google.com/*');
-            expect(result.content_scripts[0].matches).not.toContain('https://calendar.google.com/*');
+        if (browser === BROWSER_TARGETS.FIREFOX) {
+            expect(result.background).toEqual({ scripts: ['background.js'] });
+            expect(result.browser_specific_settings.gecko.id).toContain('@');
+            expect(result.browser_specific_settings.gecko.strict_min_version).toBe(FIREFOX_STRICT_MIN_VERSION);
+            expect(result.minimum_chrome_version).toBeUndefined();
+        } else if (browser === BROWSER_TARGETS.SAFARI) {
+            expect(result.background).toEqual({ scripts: ['background.js'] });
+            expect(result.browser_specific_settings).toEqual({
+                safari: { strict_min_version: SAFARI_STRICT_MIN_VERSION },
+            });
+            expect(result.minimum_chrome_version).toBeUndefined();
+        } else {
+            expect(result.background).toEqual({ service_worker: 'background.js' });
+            expect(result.minimum_chrome_version).toBe(CHROMIUM_STRICT_MIN_VERSION);
+            // The Drive action selector relies on :has().
+            expect(Number(result.minimum_chrome_version)).toBeGreaterThanOrEqual(105);
+            expect(result.browser_specific_settings).toBeUndefined();
         }
+    });
+
+    it('matches the origins used for open tabs and dynamic registration', () => {
+        const origins = Object.values(OPTIONAL_SITES).map(({ origin }) => origin);
+        expect(new Set(result.host_permissions)).toEqual(new Set(REQUIRED_URL_PATTERNS));
+        expect(new Set(result.optional_host_permissions)).toEqual(new Set(origins));
+    });
+
+    it('keeps Calendar and YouTube optional and limits static injection to required hosts', () => {
+        expect(new Set(result.permissions)).toEqual(new Set(['storage', 'scripting']));
+        expect(new Set(result.optional_host_permissions)).toEqual(optionalHosts);
+        expect(new Set(result.host_permissions)).toEqual(requiredHosts);
+        expect(result.content_scripts).toHaveLength(1);
+        const [script] = result.content_scripts;
+        expect(new Set(script.matches)).toEqual(requiredHosts);
+        expect(script).toMatchObject({
+            js: [CONTENT_SCRIPT_FILE],
+            css: [PREHIDE_STYLESHEET_FILE],
+            run_at: 'document_start',
+        });
     });
 });

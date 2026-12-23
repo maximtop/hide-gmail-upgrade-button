@@ -1,4 +1,6 @@
 /**
+ * @file The popup's synchronous copies of the settings.
+ *
  * @vitest-environment happy-dom
  */
 
@@ -10,7 +12,12 @@ import {
 } from 'vitest';
 
 import { DEFAULT_SETTINGS } from '../../../src/common/settings';
-import { readCachedSettings, writeCachedSettings } from '../../../src/popup/settings-cache';
+import {
+    readCachedSettings,
+    readLastChoice,
+    writeCachedSettings,
+    writeLastChoice,
+} from '../../../src/popup/settings-cache';
 
 describe('settings cache', () => {
     beforeEach(() => {
@@ -22,7 +29,12 @@ describe('settings cache', () => {
     });
 
     it('round-trips settings', () => {
-        const settings = { hideUpgrade: false, hideGemini: true };
+        const settings = {
+            hideUpgrade: false,
+            hideGemini: true,
+            hideFileMoves: false,
+            hideAskYouTube: false,
+        };
 
         writeCachedSettings(settings);
 
@@ -39,5 +51,31 @@ describe('settings cache', () => {
         localStorage.setItem('settings-cache', JSON.stringify({ hideUpgrade: 'yes' }));
 
         expect(readCachedSettings()).toEqual(DEFAULT_SETTINGS);
+    });
+});
+
+describe('last choice', () => {
+    const choice = { ...DEFAULT_SETTINGS, hideGemini: false };
+
+    beforeEach(() => {
+        localStorage.clear();
+    });
+
+    it('is kept apart from the cached settings until it is forgotten', () => {
+        expect(readLastChoice()).toBeNull();
+
+        writeLastChoice(choice);
+        writeCachedSettings(DEFAULT_SETTINGS);
+        expect(readLastChoice()).toEqual(choice);
+
+        writeLastChoice(null);
+        expect(readLastChoice()).toBeNull();
+        expect(readCachedSettings()).toEqual(DEFAULT_SETTINGS);
+    });
+
+    it('returns null for a corrupted entry', () => {
+        localStorage.setItem('last-choice', '{broken');
+
+        expect(readLastChoice()).toBeNull();
     });
 });

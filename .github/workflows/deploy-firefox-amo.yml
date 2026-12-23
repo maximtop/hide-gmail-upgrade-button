@@ -4,7 +4,9 @@ name: Deploy Firefox Add-ons
 # GitHub Release to addons.mozilla.org (AMO). Manual only: run it after the
 # release workflow has published the release. Mozilla reviews and signs the
 # version asynchronously and publishes it itself once approved; the `status`
-# mode reports the review state and retains the signed package.
+# mode reports the review state and retains the signed package. After the
+# approval the `listing` mode updates the summary and description on AMO with
+# the texts of that release; `listing-diff` only shows what would change.
 #
 # Repository specifics live in scripts/deploy/constants.ts and the repository
 # variables and secrets.
@@ -25,13 +27,15 @@ on:
         required: false
         type: string
       mode:
-        description: 'submit: upload once with source and reviewer notes; status: only report review and signing state; validate: only resolve and verify the release'
+        description: 'submit: upload once with source and reviewer notes; status: only report review and signing state; listing-diff: only show how the listing texts differ from the release; listing: after approval, update the texts that differ; validate: only resolve and verify the release'
         required: false
         type: choice
         default: submit
         options:
           - submit
           - status
+          - listing-diff
+          - listing
           - validate
 
 permissions:
@@ -39,7 +43,7 @@ permissions:
 
 jobs:
   deploy:
-    name: Submit or report status
+    name: Submit, report status or update the listing
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
@@ -117,7 +121,7 @@ jobs:
 
       - name: Report review status and verify signed XPI when available
         id: status
-        if: always() && steps.release.outcome == 'success' && env.DEPLOY_MODE != 'validate'
+        if: always() && steps.release.outcome == 'success' && (env.DEPLOY_MODE == 'submit' || env.DEPLOY_MODE == 'status')
         # An unavailable status endpoint must not invalidate an accepted submission.
         # In explicit status mode failures remain visible as failed runs.
         continue-on-error: ${{ steps.upload.outcome == 'success' }}
@@ -133,6 +137,13 @@ jobs:
           path: store-upload/signed/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Compare the listing texts with the release and, in listing mode, update them
+        if: env.DEPLOY_MODE == 'listing-diff' || env.DEPLOY_MODE == 'listing'
+        env:
+          AMO_OPERATION: ${{ env.DEPLOY_MODE }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: pnpm exec tsx scripts/deploy/firefox-cli.ts
 
       - name: Report validation
         if: env.DEPLOY_MODE == 'validate'

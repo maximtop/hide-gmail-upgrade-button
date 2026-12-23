@@ -1,40 +1,94 @@
 /**
- * @file CLI: converts docs/store/STORE_DESCRIPTIONS.md into plain-text
- * per-locale files under build/store-descriptions/ for pasting into store
- * description fields. Run via `pnpm store:descriptions`.
+ * @file Generate shared and store-specific plain text with `pnpm store:descriptions`.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { STORE_DESCRIPTIONS_DIRECTORY, STORE_TARGETS } from '../deploy/constants';
+
 import { convertMarkdownToPlainText, extractLanguageSections } from './convert';
 
-const ROOT_DIR = path.resolve(import.meta.dirname, '../..');
+import type { StoreTarget } from '../deploy/constants';
 
-const SOURCE_FILE = path.join(ROOT_DIR, 'docs/store/STORE_DESCRIPTIONS.md');
-
-const OUTPUT_DIR = path.join(ROOT_DIR, 'build/store-descriptions');
+const SHARED_DESCRIPTIONS = 'STORE_DESCRIPTIONS.md';
 
 /**
- * Converts every language section into a plain-text file.
+ * Resolves the plain-text descriptions of one store. An override replaces the
+ * entire description for its locale.
  *
- * @throws Error when the source contains no language sections.
+ * @param readFile Returns a file of the descriptions directory, or null when it does not exist.
+ * @param store Store whose overrides apply; the shared copy when omitted.
+ *
+ * @returns Map of locale code to plain text.
+ *
+ * @throws Error for missing language sections, empty descriptions or unknown override locales.
  */
-const main = (): void => {
-    const content = fs.readFileSync(SOURCE_FILE, 'utf-8');
-    const sections = extractLanguageSections(content);
+export const resolveDescriptions = (
+    readFile: (name: string) => string | null,
+    store?: StoreTarget,
+): Record<string, string> => {
+    const extract = (name: string, markdown: string | null): Record<string, string> => {
+        const sections = extractLanguageSections(markdown ?? '');
+        if (Object.keys(sections).length === 0) {
+            throw new Error(`No language sections found in ${name}`);
+        }
+        return sections;
+    };
 
-    const codes = Object.keys(sections);
-    if (codes.length === 0) {
-        throw new Error(`No language sections found in ${SOURCE_FILE}`);
+    const shared = extract(SHARED_DESCRIPTIONS, readFile(SHARED_DESCRIPTIONS));
+    const overridesName = `overrides/${store}.md`;
+    const overridesMarkdown = store ? readFile(overridesName) : null;
+    const overrides = overridesMarkdown === null ? {} : extract(overridesName, overridesMarkdown);
+    for (const locale of Object.keys(overrides)) {
+        if (!Object.hasOwn(shared, locale)) {
+            throw new Error(`Unknown locale ${locale} in ${overridesName}`);
+        }
     }
 
-    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-    for (const code of codes) {
-        const output = path.join(OUTPUT_DIR, `${code}.txt`);
-        fs.writeFileSync(output, `${convertMarkdownToPlainText(sections[code] ?? '')}\n`);
-        console.log(`wrote ${path.relative(ROOT_DIR, output)}`);
+    const descriptions: Record<string, string> = {};
+    for (const [locale, markdown] of Object.entries({ ...shared, ...overrides })) {
+        const text = convertMarkdownToPlainText(markdown);
+        if (!text) {
+            throw new Error(`Empty description for ${locale} in ${store ?? 'the shared copy'}`);
+        }
+        descriptions[locale] = text;
+    }
+    return descriptions;
+};
+
+/**
+ * Writes one complete locale set per store. The flat output keeps the shared
+ * copy available.
+ *
+ * @param sourceDir Directory containing STORE_DESCRIPTIONS.md and optional overrides.
+ * @param outputDir Destination for the plain-text files.
+ *
+ * @throws Error for missing language sections, empty descriptions or unknown override locales.
+ */
+export const generateStoreDescriptions = (sourceDir: string, outputDir: string): void => {
+    const readFile = (name: string): string | null => {
+        const file = path.join(sourceDir, name);
+        return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+    };
+
+    const write = (directory: string, descriptions: Record<string, string>): void => {
+        fs.mkdirSync(directory, { recursive: true });
+        for (const [locale, text] of Object.entries(descriptions)) {
+            fs.writeFileSync(path.join(directory, `${locale}.txt`), `${text}\n`);
+        }
+    };
+
+    write(outputDir, resolveDescriptions(readFile));
+    for (const store of STORE_TARGETS) {
+        write(path.join(outputDir, store), resolveDescriptions(readFile, store));
     }
 };
 
-main();
+if (import.meta.main) {
+    const root = path.resolve(import.meta.dirname, '../..');
+    generateStoreDescriptions(
+        path.join(root, STORE_DESCRIPTIONS_DIRECTORY),
+        path.join(root, 'build/store-descriptions'),
+    );
+}

@@ -4,7 +4,19 @@ Build commands, structure and environment setup live in [DEVELOPMENT.md](DEVELOP
 
 ## Scope boundary
 
-The content script hides two header buttons (Upgrade, Ask Gemini) behind popup toggles stored in `chrome.storage.local`, on Gmail, Google Drive and Google Docs, plus Upgrade in Google Calendar after an optional runtime host grant. The mutation watcher keeps them hidden across re-renders, and the background re-injects into tabs already open when access is granted. A static onboarding page opens once after a fresh install (never on updates) and is linked from the popup: it shows what is hidden, offers the same optional Calendar grant as the popup, shows how to pin the extension (reading the pinned state via `action.getUserSettings`) and links to support, the privacy policy and the store listing of the build target. Still separate tasks — do not add them "while you are here": icons and store assets.
+[What it does](README.md#what-it-does) lists the supported sites, controls and
+optional grants. Keep that list current whenever coverage changes.
+
+The background is the only writer of button choices in `chrome.storage.local`.
+The popup keeps a separate display cache and the choice that its common switch
+restores in its own `localStorage`.
+
+The mutation watchers keep controls hidden across re-renders. The background
+applies the relevant packaged assets to already-open tabs after a grant. The
+onboarding page opens once after a fresh install and can be reopened from the
+popup. It explains the feature, offers the two optional grants and uses
+`action.getUserSettings` to show the pinned state. It links to support, the privacy
+policy and the target store. Icons and store assets are separate tasks.
 
 ## Code style
 
@@ -35,7 +47,7 @@ Every dependency must have a clear, explainable need for this small extension. N
 ## Safety
 
 - Never commit secrets, store credentials or extension store IDs.
-- Keep manifest permissions minimal (`storage`, `scripting`, required Gmail/Drive/Docs hosts and optional Calendar access) — any addition must be justified.
+- Keep manifest permissions minimal. Use `storage`, `scripting`, required Gmail/Drive/Docs hosts and separate optional Calendar and desktop YouTube access. Any addition must be justified.
 - No analytics or data collection of any kind.
 
 ## Testing

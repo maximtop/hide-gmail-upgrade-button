@@ -10,9 +10,16 @@ import rspack from '@rspack/core';
 import { ArchivePlugin } from './scripts/build/archive-plugin';
 import { GeneratedFilePlugin } from './scripts/build/generated-file-plugin';
 import { updateLocalesName, updateManifest } from './scripts/build/helpers';
-import { CHANNEL_ENVS, STORE_LISTING_URLS } from './scripts/constants';
-import { ONBOARDING_PAGE_FILE } from './src/common/constants';
+import { BROWSER_TARGETS, CHANNEL_ENVS, STORE_LISTING_URLS } from './scripts/constants';
+import {
+    CONTENT_SCRIPT_FILE,
+    ONBOARDING_PAGE_FILE,
+    PREHIDE_STYLESHEET_FILE,
+    YOUTUBE_CONTENT_SCRIPT_FILE,
+    YOUTUBE_PREHIDE_STYLESHEET_FILE,
+} from './src/common/constants';
 import { buildPrehideCss } from './src/content-script/prehide';
+import { YOUTUBE_PREHIDE_CSS } from './src/youtube/prehide';
 
 import type { BrowserTarget, ChannelEnv } from './scripts/constants';
 import type { Configuration } from '@rspack/core';
@@ -57,7 +64,8 @@ export const createRspackConfig = (browser: BrowserTarget, buildEnv: ChannelEnv)
         target: 'web',
         entry: {
             background: './src/background/index.ts',
-            'content-script': './src/content-script/index.ts',
+            [path.basename(CONTENT_SCRIPT_FILE, '.js')]: './src/content-script/index.ts',
+            [path.basename(YOUTUBE_CONTENT_SCRIPT_FILE, '.js')]: './src/youtube/index.ts',
             popup: './src/popup/index.ts',
             onboarding: './src/onboarding/index.ts',
         },
@@ -109,7 +117,8 @@ export const createRspackConfig = (browser: BrowserTarget, buildEnv: ChannelEnv)
                     },
                 ],
             }),
-            new GeneratedFilePlugin('prehide.css', buildPrehideCss()),
+            new GeneratedFilePlugin(PREHIDE_STYLESHEET_FILE, buildPrehideCss()),
+            new GeneratedFilePlugin(YOUTUBE_PREHIDE_STYLESHEET_FILE, YOUTUBE_PREHIDE_CSS),
             new rspack.HtmlRspackPlugin({
                 template: 'src/popup/index.html',
                 filename: 'popup.html',
@@ -124,12 +133,13 @@ export const createRspackConfig = (browser: BrowserTarget, buildEnv: ChannelEnv)
                 template: 'src/onboarding/index.html',
                 filename: ONBOARDING_PAGE_FILE,
                 chunks: ['onboarding'],
-                // Same as the popup: localized copy is applied before the
-                // first paint, so the page never shows empty headings.
+                // Same as the popup: localized copy is applied synchronously.
                 inject: 'body',
                 scriptLoading: 'blocking',
                 templateParameters: {
                     storeListingUrl: STORE_LISTING_URLS[browser],
+                    // The page draws the toolbar in which the extension gets pinned.
+                    toolbar: browser === BROWSER_TARGETS.FIREFOX ? 'firefox' : 'chromium',
                 },
             }),
             new ArchivePlugin(outputPath, `${outputPath}.zip`),

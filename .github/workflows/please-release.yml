@@ -89,30 +89,45 @@ jobs:
           echo "version=$REQUESTED_VERSION" >> "$GITHUB_OUTPUT"
           echo "Validated $CURRENT_VERSION -> $REQUESTED_VERSION"
 
-      - name: Create or update the release PR
-        id: release
+      - name: Set up toolchain
         if: inputs.mode == 'prepare'
-        uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
-        with:
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
-          release-type: node
-          target-branch: master
-          release-as: ${{ steps.version.outputs.version }}
-          include-component-in-tag: false
-          skip-github-release: true
+        uses: ./.github/actions/setup-toolchain
+
+      - name: Create or update the release PR
+        if: inputs.mode == 'prepare'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: node scripts/release/prepare.ts
 
       - name: Find the release PR
         id: pr
         if: inputs.mode == 'prepare'
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_BRANCH: release/${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
-          PRS="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
-            --base master --label "autorelease: pending" --limit 100 \
-            --json number,headRefName,url \
-            --jq 'map(select(.headRefName | startswith("release-please--branches--master")))')"
-          test "$(jq length <<< "$PRS")" = 1
+          # gh's --label filter uses GitHub search, which misses a PR created
+          # seconds ago. Read the branch's PRs directly, check the label here,
+          # and retry for up to a minute.
+          for DELAY_SECONDS in 0 5 5 10 10 15 15; do
+            sleep "$DELAY_SECONDS"
+            PRS="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
+              --base master --head "$RELEASE_BRANCH" --json isCrossRepository,labels,url \
+              --jq 'map(select(.isCrossRepository == false
+                and any(.labels[]; .name == "autorelease: pending")))')"
+            COUNT="$(jq length <<< "$PRS")"
+            if [[ "$COUNT" != 0 ]]; then
+              break
+            fi
+          done
+          if [[ "$COUNT" != 1 ]]; then
+            echo "Expected one open PR from $RELEASE_BRANCH to master with the" \
+              "\"autorelease: pending\" label, found $COUNT" >&2
+            jq -r '.[].url' <<< "$PRS" >&2
+            exit 1
+          fi
           echo "pr-url=$(jq -er '.[0].url' <<< "$PRS")" >> "$GITHUB_OUTPUT"
 
       - name: Write summary

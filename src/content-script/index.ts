@@ -1,5 +1,5 @@
 /**
- * @file Content script entrypoint: hides the enabled header buttons and
+ * @file Content script entrypoint: hides the enabled buttons and
  * keeps them hidden across re-renders via the mutation watcher.
  *
  * Runs at document_start and starts watching immediately with the default
@@ -11,10 +11,7 @@
  * changes keep applying live through the storage subscription.
  */
 
-import {
-    CALENDAR_DISABLE_MESSAGE_TYPE,
-    CALENDAR_HOSTNAME,
-} from '../common/constants';
+import { CALENDAR_HOSTNAME, MESSAGE_TYPE, OPTIONAL_SITE } from '../common/constants';
 import { loadSettings, subscribeToSettings } from '../common/settings';
 
 import { createHidingWatcher } from './watcher';
@@ -25,6 +22,8 @@ import type { Settings } from '../common/settings';
 const SHOW_ALL_SETTINGS: Settings = {
     hideUpgrade: false,
     hideGemini: false,
+    hideFileMoves: false,
+    hideAskYouTube: false,
 };
 
 declare global {
@@ -73,8 +72,9 @@ const handleRuntimeMessage = (
 ): void => {
     if (
         sender.id === chrome.runtime.id
-        && message?.type === CALENDAR_DISABLE_MESSAGE_TYPE
         && window.location.hostname === CALENDAR_HOSTNAME
+        && message?.type === MESSAGE_TYPE.DISABLE_OPTIONAL_SITE
+        && message.site === OPTIONAL_SITE.CALENDAR
     ) {
         chrome.runtime.onMessage.removeListener(handleRuntimeMessage);
         cleanup();

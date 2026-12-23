@@ -1,12 +1,20 @@
 # Firefox Add-ons reviewer notes
 
-Purpose: hide the Upgrade and Ask Gemini promotional controls in Gmail, Google
-Drive and Google Docs, and Upgrade in Google Calendar once the user grants
-optional access on the onboarding page or in the popup.
+The extension hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and
+Slides headers. On Drive Home, in My Drive and in folders, it hides Ask Gemini
+and Catch me up for selected files and Catch up in file rows. My Drive and
+folders also support hiding Ask Gemini and Suggest file moves prompts. It hides the
+Docs subscription banner, the Gemini menu in Docs and Sheets and the Sheets range
+command Analyze with Gemini. Separate optional permissions
+let it hide Upgrade and Ask Gemini in the Google Calendar header, and hide
+Ask YouTube next to search and Ask below videos on desktop YouTube.
+
+On docs.google.com a `keydown` listener makes arrow keys skip hidden menu items.
+When an arrow key stops on a hidden item, the script sends the same key to that
+menu once more. It ignores all other keys and stores nothing.
 
 No extension account, payment, analytics, telemetry, remote code or network
-requests. Settings are stored locally. A Google account is needed only to use
-the Google websites.
+requests. Preferences, the state of the NEW badge and access recovery flags remain local.
 
 ## Reproduce this release
 
@@ -26,33 +34,53 @@ minified. No Git checkout is needed.
 
 ## Permissions and test steps
 
-`storage` keeps local preferences; `scripting` injects into matching tabs
-already open at install or when optional access is granted. Required hosts are
-only Gmail, Drive and Docs. Calendar host access is optional, requested only
-from the onboarding page's access button or the popup's access switch. The
-onboarding page is packaged, opens in a new tab once after installation (not
-after updates) and loads nothing remote. `tabs.create` and
-`action.getUserSettings` (only to show whether the toolbar icon is pinned) need
-no permission.
+`storage` keeps preferences, the state of the NEW badge and recovery flags local.
+`scripting` applies packaged scripts to matching tabs already open at install
+or when optional access is granted. It also registers packaged scripts for
+Calendar while the extension has access and for YouTube while it has access and
+hiding is enabled. The required hosts are mail.google.com, drive.google.com and
+docs.google.com (Docs, Sheets and Slides). Calendar and desktop YouTube each
+have an optional grant requested by a user action in the popup or on the
+onboarding page. The onboarding page
+opens in a new tab once after installation, loads nothing remote and can be
+reopened through **How it works**. `tabs.create` and
+`action.getUserSettings` (used to show whether the toolbar icon is pinned)
+require no permission.
 
-1. In Firefox Desktop, open Gmail, Drive and Docs with a consumer Google
-   account, then install the extension. The onboarding page opens; existing
-   tabs are handled without reloading once Firefox grants access to them.
-2. Where Google shows Upgrade or Ask Gemini, confirm they are hidden.
-3. Turn each popup toggle off: its control returns immediately. Turn it on: the
-   control disappears. Other header controls stay available.
-4. Reload or navigate within a Google app: settings persist and re-rendered
-   controls stay hidden.
-5. In Calendar, nothing changes before optional access is granted. Grant it
-   with "Enable in Google Calendar" on the onboarding page (reopen it from
-   "How it works" in the popup) or the popup switch: Upgrade hides without
-   reloading and both places show access as on. Revoke it with "Turn off" on
-   the page or the popup switch: Upgrade returns. Ask Gemini is not hidden in
-   Calendar.
-
-Google varies promotional controls by account, region and rollout; if a
-control is absent or ambiguous, the extension does nothing. No reviewer
-credentials are included; the extension itself needs none.
+1. In Firefox Desktop, open Gmail, Drive, Docs, Sheets and Slides, sign in and
+   install the extension. The onboarding page opens. The buttons disappear in
+   the open tabs without reloading.
+2. Where Google shows Upgrade or Ask Gemini in the header, confirm they hide.
+   Check Ask Gemini and Suggest file moves in My Drive and a folder. In both
+   views and on Drive Home, look for Catch up on file rows. Select a file and
+   check Ask Gemini and Catch me up. Check the Gemini menu in Docs and Sheets and
+   Analyze with Gemini when right-clicking a selected range in Sheets. Open
+   **Tools** in Docs or Sheets and press the Right arrow key. It skips the hidden
+   Gemini menu and opens **Extensions**.
+3. Open the popup and press the arrow next to **Ask Gemini**. The list of what is
+   hidden opens and the switch stays as it was. Turn the switch off to restore
+   these actions. Turn it on again and verify adjacent controls remain usable
+   with no empty spaces. Turn **Hide buttons** off to restore every button and
+   on to hide the same ones again. It never requests access.
+   Reload or navigate within a supported site and verify the setting persists.
+4. In Calendar, confirm the extension leaves the Upgrade button visible before
+   access is granted. Check **Calendar** next to Upgrade in the popup or turn on
+   **Hide in Google Calendar** on the onboarding page. Confirm the button hides
+   in the existing tab. Turn either control off and confirm the button returns
+   and the permission is removed.
+5. With YouTube hiding off and a signed-in account, open desktop
+   `www.youtube.com` and a video watch page. Establish that **Ask YouTube**
+   is visible next to search and **Ask** is visible below a video before
+   testing removal. Availability varies by account and rollout. Try another
+   eligible video or account if either control is missing. Record any control
+   that never appeared as unverified.
+6. Turn on the **Ask YouTube** switch in the popup or **Hide Ask YouTube** on the
+   onboarding page. Accept the browser prompt for YouTube.
+   Confirm both controls disappear in their open tabs without reloading.
+   Turn the switch off and confirm both controls and their original layout
+   return. Turn it on again to confirm hiding resumes without a permission prompt.
+   Remove YouTube access through Firefox's extension permissions to confirm
+   the controls return. Calendar access is independent.
 
 Source: https://github.com/maximtop/hide-gmail-upgrade-button (MIT).
 Support: me@maximtop.dev

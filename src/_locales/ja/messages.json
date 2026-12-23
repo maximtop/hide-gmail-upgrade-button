@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Gmail、Google ドライブ、Google ドキュメントの Upgrade ボタンと Ask Gemini ボタンに加え、Google カレンダーの Upgrade ボタンを非表示にします",
+        "message": "検索欄の横の Ask YouTube と動画の下の Ask を非表示に。Gmail、ドライブ、ドキュメントの Upgrade と Ask Gemini にも対応。",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Upgrade ボタンを非表示",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "ボタンを非表示にする",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "アクセスを許可済みのサイトのみが対象です。",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "非表示にするボタン",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Upgrade ボタンを非表示にする",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Ask Gemini ボタンを非表示にする",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Google カレンダーで有効にする",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Suggest file moves ボタンを非表示にする",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "ボタンが再び表示された場合は、Google が UI を変更したためです。拡張機能のアップデートで修正されます。",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Ask YouTube を非表示にする",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "問題を報告",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "詳細",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "プロモーション バナー",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Gemini メニュー",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "マイドライブとフォルダのツールバー",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "検索欄の横と動画の下",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "ドライブ",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "ドキュメント",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "カレンダー",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "スプレッドシート",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "スライド",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "使い方",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Hide Upgrade Button をインストールしました",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "問題を報告",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "アクセスが許可されませんでした。",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "YouTube のボタンを非表示にする設定を更新できませんでした。もう一度お試しください。",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "YouTube へのアクセスを許可すると、検索欄の横にある「Ask YouTube」と動画の下にある「Ask」を非表示にできます。",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Gmail、Google ドライブ、ドキュメント、スプレッドシート、スライドの Upgrade ボタンと Ask Gemini ボタンが非表示になりました。開いているタブを再読み込みする必要はありません。",
-        "description": "Onboarding lead line under the title."
+        "message": "すでに Gmail、Google ドライブ、ドキュメント、スプレッドシート、スライドで動作しています。",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "変更前",
@@ -55,61 +119,33 @@
         "message": "Google のヘッダーの変更前と変更後：Upgrade ボタンと Ask Gemini ボタンが消えています",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google カレンダー",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Google カレンダーで非表示にする",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "カレンダーでも Upgrade ボタンを非表示にできます。ブラウザから calendar.google.com へのアクセスを許可するよう求められます。",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "カレンダーでも Upgrade ボタンが非表示になっています。",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "なぜオプションなのでしょうか？",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "カレンダーへのアクセスは、必要な方にだけリクエストしています。必須にすると、すでにインストールしているすべてのユーザーに対して、新しいアクセスを承認するまでブラウザが拡張機能を無効にしてしまいます。",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "有効",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "オフにする",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "アクセスが許可されませんでした。いつでもやり直せます。",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "message": "カレンダーでも Upgrade ボタンを非表示にできます。calendar.google.com へのアクセスを許可するよう、ブラウザから求められます。",
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "拡張機能を固定する",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "ツールバーにあるパズルピース型の拡張機能メニューを開き、Hide Upgrade Button を固定すると、ワンクリックで設定を開けるようになります。",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "固定済み",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "ツールバーのアイコンから設定を開けます。",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "ボタンが再び表示されましたか？報告する",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "お役に立ちましたか？ストアで拡張機能を評価してください",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "ストアで拡張機能を評価",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "アナリティクスもネットワーク リクエストもありません。",

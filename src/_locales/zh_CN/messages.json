@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "隐藏 Gmail、Google 云端硬盘和 Google 文档中的 Upgrade 和 Ask Gemini 按钮，以及 Google 日历中的 Upgrade 按钮",
+        "message": "隐藏搜索框旁的 Ask YouTube 和视频下方的 Ask，以及 Gmail、云端硬盘和文档中的 Upgrade 和 Ask Gemini。",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "隐藏 Upgrade 按钮",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "隐藏按钮",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "仅限已获访问权限的网站。",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "要隐藏的按钮",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "隐藏 Upgrade 按钮",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "隐藏 Ask Gemini 按钮",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "在 Google 日历中启用",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "隐藏 Suggest file moves 按钮",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "如果按钮再次出现，说明 Google 更改了界面——修复将随扩展程序更新推出。",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "隐藏 Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
+    },
+    "popup_details": {
+        "message": "详情",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "推广横幅",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Gemini 菜单",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "“我的云端硬盘”和文件夹工具栏",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "搜索框旁和视频下方",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "云端硬盘",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "文档",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "日历",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "表格",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "幻灯片",
+        "description": "Short name of Google Slides."
+    },
+    "popup_onboarding_link": {
+        "message": "使用说明",
+        "description": "Popup link that opens the onboarding page."
     },
     "popup_report_link": {
         "message": "报告问题",
-        "description": "Popup link to the issue tracker."
+        "description": "Popup and onboarding link to the issue tracker."
     },
-    "popup_onboarding_link": {
-        "message": "工作原理",
-        "description": "Popup link that opens the onboarding page."
+    "access_declined": {
+        "message": "未获得访问权限。",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
     },
-    "onboarding_title": {
-        "message": "Hide Upgrade Button 已安装",
-        "description": "Onboarding page title and heading, shown after installation."
+    "youtube_access_failed": {
+        "message": "无法更新 YouTube 的按钮隐藏设置。请重试。",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "允许访问 YouTube，以隐藏搜索框旁的 Ask YouTube 按钮和视频下方的 Ask 按钮。",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Upgrade 和 Ask Gemini 按钮现已在 Gmail、Google 云端硬盘、文档、表格和幻灯片中隐藏。无需重新加载已打开的标签页。",
-        "description": "Onboarding lead line under the title."
+        "message": "已在 Gmail、Google 云端硬盘、文档、表格和幻灯片中生效。",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "之前",
@@ -55,61 +119,33 @@
         "message": "Google 顶部栏前后对比：Upgrade 和 Ask Gemini 按钮已消失",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google 日历",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "在 Google 日历中隐藏",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "也隐藏其中的 Upgrade 按钮。浏览器会请求您允许访问 calendar.google.com。",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "其中的 Upgrade 按钮也已隐藏。",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "为什么是可选的？",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "日历访问权限只向需要的用户申请。如果将其设为必需，浏览器会为所有已安装本扩展程序的用户停用它，直到他们批准新的访问权限。",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "已启用",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "关闭",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "未获得访问权限。您可以随时重试。",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "固定扩展程序",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "打开工具栏中拼图形状的“扩展程序”菜单，固定 Hide Upgrade Button，以后只需点击一下即可打开其设置。",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "已固定",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
-        "message": "点击工具栏中的扩展程序图标即可打开设置。",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "按钮又出现了？报告问题",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "message": "点击工具栏中本扩展程序的图标即可打开设置。",
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "觉得有用？请在应用商店中为本扩展程序评分",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "请在应用商店中为本扩展程序评分",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "无数据分析，无网络请求。",

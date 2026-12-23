@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Itinatago ang Upgrade at Ask Gemini sa Gmail, Google Drive, at Google Docs, pati ang Upgrade sa Google Calendar",
+        "message": "Itago ang Ask YouTube sa tabi ng search bar, ang Ask sa ibaba ng mga video, at ang Upgrade at Ask Gemini sa Gmail, Drive, at Docs.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Itago ang button na Upgrade",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Itago ang mga button",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Sa mga site lang na may pahintulot na sa pag-access.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Mga button na itatago",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Itago ang button na Upgrade",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Itago ang button na Ask Gemini",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "I-enable sa Google Calendar",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Itago ang button na Suggest file moves",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Kung muling lumitaw ang isang button, binago ng Google ang interface — darating ang ayos sa update ng extension.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Itago ang Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Mag-ulat ng problema",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Mga detalye",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Banner ng promosyon",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Menu na Gemini",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Mga toolbar sa Aking Drive at mga folder",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Sa tabi ng search bar at sa ibaba ng mga video",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Docs",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Calendar",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Sheets",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Slides",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Paano ito gumagana",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Na-install na ang Hide Upgrade Button",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Mag-ulat ng problema",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Hindi pinayagan ang access.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Hindi na-update ang setting para itago ang mga button sa YouTube. Subukan ulit.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Payagan ang access sa YouTube para itago ang Ask YouTube sa tabi ng search bar at ang Ask sa ibaba ng mga video.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Nakatago na ngayon ang mga button na Upgrade at Ask Gemini sa Gmail, Google Drive, Docs, Sheets, at Slides. Hindi na kailangang i-reload ang mga bukas na tab.",
-        "description": "Onboarding lead line under the title."
+        "message": "Gumagana na sa Gmail, Google Drive, Docs, Sheets, at Slides.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Bago",
@@ -55,61 +119,33 @@
         "message": "Header ng Google bago at pagkatapos: wala na ang mga button na Upgrade at Ask Gemini",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google Calendar",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Itago sa Google Calendar",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Itago rin doon ang button na Upgrade. Hihilingin ng browser mo na payagan ang access sa calendar.google.com.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Nakatago na rin doon ang button na Upgrade.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Bakit ito opsyonal?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Hinihingi lang ang access sa Calendar sa mga taong nangangailangan nito. Kung gagawin itong required, idi-disable ng browser ang extension para sa lahat ng may naka-install na nito hanggang aprubahan nila ang bagong access.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Naka-enable",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "I-off",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Hindi pinayagan ang access. Puwede mong subukan ulit anumang oras.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "I-pin ang extension",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
-        "message": "Buksan ang Extensions menu na hugis puzzle piece sa toolbar at i-pin ang Hide Upgrade Button para isang click na lang ang mga setting nito.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "message": "Buksan ang hugis puzzle piece na menu ng mga extension sa toolbar at i-pin ang Hide Upgrade Button para isang click na lang ang mga setting nito.",
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Naka-pin",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "Nabubuksan ang mga setting nito mula sa icon nito sa toolbar.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "May bumalik na button? Iulat ito",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Nakatulong ba ito? I-rate ang extension sa store",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "I-rate ang extension sa store",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "Walang analytics, walang network request.",

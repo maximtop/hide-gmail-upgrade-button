@@ -22,6 +22,7 @@ import {
 import {
     AMO_APPROVAL_NOTES_FILENAME,
     AMO_APPROVAL_NOTES_OWN_LIMIT,
+    AMO_APPROVAL_NOTES_SUMMARY,
     AMO_REVIEW_NOTES_PATH,
     GECKO_ID,
     RELEASE_ASSET_PREFIX,
@@ -75,10 +76,10 @@ const STORE_CONFIG: Record<string, Record<string, string>> = {
         FIREFOX_CLIENT_SECRET: 'fixture-secret',
     },
 };
-const UNSUPPORTED_MODE: Record<string, string> = {
-    chrome: 'upload',
-    edge: 'status',
-    firefox: 'upload',
+const UNSUPPORTED_MODES: Record<string, string[]> = {
+    chrome: ['upload', 'listing-diff', 'listing'],
+    edge: ['status', 'listing-diff', 'listing'],
+    firefox: ['upload'],
 };
 const envFor = (target: string, mode = 'submit'): NodeJS.ProcessEnv => {
     return {
@@ -183,9 +184,12 @@ describe.each(STORE_TARGETS)('release preparation protocol for %s', (target) => 
         expect(() => {
             prepare({ ...envFor(target), INPUT_TAG: '--latest' });
         }).toThrow('vX.Y.Z');
-        expect(() => {
-            prepare(envFor(target, UNSUPPORTED_MODE[target] ?? ''));
-        }).toThrow('mode');
+        expect(UNSUPPORTED_MODES[target]).toBeDefined();
+        UNSUPPORTED_MODES[target]?.forEach((mode) => {
+            expect(() => {
+                prepare(envFor(target, mode));
+            }).toThrow('mode');
+        });
         expect(execFileSync).not.toHaveBeenCalled();
     });
     it.each(['isDraft', 'isPrerelease'] as const)('rejects %s without downloading', (field) => {
@@ -277,7 +281,7 @@ describe('Firefox approval notes', () => {
         prepare(envFor(Store.Firefox, DeployMode.Submit));
         const notes = writtenNotes() ?? '';
         expect(notes).toContain(`https://github.com/fixture/repository/blob/v1.2.3/${AMO_REVIEW_NOTES_PATH}`);
-        expect(notes).toContain('no remote code');
+        expect(notes).toContain(AMO_APPROVAL_NOTES_SUMMARY);
         expect(notes).not.toContain(REVIEW_INSTRUCTIONS);
         expect(amoNotesLength(notes)).toBeLessThanOrEqual(AMO_APPROVAL_NOTES_OWN_LIMIT);
     });
@@ -297,9 +301,12 @@ describe('Firefox approval notes', () => {
             expect(appendFileSync).not.toHaveBeenCalled();
         },
     );
-    it('do not block status mode, which never sends them', () => {
-        notesLimit.override = 10;
-        prepare(envFor(Store.Firefox, DeployMode.Status));
-        expect(appendFileSync).toHaveBeenCalledTimes(1);
-    });
+    it.each([DeployMode.Status, DeployMode.ListingDiff, DeployMode.Listing])(
+        'do not block %s mode, which never sends them',
+        (mode) => {
+            notesLimit.override = 10;
+            prepare(envFor(Store.Firefox, mode));
+            expect(appendFileSync).toHaveBeenCalledTimes(1);
+        },
+    );
 });

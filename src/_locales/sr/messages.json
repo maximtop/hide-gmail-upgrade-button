@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Скрива дугмад Upgrade и Ask Gemini у Gmail-у, Google диску и Google документима, као и дугме Upgrade у Google календару",
+        "message": "Скрива Ask YouTube поред претраге и Ask испод видеа, као и Upgrade и Ask Gemini у Gmail-у, Диску и Документима.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Сакриј дугме Upgrade",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Сакривај дугмад",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Само на сајтовима којима је приступ већ одобрен.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Дугмад за сакривање",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Сакривај дугме Upgrade",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Сакривај дугме Ask Gemini",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Укључи у Google календару",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Сакривај дугме Suggest file moves",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Ако се дугме поново појави, Google је променио интерфејс — исправка стиже уз ажурирање проширења.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Сакривај Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Пријави проблем",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Детаљи",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Промотивни банер",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Мени Gemini",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Траке Мог диска и фолдера",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Поред поља за претрагу и испод видео снимака",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Диск",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Документи",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Календар",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Табеле",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Презентације",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Како функционише",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Проширење Hide Upgrade Button је инсталирано",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Пријави проблем",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Приступ није дозвољен.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Није могуће ажурирати подешавање за скривање дугмади на YouTube-у. Покушајте поново.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Дозволите приступ YouTube-у да бисте сакрили дугме „Ask YouTube“ поред поља за претрагу и дугме „Ask“ испод видео снимака.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Дугмад Upgrade и Ask Gemini су сада сакривена у Gmail-у, Google диску, документима, табелама и презентацијама. Нема потребе да поново учитавате отворене картице.",
-        "description": "Onboarding lead line under the title."
+        "message": "Већ ради у Gmail-у, Google диску, Документима, Табелама и Презентацијама.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Пре",
@@ -55,61 +119,33 @@
         "message": "Заглавље Google-а пре и после: дугмади Upgrade и Ask Gemini више нема",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google календар",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Сакривај у Google календару",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Сакријте дугме Upgrade и тамо. Прегледач ће затражити да дозволите приступ сајту calendar.google.com.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Дугме Upgrade је сакривено и тамо.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Зашто је ово опционално?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Приступ календару тражи се само од оних којима је потребан. Када би био обавезан, прегледач би онемогућио проширење свима који га већ имају, све док не одобре нови приступ.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Укључено",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Искључи",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Приступ није дозвољен. Можете поново да покушате било када.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
-        "message": "Закачите проширење",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "message": "Закачите додатак",
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
-        "message": "Отворите мени проширења у облику слагалице на траци с алаткама и закачите Hide Upgrade Button да би вам његова подешавања увек била на један клик.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "message": "Отворите мени Додаци у облику слагалице на траци с алаткама и закачите Hide Upgrade Button да би вам његова подешавања увек била на један клик.",
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Закачено",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
-        "message": "Подешавања отварате преко иконе проширења на траци с алаткама.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Дугме се вратило? Пријавите проблем",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "message": "Подешавања отварате преко иконе додатка на траци с алаткама.",
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Корисно вам је? Оцените проширење у продавници",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "Оцени додатак у продавници",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "Без аналитике, без мрежних захтева.",

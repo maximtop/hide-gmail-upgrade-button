@@ -1,31 +1,45 @@
 # Privacy Policy
 
-**Hide Upgrade Button for Gmail, Drive & Docs**
+**Hide Upgrade Button for Gmail, Drive & More**
 
-Effective date: August 21, 2026
+Effective date: December 23, 2026
 
 ## Summary
 
-Hide Upgrade Button for Gmail, Drive & Docs does not collect, transmit, sell or share any
-data. It makes no network requests. The only thing it stores is your two
-on/off preferences, locally in your own browser.
+Hide Upgrade Button for Gmail, Drive & More makes no network requests.
+It does not collect, transmit, sell or share data. Preferences and the internal
+state described below stay on your device.
 
 ## What the extension processes
 
-- **Your two settings** — "Hide the Upgrade button" and "Hide the Ask Gemini
-  button" (each a single on/off value). They are stored in
-  `chrome.storage.local`, private to this extension inside your browser
-  profile, plus a copy in the extension's own local cache so the popup can
-  open instantly. Neither ever leaves your device.
-- **Header markup of supported pages, in memory only.** To find the buttons,
-  the content script inspects the header area of Gmail, Google Drive,
-  Google Docs and, when you grant optional access, Google Calendar pages
-  while they are open. Nothing it sees is recorded,
-  persisted or transmitted — it never reads your email, files or documents,
-  only the toolbar controls it exists to hide.
+- **Button choices.** Your on/off choices for Upgrade, Ask Gemini, Suggest
+  file moves and Ask YouTube are stored in `chrome.storage.local` in your
+  browser profile. The popup keeps a local copy to display them promptly.
+  When you turn **Hide buttons** off, it also remembers which buttons were
+  hidden so that the same switch can hide them again.
+- **NEW badge.** After the update that added YouTube hiding, the toolbar icon
+  shows a NEW badge until you open the popup. The extension stores whether
+  the badge is still due. Versions 0.6 and 0.7 could store the time of the
+  first opening instead. The update removes that time.
+- **Access and settings recovery.** The extension stores local markers for
+  optional-site access failures and pending restoration, plus the unsuccessful
+  on/off choice if saving a YouTube preference fails. The markers help restore
+  the controls or retry the operation.
+- **Page markup in memory.** The extension checks controls in the headers of
+  Gmail, Google Drive, Docs, Sheets, Slides and, with permission, Google Calendar.
+  On Drive Home, in My Drive and in folders, it matches toolbar and file-row
+  actions. It also matches the Docs subscription banner, the Gemini menu in
+  Docs and Sheets and the Analyze with Gemini command in the Sheets range menu.
+  With optional YouTube access and hiding enabled, it inspects markup around
+  search and the actions below videos to find the two Ask controls.
+  It never stores page HTML, viewed URLs, search
+  queries, video titles or account details.
+- **Arrow keys in menus.** On docs.google.com, the extension listens for arrow
+  keys so that menus skip hidden items. It ignores all other keys and never
+  records or stores key presses.
 
-The extension does not use `chrome.storage.sync` and does not send data to
-any server — there is no server.
+The extension uses device-local storage. It leaves email, file, document and
+calendar contents alone.
 
 ## What is not collected
 
@@ -40,17 +54,17 @@ any server — there is no server.
 
 | Permission | Why it is required |
 | --- | --- |
-| `storage` | Keep your two toggle values on your device |
-| `scripting` | Apply the extension to supported tabs that were already open when access was granted |
+| `storage` | Keep preferences, the state of the NEW badge and recovery flags on your device |
+| `scripting` | Apply the extension to supported tabs that are already open. Register its packaged scripts for Google Calendar while it has access, and for YouTube while it has access and hiding is enabled |
 | `mail.google.com`, `drive.google.com`, `docs.google.com` | Required access for the extension's original supported sites |
-| `calendar.google.com` (optional) | Works automatically after you enable Calendar once on the onboarding page or in the popup |
+| `calendar.google.com` (optional) | Hide Upgrade and Ask Gemini when you grant access on the onboarding page or in the popup. Turning off Calendar support removes this permission. |
+| `www.youtube.com` (optional) | Hide Ask YouTube next to search and Ask below videos when you grant access on the onboarding page or in the popup. Turning the Ask YouTube switch off restores both controls and keeps the permission. Revoke access in your browser’s extension settings. |
 
 ## Removing your data
 
 Uninstall the extension (`chrome://extensions` → Remove, or `about:addons` in
-Firefox). The browser deletes the extension's storage together with it —
-that is all the data there is. Hidden buttons reappear when the pages are
-next reloaded or re-rendered.
+Firefox). The browser deletes the extension's local storage. Reload
+supported pages to restore any hidden buttons.
 
 ## Changes to this policy
 
@@ -66,5 +80,5 @@ Questions or concerns: open an issue at
 ## Affiliation
 
 This project is independent. It is not affiliated with, endorsed by, or
-sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar and Gemini are
-trademarks of Google LLC and are referenced only to describe compatibility.
+sponsored by Google. Gmail, Google Drive, Google Docs, Google Sheets, Google Slides, Google Calendar, Gemini and YouTube
+are trademarks of Google LLC, referenced only to describe compatibility.

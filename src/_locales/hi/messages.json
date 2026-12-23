@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Gmail, Google Drive और Google Docs में Upgrade और Ask Gemini बटन के साथ Google Calendar में Upgrade बटन भी छिपाता है",
+        "message": "खोज के पास Ask YouTube और वीडियो के नीचे Ask छिपाएँ। Gmail, Drive और Docs में Upgrade और Ask Gemini छिपाएँ।",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Upgrade बटन छिपाएँ",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "बटन छिपाएँ",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "सिर्फ़ उन साइटों पर जिनका ऐक्सेस पहले से मिला है।",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "छिपाए जाने वाले बटन",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Upgrade बटन छिपाएँ",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Ask Gemini बटन छिपाएँ",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Google Calendar में चालू करें",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Suggest file moves बटन छिपाएँ",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "यदि कोई बटन फिर दिखे, तो Google ने इंटरफ़ेस बदला है — सुधार एक्सटेंशन के अपडेट में आएगा.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Ask YouTube छिपाएँ",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "समस्या की रिपोर्ट करें",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "विवरण",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "प्रचार बैनर",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Gemini मेन्यू",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "मेरी ड्राइव और फ़ोल्डर के टूलबार",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "खोज के बगल में और वीडियो के नीचे",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Docs",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Calendar",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Sheets",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Slides",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "यह कैसे काम करता है",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Hide Upgrade Button इंस्टॉल हो गया है",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "समस्या की रिपोर्ट करें",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "ऐक्सेस की अनुमति नहीं दी गई।",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "YouTube पर बटन छिपाने की सेटिंग अपडेट नहीं हो सकी। फिर कोशिश करें।",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "खोज के बगल में मौजूद Ask YouTube और वीडियो के नीचे मौजूद Ask बटन छिपाने के लिए YouTube का ऐक्सेस दें।",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Upgrade और Ask Gemini बटन अब Gmail, Google Drive, Docs, Sheets और Slides में छिपे हुए हैं. खुले टैब रीलोड करने की ज़रूरत नहीं है.",
-        "description": "Onboarding lead line under the title."
+        "message": "यह Gmail, Google Drive, Docs, Sheets और Slides में पहले से ही काम कर रहा है।",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "पहले",
@@ -55,64 +119,36 @@
         "message": "Google का हेडर पहले और बाद में: Upgrade और Ask Gemini बटन हट गए हैं",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google Calendar",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Google Calendar में छिपाएँ",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "वहाँ भी Upgrade बटन छिपाएँ. आपका ब्राउज़र calendar.google.com की ऐक्सेस की अनुमति माँगेगा.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "वहाँ भी Upgrade बटन छिपा हुआ है.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "यह वैकल्पिक क्यों है?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Calendar की ऐक्सेस सिर्फ़ उन्हीं लोगों से माँगी जाती है जिन्हें इसकी ज़रूरत है. इसे अनिवार्य बनाने पर ब्राउज़र उन सभी के लिए एक्सटेंशन बंद कर देता जिन्होंने इसे पहले से इंस्टॉल किया है, जब तक वे नई ऐक्सेस को मंज़ूरी न दें.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "चालू",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "बंद करें",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "ऐक्सेस की अनुमति नहीं दी गई. आप कभी भी फिर से कोशिश कर सकते हैं.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "message": "वहाँ भी Upgrade बटन छिपाएँ। आपका ब्राउज़र calendar.google.com के ऐक्सेस की अनुमति माँगेगा।",
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "एक्सटेंशन को पिन करें",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
-        "message": "टूलबार में पज़ल के टुकड़े वाला एक्सटेंशन मेन्यू खोलें और Hide Upgrade Button को पिन करें, ताकि इसकी सेटिंग बस एक क्लिक की दूरी पर रहें.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "message": "टूलबार में पज़ल के टुकड़े वाला एक्सटेंशन मेन्यू खोलें और Hide Upgrade Button को पिन करें, ताकि इसकी सेटिंग बस एक क्लिक की दूरी पर रहें।",
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "पिन किया गया",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
-        "message": "इसकी सेटिंग टूलबार में इसके आइकन से खुलती हैं.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "कोई बटन वापस आ गया? रिपोर्ट करें",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "message": "इसकी सेटिंग टूलबार में इसके आइकन से खुलती हैं।",
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "क्या यह उपयोगी लगा? स्टोर में एक्सटेंशन को रेटिंग दें",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "स्टोर में एक्सटेंशन को रेटिंग दें",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
-        "message": "न कोई एनालिटिक्स, न कोई नेटवर्क अनुरोध.",
+        "message": "न कोई एनालिटिक्स, न कोई नेटवर्क अनुरोध।",
         "description": "Onboarding one-line privacy summary."
     },
     "onboarding_privacy_link": {

@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "دکمه‌های Upgrade و Ask Gemini را در Gmail، Google Drive و Google Docs و دکمه Upgrade را نیز در تقویم Google پنهان می‌کند",
+        "message": "Ask YouTube کنار جست‌وجو و Ask زیر ویدیوها، و Upgrade و Ask Gemini در Gmail،‏ Drive و Docs را پنهان می‌کند.",
         "description": "Extension short description."
     },
     "popup_title": {
-        "message": "پنهان کردن دکمه Upgrade",
-        "description": "Popup document title."
+        "message": "پنهان کردن دکمهٔ Upgrade",
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "پنهان کردن دکمه‌ها",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "فقط در سایت‌هایی که افزونه از قبل به آن‌ها دسترسی دارد.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "دکمه‌های قابل پنهان‌سازی",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
-        "message": "پنهان کردن دکمه Upgrade",
-        "description": "Label of the Upgrade toggle."
+        "message": "پنهان کردن دکمهٔ Upgrade",
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
-        "message": "پنهان کردن دکمه Ask Gemini",
-        "description": "Label of the Ask Gemini toggle."
+        "message": "پنهان کردن دکمهٔ Ask Gemini",
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "فعال کردن در تقویم Google",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "پنهان کردن دکمهٔ Suggest file moves",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "اگر دکمه‌ای دوباره ظاهر شد، Google رابط را تغییر داده است — اصلاح در به‌روزرسانی بعدی افزونه ارائه می‌شود.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "پنهان کردن دکمهٔ Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "گزارش مشکل",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "جزئیات",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "بنر تبلیغاتی",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "منوی Gemini",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "نوار ابزار درایو من و پوشه‌ها",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "کنار کادر جست‌وجو و زیر ویدیوها",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "سندنگار",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "تقویم",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "کاربرگ‌نگار",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "اسلایدنگار",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "چطور کار می‌کند",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Hide Upgrade Button نصب شد",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "گزارش مشکل",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "اجازهٔ دسترسی داده نشد.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "تنظیم پنهان کردن دکمه‌ها در YouTube به‌روزرسانی نشد. دوباره امتحان کنید.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "دسترسی به YouTube را مجاز کنید تا دکمهٔ «Ask YouTube» کنار کادر جست‌وجو و دکمهٔ «Ask» زیر ویدیوها پنهان شوند.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "دکمه‌های Upgrade و Ask Gemini اکنون در Gmail، Google Drive، Docs، Sheets و Slides پنهان هستند. نیازی به بارگذاری مجدد برگه‌های باز نیست.",
-        "description": "Onboarding lead line under the title."
+        "message": "هم‌اکنون در Gmail،‏ Google Drive، سندنگار، کاربرگ‌نگار و اسلایدنگار کار می‌کند.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "قبل",
@@ -55,61 +119,33 @@
         "message": "نوار بالای Google قبل و بعد: دکمه‌های Upgrade و Ask Gemini حذف شده‌اند",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "تقویم Google",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "پنهان کردن در تقویم Google",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "دکمه Upgrade را آنجا هم پنهان کنید. مرورگر از شما می‌خواهد اجازه دسترسی به calendar.google.com را بدهید.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "دکمه Upgrade آنجا هم پنهان است.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "چرا اختیاری است؟",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "دسترسی به تقویم فقط از کسانی درخواست می‌شود که به آن نیاز دارند. اگر اجباری بود، مرورگر افزونه را برای همه کسانی که از قبل آن را دارند غیرفعال می‌کرد تا زمانی که دسترسی جدید را تأیید کنند.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "فعال",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "خاموش کردن",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "اجازه دسترسی داده نشد. هر زمان خواستید می‌توانید دوباره امتحان کنید.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "message": "دکمهٔ Upgrade را آنجا هم پنهان کنید. مرورگر از شما می‌خواهد اجازهٔ دسترسی به calendar.google.com را بدهید.",
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "سنجاق کردن افزونه",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
-        "message": "منوی افزونه‌ها (تکه پازل) را در نوار ابزار باز کنید و Hide Upgrade Button را سنجاق کنید تا تنظیماتش همیشه با یک کلیک در دسترس باشد.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "message": "منوی افزونه‌ها (تکهٔ پازل) را در نوار ابزار باز کنید و Hide Upgrade Button را سنجاق کنید تا تنظیماتش همیشه با یک کلیک در دسترس باشد.",
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "سنجاق‌شده",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "تنظیماتش از نماد آن در نوار ابزار باز می‌شود.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "دکمه‌ای دوباره ظاهر شد؟ گزارش دهید",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "مفید بود؟ به افزونه در فروشگاه امتیاز دهید",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "امتیاز دادن به افزونه در فروشگاه",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "بدون تحلیل آماری و بدون درخواست شبکه.",

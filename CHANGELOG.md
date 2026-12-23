@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.7.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.6.0...v0.7.0) (2026-12-22)
+
+
+### Features
+
+* expand Gemini hiding and group popup choices (MT-1624) ([#48](https://github.com/maximtop/hide-gmail-upgrade-button/issues/48)) ([d4985fb](https://github.com/maximtop/hide-gmail-upgrade-button/commit/d4985fbcc532ff2b718eddb052880c40990ebc27))
+
+## [0.6.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.5.0...v0.6.0) (2026-12-12)
+
+
+### Features
+
+* hide Ask YouTube next to search and Ask below videos ([#44](https://github.com/maximtop/hide-gmail-upgrade-button/issues/44)) ([#45](https://github.com/maximtop/hide-gmail-upgrade-button/issues/45)) ([3baa1f9](https://github.com/maximtop/hide-gmail-upgrade-button/commit/3baa1f96ec0b84a1896fafa65829df93388bb533))
+
+## [0.5.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.4.1...v0.5.0) (2026-11-29)
+
+
+### Features
+
+* hide the My Drive Ask Gemini and Suggest file moves chips ([#5](https://github.com/maximtop/hide-gmail-upgrade-button/issues/5)) ([#42](https://github.com/maximtop/hide-gmail-upgrade-button/issues/42)) ([51e2836](https://github.com/maximtop/hide-gmail-upgrade-button/commit/51e283630b6fbb5e798f816a509834588bf6d61d))
+
+## [0.4.1](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.4.0...v0.4.1) (2026-11-27)
+
+
+### Features
+
+* link button reports to a version-prefilled issue form (MT-33, [#37](https://github.com/maximtop/hide-gmail-upgrade-button/issues/37)) ([a0133cb](https://github.com/maximtop/hide-gmail-upgrade-button/commit/a0133cbcaca32025b8b879cd91deba2fc26723ee))
+
 ## [0.4.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.3.1...v0.4.0) (2026-10-01)
 
 

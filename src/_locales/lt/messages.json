@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Paslepia „Upgrade“ ir „Ask Gemini“ „Gmail“, „Google“ diske ir „Google“ dokumentuose, taip pat „Upgrade“ „Google“ kalendoriuje",
+        "message": "Slepia „Ask YouTube“ prie paieškos, „Ask“ po vaizdo įrašais, „Upgrade“ ir „Ask Gemini“ sistemoje „Gmail“, Diske ir Dokumentuose.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Slėpti mygtuką „Upgrade“",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Slėpti mygtukus",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Tik svetainėse, prie kurių prieiga jau suteikta.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Slepiami mygtukai",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Slėpti mygtuką „Upgrade“",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Slėpti mygtuką „Ask Gemini“",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Įgalinti „Google“ kalendoriuje",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Slėpti mygtuką „Suggest file moves“",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Jei mygtukas vėl pasirodė, „Google“ pakeitė sąsają — pataisymas atkeliaus su plėtinio atnaujinimu.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Slėpti „Ask YouTube“",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Pranešti apie problemą",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Išsamiau",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Reklamjuostė",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "„Gemini“ meniu",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Mano Disko ir aplankų įrankių juostos",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Šalia paieškos laukelio ir po vaizdo įrašais",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Diskas",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokumentai",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Kalendorius",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Skaičiuoklės",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Skaidrės",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Kaip tai veikia",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Plėtinys „Hide Upgrade Button“ įdiegtas",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Pranešti apie problemą",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Prieiga nesuteikta.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Nepavyko atnaujinti „YouTube“ mygtukų slėpimo nuostatos. Bandykite dar kartą.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Suteikite prieigą prie „YouTube“, kad būtų paslėptas „Ask YouTube“ šalia paieškos laukelio ir „Ask“ po vaizdo įrašais.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Mygtukai „Upgrade“ ir „Ask Gemini“ dabar paslėpti „Gmail“, „Google“ diske, dokumentuose, skaičiuoklėse ir skaidrėse. Atidarytų skirtukų iš naujo įkelti nereikia.",
-        "description": "Onboarding lead line under the title."
+        "message": "Jau veikia sistemoje „Gmail“, „Google“ diske, Dokumentuose, Skaičiuoklėse ir Skaidrėse.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Prieš",
@@ -55,61 +119,33 @@
         "message": "„Google“ antraštė prieš ir po: mygtukų „Upgrade“ ir „Ask Gemini“ nebėra",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "„Google“ kalendorius",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Slėpti „Google“ kalendoriuje",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "Paslėpkite mygtuką „Upgrade“ ir kalendoriuje. Naršyklė paprašys leisti prieigą prie calendar.google.com.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Mygtukas „Upgrade“ paslėptas ir kalendoriuje.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Kodėl tai neprivaloma?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Prieigos prie kalendoriaus prašoma tik tų, kuriems jos reikia. Jei ji būtų privaloma, naršyklė išjungtų plėtinį visiems, kurie jį jau įdiegė, kol jie nepatvirtintų naujos prieigos.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Įgalinta",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Išjungti",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Prieiga nebuvo leista. Galite bandyti dar kartą bet kada.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "message": "Paslėpkite mygtuką „Upgrade“ ir Kalendoriuje. Naršyklė paprašys leisti prieigą prie calendar.google.com.",
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "Prisekite plėtinį",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "Atidarykite dėlionės formos plėtinių meniu įrankių juostoje ir prisekite „Hide Upgrade Button“, kad jo nustatymai visada būtų pasiekiami vienu spustelėjimu.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Prisegta",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "Plėtinio nustatymai atsidaro spustelėjus jo piktogramą įrankių juostoje.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Mygtukas vėl pasirodė? Praneškite",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Plėtinys naudingas? Įvertinkite jį parduotuvėje",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "Įvertinti plėtinį parduotuvėje",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "Jokios analitikos, jokių tinklo užklausų.",

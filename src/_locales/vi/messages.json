@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Ẩn các nút Upgrade và Ask Gemini trong Gmail, Google Drive và Google Tài liệu, cùng nút Upgrade trong Lịch Google",
+        "message": "Ẩn Ask YouTube cạnh ô tìm kiếm, Ask bên dưới video và các nút Upgrade, Ask Gemini trong Gmail, Drive và Tài liệu.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Ẩn nút Upgrade",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Ẩn các nút",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Chỉ trên những trang web đã được cấp quyền truy cập.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Các nút cần ẩn",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Ẩn nút Upgrade",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Ẩn nút Ask Gemini",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Bật trong Lịch Google",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Ẩn nút Suggest file moves",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Nếu một nút xuất hiện lại, Google đã thay đổi giao diện — bản sửa sẽ có trong bản cập nhật tiện ích.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Ẩn Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Báo cáo sự cố",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Chi tiết",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Biểu ngữ quảng cáo",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Trình đơn Gemini",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Thanh công cụ của Drive của tôi và thư mục",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Bên cạnh ô tìm kiếm và bên dưới video",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Tài liệu",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Lịch",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Trang tính",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Trang trình bày",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Cách hoạt động",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Đã cài đặt Hide Upgrade Button",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Báo cáo sự cố",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Quyền truy cập chưa được cấp.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Không thể cập nhật chế độ ẩn các nút trên YouTube. Hãy thử lại.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Cho phép truy cập YouTube để ẩn nút Ask YouTube bên cạnh ô tìm kiếm và nút Ask bên dưới video.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Các nút Upgrade và Ask Gemini giờ đã được ẩn trong Gmail, Google Drive, Tài liệu, Trang tính và Trang trình bày. Không cần tải lại các thẻ đang mở.",
-        "description": "Onboarding lead line under the title."
+        "message": "Đã hoạt động trong Gmail, Google Drive, Tài liệu, Trang tính và Trang trình bày.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Trước",
@@ -55,64 +119,36 @@
         "message": "Thanh tiêu đề Google trước và sau: các nút Upgrade và Ask Gemini đã biến mất",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Lịch Google",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Ẩn trong Lịch Google",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Ẩn cả nút Upgrade ở đó. Trình duyệt sẽ yêu cầu bạn cho phép truy cập calendar.google.com.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Nút Upgrade cũng đã được ẩn ở đó.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Tại sao đây là tùy chọn?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Quyền truy cập Lịch chỉ được yêu cầu từ những người cần đến. Nếu bắt buộc, trình duyệt sẽ tắt tiện ích đối với tất cả những ai đã có tiện ích cho đến khi họ chấp thuận quyền truy cập mới.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Đã bật",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Tắt",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Quyền truy cập chưa được cho phép. Bạn có thể thử lại bất cứ lúc nào.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "Ghim tiện ích",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
-        "message": "Mở menu Tiện ích hình mảnh ghép trên thanh công cụ và ghim Hide Upgrade Button để mở cài đặt chỉ với một cú nhấp.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "message": "Mở trình đơn Tiện ích hình mảnh ghép trên thanh công cụ và ghim Hide Upgrade Button để mở cài đặt chỉ với một cú nhấp.",
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Đã ghim",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "Cài đặt được mở từ biểu tượng của tiện ích trên thanh công cụ.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Một nút xuất hiện lại? Hãy báo cáo",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Thấy hữu ích? Hãy đánh giá tiện ích trên cửa hàng",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "Đánh giá tiện ích trên cửa hàng",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
-        "message": "Không phân tích, không gửi yêu cầu mạng.",
+        "message": "Không dùng công cụ phân tích, không gửi yêu cầu mạng.",
         "description": "Onboarding one-line privacy summary."
     },
     "onboarding_privacy_link": {

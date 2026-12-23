@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Skryje tlačítka Upgrade a Ask Gemini v Gmailu, na Disku Google a v Dokumentech Google a také tlačítko Upgrade v Kalendáři Google",
+        "message": "Skryjte Ask YouTube vedle vyhledávání a Ask pod videi. Skryjte Upgrade a Ask Gemini v Gmailu, na Disku a v Dokumentech.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Skrýt tlačítko Upgrade",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Skrývat tlačítka",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Pouze na webech s již povoleným přístupem.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Tlačítka ke skrytí",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Skrývat tlačítko Upgrade",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Skrývat tlačítko Ask Gemini",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Zapnout v Kalendáři Google",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Skrývat tlačítko Suggest file moves",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Pokud se tlačítko znovu objeví, Google změnil rozhraní — oprava přijde v aktualizaci rozšíření.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Skrývat Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Nahlásit problém",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Podrobnosti",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Reklamní banner",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Nabídka Gemini",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Panely nástrojů Mého disku a složek",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Vedle vyhledávání a pod videi",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Disk",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokumenty",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Kalendář",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Tabulky",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Prezentace",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Jak to funguje",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Rozšíření Hide Upgrade Button je nainstalováno",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Nahlásit problém",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Přístup nebyl povolen.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Nastavení skrývání tlačítek na YouTube se nepodařilo změnit. Zkuste to znovu.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Povolte přístup k YouTube, abyste skryli tlačítko „Ask YouTube“ vedle vyhledávání a tlačítko „Ask“ pod videi.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Tlačítka Upgrade a Ask Gemini jsou nyní skrytá v Gmailu, na Disku Google, v Dokumentech, Tabulkách a Prezentacích Google. Otevřené karty není třeba znovu načítat.",
-        "description": "Onboarding lead line under the title."
+        "message": "Už funguje v Gmailu, na Disku Google, v Dokumentech, Tabulkách a Prezentacích Google.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Před",
@@ -55,61 +119,33 @@
         "message": "Záhlaví služeb Google před a po: tlačítka Upgrade a Ask Gemini zmizela",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Kalendář Google",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Skrývat v Kalendáři Google",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Skryjte tlačítko Upgrade i tam. Prohlížeč vás požádá o povolení přístupu ke calendar.google.com.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Tlačítko Upgrade je skryté i tam.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Proč je to volitelné?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "O přístup ke Kalendáři se žádá jen u těch, kdo ho potřebují. Kdyby byl povinný, prohlížeč by rozšíření vypnul všem, kdo ho už mají, dokud nový přístup neschválí.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Zapnuto",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Vypnout",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Přístup nebyl povolen. Můžete to kdykoli zkusit znovu.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "Připněte si rozšíření",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "Otevřete na panelu nástrojů nabídku Rozšíření (dílek skládačky) a připněte Hide Upgrade Button, abyste jeho nastavení měli vždy na jedno kliknutí.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Připnuto",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "Jeho nastavení se otevírá ikonou na panelu nástrojů.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Tlačítko se vrátilo? Nahlaste to",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Je pro vás užitečné? Ohodnoťte rozšíření v obchodě",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "Ohodnotit rozšíření v obchodě",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "Žádná analytika ani síťové požadavky.",

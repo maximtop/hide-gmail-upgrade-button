@@ -33,14 +33,32 @@ gh workflow run deploy-stores.yml -f target=firefox -f tag=vX.Y.Z -f mode=submit
 
 | Store | Modes | External effect |
 | --- | --- | --- |
-| Chrome | `validate`, `submit` | `submit` uploads and requests review with deferred publishing. |
+| Chrome | `validate`, `submit` | `submit` requests review and automatic publishing to 100% after approval by default. |
 | Edge | `validate`, `upload`, `submit` | `upload` fills the draft; `submit` also requests certification. |
-| Firefox | `validate`, `status`, `submit` | `status` reads review state; `submit` uploads package, source, and short reviewer notes that link the full instructions. |
+| Firefox | `validate`, `status`, `submit`, `listing-diff`, `listing` | `status` reads review state; `submit` uploads package, source, and short reviewer notes that link the full instructions; `listing-diff` compares the listing texts with the release; `listing` also updates the ones that differ. |
 
-Chrome still needs the final publish action after approval. Edge publishes a
-certified submission, and Firefox publishes a reviewed and signed listed
-version. A successful workflow proves only the action and state reported in its
+For Chrome, choose `publish_policy=staged` in **Deploy Chrome Web Store** or
+`chrome_publish_policy=staged` in **Deploy stores** to publish manually in the
+Developer Dashboard within 30 days of approval. If the staged version expires
+back to draft, submit the same tag for review again. A successful Chrome
+`submit` reports the state returned by the store for this submission. A
+`validate` run only verifies the release archive. Check the store separately
+for public availability.
+
+Edge publishes a certified submission, and Firefox publishes a reviewed and
+signed listed version. A successful workflow proves only the action and state reported in its
 job summary.
+
+Only Firefox has an API for listing texts. After Mozilla approves the version,
+run its workflow with `mode=listing`: it takes the summary and description from
+the source archive of that release and updates the languages that differ. The
+[release guide](RELEASE.md#firefox-listing-texts) has the details. Chrome and
+Edge texts are entered in their dashboards.
+
+```sh
+gh workflow run deploy-firefox-amo.yml -f tag=vX.Y.Z -f mode=listing-diff
+gh workflow run deploy-firefox-amo.yml -f tag=vX.Y.Z -f mode=listing
+```
 
 ## Deploy files
 
@@ -57,11 +75,15 @@ The store deployment flow consists of these files:
 - `scripts/deploy/release.ts`
 - `scripts/deploy/firefox.ts`
 - `scripts/deploy/firefox-cli.ts`
-- the matching files under `tests/deploy`
+- `scripts/deploy/firefox-listing.ts`
+- `scripts/store/convert-descriptions.ts` and `scripts/store/convert.ts`, shared
+  with `pnpm store:descriptions`
+- the matching files under `tests/deploy` and `tests/build`
 
 Repository-specific values live in `scripts/deploy/constants.ts`: the release
 asset prefix, enabled stores, Firefox extension ID, required source files,
-reviewer-notes path and summary. Build and package inputs stay in
+reviewer-notes path and summary, the paths of the listing texts and the AMO
+language names. Build and package inputs stay in
 `.github/workflows/ci.yml`; the release title stays in
 `.github/workflows/release.yml`.
 

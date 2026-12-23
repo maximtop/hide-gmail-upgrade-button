@@ -1,20 +1,35 @@
 /**
- * @file Registry of hideable header features: one entry per button the
- * extension can hide, wiring a settings key to its detector.
+ * @file Maps settings to DOM detectors and route-specific CSS rules.
  */
 
 import {
+    DOCS_GEMINI_MENU_SELECTOR,
+    DOCS_HOSTNAME,
+    DOCUMENT_PATH_PREFIX,
+    DRIVE_CATCH_UP_SELECTOR,
+    DRIVE_PRIMARY_CHIP_SELECTOR,
+    SHEETS_ANALYZE_SELECTOR,
+    SPREADSHEET_PATH_PREFIX,
+} from '../common/constants';
+
+import {
     findBannerHideTarget,
+    findDriveFileMovesChip,
+    findDriveGeminiChip,
+    findDriveSelectionGemini,
+    findDriveSelectionGeminiCandidates,
     findGeminiButton,
     findHideTarget,
     findSubscriptionPromoBanner,
+    findToolbarHideTarget,
     findUpgradeButton,
 } from './detector';
+import { getDriveRoute } from './drive-route';
 
 import type { Settings } from '../common/settings';
 
 /**
- * A hideable header feature.
+ * A hideable feature.
  */
 export interface HideFeature {
     /**
@@ -45,8 +60,37 @@ export interface HideFeature {
      * Omitted for features whose pages cannot be told apart in CSS.
      */
     prehideSelector?: string;
+
+    /**
+     * Drive surface that owns the control. The prompt chips can share a
+     * divider and a layout cell. The selection action uses its own toolbar.
+     */
+    driveToolbar?: 'prompts' | 'selection';
+
+    /**
+     * Lists every element that may become the control, displayed or not, for
+     * a Drive feature. The watcher follows changes that show or hide them
+     * or their ancestors.
+     */
+    findCandidates?: (root: Document | HTMLElement) => HTMLElement[];
 }
 
+/**
+ * Lists the primary chips of Drive toolbars, displayed or not. Both
+ * prompt chips share this pool, so a panel stays watched while Drive hides
+ * every chip in it.
+ *
+ * @param root Document or element to search in.
+ *
+ * @returns Primary chips.
+ */
+const findPrimaryChips = (root: Document | HTMLElement): HTMLElement[] => {
+    return Array.from(root.querySelectorAll<HTMLElement>(DRIVE_PRIMARY_CHIP_SELECTOR));
+};
+
+/**
+ * Controls that require DOM detection and layout-aware hiding.
+ */
 export const HIDE_FEATURES: readonly HideFeature[] = [
     {
         id: 'upgrade',
@@ -68,5 +112,90 @@ export const HIDE_FEATURES: readonly HideFeature[] = [
         settingKey: 'hideUpgrade',
         findButton: findSubscriptionPromoBanner,
         findTarget: findBannerHideTarget,
+    },
+    {
+        id: 'gemini-drive-toolbar',
+        settingKey: 'hideGemini',
+        findButton: findDriveGeminiChip,
+        findTarget: findToolbarHideTarget,
+        driveToolbar: 'prompts',
+        findCandidates: findPrimaryChips,
+    },
+    {
+        id: 'gemini-drive-selection',
+        settingKey: 'hideGemini',
+        findButton: findDriveSelectionGemini,
+        // Its layout cell collapses naturally and may contain another action.
+        findTarget: (action) => action,
+        driveToolbar: 'selection',
+        findCandidates: findDriveSelectionGeminiCandidates,
+    },
+    {
+        id: 'drive-file-moves',
+        settingKey: 'hideFileMoves',
+        findButton: findDriveFileMovesChip,
+        findTarget: findToolbarHideTarget,
+        driveToolbar: 'prompts',
+        findCandidates: findPrimaryChips,
+    },
+];
+
+/**
+ * A group of precise CSS selectors controlled by a single setting.
+ */
+interface ContextFeature {
+    /**
+     * Preference that controls this stylesheet.
+     */
+    settingKey: keyof Settings;
+
+    /**
+     * Each rule is active only on its matching pages.
+     */
+    rules: readonly {
+        /**
+         * Controls that can safely collapse without wrapper detection.
+         */
+        selector: string;
+
+        /**
+         * Matches the current host and route.
+         */
+        appliesTo: (page: Location) => boolean;
+    }[];
+}
+
+/**
+ * Checks whether the page belongs to one of the given editors.
+ *
+ * @param page Current location.
+ * @param prefixes Path prefixes of the editors.
+ *
+ * @returns Whether one of the prefixes matches.
+ */
+const isEditor = (page: Location, ...prefixes: string[]): boolean => {
+    return page.hostname === DOCS_HOSTNAME && prefixes.some((prefix) => page.pathname.startsWith(prefix));
+};
+
+/**
+ * CSS follows reused file rows and menus without tracking their inline display values.
+ */
+export const CONTEXT_FEATURES: readonly ContextFeature[] = [
+    {
+        settingKey: 'hideGemini',
+        rules: [
+            {
+                selector: DRIVE_CATCH_UP_SELECTOR,
+                appliesTo: (page) => getDriveRoute(page) !== null,
+            },
+            {
+                selector: DOCS_GEMINI_MENU_SELECTOR,
+                appliesTo: (page) => isEditor(page, DOCUMENT_PATH_PREFIX, SPREADSHEET_PATH_PREFIX),
+            },
+            {
+                selector: SHEETS_ANALYZE_SELECTOR,
+                appliesTo: (page) => isEditor(page, SPREADSHEET_PATH_PREFIX),
+            },
+        ],
     },
 ];

@@ -1,3 +1,7 @@
+/**
+ * @file Tests for the localized captions of the store pictures.
+ */
+
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -5,25 +9,26 @@ import { describe, expect, it } from 'vitest';
 
 import captions from '../../scripts/store/screenshot-captions.json';
 
-describe('screenshot captions', () => {
+describe('captions of the store pictures', () => {
     it('cover exactly the same locales as src/_locales', () => {
         const locales = fs.readdirSync(path.join(import.meta.dirname, '../../src/_locales')).sort();
 
         expect(Object.keys(captions).sort()).toEqual(locales);
     });
 
-    it('every locale has the full caption shape with non-empty texts', () => {
-        for (const [locale, entry] of Object.entries(captions)) {
-            expect(entry.headlines, locale).toHaveLength(4);
-            expect(entry.sublines, locale).toHaveLength(4);
-            expect(entry.apps, locale).toHaveLength(3);
-            expect(entry.bullets, locale).toHaveLength(3);
-            expect(entry.before.length, locale).toBeGreaterThan(0);
-            expect(entry.after.length, locale).toBeGreaterThan(0);
-            const texts = [...entry.headlines, ...entry.sublines, ...entry.apps, ...entry.bullets];
-            for (const text of texts) {
-                expect(text.trim().length, locale).toBeGreaterThan(0);
-            }
-        }
+    it.each(Object.entries(captions))('%s has a text for every place in the pictures', (_locale, pictures) => {
+        const counts = Object.fromEntries(Object.entries(pictures).map(([name, lines]) => [name, lines.length]));
+
+        expect(counts).toEqual({
+            hide: 2,
+            choose: 2,
+            places: 2,
+            private: 4,
+        });
+        expect(Object.values(pictures).flat().every((line) => line.trim() !== '')).toBe(true);
+    });
+
+    it.each(Object.entries(captions))('%s names the button that the first heading draws', (_locale, { hide }) => {
+        expect(hide[0]?.split('Upgrade')).toHaveLength(2);
     });
 });

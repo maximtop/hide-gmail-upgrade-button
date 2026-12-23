@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Gmail, Google Drive ve Google Dokümanlar’daki Upgrade ve Ask Gemini ile Google Takvim’deki Upgrade düğmelerini gizler",
+        "message": "Arama kutusu yanındaki Ask YouTube’u, video altındaki Ask’ı ve Gmail, Drive ile Dokümanlar’daki Upgrade ve Ask Gemini’yi gizler.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Upgrade düğmesini gizle",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Düğmeleri gizle",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Yalnızca erişim izni verilmiş sitelerde.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Gizlenecek düğmeler",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Upgrade düğmesini gizle",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Ask Gemini düğmesini gizle",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Google Takvim’de etkinleştir",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Suggest file moves düğmesini gizle",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Bir düğme yeniden görünürse Google arayüzü değiştirmiştir — düzeltme, uzantı güncellemesiyle gelecektir.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Ask YouTube’u gizle",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Sorun bildir",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Ayrıntılar",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Tanıtım banner’ı",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Gemini menüsü",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Drive’ım ve klasör araç çubukları",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Arama kutusunun yanında ve videoların altında",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokümanlar",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Takvim",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "E-Tablolar",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Slaytlar",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Nasıl çalışır",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Hide Upgrade Button yüklendi",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Sorun bildir",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Erişime izin verilmedi.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "YouTube’da düğmeleri gizleme ayarı güncellenemedi. Yeniden deneyin.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Arama kutusunun yanındaki “Ask YouTube” ve videoların altındaki “Ask” düğmelerini gizlemek için YouTube’a erişime izin verin.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Upgrade ve Ask Gemini düğmeleri artık Gmail, Google Drive, Dokümanlar, E-Tablolar ve Slaytlar’da gizli. Açık sekmeleri yeniden yüklemenize gerek yok.",
-        "description": "Onboarding lead line under the title."
+        "message": "Gmail, Google Drive, Dokümanlar, E‑Tablolar ve Slaytlar’da zaten çalışıyor.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Öncesi",
@@ -52,67 +116,39 @@
         "description": "Onboarding illustration label above the Google header with the buttons hidden."
     },
     "onboarding_how_image_alt": {
-        "message": "Google üst çubuğu öncesi ve sonrası: Upgrade ve Ask Gemini düğmeleri artık yok",
+        "message": "Google üst çubuğunun öncesi ve sonrası: Upgrade ve Ask Gemini düğmeleri artık yok",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google Takvim",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Google Takvim’de gizle",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Upgrade düğmesini orada da gizleyin. Tarayıcınız calendar.google.com erişimine izin vermenizi isteyecek.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Upgrade düğmesi orada da gizli.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Neden isteğe bağlı?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Takvim erişimi yalnızca buna ihtiyacı olanlardan istenir. Zorunlu olsaydı tarayıcı, uzantıya zaten sahip olan herkes için yeni erişimi onaylayana kadar uzantıyı devre dışı bırakırdı.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Etkin",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Kapat",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Erişime izin verilmedi. İstediğiniz zaman yeniden deneyebilirsiniz.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "Uzantıyı sabitleyin",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "Araç çubuğundaki yapboz parçası şeklindeki Uzantılar menüsünü açın ve ayarlarına tek tıkla ulaşmak için Hide Upgrade Button uzantısını sabitleyin.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Sabitlendi",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "Ayarları, araç çubuğundaki simgesinden açılır.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Bir düğme geri mi geldi? Bildirin",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Faydalı buldunuz mu? Uzantıyı mağazada değerlendirin",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "Uzantıyı mağazada değerlendir",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
-        "message": "Analiz yok, ağ isteği yok.",
+        "message": "Kullanım analizi yok, ağ isteği yok.",
         "description": "Onboarding one-line privacy summary."
     },
     "onboarding_privacy_link": {

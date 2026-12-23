@@ -1,47 +1,111 @@
 {
     "name": {
-        "message": "Hide Upgrade Button for Gmail, Drive & Docs",
+        "message": "Hide Upgrade Button for Gmail, Drive & More",
         "description": "Extension name."
     },
     "description": {
-        "message": "Döljer knapparna Upgrade och Ask Gemini i Gmail, Google Drive och Google Dokument samt Upgrade-knappen i Google Kalender",
+        "message": "Dölj Ask YouTube vid sökfältet och Ask under videor. Dölj Upgrade och Ask Gemini i Gmail, Drive och Dokument.",
         "description": "Extension short description."
     },
     "popup_title": {
         "message": "Dölj Upgrade-knappen",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
+    },
+    "popup_hide_buttons": {
+        "message": "Dölj knappar",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
+    },
+    "popup_hide_all_scope": {
+        "message": "Bara på webbplatser där åtkomst redan har beviljats.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
+    },
+    "popup_buttons_label": {
+        "message": "Knappar att dölja",
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
     "popup_toggle_label": {
         "message": "Dölj Upgrade-knappen",
-        "description": "Label of the Upgrade toggle."
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
     "popup_toggle_gemini_label": {
         "message": "Dölj Ask Gemini-knappen",
-        "description": "Label of the Ask Gemini toggle."
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_calendar_access_label": {
-        "message": "Aktivera i Google Kalender",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
+    "popup_toggle_file_moves_label": {
+        "message": "Dölj Suggest file moves-knappen",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_markup_note": {
-        "message": "Om en knapp dyker upp igen har Google ändrat gränssnittet — en fix kommer i en uppdatering av tillägget.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
+    "popup_toggle_youtube_label": {
+        "message": "Dölj Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_report_link": {
-        "message": "Rapportera ett problem",
-        "description": "Popup link to the issue tracker."
+    "popup_details": {
+        "message": "Detaljer",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Kampanjbanner",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Gemini-menyn",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
+    },
+    "popup_button_file_moves_scope": {
+        "message": "Verktygsfält i Min enhet och mappar",
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
+    },
+    "popup_button_ask_youtube_scope": {
+        "message": "Bredvid sökfältet och under videor",
+        "description": "Popup: where the two Ask buttons are hidden on YouTube."
+    },
+    "popup_gmail": {
+        "message": "Gmail",
+        "description": "Short service name in the popup."
+    },
+    "popup_drive": {
+        "message": "Drive",
+        "description": "Short service name in the popup."
+    },
+    "popup_docs": {
+        "message": "Dokument",
+        "description": "Short service name in the popup."
+    },
+    "popup_calendar": {
+        "message": "Kalender",
+        "description": "Short service name in the popup."
+    },
+    "popup_sheets": {
+        "message": "Kalkylark",
+        "description": "Short service name in the popup."
+    },
+    "popup_slides": {
+        "message": "Presentationer",
+        "description": "Short name of Google Slides."
     },
     "popup_onboarding_link": {
         "message": "Så fungerar det",
         "description": "Popup link that opens the onboarding page."
     },
-    "onboarding_title": {
-        "message": "Hide Upgrade Button är installerat",
-        "description": "Onboarding page title and heading, shown after installation."
+    "popup_report_link": {
+        "message": "Rapportera ett problem",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Åtkomst tilläts inte.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
+    },
+    "youtube_access_failed": {
+        "message": "Det gick inte att uppdatera inställningen för att dölja knappar på YouTube. Försök igen.",
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
+    },
+    "youtube_explanation": {
+        "message": "Tillåt åtkomst till YouTube för att dölja ”Ask YouTube” bredvid sökfältet och ”Ask” under videor.",
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Knapparna Upgrade och Ask Gemini är nu dolda i Gmail, Google Drive, Dokument, Kalkylark och Presentationer. Du behöver inte ladda om öppna flikar.",
-        "description": "Onboarding lead line under the title."
+        "message": "Fungerar redan i Gmail, Google Drive, Dokument, Kalkylark och Presentationer.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Före",
@@ -55,64 +119,36 @@
         "message": "Googles sidhuvud före och efter: knapparna Upgrade och Ask Gemini är borta",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google Kalender",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Dölj i Google Kalender",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Dölj Upgrade-knappen där också. Webbläsaren ber dig tillåta åtkomst till calendar.google.com.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Upgrade-knappen är dold där också.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Varför är det valfritt?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "Åtkomst till Kalender begärs bara av dem som behöver den. Om den vore obligatorisk skulle webbläsaren inaktivera tillägget för alla som redan har det tills de godkänner den nya åtkomsten.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Aktiverat",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Stäng av",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Åtkomst tilläts inte. Du kan försöka igen när som helst.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "Fäst tillägget",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "Öppna tilläggsmenyn (pusselbiten) i verktygsfältet och fäst Hide Upgrade Button så har du inställningarna ett klick bort.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Fäst",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "Inställningarna öppnas via tilläggets ikon i verktygsfältet.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Har en knapp kommit tillbaka? Rapportera det",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Tycker du att det är användbart? Betygsätt tillägget i butiken",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "Betygsätt tillägget i butiken",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
-        "message": "Ingen analys, inga nätverksanrop.",
+        "message": "Inga analysverktyg, inga nätverksanrop.",
         "description": "Onboarding one-line privacy summary."
     },
     "onboarding_privacy_link": {
