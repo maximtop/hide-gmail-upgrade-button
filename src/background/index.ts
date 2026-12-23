@@ -71,6 +71,19 @@ const respond = <T>(operation: Promise<T>, sendResponse: (response: T) => void, 
 };
 
 /**
+ * Makes a handler for background work whose failure nobody waits for.
+ *
+ * @param message What failed, for the log.
+ *
+ * @returns Rejection handler.
+ */
+const logFailure = (message: string): ((error: unknown) => void) => {
+    return (error) => {
+        console.debug(message, error);
+    };
+};
+
+/**
  * Runs a site's reconciliation and logs unresolved background work.
  *
  * @param site Optional integration to reconcile.
@@ -79,9 +92,7 @@ const respond = <T>(operation: Promise<T>, sendResponse: (response: T) => void, 
  * @param options.restore Record cleanup needed after a browser revocation.
  */
 const schedule = (site: OptionalSite, options?: { refresh?: boolean; restore?: boolean }): void => {
-    reconcileOptionalSite(site, options).catch((error: unknown) => {
-        console.debug(`Could not reconcile optional ${site} support:`, error);
-    });
+    reconcileOptionalSite(site, options).catch(logFailure(`Could not reconcile optional ${site} support:`));
 };
 
 /**
@@ -99,24 +110,16 @@ const schedulePermissionChange = (permissions: chrome.permissions.Permissions, r
 };
 
 chrome.runtime.onInstalled.addListener((details) => {
-    initializeYouTubeAnnouncement(details).catch((error: unknown) => {
-        console.debug('Could not initialize the YouTube announcement:', error);
-    });
-    injectIntoOpenTabs().catch((error: unknown) => {
-        console.debug('Injection into open tabs failed:', error);
-    });
-    openOnboardingOnInstall(details).catch((error: unknown) => {
-        console.debug('Could not open the onboarding page:', error);
-    });
+    initializeYouTubeAnnouncement(details).catch(logFailure('Could not initialize the YouTube announcement:'));
+    injectIntoOpenTabs().catch(logFailure('Injection after an install or update failed:'));
+    openOnboardingOnInstall(details).catch(logFailure('Could not open the onboarding page:'));
     for (const site of optionalSites) {
         schedule(site, { refresh: details.reason === 'update' });
     }
 });
 
 chrome.runtime.onStartup.addListener(() => {
-    restoreYouTubeAnnouncementBadge().catch((error: unknown) => {
-        console.debug('Could not restore the YouTube announcement badge:', error);
-    });
+    restoreYouTubeAnnouncementBadge().catch(logFailure('Could not restore the YouTube announcement badge:'));
     for (const site of optionalSites) {
         schedule(site);
     }
@@ -128,9 +131,7 @@ chrome.permissions.onAdded.addListener((permissions) => {
     // Access to the required sites can also be given later, in the browser's own settings.
     const requiredOrigins = REQUIRED_URL_PATTERNS.filter((pattern) => permissions.origins?.includes(pattern));
     if (requiredOrigins.length > 0) {
-        injectIntoOpenTabs(requiredOrigins).catch((error: unknown) => {
-            console.debug('Injection into open tabs failed:', error);
-        });
+        injectIntoOpenTabs(requiredOrigins).catch(logFailure('Injection after a grant failed:'));
     }
 });
 

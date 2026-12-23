@@ -109,7 +109,7 @@ const MAX_ANSWERS = 20;
 /**
  * Stands in for the script of 0.7.0, which an update leaves in the open tab.
  * Like the real one, it hides the buttons it knows while they are visible,
- * and takes off every other mark of the same name.
+ * takes off every other mark of the same name and keeps its rule active.
  *
  * @param known Surface names of the buttons it recognises, by element id.
  *
@@ -117,10 +117,12 @@ const MAX_ANSWERS = 20;
  */
 const startOldScript = (known: Record<string, string>): (() => number) => {
     const marker = 'data-hgub-youtube-hidden';
+    const activeMarker = 'data-hgub-youtube-active';
+    const root = document.documentElement;
     let answers = 0;
-    document.documentElement.setAttribute('data-hgub-youtube-active', '');
+    root.setAttribute(activeMarker, '');
     document.head.innerHTML = `<style>
-        :root[data-hgub-youtube-active] [${marker}] { display: none !important; }
+        :root[${activeMarker}] [${marker}] { display: none !important; }
     </style>`;
 
     const apply = (): void => {
@@ -129,7 +131,13 @@ const startOldScript = (known: Record<string, string>): (() => number) => {
             byId(id).setAttribute(marker, surface);
         });
     };
-    const observer = new MutationObserver(() => {
+    const observer = new MutationObserver((records) => {
+        if (!root.hasAttribute(activeMarker)) {
+            root.setAttribute(activeMarker, '');
+        }
+        if (records.every(({ attributeName }) => attributeName === activeMarker)) {
+            return;
+        }
         answers += 1;
         if (answers === MAX_ANSWERS) {
             observer.disconnect();
@@ -138,7 +146,7 @@ const startOldScript = (known: Record<string, string>): (() => number) => {
         observer.takeRecords();
     });
     apply();
-    observer.observe(document, { subtree: true, attributes: true, attributeFilter: [marker] });
+    observer.observe(document, { subtree: true, attributes: true, attributeFilter: [marker, activeMarker] });
     onTestFinished(() => {
         observer.disconnect();
     });
@@ -165,7 +173,7 @@ describe('YouTube control hiding', () => {
         document.body.innerHTML = masthead(searchCell('wide', '<span>YouTube に質問</span>'))
             + watchMetadata(watchCell('ask'));
         expect(findYouTubeTargets(document)).toEqual([byId('wide'), byId('ask')]);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         expect(display('wide')).toBe('none');
         expect(display('ask')).toBe('none');
@@ -178,13 +186,13 @@ describe('YouTube control hiding', () => {
         stop();
         document.body.innerHTML = masthead(searchCell('compact'));
         expect(findYouTubeTargets(document)).toEqual([byId('compact')]);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         expect(display('compact')).toBe('none');
 
         stop();
         document.body.innerHTML = masthead('') + watchMetadata(watchCell('ask'));
         expect(findYouTubeTargets(document)).toEqual([byId('ask')]);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         expect(display('ask')).toBe('none');
     });
 
@@ -192,7 +200,7 @@ describe('YouTube control hiding', () => {
         ['wide', 'Ask YouTube', '<div class="ytSpecButtonShapeNextButtonTextContent">Ask YouTube</div>'],
         ['compact', 'YouTube に質問', ''],
     ])('hides the %s search action while its icon is still loading', async (_, label, caption) => {
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         document.body.innerHTML = masthead(`
             <div client-ve-type="307188" id="loading" style="display:flex">
                 <button-view-model class="ytSpecButtonViewModelHost">
@@ -246,7 +254,7 @@ describe('YouTube control hiding', () => {
                 </div>
             </button>
         `;
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         document.body.innerHTML = watchMetadata(`
             <yt-button-view-model id="pending-ask" style="display:inline-flex">
                 <button-view-model class="you-chat-entrypoint-button">${pendingButton}</button-view-model>
@@ -270,7 +278,7 @@ describe('YouTube control hiding', () => {
 
     it('keeps Ask hidden when typing moves the action next to the focused search field', async () => {
         document.body.innerHTML = masthead(searchCell('moving'));
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         const cell = byId('moving');
         const inputBox = cell.parentElement!;
         expect(display('moving')).toBe('none');
@@ -317,7 +325,7 @@ describe('YouTube control hiding', () => {
         byId('wide').insertAdjacentHTML('beforeend', '<div id="extra" role="button" tabindex="0">Another action</div>');
         byId('ask').insertAdjacentHTML('afterend', watchCell('duplicate-ask'));
         expect(findYouTubeTargets(document)).toEqual([]);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         for (const id of ['wide', 'extra', 'ask', 'duplicate-ask', 'player', 'description', 'elsewhere']) {
             expect(display(id)).not.toBe('none');
@@ -339,7 +347,7 @@ describe('YouTube control hiding', () => {
             ${watchMetadata(watchCell('ask'))}
             <div id="inactive" hidden>${watchMetadata(watchCell('duplicate-ask'))}</div>
         `;
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         window.history.pushState(null, '', '/results?search_query=fixture');
         document.dispatchEvent(new Event('yt-navigate-finish'));
@@ -378,7 +386,7 @@ describe('YouTube control hiding', () => {
         const packaged = document.createElement('style');
         packaged.textContent = YOUTUBE_PREHIDE_CSS;
         document.head.append(packaged);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         document.body.innerHTML = `
             ${masthead(searchCell('wide'))}
             ${watchMetadata(watchCell('ask'))}
@@ -416,7 +424,7 @@ describe('YouTube control hiding', () => {
             'beforeend',
             '<div id="description-actions"><div id="actions"></div></div>',
         );
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         expect(display('wide')).toBe('none');
         expect(display('ask')).toBe('none');
@@ -445,7 +453,7 @@ describe('YouTube control hiding', () => {
         const root = document.documentElement;
         root.remove();
         try {
-            stop = startYouTubeHiding(document);
+            stop = startYouTubeHiding(document, () => true);
         } finally {
             document.append(root);
         }
@@ -464,7 +472,7 @@ describe('YouTube control hiding', () => {
 
         const path = saved.querySelector('path')!;
         path.setAttribute('d', 'M1 1Z');
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         expect(display('ask')).toBe('inline-flex');
 
         path.setAttribute('d', WATCH_PATH);
@@ -474,7 +482,7 @@ describe('YouTube control hiding', () => {
 
     it('repairs page-side removal and replacement of the marker on a still-confirmed cell', async () => {
         document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         const cell = byId('wide');
 
         expect(display('wide')).toBe('none');
@@ -492,8 +500,9 @@ describe('YouTube control hiding', () => {
 
     it('restores the page and stops once an update has cut it off from the extension', async () => {
         document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
-        stop = startYouTubeHiding(document);
-        vi.stubGlobal('chrome', { runtime: {} });
+        let alive = true;
+        stop = startYouTubeHiding(document, () => alive);
+        alive = false;
         expect(display('wide')).toBe('none');
 
         document.body.append(document.createElement('div'));
@@ -510,9 +519,10 @@ describe('YouTube control hiding', () => {
 
     it('gives the marks up to the script of the new version instead of fighting over them', async () => {
         document.body.innerHTML = masthead(searchCell('wide'));
-        stop = startYouTubeHiding(document);
+        let alive = true;
+        stop = startYouTubeHiding(document, () => alive);
         const cell = byId('wide');
-        vi.stubGlobal('chrome', { runtime: {} });
+        alive = false;
 
         // Like the new script, puts the mark back whenever it disappears.
         let repairs = 0;
@@ -542,7 +552,7 @@ describe('YouTube control hiding', () => {
     ])('shares an open tab with the script of 0.7.0 that only knows $known', async ({ known }) => {
         document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
         const answers = startOldScript(known);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         await afterMutations();
 
         expect(answers()).toBeLessThan(MAX_ANSWERS);
@@ -567,7 +577,7 @@ describe('YouTube control hiding', () => {
         saved.id = 'saved';
         saved.querySelector('button')!.textContent = 'Another action';
 
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         expect(display('wide')).toBe('none');
         expect(display('ask')).toBe('none');
 
@@ -584,7 +594,7 @@ describe('YouTube control hiding', () => {
     it('releases a wrapper when YouTube changes its native visibility or content', async () => {
         document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
         const searchButton = byId('wide').querySelector('button')!;
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         searchButton.style.visibility = 'hidden';
         byId('ask').insertAdjacentHTML('beforeend', '<button>Another action</button>');

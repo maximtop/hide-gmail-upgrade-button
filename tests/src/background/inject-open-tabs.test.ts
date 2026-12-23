@@ -87,6 +87,17 @@ describe('injectIntoOpenTabs', () => {
         });
     });
 
+    it('does not let a tab that never answers hold up the others', async () => {
+        queryMock.mockResolvedValue([{ id: 1 }, { id: 2 }]);
+        executeScriptMock.mockReturnValueOnce(new Promise(() => {}));
+
+        void injectIntoOpenTabs();
+
+        await vi.waitFor(() => {
+            expect(executeScriptMock).toHaveBeenCalledWith(expect.objectContaining({ target: { tabId: 2 } }));
+        });
+    });
+
     it('continues with remaining tabs when one injection fails', async () => {
         queryMock.mockResolvedValue([{ id: 1 }, { id: 2 }, { id: 3 }]);
         executeScriptMock

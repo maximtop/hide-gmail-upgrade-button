@@ -313,12 +313,14 @@ const watchSurface = (doc: Document, view: NonNullable<Document['defaultView']>,
 
 /**
  * Hides confirmed cells and keeps them current as YouTube updates the layout.
+ * Stops by itself and restores the page once the extension is gone.
  *
  * @param doc YouTube document.
+ * @param isExtensionAlive Whether the extension that started the script is still there.
  *
  * @returns A function that stops observing and restores the page.
  */
-export const startYouTubeHiding = (doc: Document): (() => void) => {
+export const startYouTubeHiding = (doc: Document, isExtensionAlive: () => boolean): (() => void) => {
     const view = doc.defaultView;
     if (!view) {
         return () => {
@@ -382,9 +384,9 @@ export const startYouTubeHiding = (doc: Document): (() => void) => {
     };
 
     discoveryObserver = new view.MutationObserver((records) => {
-        // Chrome leaves the script of the previous version running after an update. Checking
-        // here, before any mark is touched, keeps it from fighting the new script over them.
-        if (!chrome.runtime?.id) {
+        // Checking here, before any mark is touched, keeps a script that was cut off by an
+        // update from fighting the new one over them.
+        if (!isExtensionAlive()) {
             stop();
             return;
         }

@@ -12,6 +12,7 @@
  */
 
 import { CALENDAR_HOSTNAME, MESSAGE_TYPE, OPTIONAL_SITE } from '../common/constants';
+import { isExtensionAlive } from '../common/extension-alive';
 import { loadSettings, subscribeToSettings } from '../common/settings';
 
 import { createHidingWatcher } from './watcher';
@@ -40,7 +41,7 @@ declare global {
     }
 }
 
-const watcher = createHidingWatcher(document);
+const watcher = createHidingWatcher(document, isExtensionAlive);
 let unsubscribeFromSettings: (() => void) | undefined;
 let active = true;
 

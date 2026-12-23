@@ -34,7 +34,12 @@ import {
 import { findToolbarLeftovers } from './detector';
 import { getDriveRoute } from './drive-route';
 import { HIDE_FEATURES } from './features';
-import { hideElement, restoreAllHidden, restoreElement } from './visibility';
+import {
+    hideElement,
+    isHiddenByExtension,
+    restoreAllHidden,
+    restoreElement,
+} from './visibility';
 
 import type { DriveRoute } from './drive-route';
 import type { HideFeature } from './features';
@@ -121,11 +126,11 @@ export const touchesToolbar = (
         }
         if (
             name === 'style'
-            && (target.hasAttribute(HIDDEN_MARKER_ATTRIBUTE) || hidden.some((element) => element === target))
+            && (isHiddenByExtension(target) || hidden.some((element) => element === target))
         ) {
             // The pass writes this style itself. A page rewrite is repaired
             // by `ensureHidden`; a new pass here could fight the page forever.
-            // The marker alone means that the script of 0.7.0 hid the element. An update
+            // The marker alone means that a script of 0.5.0 to 0.7.0 hid the element. An update
             // leaves that script in the open tab, and it answers every pass with its own.
             return false;
         }
@@ -155,6 +160,11 @@ export interface DriveToolbarPass {
      * are left as is. Idempotent.
      */
     stop(): void;
+
+    /**
+     * Restores everything the pass hid.
+     */
+    release(): void;
 
     /**
      * Restores everything the pass hid, then, on supported pages, hides the unique
@@ -350,6 +360,13 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
         };
     };
 
+    const release = (): void => {
+        releaseLeftovers();
+        TOOLBAR_FEATURES.forEach((feature) => {
+            releaseFeature(feature.id);
+        });
+    };
+
     const getHidden = (): HTMLElement[] => {
         return [...leftovers, ...hiddenByFeature.values()];
     };
@@ -371,11 +388,10 @@ export const createDriveToolbarPass = (doc: Document, requestCheck: () => void):
             stopFollowingRoute = null;
         },
 
+        release,
+
         check: (settings: Settings): void => {
-            releaseLeftovers();
-            TOOLBAR_FEATURES.forEach((feature) => {
-                releaseFeature(feature.id);
-            });
+            release();
             visibilityAncestors.clear();
             if (!route) {
                 return;

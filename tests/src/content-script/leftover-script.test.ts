@@ -119,7 +119,7 @@ describe('a Drive tab left open since 0.7.0', () => {
      * after the update.
      */
     const update = (): void => {
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
     };
 

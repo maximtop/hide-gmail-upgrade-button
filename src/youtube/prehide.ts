@@ -20,7 +20,7 @@ export const YOUTUBE_ACTIVE_MARKER = 'data-hgub-ask-youtube-active';
  * would keep putting its marks back, and the tab would freeze. Firefox removes the script but not
  * its rule. With the same name on the root, that rule would hide reused copies of marked cells.
  */
-export const YOUTUBE_RETIRED_MARKERS = ['data-hgub-youtube-hidden', 'data-hgub-youtube-active'];
+export const YOUTUBE_RETIRED_MARKERS: readonly string[] = ['data-hgub-youtube-hidden', 'data-hgub-youtube-active'];
 
 /**
  * Selects only the layout cells dedicated to the two Ask buttons.

@@ -206,7 +206,7 @@ describe('My Drive toolbar variants', () => {
 
     it.each([...VARIANTS, ...NEGATIVES])('$name', async (variant) => {
         renderLiveMyDrive(variant);
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
         watcher.applySettings(DEFAULT_SETTINGS);
 
