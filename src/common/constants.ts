@@ -230,7 +230,6 @@ export const SITE_RESULT = {
     DECLINED: 'declined',
     FAILED: 'failed',
     APPLIED: 'applied',
-    SUPERSEDED: 'superseded',
 } as const;
 
 /**
@@ -239,13 +238,10 @@ export const SITE_RESULT = {
 export const MESSAGE_TYPE = {
     SAVE_SETTINGS: 'save-settings',
     DISABLE_OPTIONAL_SITE: 'disable-optional-site',
-    RECONCILE_OPTIONAL_SITE: 'reconcile-optional-site',
     REQUEST_YOUTUBE_ENABLE: 'request-youtube-enable',
     SAVE_YOUTUBE_PREFERENCE: 'save-youtube-preference',
     READ_YOUTUBE_PREFERENCE_FAILURE: 'read-youtube-preference-failure',
-    OPEN_YOUTUBE_ANNOUNCEMENT: 'open-youtube-announcement',
     FINISH_YOUTUBE_ANNOUNCEMENT: 'finish-youtube-announcement',
-    YOUTUBE_ANNOUNCEMENT_FINISHED: 'youtube-announcement-finished',
 } as const;
 
 /**
@@ -313,7 +309,7 @@ export const YOUTUBE_CONTENT_SCRIPT_FILE = 'youtube-content-script.js';
 export const YOUTUBE_PREHIDE_STYLESHEET_FILE = 'youtube-prehide.css';
 
 /**
- * Persisted markers before and after the timed YouTube announcement.
+ * Whether the toolbar icon still announces YouTube hiding with its NEW badge.
  */
 export const YOUTUBE_ANNOUNCEMENT_STATE = {
     PENDING: 'pending',
@@ -321,14 +317,9 @@ export const YOUTUBE_ANNOUNCEMENT_STATE = {
 } as const;
 
 /**
- * Local storage entry for the pending or last timed YouTube announcement.
+ * Local storage entry of that marker. Versions before 0.8 could also leave a timestamp there.
  */
 export const YOUTUBE_ANNOUNCEMENT_STORAGE_KEY = 'youtubeAnnouncement';
-
-/**
- * Maximum interval between the first announcement opening and a later popup opening.
- */
-export const YOUTUBE_ANNOUNCEMENT_DURATION_MS = 30_000;
 
 /**
  * Local storage entry for an unresolved attempt to set the YouTube preference.

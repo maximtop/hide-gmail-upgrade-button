@@ -9,81 +9,55 @@
     },
     "popup_title": {
         "message": "ซ่อนปุ่ม Upgrade",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
     },
-    "popup_toggle_label": {
-        "message": "ซ่อนปุ่ม Upgrade",
-        "description": "Label of the Upgrade toggle."
+    "popup_hide_buttons": {
+        "message": "ซ่อนปุ่ม",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
     },
-    "popup_toggle_gemini_label": {
-        "message": "ซ่อนปุ่ม Ask Gemini",
-        "description": "Label of the Ask Gemini toggle."
+    "popup_hide_all_scope": {
+        "message": "เฉพาะเว็บไซต์ที่ได้รับอนุญาตให้เข้าถึงแล้ว",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
     },
     "popup_buttons_label": {
         "message": "ปุ่มที่จะซ่อน",
-        "description": "Popup row that opens the list of buttons the extension can hide; also the heading of that list."
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
-    "popup_buttons_count": {
-        "message": "ซ่อนแล้ว $HIDDEN$ จาก $TOTAL$",
-        "description": "Popup count next to \"Buttons to hide\": how many of the listed buttons are hidden. Must read correctly for any number from 0 to the total.",
-        "placeholders": {
-            "hidden": {
-                "content": "$1",
-                "example": "2"
-            },
-            "total": {
-                "content": "$2",
-                "example": "4"
-            }
-        }
+    "popup_toggle_label": {
+        "message": "ซ่อนปุ่ม Upgrade",
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
-    "popup_back": {
-        "message": "กลับ",
-        "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
+    "popup_toggle_gemini_label": {
+        "message": "ซ่อนปุ่ม Ask Gemini",
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_button_upgrade": {
-        "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's English name in Google's interface."
+    "popup_toggle_file_moves_label": {
+        "message": "ซ่อนปุ่ม Suggest file moves",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_button_gemini": {
-        "message": "Gemini",
-        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
+    "popup_toggle_youtube_label": {
+        "message": "ซ่อน Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_button_file_moves": {
-        "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
+    "popup_details": {
+        "message": "รายละเอียด",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "แบนเนอร์โปรโมชัน",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "เมนู Gemini",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
     },
     "popup_button_file_moves_scope": {
         "message": "แถบเครื่องมือในไดรฟ์ของฉันและโฟลเดอร์",
-        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
-    },
-    "popup_button_ask_youtube": {
-        "message": "Ask YouTube",
-        "description": "Do not translate: the Ask YouTube button's English name in YouTube."
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube_scope": {
         "message": "ข้างช่องค้นหาและใต้วิดีโอ",
         "description": "Popup: where the two Ask buttons are hidden on YouTube."
-    },
-    "popup_button_ask_youtube_permission": {
-        "message": "เลือกเพื่ออนุญาตให้เข้าถึง YouTube",
-        "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
-    },
-    "popup_hide_all": {
-        "message": "ซ่อนปุ่มที่ใช้ได้ทั้งหมด",
-        "description": "Master checkbox for all authorized choices."
-    },
-    "popup_hide_all_scope": {
-        "message": "เฉพาะเว็บไซต์ที่ได้รับอนุญาตให้เข้าถึงแล้ว",
-        "description": "The master checkbox only affects sites with access."
-    },
-    "popup_details": {
-        "message": "รายละเอียด",
-        "description": "Show details for a button choice."
-    },
-    "popup_collapse": {
-        "message": "ยุบ",
-        "description": "Collapse the details for a button choice."
     },
     "popup_gmail": {
         "message": "Gmail",
@@ -101,10 +75,6 @@
         "message": "ปฏิทิน",
         "description": "Short service name in the popup."
     },
-    "popup_calendar_with_access": {
-        "message": "ปฏิทินเมื่อได้รับสิทธิ์",
-        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
-    },
     "popup_sheets": {
         "message": "ชีต",
         "description": "Short service name in the popup."
@@ -113,97 +83,29 @@
         "message": "สไลด์",
         "description": "Short name of Google Slides."
     },
-    "popup_upgrade_header": {
-        "message": "แถบด้านบน",
-        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
-    },
-    "popup_upgrade_docs": {
-        "message": "แถบด้านบน · แบนเนอร์โปรโมชัน",
-        "description": "Upgrade in Docs."
-    },
-    "popup_upgrade_calendar": {
-        "message": "แถบด้านบน · เมื่ออนุญาตให้เข้าถึง",
-        "description": "Upgrade in Calendar requires permission."
-    },
-    "popup_gemini_header": {
-        "message": "แถบด้านบน · Ask Gemini",
-        "description": "Gmail and Slides headers. Keep Google action names in English."
-    },
-    "popup_gemini_drive": {
-        "message": "แถบด้านบน · แถบเครื่องมือและแถวไฟล์ · Ask Gemini, Catch me up, Catch up",
-        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
-    },
-    "popup_gemini_docs": {
-        "message": "แถบด้านบน · Ask Gemini, เมนู · Gemini",
-        "description": "Docs header and menu bar. Keep Google action names in English."
-    },
-    "popup_gemini_sheets": {
-        "message": "แถบด้านบน · Ask Gemini, เมนู · Gemini, เมนูคลิกขวาของช่วง · Analyze with Gemini",
-        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
-    },
-    "popup_calendar_access_label": {
-        "message": "เปิดใช้ใน Google ปฏิทิน",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
-    },
-    "popup_markup_note": {
-        "message": "หากปุ่มกลับมาแสดงอีกครั้ง แสดงว่า Google เปลี่ยนอินเทอร์เฟซ — การแก้ไขจะมาพร้อมอัปเดตของส่วนขยาย",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
-    },
-    "popup_report_link": {
-        "message": "รายงานปัญหา",
-        "description": "Popup link to the issue tracker."
-    },
     "popup_onboarding_link": {
         "message": "วิธีการทำงาน",
         "description": "Popup link that opens the onboarding page."
     },
-    "youtube_access_declined": {
-        "message": "ไม่ได้รับอนุญาตให้เข้าถึง คุณลองอีกครั้งได้ในภายหลัง",
-        "description": "Status hint after the user declines or closes the YouTube access prompt."
+    "popup_report_link": {
+        "message": "รายงานปัญหา",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "ไม่ได้รับอนุญาตให้เข้าถึง",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
     },
     "youtube_access_failed": {
         "message": "อัปเดตการตั้งค่าการซ่อนปุ่มใน YouTube ไม่ได้ โปรดลองอีกครั้ง",
-        "description": "Status hint when the YouTube hiding setting could not be applied."
-    },
-    "youtube_retry": {
-        "message": "ลองอีกครั้ง",
-        "description": "Button that retries a failed change to the YouTube hiding setting."
-    },
-    "youtube_enable": {
-        "message": "เปิดใช้ใน YouTube",
-        "description": "Button that enables hiding on YouTube."
-    },
-    "youtube_enabled": {
-        "message": "เปิดใช้แล้ว",
-        "description": "Onboarding status shown while YouTube hiding is enabled."
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
     },
     "youtube_explanation": {
         "message": "อนุญาตให้เข้าถึง YouTube เพื่อซ่อนปุ่ม Ask YouTube ข้างช่องค้นหาและปุ่ม Ask ใต้วิดีโอ",
-        "description": "Explanation on onboarding and in the popup announcement. Keep the button names 'Ask YouTube' and 'Ask' untranslated."
-    },
-    "onboarding_youtube_text_on": {
-        "message": "ปุ่ม Ask YouTube ข้างช่องค้นหาและปุ่ม Ask ใต้วิดีโอถูกซ่อนแล้ว",
-        "description": "Onboarding explanation shown while YouTube hiding is enabled. Keep 'Ask YouTube' and 'Ask' untranslated."
-    },
-    "youtube_announcement_title": {
-        "message": "ซ่อน Ask YouTube",
-        "description": "Heading of the announcement for YouTube hiding. Keep 'Ask YouTube' untranslated."
-    },
-    "youtube_announcement_badge": {
-        "message": "ใหม่",
-        "description": "Short badge that marks the announced feature as new."
-    },
-    "youtube_announcement_dismiss": {
-        "message": "ปิดประกาศ",
-        "description": "Accessible label of the button that dismisses the YouTube announcement."
-    },
-    "onboarding_title": {
-        "message": "ติดตั้ง Hide Upgrade Button แล้ว",
-        "description": "Onboarding page title and heading, shown after installation."
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "ปุ่ม Upgrade และ Ask Gemini ถูกซ่อนแล้วใน Gmail, Google ไดรฟ์, เอกสาร, ชีต และสไลด์ ในไดรฟ์ของฉันและโฟลเดอร์ Suggest file moves ก็ถูกซ่อนด้วย ไม่ต้องโหลดแท็บที่เปิดอยู่ซ้ำ",
-        "description": "Onboarding lead line under the title."
+        "message": "ใช้งานได้แล้วใน Gmail, Google ไดรฟ์, เอกสาร, ชีต และสไลด์",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "ก่อน",
@@ -217,64 +119,36 @@
         "message": "ส่วนหัวของ Google ก่อนและหลัง: ปุ่ม Upgrade และ Ask Gemini หายไปแล้ว",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google ปฏิทิน",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "ซ่อนใน Google ปฏิทิน",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "ซ่อนปุ่ม Upgrade ที่นั่นด้วย เบราว์เซอร์จะขอให้คุณอนุญาตให้เข้าถึง calendar.google.com",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "ปุ่ม Upgrade ถูกซ่อนที่นั่นด้วยแล้ว",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "ทำไมจึงเป็นตัวเลือก?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "สิทธิ์เข้าถึงปฏิทินจะขอเฉพาะจากผู้ที่ต้องการใช้เท่านั้น หากบังคับให้ต้องมีสิทธิ์นี้ เบราว์เซอร์จะปิดใช้งานส่วนขยายสำหรับทุกคนที่มีส่วนขยายนี้อยู่แล้วจนกว่าจะอนุมัติสิทธิ์ใหม่",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "เปิดใช้แล้ว",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "ปิด",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "ไม่ได้รับอนุญาตให้เข้าถึง คุณลองอีกครั้งได้ทุกเมื่อ",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "message": "ซ่อนปุ่ม Upgrade ในปฏิทินด้วย เบราว์เซอร์จะขอให้คุณอนุญาตให้เข้าถึง calendar.google.com",
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "ปักหมุดส่วนขยาย",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "เปิดเมนูส่วนขยายรูปจิ๊กซอว์ในแถบเครื่องมือ แล้วปักหมุด Hide Upgrade Button เพื่อให้เปิดการตั้งค่าได้ในคลิกเดียว",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "ปักหมุดแล้ว",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "เปิดการตั้งค่าได้จากไอคอนของส่วนขยายในแถบเครื่องมือ",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "ปุ่มกลับมาแสดงอีก? รายงานปัญหา",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "มีประโยชน์ไหม? ให้คะแนนส่วนขยายในสโตร์",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "ให้คะแนนส่วนขยายในสโตร์",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
-        "message": "ไม่มีการวิเคราะห์ข้อมูล ไม่มีคำขอผ่านเครือข่าย",
+        "message": "ไม่วิเคราะห์ข้อมูลการใช้งาน ไม่ส่งคำขอผ่านเครือข่าย",
         "description": "Onboarding one-line privacy summary."
     },
     "onboarding_privacy_link": {

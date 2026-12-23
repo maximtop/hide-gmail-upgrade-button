@@ -9,81 +9,55 @@
     },
     "popup_title": {
         "message": "Ukryj przycisk Upgrade",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
     },
-    "popup_toggle_label": {
-        "message": "Ukrywaj przycisk Upgrade",
-        "description": "Label of the Upgrade toggle."
+    "popup_hide_buttons": {
+        "message": "Ukrywaj przyciski",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
     },
-    "popup_toggle_gemini_label": {
-        "message": "Ukrywaj przycisk Ask Gemini",
-        "description": "Label of the Ask Gemini toggle."
+    "popup_hide_all_scope": {
+        "message": "Tylko na stronach z przyznanym już dostępem.",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
     },
     "popup_buttons_label": {
         "message": "Przyciski do ukrycia",
-        "description": "Popup row that opens the list of buttons the extension can hide; also the heading of that list."
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
-    "popup_buttons_count": {
-        "message": "Ukryto: $HIDDEN$ z $TOTAL$",
-        "description": "Popup count next to \"Buttons to hide\": how many of the listed buttons are hidden. Must read correctly for any number from 0 to the total.",
-        "placeholders": {
-            "hidden": {
-                "content": "$1",
-                "example": "2"
-            },
-            "total": {
-                "content": "$2",
-                "example": "4"
-            }
-        }
+    "popup_toggle_label": {
+        "message": "Ukrywaj przycisk Upgrade",
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
-    "popup_back": {
-        "message": "Wstecz",
-        "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
+    "popup_toggle_gemini_label": {
+        "message": "Ukrywaj przycisk Ask Gemini",
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_button_upgrade": {
-        "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's English name in Google's interface."
+    "popup_toggle_file_moves_label": {
+        "message": "Ukrywaj przycisk Suggest file moves",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_button_gemini": {
-        "message": "Gemini",
-        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
+    "popup_toggle_youtube_label": {
+        "message": "Ukrywaj Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_button_file_moves": {
-        "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
+    "popup_details": {
+        "message": "Szczegóły",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "Baner promocyjny",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Menu Gemini",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
     },
     "popup_button_file_moves_scope": {
         "message": "Paski narzędzi Mojego dysku i folderów",
-        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
-    },
-    "popup_button_ask_youtube": {
-        "message": "Ask YouTube",
-        "description": "Do not translate: the Ask YouTube button's English name in YouTube."
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube_scope": {
         "message": "Obok pola wyszukiwania i pod filmami",
         "description": "Popup: where the two Ask buttons are hidden on YouTube."
-    },
-    "popup_button_ask_youtube_permission": {
-        "message": "Wybierz tę opcję, aby zezwolić na dostęp do YouTube.",
-        "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
-    },
-    "popup_hide_all": {
-        "message": "Ukryj wszystkie dostępne przyciski",
-        "description": "Master checkbox for all authorized choices."
-    },
-    "popup_hide_all_scope": {
-        "message": "Tylko na stronach z przyznanym już dostępem.",
-        "description": "The master checkbox only affects sites with access."
-    },
-    "popup_details": {
-        "message": "Szczegóły",
-        "description": "Show details for a button choice."
-    },
-    "popup_collapse": {
-        "message": "Zwiń",
-        "description": "Collapse the details for a button choice."
     },
     "popup_gmail": {
         "message": "Gmail",
@@ -101,10 +75,6 @@
         "message": "Kalendarz",
         "description": "Short service name in the popup."
     },
-    "popup_calendar_with_access": {
-        "message": "Kalendarz z dostępem",
-        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
-    },
     "popup_sheets": {
         "message": "Arkusze",
         "description": "Short service name in the popup."
@@ -113,97 +83,29 @@
         "message": "Prezentacje",
         "description": "Short name of Google Slides."
     },
-    "popup_upgrade_header": {
-        "message": "Nagłówek",
-        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
-    },
-    "popup_upgrade_docs": {
-        "message": "Nagłówek · baner promocyjny",
-        "description": "Upgrade in Docs."
-    },
-    "popup_upgrade_calendar": {
-        "message": "Nagłówek · Po przyznaniu dostępu",
-        "description": "Upgrade in Calendar requires permission."
-    },
-    "popup_gemini_header": {
-        "message": "Nagłówek · Ask Gemini",
-        "description": "Gmail and Slides headers. Keep Google action names in English."
-    },
-    "popup_gemini_drive": {
-        "message": "Nagłówek · Paski narzędzi i wiersze plików · Ask Gemini, Catch me up, Catch up",
-        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
-    },
-    "popup_gemini_docs": {
-        "message": "Nagłówek · Ask Gemini, menu · Gemini",
-        "description": "Docs header and menu bar. Keep Google action names in English."
-    },
-    "popup_gemini_sheets": {
-        "message": "Nagłówek · Ask Gemini, menu · Gemini, menu kontekstowe zakresu · Analyze with Gemini",
-        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
-    },
-    "popup_calendar_access_label": {
-        "message": "Włącz w Kalendarzu Google",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
-    },
-    "popup_markup_note": {
-        "message": "Jeśli przycisk znów się pojawi, Google zmieniło interfejs — poprawka pojawi się w aktualizacji rozszerzenia.",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
-    },
-    "popup_report_link": {
-        "message": "Zgłoś problem",
-        "description": "Popup link to the issue tracker."
-    },
     "popup_onboarding_link": {
         "message": "Jak to działa",
         "description": "Popup link that opens the onboarding page."
     },
-    "youtube_access_declined": {
-        "message": "Nie zezwolono na dostęp. Możesz spróbować ponownie później.",
-        "description": "Status hint after the user declines or closes the YouTube access prompt."
+    "popup_report_link": {
+        "message": "Zgłoś problem",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "Nie zezwolono na dostęp.",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
     },
     "youtube_access_failed": {
         "message": "Nie udało się zmienić ustawienia ukrywania przycisków w YouTube. Spróbuj ponownie.",
-        "description": "Status hint when the YouTube hiding setting could not be applied."
-    },
-    "youtube_retry": {
-        "message": "Spróbuj ponownie",
-        "description": "Button that retries a failed change to the YouTube hiding setting."
-    },
-    "youtube_enable": {
-        "message": "Włącz w YouTube",
-        "description": "Button that enables hiding on YouTube."
-    },
-    "youtube_enabled": {
-        "message": "Włączone",
-        "description": "Onboarding status shown while YouTube hiding is enabled."
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
     },
     "youtube_explanation": {
         "message": "Zezwól na dostęp do YouTube, aby ukryć przycisk „Ask YouTube” obok pola wyszukiwania i przycisk „Ask” pod filmami.",
-        "description": "Explanation on onboarding and in the popup announcement. Keep the button names 'Ask YouTube' and 'Ask' untranslated."
-    },
-    "onboarding_youtube_text_on": {
-        "message": "Przycisk „Ask YouTube” obok pola wyszukiwania i przycisk „Ask” pod filmami są ukryte.",
-        "description": "Onboarding explanation shown while YouTube hiding is enabled. Keep 'Ask YouTube' and 'Ask' untranslated."
-    },
-    "youtube_announcement_title": {
-        "message": "Ukryj Ask YouTube",
-        "description": "Heading of the announcement for YouTube hiding. Keep 'Ask YouTube' untranslated."
-    },
-    "youtube_announcement_badge": {
-        "message": "NOWOŚĆ",
-        "description": "Short badge that marks the announced feature as new."
-    },
-    "youtube_announcement_dismiss": {
-        "message": "Zamknij komunikat",
-        "description": "Accessible label of the button that dismisses the YouTube announcement."
-    },
-    "onboarding_title": {
-        "message": "Rozszerzenie Hide Upgrade Button zostało zainstalowane",
-        "description": "Onboarding page title and heading, shown after installation."
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Przyciski Upgrade i Ask Gemini są teraz ukryte w Gmailu, na Dysku Google oraz w Dokumentach, Arkuszach i Prezentacjach. Na Moim dysku i w folderach ukryty jest też przycisk Suggest file moves. Nie musisz przeładowywać otwartych kart.",
-        "description": "Onboarding lead line under the title."
+        "message": "Działa już w Gmailu, na Dysku Google oraz w Dokumentach, Arkuszach i Prezentacjach.",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "Przed",
@@ -217,61 +119,33 @@
         "message": "Nagłówek Google przed i po: przycisków Upgrade i Ask Gemini już nie ma",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Kalendarz Google",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "Ukrywaj w Kalendarzu Google",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "Ukryj przycisk Upgrade także w Kalendarzu. Przeglądarka poprosi o zezwolenie na dostęp do calendar.google.com.",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "Przycisk Upgrade jest ukryty także w Kalendarzu.",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "Dlaczego to opcjonalne?",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "O dostęp do Kalendarza proszone są tylko osoby, które go potrzebują. Gdyby był wymagany, przeglądarka wyłączyłaby rozszerzenie wszystkim, którzy już je mają, dopóki nie zatwierdzą nowego dostępu.",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "Włączone",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "Wyłącz",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "Nie zezwolono na dostęp. Możesz spróbować ponownie w dowolnej chwili.",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "Przypnij rozszerzenie",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "Otwórz menu rozszerzeń z ikoną puzzla na pasku narzędzi i przypnij Hide Upgrade Button, aby mieć jego ustawienia zawsze pod ręką.",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "Przypięte",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
         "message": "Ustawienia otworzysz, klikając ikonę rozszerzenia na pasku narzędzi.",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "Przycisk wrócił? Zgłoś to",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "Przydaje się? Oceń rozszerzenie w sklepie",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "Oceń rozszerzenie w sklepie",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "Bez analityki, bez żądań sieciowych.",

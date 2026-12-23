@@ -1,5 +1,5 @@
 /**
- * @file Commits explicit YouTube choices and protects reopened views from stale retries.
+ * @file Commits explicit YouTube choices and remembers a rejected write for the next opened view.
  */
 
 import { OPTIONAL_SITE, SITE_RESULT, YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY } from '../common/constants';
@@ -16,7 +16,7 @@ let pendingChoice: Promise<unknown> = Promise.resolve();
 let unsavedFailure: YouTubePreferenceFailure | undefined;
 
 /**
- * @returns The most recent retryable write failure, including an unsaved one.
+ * @returns The most recent write failure, including an unsaved one.
  */
 const readFailure = async (): Promise<YouTubePreferenceFailure | null> => {
     if (unsavedFailure) {
@@ -37,62 +37,54 @@ export const readYouTubePreferenceFailure = async (): Promise<YouTubePreferenceF
 };
 
 /**
- * A write can fail or be superseded by a more recent user choice.
+ * Writes the choice, or the record of its failure.
+ *
+ * @param enabled Desired hiding preference.
+ *
+ * @returns Whether the choice was saved.
  */
-type WriteFailure = typeof SITE_RESULT.FAILED | typeof SITE_RESULT.SUPERSEDED;
+const writeChoice = async (enabled: boolean): Promise<boolean> => {
+    let attempted: YouTubePreferenceFailure | undefined;
+    try {
+        await persistSettings({ hideAskYouTube: enabled }, async () => {
+            if (enabled && !await readOptionalSiteAccess(OPTIONAL_SITE.YOUTUBE)) {
+                throw new Error('YouTube access is required to enable hiding.');
+            }
+            attempted = { enabled };
+            return { [failureKey]: null };
+        });
+        unsavedFailure = undefined;
+        return true;
+    } catch {
+        if (attempted) {
+            unsavedFailure = attempted;
+            await chrome.storage.local.set({ [failureKey]: attempted }).then(() => {
+                unsavedFailure = undefined;
+            }, (error: unknown) => {
+                console.debug('Could not persist the YouTube preference failure:', error);
+            });
+        }
+        return false;
+    }
+};
 
 /**
  * Persists a deliberate YouTube choice after confirming any required access.
+ * Saving the current choice again also repeats unfinished work in open tabs.
  *
  * @param enabled Desired hiding preference.
- * @param retry Failed choice represented by the view, if retrying a write.
  *
  * @returns Result of the preference operation, independent of registration errors.
  */
-export const saveYouTubePreference = (
-    enabled: boolean,
-    retry?: YouTubePreferenceFailure,
-): Promise<YouTubeActionResult> => {
-    const operation = pendingChoice.then(async () => {
-        let outcome: WriteFailure = SITE_RESULT.FAILED;
-        let attempted: YouTubePreferenceFailure | undefined;
-        try {
-            await persistSettings({ hideAskYouTube: enabled }, async (current) => {
-                const previous = current.hideAskYouTube;
-                if (retry) {
-                    const failure = await readFailure();
-                    if (retry.enabled !== enabled
-                        || failure?.enabled !== enabled
-                        || failure.previous !== retry.previous
-                        || previous !== retry.previous) {
-                        outcome = SITE_RESULT.SUPERSEDED;
-                        throw new Error('The YouTube preference retry no longer matches the stored choice.');
-                    }
-                }
-                if (enabled && !await readOptionalSiteAccess(OPTIONAL_SITE.YOUTUBE)) {
-                    throw new Error('YouTube access is required to enable hiding.');
-                }
-                attempted = { enabled, previous };
-                return { [failureKey]: null };
-            });
-        } catch {
-            if (attempted) {
-                unsavedFailure = attempted;
-                await chrome.storage.local.set({ [failureKey]: attempted }).then(() => {
-                    unsavedFailure = undefined;
-                }, (error: unknown) => {
-                    console.debug('Could not persist the YouTube preference failure:', error);
-                });
-            }
-            return outcome;
-        }
-
-        unsavedFailure = undefined;
-        await reconcileOptionalSite(OPTIONAL_SITE.YOUTUBE).catch((error: unknown) => {
-            console.debug('Could not reconcile the saved YouTube preference:', error);
-        });
-        return SITE_RESULT.APPLIED;
+export const saveYouTubePreference = async (enabled: boolean): Promise<YouTubeActionResult> => {
+    const write = pendingChoice.then(() => writeChoice(enabled));
+    // Only the write is waited for: an open tab may take long to answer, and a view cannot open before that.
+    pendingChoice = write;
+    if (!await write) {
+        return SITE_RESULT.FAILED;
+    }
+    await reconcileOptionalSite(OPTIONAL_SITE.YOUTUBE).catch((error: unknown) => {
+        console.debug('Could not reconcile the saved YouTube preference:', error);
     });
-    pendingChoice = operation.catch(() => {});
-    return operation;
+    return SITE_RESULT.APPLIED;
 };

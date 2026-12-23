@@ -124,6 +124,20 @@ describe('real store descriptions', () => {
         }
     });
 
+    it.each(locales)('%s calls the switches what the popup calls them', (locale) => {
+        const catalog = JSON.parse(
+            fs.readFileSync(path.join(import.meta.dirname, '../../src/_locales', locale, 'messages.json'), 'utf8'),
+        ) as Record<string, { message: string }>;
+
+        for (const store of STORE_TARGETS) {
+            const plain = fs.readFileSync(path.join(output, store, `${locale}.txt`), 'utf8');
+
+            for (const label of ['popup_hide_buttons', 'popup_calendar']) {
+                expect(plain, store).toContain(catalog[label]?.message);
+            }
+        }
+    });
+
     it.each(locales)('Chrome %s omits the six-brand list flagged as Yellow Argon', (locale) => {
         const plain = fs.readFileSync(path.join(output, Store.Chrome, `${locale}.txt`), 'utf8');
 

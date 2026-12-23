@@ -2,7 +2,7 @@
 
 **Hide Upgrade Button for Gmail, Drive & More**
 
-Effective date: December 22, 2026
+Effective date: December 23, 2026
 
 ## Summary
 
@@ -12,13 +12,15 @@ state described below stay on your device.
 
 ## What the extension processes
 
-- **Button choices.** Your on/off choices for Upgrade, Gemini, Suggest
+- **Button choices.** Your on/off choices for Upgrade, Ask Gemini, Suggest
   file moves and Ask YouTube are stored in `chrome.storage.local` in your
-  browser profile. The extension keeps a local copy of your preferences so
-  the popup can display them promptly.
-- **YouTube announcement.** The extension stores whether the announcement is
-  pending or finished, or the time the popup first opened it. This state
-  controls how long the announcement can appear.
+  browser profile. The popup keeps a local copy to display them promptly.
+  When you turn **Hide buttons** off, it also remembers which buttons were
+  hidden so that the same switch can hide them again.
+- **NEW badge.** After the update that added YouTube hiding, the toolbar icon
+  shows a NEW badge until you open the popup. The extension stores whether
+  the badge is still due. Versions 0.6 and 0.7 could store the time of the
+  first opening instead. The update removes that time.
 - **Access and settings recovery.** The extension stores local markers for
   optional-site access failures and pending restoration, plus the unsuccessful
   on/off choice if saving a YouTube preference fails. The markers help restore
@@ -52,11 +54,11 @@ calendar contents alone.
 
 | Permission | Why it is required |
 | --- | --- |
-| `storage` | Keep preferences, announcement state and recovery flags on your device |
-| `scripting` | Apply the extension to supported tabs that were already open when access was granted |
+| `storage` | Keep preferences, the state of the NEW badge and recovery flags on your device |
+| `scripting` | Apply the extension to supported tabs that are already open. Register its packaged scripts for Google Calendar while it has access, and for YouTube while it has access and hiding is enabled |
 | `mail.google.com`, `drive.google.com`, `docs.google.com` | Required access for the extension's original supported sites |
-| `calendar.google.com` (optional) | Hide Upgrade when you grant access on the onboarding page or in the popup. Turning off Calendar support removes this permission. |
-| `www.youtube.com` (optional) | Hide Ask YouTube next to search and Ask below videos when you grant access on the onboarding page or in the popup. Unchecking Ask YouTube restores both controls and keeps the permission. Revoke access in your browser’s extension settings. |
+| `calendar.google.com` (optional) | Hide Upgrade and Ask Gemini when you grant access on the onboarding page or in the popup. Turning off Calendar support removes this permission. |
+| `www.youtube.com` (optional) | Hide Ask YouTube next to search and Ask below videos when you grant access on the onboarding page or in the popup. Turning the Ask YouTube switch off restores both controls and keeps the permission. Revoke access in your browser’s extension settings. |
 
 ## Removing your data
 

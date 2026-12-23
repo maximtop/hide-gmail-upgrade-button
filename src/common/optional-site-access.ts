@@ -6,6 +6,7 @@ import { OPTIONAL_SITE, SITE_RESULT } from './constants';
 import { OPTIONAL_SITE_FAILURE_KEYS, OPTIONAL_SITES } from './optional-sites';
 
 import type { OptionalSite } from './messages';
+import type { SiteView, SiteViewState } from './site-switch';
 
 /**
  * Reads the browser's current grant for a site.
@@ -52,10 +53,8 @@ export const requestOptionalSiteAccess = async (site: OptionalSite): Promise<Per
  *
  * @param site Optional integration.
  * @param onChange Called for an added or removed grant for this site.
- *
- * @returns Unsubscribe function.
  */
-export const subscribeToOptionalSiteAccess = (site: OptionalSite, onChange: () => void): (() => void) => {
+export const subscribeToOptionalSiteAccess = (site: OptionalSite, onChange: () => void): void => {
     const listener = (permissions: chrome.permissions.Permissions): void => {
         if (permissions.origins?.includes(OPTIONAL_SITES[site].origin)) {
             onChange();
@@ -63,10 +62,6 @@ export const subscribeToOptionalSiteAccess = (site: OptionalSite, onChange: () =
     };
     chrome.permissions.onAdded.addListener(listener);
     chrome.permissions.onRemoved.addListener(listener);
-    return () => {
-        chrome.permissions.onAdded.removeListener(listener);
-        chrome.permissions.onRemoved.removeListener(listener);
-    };
 };
 
 /**
@@ -83,17 +78,27 @@ export const readOptionalSiteFailure = async (site: OptionalSite): Promise<boole
 };
 
 /**
- * Keeps a view's Calendar controls in sync with browser access. A gesture
- * supersedes earlier reads and confirms the result after the prompt settles.
+ * Keeps a view's Calendar switch in sync with browser access: the grant is the
+ * setting. A press supersedes earlier reads and is confirmed after the prompt.
  *
- * @param render Shows the confirmed state or restores the prior choice on a read error.
+ * @param render Shows each confirmed state. Not called while access cannot be read.
  *
- * @returns Actions to initialize the view and change Calendar access.
+ * @returns Handle of the Calendar grant in this view.
  */
-export const createCalendarAccess = (render: (granted: boolean) => void) => {
+export const createCalendarAccess = (render: (state: SiteViewState) => void): SiteView => {
     const site = OPTIONAL_SITE.CALENDAR;
     let revision = 0;
     let pending = false;
+    let declined = false;
+
+    const publish = (hasAccess: boolean): void => {
+        render({
+            enabled: hasAccess,
+            hasAccess,
+            pending,
+            feedback: declined ? 'access_declined' : null,
+        });
+    };
 
     const refresh = async (): Promise<void> => {
         if (pending) {
@@ -103,7 +108,8 @@ export const createCalendarAccess = (render: (granted: boolean) => void) => {
         const current = revision;
         const granted = await readOptionalSiteAccess(site).catch(() => undefined);
         if (current === revision && granted !== undefined) {
-            render(granted);
+            declined &&= !granted;
+            publish(granted);
         }
     };
 
@@ -111,9 +117,12 @@ export const createCalendarAccess = (render: (granted: boolean) => void) => {
         void refresh();
     });
 
-    const change = async (enabled: boolean): Promise<boolean | undefined> => {
+    const change = async (enabled: boolean): Promise<void> => {
         revision += 1;
         pending = true;
+        declined = false;
+        // Off either way: while the browser asks, and at once when access is given up.
+        publish(false);
         const request = { origins: [OPTIONAL_SITES[site].origin] };
         try {
             if (enabled) {
@@ -124,11 +133,11 @@ export const createCalendarAccess = (render: (granted: boolean) => void) => {
         } catch {
             // The browser may have already changed access before reporting an error.
         }
-        const granted = await readOptionalSiteAccess(site).catch(() => undefined);
+        const granted = await readOptionalSiteAccess(site).catch(() => !enabled);
         pending = false;
-        render(granted ?? !enabled);
-        return granted;
+        declined = enabled && !granted;
+        publish(granted);
     };
 
-    return { refresh, change };
+    return { ready: refresh(), change };
 };

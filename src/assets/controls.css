@@ -1,0 +1,348 @@
+/*
+ * Shared look of the popup and the onboarding page: colours, switches, links
+ * and drawn Google buttons. The layout of each page stays in the page itself.
+ */
+
+:root {
+    color-scheme: light dark;
+    --bg: #fff;
+    --ink: #14181f;
+    --muted: #5b6472;
+    --rule: #e4e8ec;
+    --teal: #0f766e;
+    --switch-on: #0f766e;
+    --switch-edge: #7f8a98;
+    --warning: #9a4300;
+    --ghost: #e9edf0;
+    --ghost-ink: #5a6472;
+    --upgrade-bg: #dce8ff;
+    --upgrade-ink: #1d4ed8;
+    --gemini-bg: #ece7ff;
+    --gemini-ink: #5327b8;
+    --file-moves-bg: #ffeccb;
+    --file-moves-ink: #744000;
+    --file-moves-icon: #c26a00;
+    --youtube-bg: #ffe4df;
+    --youtube-ink: #a32512;
+    --youtube-icon: #dd3a1e;
+    --ease: cubic-bezier(.3, .7, .3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1b1d21;
+        --ink: #edeff2;
+        --muted: #a2aab5;
+        --rule: #2e3238;
+        --teal: #2dd4bf;
+        --switch-on: #0f9385;
+        --switch-edge: #7d8794;
+        --warning: #f5b26b;
+        --ghost: #2f343a;
+        --ghost-ink: #a9b1bc;
+        --upgrade-bg: #1f3a75;
+        --upgrade-ink: #c4d7ff;
+        --gemini-bg: #3b2c70;
+        --gemini-ink: #dcd0ff;
+        --file-moves-bg: #503713;
+        --file-moves-ink: #ffdfa6;
+        --file-moves-icon: #fbb04b;
+        --youtube-bg: #5c241a;
+        --youtube-ink: #ffd5cc;
+        --youtube-icon: #ff8a73;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+/* Languages without spaces keep words and names together. */
+:lang(ja) {
+    word-break: auto-phrase;
+}
+
+:lang(ko) {
+    word-break: keep-all;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- Asynchronous state ---------- */
+
+/* A control waits for the browser's answer invisibly, with its place kept. */
+[data-pending] {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* The initial state appears without movement. */
+body:not(.interactive) *,
+body:not(.interactive) *::before,
+body:not(.interactive) *::after {
+    transition: none !important;
+}
+
+/* ---------- Switch: hollow is off, filled is on ---------- */
+
+.switch {
+    --width: 38px;
+    --height: 22px;
+    --knob: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    position: relative;
+    width: var(--width);
+    height: var(--height);
+    margin: 0;
+    border-radius: var(--height);
+    box-shadow: inset 0 0 0 1.5px var(--switch-edge);
+    cursor: pointer;
+    transition: background-color .2s, box-shadow .2s, opacity .15s .15s;
+}
+
+.switch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc((var(--height) - var(--knob)) / 2);
+    inset-inline-start: 3px;
+    width: var(--knob);
+    height: var(--knob);
+    border-radius: 50%;
+    background: var(--switch-edge);
+    scale: .75;
+    transition: inset-inline-start .2s var(--ease), background-color .2s, scale .2s;
+}
+
+.switch:checked {
+    background: var(--switch-on);
+    box-shadow: inset 0 0 0 1.5px var(--switch-on);
+}
+
+.switch:checked::before {
+    inset-inline-start: calc(var(--width) - var(--knob) - 3px);
+    background: #fff;
+    scale: 1;
+}
+
+.switch:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+}
+
+/* Busy: the browser is asking or a change is being saved. The delay keeps a
+   quick answer from blinking. */
+input[aria-disabled="true"] {
+    opacity: .5;
+    cursor: progress;
+}
+
+/* ---------- Links under each page ---------- */
+
+footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    color: var(--teal);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+footer a:active {
+    color: var(--ink);
+}
+
+footer a:focus-visible {
+    outline: 2px solid var(--teal);
+}
+
+/* ---------- Drawn Google button, sized by its font size ---------- */
+
+/* Hidden, it loses its colour and is cut in two. The halves move apart, so the
+   slash never covers a letter, and a whole button is wider by the same amount:
+   its neighbours stay in place. */
+.google-button {
+    --start: 1em;
+    --end: 1em;
+    --gap: calc(8em / 14);
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    direction: ltr;
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    height: calc(32em / 14);
+    padding-inline: calc(var(--start) + var(--gap) / 2) calc(var(--end) + var(--gap) / 2);
+    border-radius: 99px;
+    font-weight: 600;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: background-color .2s, color .2s, padding .2s var(--ease), transform .12s;
+}
+
+.google-button svg {
+    flex: none;
+    width: calc(17em / 14);
+    height: calc(17em / 14);
+    transition: color .2s;
+}
+
+.upgrade {
+    --slash-shift: .036em;
+    background: var(--upgrade-bg);
+    color: var(--upgrade-ink);
+}
+
+.gemini,
+.youtube {
+    --start: calc(11em / 14);
+}
+
+.gemini {
+    background: var(--gemini-bg);
+    color: var(--gemini-ink);
+}
+
+.youtube {
+    background: var(--youtube-bg);
+    color: var(--youtube-ink);
+}
+
+.youtube svg {
+    color: var(--youtube-icon);
+}
+
+.file-moves {
+    --start: calc(10em / 14);
+    --end: calc(12em / 14);
+    border-radius: calc(9em / 14);
+    background: var(--file-moves-bg);
+    color: var(--file-moves-ink);
+}
+
+.file-moves svg {
+    width: calc(18em / 14);
+    height: calc(18em / 14);
+    color: var(--file-moves-icon);
+}
+
+.cut {
+    display: inline-flex;
+    justify-content: center;
+    width: 0;
+    transition: width .2s var(--ease);
+}
+
+.cut::before,
+.cut::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    width: var(--thickness);
+    height: var(--length);
+    margin-block-start: calc(var(--length) / -2);
+    translate: var(--slash-shift, .16em) 0;
+    transform: rotate(35deg) translateY(50%) scaleY(0) translateY(-50%);
+    transition: transform .22s cubic-bezier(.35, 0, .15, 1), background-color .15s;
+}
+
+/* The gap: a band in the colour of whatever lies behind the button. */
+.cut::before {
+    --length: var(--gap-length, 3.4em);
+    --thickness: var(--gap);
+    z-index: -1;
+    background: var(--behind);
+}
+
+.cut::after {
+    --length: var(--slash-length, 3.86em);
+    --thickness: var(--slash-thickness, .214em);
+    border-radius: 1em;
+    background: var(--teal);
+}
+
+.is-hidden .google-button {
+    padding-inline: var(--start) var(--end);
+    background: var(--ghost);
+    color: var(--ghost-ink);
+}
+
+.is-hidden .google-button svg {
+    color: var(--ghost-ink);
+}
+
+.is-hidden .cut {
+    width: var(--gap);
+}
+
+.is-hidden .cut::before,
+.is-hidden .cut::after {
+    transform: rotate(35deg) translateY(50%) scaleY(1) translateY(-50%);
+}
+
+/* ---------- Windows contrast themes and reduced motion ---------- */
+
+/* Contrast themes paint over every background, so the browser draws the
+   checkboxes and the slash keeps a colour of its own. */
+@media (forced-colors: active) {
+    .switch {
+        width: 24px;
+        height: 24px;
+        appearance: auto;
+        -webkit-appearance: auto;
+    }
+
+    .switch::before {
+        content: none;
+    }
+
+    .google-button {
+        outline: 1px solid;
+        outline-offset: -1px;
+    }
+
+    .cut::after {
+        background: CanvasText;
+        forced-color-adjust: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0s !important;
+        animation: none !important;
+    }
+}

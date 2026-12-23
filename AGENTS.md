@@ -8,7 +8,8 @@ Build commands, structure and environment setup live in [DEVELOPMENT.md](DEVELOP
 optional grants. Keep that list current whenever coverage changes.
 
 The background is the only writer of button choices in `chrome.storage.local`.
-The popup keeps a separate display cache.
+The popup keeps a separate display cache and the choice that its common switch
+restores in its own `localStorage`.
 
 The mutation watchers keep controls hidden across re-renders. The background
 applies the relevant packaged assets to already-open tabs after a grant. The
