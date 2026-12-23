@@ -120,9 +120,10 @@ first release, check by hand:
   optional sites from the popup and from the onboarding page, and open tabs after
   granting access;
 - open tabs after an update and after turning the extension off. In Chrome the old
-  script stops because `chrome.runtime.id` is gone. WebKit's source suggests that
-  Safari keeps the id, so the old script may stay in charge until the tab is
-  reloaded;
+  script stops because `chrome.runtime.id` is gone. WebKit 26.6.2 keeps the id and
+  the page state of the old script but cuts it off from storage, and the new script
+  does not start next to it. Buttons in such a tab stay as they were until the tab
+  is reloaded;
 - add Safari to the removal steps in `README.md` and `PRIVACY.md`, and its listing
   to `STORE_LISTING_URLS`.
 
