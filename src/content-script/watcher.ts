@@ -81,10 +81,9 @@ const CONTEXT_ATTRIBUTE = 'data-hgub-context';
 export const createHidingWatcher = (doc: Document): HidingWatcher => {
     let observer: MutationObserver | null = null;
     let settings: Settings = DEFAULT_SETTINGS;
-    // Reuse a sheet left by an earlier injection without querying the DOM on every mutation.
     const contexts = CONTEXT_FEATURES.map((feature) => ({
         ...feature,
-        style: doc.querySelector<HTMLStyleElement>(`style[${CONTEXT_ATTRIBUTE}="${feature.settingKey}"]`),
+        style: null as HTMLStyleElement | null,
     }));
 
     /**
@@ -252,6 +251,9 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             if (window.location.hostname === DOCS_HOSTNAME) {
                 stopMenuKeys = skipHiddenMenuItems(doc);
             }
+            // Replace the sheets of an earlier version instead of sharing them. If its script is
+            // still in the tab, it puts its own rules back, and the two would rewrite a shared one forever.
+            doc.querySelectorAll(`style[${CONTEXT_ATTRIBUTE}]`).forEach((sheet) => sheet.remove());
             syncContextStyles();
             checkHeader();
             drive?.check(settings);

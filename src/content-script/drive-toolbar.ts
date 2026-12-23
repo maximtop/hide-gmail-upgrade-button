@@ -81,8 +81,8 @@ const carriesToolbar = (node: Node): boolean => {
  * removals, child changes and matching attributes. An attribute rewritten
  * with the same value never counts. Panel visibility can change on an
  * ancestor outside the toolbar, so visibility attributes count on
- * candidates and their ancestors only, and `style` not on what the pass hid
- * itself. A child added to or removed from a container the
+ * candidates and their ancestors only, and `style` not on what this
+ * extension hid. A child added to or removed from a container the
  * leftovers decision examined changes that decision.
  *
  * Attribute records must carry `oldValue`.
@@ -119,9 +119,14 @@ export const touchesToolbar = (
                 || target.closest(DRIVE_TOOLBAR_SELECTOR) !== null
                 || hidden.some((element) => target.contains(element));
         }
-        if (name === 'style' && hidden.some((element) => element === target)) {
+        if (
+            name === 'style'
+            && (target.hasAttribute(HIDDEN_MARKER_ATTRIBUTE) || hidden.some((element) => element === target))
+        ) {
             // The pass writes this style itself. A page rewrite is repaired
             // by `ensureHidden`; a new pass here could fight the page forever.
+            // The marker alone means that the script of 0.7.0 hid the element. An update
+            // leaves that script in the open tab, and it answers every pass with its own.
             return false;
         }
         if (DRIVE_VISIBILITY_ATTRIBUTES.includes(name)) {

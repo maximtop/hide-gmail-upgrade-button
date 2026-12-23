@@ -804,6 +804,17 @@ describe('touchesToolbar', () => {
         expect(touchesToolbar(attribute('wrap', 'class', 'old'), hidden, ancestors, EMPTY)).toBe(true);
     });
 
+    it('ignores the style of an element that the script of an earlier version hid', () => {
+        const ancestors = new Set<Element>([byId('panel'), byId('toolbar'), byId('wrap'), byId('chip')]);
+        byId('wrap').setAttribute('style', 'display: none;');
+        expect(touchesToolbar(attribute('wrap', 'style', ''), NONE, ancestors, EMPTY)).toBe(true);
+
+        byId('wrap').setAttribute('data-hgub-hidden', 'gemini-drive-toolbar');
+
+        expect(touchesToolbar(attribute('wrap', 'style', ''), NONE, ancestors, EMPTY)).toBe(false);
+        expect(touchesToolbar(attribute('wrap', 'class', 'old'), NONE, ancestors, EMPTY)).toBe(true);
+    });
+
     it('ignores an attribute rewritten with the same value, and counts one without an old value', () => {
         const ancestors = new Set<Element>([byId('panel')]);
 

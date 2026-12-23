@@ -274,6 +274,7 @@ export const PREHIDE_STYLESHEET_FILE = 'prehide.css';
 /**
  * Marker attribute set on an element hidden by this extension.
  * Also serves as the idempotency guard for repeated hide calls.
+ * Keep the name: after an update the new script uses it to find what the previous one hid.
  */
 export const HIDDEN_MARKER_ATTRIBUTE = 'data-hgub-hidden';
 
