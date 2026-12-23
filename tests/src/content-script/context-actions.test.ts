@@ -52,7 +52,7 @@ describe('Gemini actions', () => {
                 <button id="more">More actions</button>
             </div>
             <button id="outside" aria-label="Catch up"></button>`);
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
         return { page, variant };
     };
@@ -107,7 +107,7 @@ describe('Gemini actions', () => {
         stubDrivePage('/drive/home');
         document.body.innerHTML = '<div data-hgub-context="hideGemini">Keep</div>'
             + '<div role="row"><button id="row" aria-label="Catch up"></button></div>';
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
         expect(collapsed('row')).toBe(true);
         const style = document.head.querySelector('style') as HTMLStyleElement;
@@ -127,7 +127,7 @@ describe('Gemini actions', () => {
             <button id="upgrade" role="link" aria-label="Upgrade"></button>
             <button id="other">Share</button>
         </header>`;
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
         expect(isHidden('ask')).toBe(true);
         expect(isHidden('upgrade')).toBe(true);
@@ -152,7 +152,7 @@ describe('Gemini actions', () => {
         '/spreadsheets/u/1/d/example/edit',
     ])('collapses only the Gemini menu in the menu bar of %s across remounts', (pathname) => {
         vi.stubGlobal('location', { hostname: 'docs.google.com', pathname });
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
         for (const name of ['Gemini', 'ジェミニ']) {
             renderMenuBar(name);
@@ -171,7 +171,7 @@ describe('Gemini actions', () => {
         vi.stubGlobal('location', { hostname: 'docs.google.com', pathname: '/document/d/example/edit' });
         const menuBar = renderMenuBar('Gemini');
         enableMenuKeys(menuBar, 'tools');
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
         pressKey(menuBar, 'ArrowRight');
         await sleep();
@@ -193,13 +193,29 @@ describe('Gemini actions', () => {
         expect(currentItem(menuBar)).toBe('docs-gemini-menu');
     });
 
+    it('shows the Gemini menu again when the extension is gone and arrow keys would stop on it', async () => {
+        vi.stubGlobal('WeakRef', StrongRef);
+        vi.stubGlobal('location', { hostname: 'docs.google.com', pathname: '/document/u/1/d/example/edit' });
+        renderMenuBar('Gemini');
+        let alive = true;
+        watcher = createHidingWatcher(document, () => alive);
+        watcher.start();
+        expect(collapsed('docs-gemini-menu')).toBe(true);
+        alive = false;
+
+        document.body.append(document.createElement('div'));
+        await sleep();
+
+        expect(collapsed('docs-gemini-menu')).toBe(false);
+    });
+
     it('leaves arrow keys alone outside docs.google.com', async () => {
         vi.stubGlobal('WeakRef', StrongRef);
         vi.stubGlobal('location', { hostname: 'mail.google.com', pathname: '/mail/u/0/' });
         const menuBar = renderMenuBar('Gemini');
         document.getElementById('docs-gemini-menu')?.style.setProperty('display', 'none');
         const received = enableMenuKeys(menuBar, 'tools');
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
 
         pressKey(menuBar, 'ArrowRight');
@@ -211,7 +227,7 @@ describe('Gemini actions', () => {
 
     it('isolates Analyze from Fill columns, Delete cells and Convert to table on each reopening', () => {
         vi.stubGlobal('location', { hostname: 'docs.google.com', pathname: '/spreadsheets/u/1/d/example/edit' });
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
         for (const hideGemini of [true, false, true]) {
             watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini });

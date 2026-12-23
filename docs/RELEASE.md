@@ -219,11 +219,6 @@ checked against our own limit of 2500 (surrounding whitespace trimmed, Unicode
 code points counted). `validate` and `submit` enforce it and the tests check
 it; the other modes never send notes and skip it.
 
-The initial Firefox v0.2.0 was submitted through the Developer Hub on
-2026-09-05 with matching sources and is awaiting review. Its source archive
-predates `AMO_REVIEW.md`; status checks and duplicate detection support it.
-Do not submit it again. The next release can use the workflow.
-
 #### Firefox listing texts
 
 AMO has an API for listing texts, so they need no browser. Update them after

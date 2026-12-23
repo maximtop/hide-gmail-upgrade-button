@@ -2,9 +2,10 @@
  * @file Asks for the required sites on the onboarding page of a browser that grants none at install (Safari).
  *
  * Until they are granted the extension hides nothing, so the page says that it
- * works only when the browser confirms access. Safari itself runs the packaged
- * scripts in already open tabs as soon as access is given. Bundled after the
- * page's own script, and only into builds that need it.
+ * works only when the browser confirms access. The page does not touch the open
+ * tabs: on a grant both Safari and the background run the packaged script there,
+ * and the script ignores the second run. Bundled after the page's own script, and
+ * only into builds that need it.
  */
 
 import { REQUIRED_URL_PATTERNS } from '../common/constants';

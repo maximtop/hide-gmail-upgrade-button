@@ -53,7 +53,8 @@ export interface HidingWatcher {
 
     /**
      * Stops observing and following the route, and cancels any pending
-     * check. Idempotent; hidden elements are left as is.
+     * check. Idempotent; hidden elements are left as is. The watcher also stops
+     * by itself once its extension is gone or a newer script takes the tab over.
      */
     stop(): void;
 
@@ -68,23 +69,32 @@ export interface HidingWatcher {
 
 const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.driveToolbar);
 
+/**
+ * Marks the stylesheet of a setting. Keep the name, see {@link HIDDEN_MARKER_ATTRIBUTE}.
+ */
 const CONTEXT_ATTRIBUTE = 'data-hgub-context';
+
+/**
+ * Sent on the document by a starting watcher, so that the one of an earlier version leaves
+ * the page to it. Keep the name: the two watchers come from different versions.
+ */
+const TAKEOVER_EVENT = 'hgub-takeover';
 
 /**
  * Creates a watcher that hides the enabled buttons and re-applies hiding
  * after DOM and route changes.
  *
  * @param doc Document to watch.
+ * @param isExtensionAlive Whether the extension that started the watcher is still there.
  *
  * @returns Watcher handle; starts out with {@link DEFAULT_SETTINGS}.
  */
-export const createHidingWatcher = (doc: Document): HidingWatcher => {
+export const createHidingWatcher = (doc: Document, isExtensionAlive: () => boolean): HidingWatcher => {
     let observer: MutationObserver | null = null;
     let settings: Settings = DEFAULT_SETTINGS;
-    // Reuse a sheet left by an earlier injection without querying the DOM on every mutation.
     const contexts = CONTEXT_FEATURES.map((feature) => ({
         ...feature,
-        style: doc.querySelector<HTMLStyleElement>(`style[${CONTEXT_ATTRIBUTE}="${feature.settingKey}"]`),
+        style: null as HTMLStyleElement | null,
     }));
 
     /**
@@ -118,7 +128,6 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
     let checkQueued = false;
     let headerDirty = false;
     let toolbarDirty = false;
-    let stopped = true;
     const hiddenByFeature = new Map<string, HTMLElement>();
     // Created below, once the check it requests can be scheduled.
     let drive: DriveToolbarPass | null = null;
@@ -190,18 +199,42 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
         observer?.takeRecords();
     };
 
+    const stop = (): void => {
+        doc.removeEventListener(TAKEOVER_EVENT, stop);
+        observer?.disconnect();
+        observer = null;
+        drive?.stop();
+        stopMenuKeys?.();
+    };
+
+    /**
+     * Stops for want of the extension. No newer script has taken over, or this watcher would have
+     * stopped before, and maybe none will. So what needs a running script is given back: the
+     * menu items that arrow keys have to skip, and the Drive elements that Drive may reuse.
+     * Header buttons need no script, so they stay hidden and do not flash before a new one starts.
+     */
+    const retire = (): void => {
+        stop();
+        contexts.forEach(({ style }) => style?.remove());
+        drive?.release();
+    };
+
     /**
      * Coalesces bursts into a single check per microtask — still within the
      * current frame, so hiding lands before the next paint.
      */
     const scheduleCheck = (): void => {
+        if (!isExtensionAlive()) {
+            retire();
+            return;
+        }
         if (checkQueued) {
             return;
         }
         checkQueued = true;
         queueMicrotask(() => {
             checkQueued = false;
-            if (!stopped) {
+            if (observer) {
                 runPendingChecks();
             }
         });
@@ -231,12 +264,18 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             if (observer) {
                 return;
             }
-            stopped = false;
+            doc.dispatchEvent(new Event(TAKEOVER_EVENT));
+            doc.addEventListener(TAKEOVER_EVENT, stop);
             drive?.start();
             if (window.location.hostname === DOCS_HOSTNAME) {
                 stopMenuKeys = skipHiddenMenuItems(doc);
             }
+            // Replace the sheets of an earlier version instead of sharing them. If its script is
+            // still in the tab, it puts its own rules back, and the two would rewrite a shared one forever.
+            doc.querySelectorAll(`style[${CONTEXT_ATTRIBUTE}]`).forEach((sheet) => sheet.remove());
             syncContextStyles();
+            // Release the buttons of an earlier script, so that this one finds and tracks them itself.
+            HEADER_FEATURES.forEach(({ id }) => restoreAllHidden(doc, id));
             checkHeader();
             drive?.check(settings);
             observer = new MutationObserver(handleMutations);
@@ -251,15 +290,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             });
         },
 
-        stop: (): void => {
-            stopped = true;
-            if (observer) {
-                observer.disconnect();
-                observer = null;
-            }
-            drive?.stop();
-            stopMenuKeys?.();
-        },
+        stop,
 
         applySettings: (next: Settings): void => {
             for (const feature of HEADER_FEATURES) {

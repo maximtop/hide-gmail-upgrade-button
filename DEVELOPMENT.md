@@ -118,7 +118,11 @@ first release, check by hand:
 - in Safari 16.4 and in the current version: hiding and restoring, the request on
   the onboarding page (allowed, declined, allowed from the toolbar button), both
   optional sites from the popup and from the onboarding page, and open tabs after
-  granting access and after an update;
+  granting access;
+- open tabs after an update and after turning the extension off. In Chrome the old
+  script stops because `chrome.runtime.id` is gone. WebKit's source suggests that
+  Safari keeps the id, so the old script may stay in charge until the tab is
+  reloaded;
 - add Safari to the removal steps in `README.md` and `PRIVACY.md`, and its listing
   to `STORE_LISTING_URLS`.
 

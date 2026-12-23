@@ -185,9 +185,10 @@ Single purpose
 
 `scripting`
 
-> Applies packaged scripts to already-open supported tabs at installation or
-> when optional access is granted. Registers packaged scripts for Calendar
-> while it has access and for YouTube while it has access and hiding is enabled.
+> Applies packaged scripts to already-open supported tabs at installation,
+> after an update, when access is granted and when Ask YouTube hiding is turned
+> back on. Registers packaged scripts for Calendar while it has access and for
+> YouTube while it has access and hiding is enabled.
 > All executable code is included in the extension package.
 
 Host permissions for `mail.google.com`, `drive.google.com` and `docs.google.com`
