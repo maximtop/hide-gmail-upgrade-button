@@ -1,0 +1,18 @@
+{
+    "name": {
+        "message": "Hide Upgrade Button for Gmail",
+        "description": "Extension name in Safari, where App Store Connect accepts at most 40 characters."
+    },
+    "description": {
+        "message": "Itago ang Upgrade at Ask Gemini sa Gmail, Drive, at Docs, at ang mga button na Ask sa YouTube.",
+        "description": "Extension short description in Safari, where App Store Connect accepts at most 112 characters."
+    },
+    "onboarding_access_text": {
+        "message": "Payagan ang access sa Gmail, Google Drive, at Docs para maitago roon ang mga button.",
+        "description": "Onboarding line under the title until the user lets the extension work on these sites."
+    },
+    "onboarding_access_button": {
+        "message": "Payagan ang access",
+        "description": "Onboarding button under that line: opens the browser's access prompt."
+    }
+}

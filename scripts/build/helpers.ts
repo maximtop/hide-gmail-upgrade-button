@@ -10,6 +10,7 @@ import {
     DEV_NAME_SUFFIX,
     FIREFOX_STRICT_MIN_VERSION,
     GECKO_ID,
+    SAFARI_APP_ICON_SIZE,
     SAFARI_STRICT_MIN_VERSION,
 } from '../constants';
 
@@ -33,9 +34,50 @@ interface UpdateManifestOptions {
 }
 
 /**
- * Finalizes the static manifest for a concrete browser: stamps the version,
- * declares the background entry and minimum supported version in each
- * browser-specific shape, and adds Firefox settings when needed.
+ * Background entry as emitted by the build.
+ */
+const BACKGROUND_FILE = 'background.js';
+
+const CHROMIUM_FIELDS = {
+    background: { service_worker: BACKGROUND_FILE },
+    minimum_chrome_version: CHROMIUM_STRICT_MIN_VERSION,
+};
+
+/**
+ * What each browser needs in the manifest beyond the shared part.
+ */
+const BROWSER_FIELDS: Record<BrowserTarget, Record<string, unknown>> = {
+    [BROWSER_TARGETS.CHROME]: CHROMIUM_FIELDS,
+    [BROWSER_TARGETS.EDGE]: CHROMIUM_FIELDS,
+    [BROWSER_TARGETS.FIREFOX]: {
+        // Firefox MV3 runs background as an event page, not a service worker.
+        background: { scripts: [BACKGROUND_FILE] },
+        browser_specific_settings: {
+            gecko: {
+                id: GECKO_ID,
+                strict_min_version: FIREFOX_STRICT_MIN_VERSION,
+                data_collection_permissions: {
+                    required: ['none'],
+                },
+            },
+        },
+    },
+    [BROWSER_TARGETS.SAFARI]: {
+        // Safari accepts a service worker too. The event page is a choice, not a
+        // requirement: the background then runs the same way as in Firefox.
+        background: { scripts: [BACKGROUND_FILE] },
+        browser_specific_settings: {
+            safari: {
+                strict_min_version: SAFARI_STRICT_MIN_VERSION,
+            },
+        },
+    },
+};
+
+/**
+ * Finalizes the static manifest for a concrete browser: stamps the version and
+ * adds the background entry, the minimum supported version and the settings in
+ * the shape of that browser. Safari also gets a large icon for its app.
  *
  * @param content Raw contents of src/manifest.json.
  * @param options Browser target and extension version.
@@ -46,41 +88,32 @@ export const updateManifest = (content: Buffer | string, options: UpdateManifest
     const manifest = JSON.parse(content.toString()) as Record<string, unknown>;
 
     manifest.version = options.version;
+    Object.assign(manifest, BROWSER_FIELDS[options.browser]);
 
-    if (options.browser === BROWSER_TARGETS.FIREFOX) {
-        // Firefox MV3 runs background as an event page, not a service worker.
-        manifest.background = {
-            scripts: ['background.js'],
+    if (options.browser === BROWSER_TARGETS.SAFARI) {
+        manifest.icons = {
+            ...manifest.icons as Record<string, string>,
+            [SAFARI_APP_ICON_SIZE]: `assets/icons/icon-${SAFARI_APP_ICON_SIZE}.png`,
         };
-        manifest.browser_specific_settings = {
-            gecko: {
-                id: GECKO_ID,
-                strict_min_version: FIREFOX_STRICT_MIN_VERSION,
-                data_collection_permissions: {
-                    required: ['none'],
-                },
-            },
-        };
-        delete manifest.minimum_chrome_version;
-    } else if (options.browser === BROWSER_TARGETS.SAFARI) {
-        manifest.background = {
-            scripts: ['background.js'],
-        };
-        manifest.browser_specific_settings = {
-            safari: {
-                strict_min_version: SAFARI_STRICT_MIN_VERSION,
-            },
-        };
-        delete manifest.minimum_chrome_version;
-    } else {
-        manifest.background = {
-            service_worker: 'background.js',
-        };
-        manifest.minimum_chrome_version = CHROMIUM_STRICT_MIN_VERSION;
-        delete manifest.browser_specific_settings;
     }
 
     return JSON.stringify(manifest, null, JSON_INDENT);
+};
+
+/**
+ * Replaces entries of a message catalog with those written for one browser and
+ * adds the ones only that browser uses.
+ *
+ * @param content Shared `_locales/<lang>/messages.json` file.
+ * @param overrides Catalog of the same language with only the differing entries.
+ *
+ * @returns Serialized messages JSON.
+ */
+export const overrideMessages = (content: Buffer | string, overrides: Buffer | string): string => {
+    return JSON.stringify({
+        ...JSON.parse(content.toString()) as object,
+        ...JSON.parse(overrides.toString()) as object,
+    }, null, JSON_INDENT);
 };
 
 /**

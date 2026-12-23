@@ -1,0 +1,18 @@
+{
+    "name": {
+        "message": "Hide Upgrade Button for Gmail",
+        "description": "Extension name in Safari, where App Store Connect accepts at most 40 characters."
+    },
+    "description": {
+        "message": "Скрива Upgrade и Ask Gemini в Gmail, Google Диск и Документи, както и бутоните Ask в YouTube.",
+        "description": "Extension short description in Safari, where App Store Connect accepts at most 112 characters."
+    },
+    "onboarding_access_text": {
+        "message": "Разрешете достъп до Gmail, Google Диск и Документи, за да скриете бутоните там.",
+        "description": "Onboarding line under the title until the user lets the extension work on these sites."
+    },
+    "onboarding_access_button": {
+        "message": "Разрешаване на достъп",
+        "description": "Onboarding button under that line: opens the browser's access prompt."
+    }
+}

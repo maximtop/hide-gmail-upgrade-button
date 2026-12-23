@@ -46,6 +46,8 @@ describe.each(ALL_BROWSER_TARGETS)('updateManifest for %s', (browser) => {
             expect(result.browser_specific_settings).toEqual({
                 safari: { strict_min_version: SAFARI_STRICT_MIN_VERSION },
             });
+            // Apple's packager makes the app icon from the largest one.
+            expect(Object.keys(result.icons).map(Number)).toContain(512);
             expect(result.minimum_chrome_version).toBeUndefined();
         } else {
             expect(result.background).toEqual({ service_worker: 'background.js' });

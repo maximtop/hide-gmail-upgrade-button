@@ -1,0 +1,14 @@
+{
+    "name": {
+        "message": "Hide Upgrade Button for Gmail",
+        "description": "Extension name in Safari, where App Store Connect accepts at most 40 characters."
+    },
+    "onboarding_access_text": {
+        "message": "Permita o acesso ao Gmail, Google Drive e Docs para ocultar os botões neles.",
+        "description": "Onboarding line under the title until the user lets the extension work on these sites."
+    },
+    "onboarding_access_button": {
+        "message": "Permitir acesso",
+        "description": "Onboarding button under that line: opens the browser's access prompt."
+    }
+}

@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { updateLocalesName } from '../../scripts/build/helpers';
+import { overrideMessages, updateLocalesName } from '../../scripts/build/helpers';
 import { CHANNEL_ENVS } from '../../scripts/constants';
 
 const messages = {
@@ -28,6 +28,17 @@ describe('updateLocalesName', () => {
         const result = JSON.parse(updateLocalesName(JSON.stringify(messages), CHANNEL_ENVS.RELEASE));
 
         expect(result).toEqual(messages);
+    });
+});
+
+describe('overrideMessages', () => {
+    it('replaces the given entries, adds new ones and keeps the rest', () => {
+        const name = { message: 'Short name' };
+        const extra = { message: 'Only here' };
+
+        const result = JSON.parse(overrideMessages(JSON.stringify(messages), JSON.stringify({ name, extra })));
+
+        expect(result).toEqual({ name, description: messages.description, extra });
     });
 });
 

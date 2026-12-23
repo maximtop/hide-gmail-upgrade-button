@@ -1,6 +1,6 @@
 /**
  * @file Onboarding page opened after installation and from the popup: shows what the extension hides,
- * offers Google Calendar and YouTube, and tells how to pin the extension.
+ * offers Google Calendar and YouTube, and tells how to pin the extension where the browser leaves that to the user.
  *
  * All copy is static and localized synchronously; the page is not painted without it.
  * The two switches, the drawn Ask YouTube button and the pinning section
@@ -22,7 +22,10 @@ import type { SiteView, SiteViewState } from '../common/site-switch';
  */
 const INTRO_CLASS = 'is-intro';
 
-const pinSection = document.getElementById('pin') as HTMLElement;
+/**
+ * Missing where the browser puts the button on the toolbar itself.
+ */
+const pinSection = document.getElementById('pin');
 const pinHeading = document.getElementById('pin-heading') as HTMLElement;
 const pinDone = document.getElementById('pin-done') as HTMLElement;
 const pinHow = document.getElementById('pin-how') as HTMLElement;
@@ -62,7 +65,7 @@ const renderPinned = (pinned: boolean): void => {
     pinHeading.hidden = pinned;
     pinHow.hidden = pinned;
     pinDone.hidden = !pinned;
-    pinSection.removeAttribute('data-pending');
+    pinSection?.removeAttribute('data-pending');
 };
 
 /**
@@ -71,6 +74,9 @@ const renderPinned = (pinned: boolean): void => {
  * pinned one.
  */
 const refreshPinned = async (): Promise<void> => {
+    if (!pinSection) {
+        return;
+    }
     try {
         const { isOnToolbar } = await chrome.action.getUserSettings();
         renderPinned(isOnToolbar);
