@@ -11,8 +11,7 @@ import {
 
 import { DEFAULT_SETTINGS } from '../../../src/common/settings';
 import { createChoiceWriter } from '../../../src/popup/choice-writer';
-
-import { deferred } from './deferred';
+import { deferred } from '../deferred';
 
 import type { Settings } from '../../../src/common/settings';
 

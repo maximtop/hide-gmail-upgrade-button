@@ -6,7 +6,6 @@ import { MESSAGE_TYPE, OPTIONAL_SITE, SITE_RESULT } from './constants';
 import { requestOptionalSiteAccess } from './optional-site-access';
 
 import type {
-    OkResponse,
     YouTubeActionResult,
     YouTubeMessage,
     YouTubePreferenceFailure,
@@ -16,7 +15,7 @@ import type {
 /**
  * @param message Preference action to send before yielding to the browser.
  *
- * @returns A confirmed action result or a retryable transport failure.
+ * @returns A confirmed action result, or a failure when the worker did not answer.
  */
 const sendAction = async (message: YouTubeMessage): Promise<YouTubeActionResult> => {
     try {
@@ -52,7 +51,7 @@ export const setYouTubeHiding = async (enabled: boolean, hasAccess: boolean): Pr
 /**
  * Reads the last unresolved write from the worker, including any in-memory failure.
  *
- * @returns The retryable choice when one exists.
+ * @returns The unsaved choice when one exists.
  *
  * @throws If the worker could not confirm the failure state.
  */
@@ -67,57 +66,8 @@ export const readYouTubePreferenceFailure = async (): Promise<YouTubePreferenceF
 };
 
 /**
- * Retries the observed write using current access without raising a new prompt.
- *
- * @param failure Choice and previous value shown in the view.
- *
- * @returns The write result or a superseded outcome when the choice is stale.
+ * Tells the worker that the popup was opened, so the toolbar icon loses its NEW badge.
  */
-export const retryYouTubePreference = (failure: YouTubePreferenceFailure): Promise<YouTubeActionResult> => {
-    return sendAction({ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled: failure.enabled, retry: failure });
-};
-
-/**
- * Reads the popup's announcement visibility decision for this opening.
- *
- * @param openedAtMs Time captured at popup initialization.
- *
- * @returns Whether this instance should show the announcement.
- */
-export const openYouTubeAnnouncement = async (openedAtMs: number): Promise<boolean> => {
-    return chrome.runtime.sendMessage<YouTubeMessage, boolean>({
-        type: MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT,
-        openedAtMs,
-    });
-};
-
-/**
- * Permanently dismisses discovery.
- *
- * @returns Whether the worker confirmed the dismissal.
- */
-export const finishYouTubeAnnouncement = async (): Promise<boolean> => {
-    const response = await chrome.runtime.sendMessage<YouTubeMessage, OkResponse | undefined>({
-        type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT,
-    });
-    return response?.ok === true;
-};
-
-/**
- * Observes explicit dismissal or activation while the current view remains open.
- *
- * @param onFinish Called after the announcement is retired.
- *
- * @returns A function that removes the listener.
- */
-export const subscribeToYouTubeAnnouncementFinished = (onFinish: () => void): (() => void) => {
-    const listener = (message: YouTubeMessage | null | undefined, sender: chrome.runtime.MessageSender): void => {
-        if (message?.type === MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED && sender.id === chrome.runtime.id) {
-            onFinish();
-        }
-    };
-    chrome.runtime.onMessage.addListener(listener);
-    return () => {
-        chrome.runtime.onMessage.removeListener(listener);
-    };
+export const finishYouTubeAnnouncement = async (): Promise<void> => {
+    await chrome.runtime.sendMessage<YouTubeMessage>({ type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT });
 };

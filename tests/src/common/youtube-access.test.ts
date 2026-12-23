@@ -13,19 +13,14 @@ import {
 import { MESSAGE_TYPE } from '../../../src/common/constants';
 import {
     finishYouTubeAnnouncement,
-    openYouTubeAnnouncement,
     readYouTubePreferenceFailure,
-    retryYouTubePreference,
     setYouTubeHiding,
-    subscribeToYouTubeAnnouncementFinished,
 } from '../../../src/common/youtube-access';
 
 const getURL = vi.fn();
 const sendMessage = vi.fn();
 const request = vi.fn();
 const contains = vi.fn();
-const addListener = vi.fn();
-const removeListener = vi.fn();
 const youtube = { origins: ['https://www.youtube.com/*'] };
 
 describe('YouTube access from a view', () => {
@@ -36,12 +31,7 @@ describe('YouTube access from a view', () => {
         request.mockResolvedValue(true);
         contains.mockResolvedValue(true);
         vi.stubGlobal('chrome', {
-            runtime: {
-                id: 'local-id',
-                getURL,
-                sendMessage,
-                onMessage: { addListener, removeListener },
-            },
+            runtime: { getURL, sendMessage },
             permissions: { contains, request },
         });
     });
@@ -87,7 +77,7 @@ describe('YouTube access from a view', () => {
         expect(sendMessage).not.toHaveBeenCalled();
     });
 
-    it('retries retained access without prompting and disables without removing the browser grant', async () => {
+    it('uses retained access without prompting and disables without removing the browser grant', async () => {
         getURL.mockReturnValue('moz-extension://local-id/');
         await expect(setYouTubeHiding(true, true)).resolves.toBe('applied');
         await expect(setYouTubeHiding(false, true)).resolves.toBe('applied');
@@ -99,17 +89,12 @@ describe('YouTube access from a view', () => {
         ]);
     });
 
-    it('reads a pending write and retries that exact choice with no new permission request', async () => {
-        const failure = { enabled: true, previous: false };
-        sendMessage.mockResolvedValueOnce({ ok: true, failure }).mockResolvedValueOnce('superseded');
+    it('reads the last choice that was not saved', async () => {
+        const failure = { enabled: true };
+        sendMessage.mockResolvedValueOnce({ ok: true, failure });
 
         await expect(readYouTubePreferenceFailure()).resolves.toEqual(failure);
-        await expect(retryYouTubePreference(failure)).resolves.toBe('superseded');
-        expect(sendMessage.mock.calls).toEqual([
-            [{ type: MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE }],
-            [{ type: MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE, enabled: true, retry: failure }],
-        ]);
-        expect(request).not.toHaveBeenCalled();
+        expect(sendMessage).toHaveBeenCalledExactlyOnceWith({ type: MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE });
     });
 
     it('rejects an unconfirmed failure read while accepting a confirmed missing record', async () => {
@@ -125,32 +110,12 @@ describe('YouTube access from a view', () => {
         sendMessage.mockRejectedValueOnce(new Error('view disconnected')).mockResolvedValueOnce(undefined);
 
         await expect(setYouTubeHiding(true, false)).resolves.toBe('failed');
-        await expect(retryYouTubePreference({ enabled: false, previous: true })).resolves.toBe('failed');
+        await expect(setYouTubeHiding(false, true)).resolves.toBe('failed');
     });
 
-    it('asks for the per-open decision and sends explicit dismissals to the worker', async () => {
-        sendMessage.mockResolvedValueOnce(true).mockResolvedValueOnce({ ok: true });
+    it('tells the worker that the popup has been opened', async () => {
+        await finishYouTubeAnnouncement();
 
-        await expect(openYouTubeAnnouncement(15_000)).resolves.toBe(true);
-        await expect(finishYouTubeAnnouncement()).resolves.toBe(true);
-        expect(sendMessage.mock.calls).toEqual([
-            [{ type: MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT, openedAtMs: 15_000 }],
-            [{ type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT }],
-        ]);
-    });
-
-    it('subscribes only to explicit finish broadcasts from this extension and disposes the listener', () => {
-        const finish = vi.fn();
-        const unsubscribe = subscribeToYouTubeAnnouncementFinished(finish);
-        const listener = addListener.mock.calls[0]?.[0];
-
-        listener({ type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED }, { id: 'other-id' });
-        listener({ type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT }, { id: 'local-id' });
-        expect(finish).not.toHaveBeenCalled();
-        listener({ type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED }, { id: 'local-id' });
-        expect(finish).toHaveBeenCalledOnce();
-
-        unsubscribe();
-        expect(removeListener).toHaveBeenCalledExactlyOnceWith(listener);
+        expect(sendMessage).toHaveBeenCalledExactlyOnceWith({ type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT });
     });
 });

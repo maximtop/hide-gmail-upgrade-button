@@ -1,51 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Hide Upgrade Button</title>
+    <title data-i18n="popup_title">Hide Upgrade Button</title>
+    <link rel="stylesheet" href="assets/controls.css">
     <style>
         :root {
-            --bg: #ffffff;
-            --fg: #1b1b1f;
-            --muted: #6b7280;
-            --accent: #0f766e;
-            --accent-strong: #0d675f;
-            --on-accent: #ffffff;
-            --hover: rgba(15, 118, 110, 0.08);
-            --track-off: #d1d5db;
-            --thumb: #ffffff;
-            --divider: #e5e7eb;
+            --soft: #f4f6f7;
+            --hover: #f5f7f8;
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #1e1f22;
-                --fg: #e6e6ea;
-                --muted: #9ca3af;
-                --accent: #14b8a6;
-                --accent-strong: #2dd4bf;
-                --on-accent: #0b1f1d;
-                --hover: rgba(45, 212, 191, 0.1);
-                --track-off: #4b5563;
-                --thumb: #f3f4f6;
-                --divider: #33353a;
+                --soft: #22252a;
+                --hover: #212429;
             }
         }
 
         body {
-            margin: 0;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            font-size: 13.5px;
-            color: var(--fg);
+            font-size: 13px;
+            line-height: 18px;
             background: var(--bg);
         }
 
         main {
-            width: 344px;
-            padding: 14px 14px 10px;
-            box-sizing: border-box;
-            /* Keep the initial layout reserved until the popup has its settings
-               and knows whether to show the announcement. */
+            width: 360px;
+            /* Keep the layout reserved until the popup knows its settings and accesses. */
             visibility: hidden;
         }
 
@@ -53,553 +33,358 @@
             visibility: visible;
         }
 
-        header {
+        /* The first line says what the extension does and holds one switch for every row below. */
+        .all {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 2px 4px 12px;
-            border-bottom: 1px solid var(--divider);
-            margin-bottom: 6px;
-        }
-
-        header svg {
-            flex: none;
-            border-radius: 5px;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 14.5px;
+            padding: 14px 20px;
+            border-block-end: 1px solid var(--rule);
+            font-size: 15px;
+            line-height: 24px;
             font-weight: 600;
-            letter-spacing: 0.1px;
+            letter-spacing: -.01em;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color .15s;
         }
 
-        .toggle-row {
-            display: flex;
+        .all:hover {
+            background: var(--hover);
+        }
+
+        .all svg {
+            flex: none;
+        }
+
+        .all .switch {
+            margin-inline-start: auto;
+        }
+
+        /* Rows: the drawn button, then the arrows and the switches in two columns. The label
+           covers the whole row, the smaller controls lie on top of it. */
+        .buttons {
+            list-style: none;
+            margin: 0;
+            padding: 6px 10px;
+        }
+
+        .row {
+            --behind: var(--bg);
+            position: relative;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto auto;
             align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 11px 8px;
-            border-radius: 9px;
+            column-gap: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            background: var(--behind);
+            transition: background-color .15s;
+        }
+
+        .row:has(.pick:hover, .switch:hover) {
+            --behind: var(--hover);
+        }
+
+        .pick {
             cursor: pointer;
             user-select: none;
         }
 
-        .toggle-row:hover {
-            background: var(--hover);
-        }
-
-        .toggle-row input {
-            appearance: none;
-            -webkit-appearance: none;
-            flex: none;
-            width: 38px;
-            height: 22px;
-            margin: 0;
-            border-radius: 11px;
-            background: var(--track-off);
-            position: relative;
-            cursor: pointer;
-        }
-
-        .toggle-row input::before {
+        .pick::after {
             content: "";
             position: absolute;
-            top: 3px;
-            inset-inline-start: 3px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--thumb);
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            inset: 0;
+            border-radius: 12px;
         }
 
-        /* Transitions turn on only after the initial state is rendered, so
-           applying the stored state never animates. */
-        body.interactive .toggle-row input {
-            transition: background 0.15s ease;
+        .google-button {
+            font-size: 14px;
         }
 
-        body.interactive .toggle-row input::before {
-            transition: transform 0.15s ease;
+        .pick:active .google-button {
+            transform: scale(.97);
         }
 
-        /* Async-backed controls remain hidden and transition-free until their
-           authoritative state has been applied and committed. */
-        .toggle-row[data-pending] {
-            visibility: hidden;
-            pointer-events: none;
+        .row .switch {
+            grid-area: 1 / 4;
+            z-index: 1;
         }
 
-        body.interactive .toggle-row[data-pending] input,
-        body.interactive .toggle-row[data-pending] input::before {
-            transition: none;
+        .all:active .switch::before,
+        .row:has(.pick:active) .switch::before,
+        .switch:active::before {
+            scale: .88;
         }
 
-        .toggle-row input:checked {
-            background: var(--accent);
-        }
-
-        .toggle-row input:checked::before {
-            transform: translateX(16px);
-        }
-
-        [dir="rtl"] .toggle-row input:checked::before {
-            transform: translateX(-16px);
-        }
-
-        .toggle-row input:hover {
-            filter: brightness(1.05);
-        }
-
-        .toggle-row input:focus-visible {
-            outline: 2px solid var(--accent-strong);
-            outline-offset: 2px;
-        }
-
-        .calendar-access-row {
-            margin-top: 4px;
-        }
-
-        button {
-            font: inherit;
-            color: inherit;
-            background: transparent;
-            border: 0;
-            margin: 0;
-            cursor: pointer;
-        }
-
-        button:disabled {
-            cursor: wait;
-            opacity: 0.65;
-        }
-
-        button:focus-visible,
-        .choice input:focus-visible {
-            outline: 2px solid var(--accent-strong);
-            outline-offset: 2px;
-        }
-
-        .youtube-announcement {
-            margin-block: 8px;
-            padding: 10px;
-            border: 1px solid var(--accent);
-            border-radius: 9px;
-            background: var(--hover);
-        }
-
-        .announcement-heading {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 6px;
-        }
-
-        .announcement-heading h2 {
-            margin: 0;
-            font-size: 13.5px;
-            overflow-wrap: anywhere;
-        }
-
-        .new-badge {
-            margin-inline-start: 5px;
-            padding-inline: 4px;
-            border-radius: 4px;
-            font-size: 10px;
-            color: var(--on-accent);
-            background: var(--accent);
-        }
-
-        .announcement-dismiss {
-            flex: none;
-            font-size: 18px;
-            line-height: 1;
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-
-        .announcement-dismiss:hover,
-        .youtube-retry:hover {
-            background: var(--hover);
-        }
-
-        .announcement-explanation {
-            overflow-wrap: anywhere;
-            margin-block: 6px 8px;
-            line-height: 1.4;
-        }
-
-        .announcement-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .announcement-enable,
-        .youtube-retry {
-            padding: 5px 8px;
-            border: 1px solid var(--accent);
-            border-radius: 6px;
-            font-weight: 600;
-            overflow-wrap: anywhere;
-        }
-
-        .announcement-enable {
-            color: var(--on-accent);
-            background: var(--accent);
-        }
-
-        .announcement-enable:hover:not(:disabled) {
-            background: var(--accent-strong);
-        }
-
-        .youtube-retry {
-            color: var(--accent-strong);
-        }
-
-        .youtube-feedback {
-            margin: 0;
-            color: var(--fg);
-            font-size: 12px;
-            line-height: 1.4;
-            overflow-wrap: anywhere;
-        }
-
-        .youtube-feedback:not(:empty) {
-            margin-block: 6px;
-        }
-
-        .detail-feedback {
-            padding-inline: 8px;
-        }
-
-        .choice[data-pending],
-        #buttons-count[data-pending] {
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .chevron {
-            flex: none;
-            width: 7px;
-            height: 7px;
-            border: solid var(--accent);
-            border-width: 0 1.7px 1.7px 0;
-            transform: rotate(-45deg);
-            margin-inline: 3px 4px;
-        }
-
-        [dir="rtl"] .chevron,
-        .back .chevron {
-            transform: rotate(135deg);
-        }
-
-        [dir="rtl"] .back .chevron {
-            transform: rotate(-45deg);
-        }
-
-        .nav-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            padding: 10px 8px;
-            border-radius: 9px;
-            text-align: start;
-        }
-
-        .nav-row:hover,
-        .back:hover,
-        .choice:hover,
-        .choice-with-details button:hover {
-            background: var(--hover);
-        }
-
-        .nav-body {
-            overflow-wrap: anywhere;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .nav-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 2px 8px;
-        }
-
-        .nav-title {
-            font-weight: 600;
-        }
-
-        .muted {
-            color: var(--muted);
-            font-size: 11.5px;
-        }
-
-        .nav-preview,
-        .choice-scope {
-            display: block;
-            margin-top: 3px;
-            line-height: 1.4;
-        }
-
-        .calendar-divider {
-            border-top: 1px solid var(--divider);
-            margin-top: 6px;
-        }
-
-        .back {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            min-height: 28px;
-            padding: 4px 8px;
-            border-radius: 7px;
-            color: var(--accent);
-        }
-
-        .detail-heading {
-            padding: 6px 8px 10px;
-            border-bottom: 1px solid var(--divider);
-        }
-
-        .detail-heading h2 {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .choice {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 9px 8px;
-            border-bottom: 1px solid var(--divider);
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .choice-all {
-            background: var(--hover);
-        }
-
-        .choice-all .choice-text > :first-child {
-            font-weight: 600;
-        }
-
-        .choice-with-details {
+        /* The arrow opens the list of what is hidden, and where. */
+        .more {
+            appearance: none;
+            -webkit-appearance: none;
+            position: relative;
+            z-index: 2;
+            grid-area: 1 / 3;
             display: grid;
-            grid-template-columns: minmax(0, 1fr) auto 16px;
-            align-items: center;
-            column-gap: 12px;
-            padding: 5px 8px 9px;
-            border-bottom: 1px solid var(--divider);
-            overflow-wrap: anywhere;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            margin: 0;
+            margin-inline-end: -4px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: none;
+            color: var(--muted);
+            cursor: pointer;
+            transition: background-color .15s, color .15s;
         }
 
-        .choice-with-details .choice,
-        .choice-with-details .choice-text {
-            display: contents;
+        .more svg {
+            transition: transform .2s;
         }
 
-        .choice-with-details:has(label:hover) {
-            background: var(--hover);
+        .more[aria-expanded="true"] svg {
+            transform: rotate(180deg);
         }
 
-        .choice-with-details .choice-scope {
-            grid-area: 2 / 1 / 3 / 3;
-            margin-top: 0;
+        .more:hover {
+            background: var(--ghost);
+            color: var(--ink);
+        }
+
+        .more:active {
+            color: var(--teal);
+        }
+
+        .places {
+            position: relative;
+            z-index: 1;
+            grid-column: 1 / -1;
+            display: grid;
+            gap: 4px;
+            margin: 10px 0 -4px;
+            padding: 0;
+            list-style: none;
+            color: var(--muted);
+        }
+
+        .places li {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .places b {
+            flex: none;
+            max-width: 60%;
+            font-weight: 500;
+        }
+
+        .places span {
+            text-align: end;
             text-wrap: balance;
         }
 
-        .choice-with-details input {
-            grid-area: 1 / 3 / 3 / 4;
+        /* Lines end between two names, not inside one. */
+        .places bdi {
+            white-space: nowrap;
         }
 
-        .choice-with-details button {
+        /* One more site for the first row: the browser asks first. */
+        .site {
+            position: relative;
+            z-index: 2;
             grid-area: 1 / 2;
-            min-height: 25px;
-            border-radius: 5px;
-            padding: 3px 6px;
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 500;
-            outline-offset: -1px;
-        }
-
-        .choice-with-details button::after {
-            content: "";
-            display: inline-block;
-            margin-inline-start: 8px;
-            width: 6px;
-            height: 6px;
-            border: solid currentColor;
-            border-width: 0 1.5px 1.5px 0;
-            transform: translateY(-2px) rotate(45deg);
-        }
-
-        .choice-with-details button[aria-expanded="true"]::after {
-            transform: translateY(1px) rotate(225deg);
-        }
-
-        .choice-with-details dl:not([hidden]) {
-            grid-column: 1 / -1;
-            display: grid;
-            grid-template-columns: fit-content(32%) 1fr;
-            gap: 4px 9px;
-            background: var(--hover);
-            margin: 8px 0 0;
+            justify-self: start;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 32px;
+            margin-inline: -6px;
+            padding-inline: 6px;
             border-radius: 7px;
-            padding: 8px;
-            font-size: 11.5px;
-            line-height: 1.4;
-            cursor: text;
+            color: var(--muted);
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
         }
 
-        .choice-with-details dt {
-            font-weight: 600;
+        .site:has([data-pending]) {
+            visibility: hidden;
         }
 
-        .choice-with-details dd {
-            margin: 0;
+        .site:hover {
+            color: var(--ink);
         }
 
-        .choice:last-child {
-            border-bottom: 0;
-        }
-
-        .choice-text {
-            overflow-wrap: anywhere;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .choice input {
+        .tick {
+            appearance: none;
+            -webkit-appearance: none;
             flex: none;
+            display: grid;
+            place-items: center;
             width: 16px;
             height: 16px;
             margin: 0;
-            accent-color: var(--accent);
+            border-radius: 4.5px;
+            box-shadow: inset 0 0 0 1.5px var(--switch-edge);
             cursor: pointer;
+            transition: background-color .15s, box-shadow .15s, opacity .15s .15s;
         }
 
-        .calendar-access-row input:disabled,
-        .choice input:disabled {
-            cursor: wait;
-            opacity: 0.65;
+        .tick::before {
+            content: "";
+            width: 5px;
+            height: 9px;
+            margin-block-start: -2px;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            rotate: 45deg;
+            scale: 0;
+            transition: scale .15s;
+        }
+
+        .tick:checked {
+            background: var(--switch-on);
+            box-shadow: inset 0 0 0 1.5px var(--switch-on);
+        }
+
+        .tick:checked::before {
+            scale: 1;
+        }
+
+        .site:hover .tick:not(:checked) {
+            box-shadow: inset 0 0 0 1.5px var(--teal);
+        }
+
+        .site:active .tick {
+            scale: .92;
+        }
+
+        .tick:focus-visible {
+            outline: none;
+        }
+
+        .site:has(:focus-visible) {
+            outline: 2px solid var(--teal);
+            outline-offset: -1px;
+        }
+
+        .more:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: -3px;
+        }
+
+        /* A refusal or a failure stands under its control, which can be pressed again. */
+        .status {
+            position: relative;
+            z-index: 1;
+            grid-column: 2 / -1;
+            margin-block-start: 2px;
+            color: var(--warning);
+            text-wrap: balance;
+        }
+
+        .status.is-end {
+            grid-column: 1 / -1;
+            justify-self: end;
+            text-align: end;
+        }
+
+        .status:empty {
+            margin: 0;
         }
 
         footer {
-            padding: 10px 8px 2px;
-            border-top: 1px solid var(--divider);
-            margin-top: 6px;
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        footer .note {
-            margin: 8px 0 4px;
-            line-height: 1.45;
-        }
-
-        footer .links {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 14px;
+            column-gap: 8px;
+            padding: 6px 14px;
+            background: var(--soft);
         }
 
         footer a {
-            color: var(--accent);
-            text-decoration: none;
+            padding-inline: 6px;
+            border-radius: 7px;
+            outline-offset: -1px;
         }
 
-        footer a:hover {
-            text-decoration: underline;
-        }
+        @media (forced-colors: active) {
+            .tick {
+                appearance: auto;
+                -webkit-appearance: auto;
+            }
 
-        footer a:focus-visible {
-            outline: 2px solid var(--accent-strong);
-            outline-offset: 2px;
-            border-radius: 3px;
+            .tick::before {
+                content: none;
+            }
         }
     </style>
 </head>
 <body>
+    <svg hidden>
+        <symbol id="arrow" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="sparkle" viewBox="0 0 20 20"><path d="M10 1.2c.75 5 3.8 8.05 8.8 8.8-5 .75-8.05 3.8-8.8 8.8-.75-5-3.8-8.05-8.8-8.8 5-.75 8.05-3.8 8.8-8.8z" fill="currentColor"/></symbol>
+    </svg>
     <main>
-        <header>
-            <svg width="22" height="22" viewBox="0 0 128 128" role="img" aria-hidden="true">
-                <rect width="128" height="128" rx="28" fill="#0F766E"/>
-                <rect x="26" y="52" width="76" height="24" rx="12" fill="#FFFFFF"/>
-                <line x1="34" y1="98" x2="94" y2="30" stroke="#0F766E" stroke-width="16" stroke-linecap="round"/>
-                <line x1="34" y1="98" x2="94" y2="30" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+        <h1 class="visually-hidden" data-i18n="popup_title"></h1>
+        <label class="all" data-i18n-title="popup_hide_all_scope">
+            <svg width="24" height="24" viewBox="0 0 128 128" aria-hidden="true">
+                <rect width="128" height="128" rx="28" fill="#0f766e"/>
+                <rect x="26" y="52" width="76" height="24" rx="12" fill="#fff"/>
+                <line x1="34" y1="98" x2="94" y2="30" stroke="#0f766e" stroke-width="16" stroke-linecap="round"/>
+                <line x1="34" y1="98" x2="94" y2="30" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
             </svg>
-            <h1 id="title"></h1>
-        </header>
-        <div id="main-view">
-            <section class="youtube-announcement" id="youtube-announcement" aria-labelledby="youtube-announcement-title" hidden>
-                <div class="announcement-heading">
-                    <h2>
-                        <span id="youtube-announcement-title"></span><span class="new-badge" id="youtube-announcement-badge"></span>
-                    </h2>
-                    <button type="button" class="announcement-dismiss" id="youtube-announcement-dismiss">×</button>
-                </div>
-                <p class="announcement-explanation" id="youtube-announcement-explanation"></p>
-                <div class="announcement-actions">
-                    <button type="button" class="announcement-enable" id="youtube-announcement-enable" disabled></button>
-                    <button type="button" class="youtube-retry" id="youtube-announcement-retry" hidden disabled></button>
-                </div>
-                <p class="youtube-feedback" id="youtube-announcement-status" role="status"></p>
-            </section>
-            <button type="button" class="nav-row" id="buttons-open">
-                <span class="nav-body">
-                    <span class="nav-top">
-                        <span class="nav-title" id="buttons-open-label"></span>
-                        <span class="muted" id="buttons-count" data-pending></span>
-                    </span>
-                    <span class="muted nav-preview" id="buttons-preview"></span>
-                </span>
-                <span class="chevron" aria-hidden="true"></span>
-            </button>
-            <div class="calendar-divider">
-                <label class="toggle-row calendar-access-row" id="calendar-access-row" data-pending>
-                    <span id="calendar-access-label"></span>
-                    <input type="checkbox" id="calendar-access" disabled>
-                </label>
-            </div>
-            <footer>
-                <div>Gmail &middot; Google Drive &middot; Google Docs &middot; Google Sheets &middot; Google Calendar &middot; YouTube</div>
-                <p class="note" id="markup-note"></p>
-                <div class="links">
-                    <a id="onboarding-link" target="_blank"></a>
-                    <a id="report-link" target="_blank" rel="noreferrer"></a>
-                </div>
-            </footer>
-        </div>
-        <div id="buttons-view" hidden>
-            <button type="button" class="back" id="buttons-back">
-                <span class="chevron" aria-hidden="true"></span>
-                <span id="buttons-back-label"></span>
-            </button>
-            <div class="detail-heading">
-                <h2 id="buttons-title"></h2>
-            </div>
-            <label class="choice choice-all" data-pending>
-                <span class="choice-text">
-                    <span id="hide-all-label"></span>
-                    <span class="muted choice-scope" id="hide-all-scope"></span>
-                </span>
-                <input id="hide-all" type="checkbox" disabled aria-labelledby="hide-all-label"
-                    aria-describedby="hide-all-scope" aria-controls="buttons-choices">
-            </label>
-            <div role="group" aria-labelledby="buttons-title" id="buttons-choices"></div>
-            <div class="detail-feedback">
-                <p class="youtube-feedback" id="hide-ask-youtube-status" role="status"></p>
-                <button type="button" class="youtube-retry" id="hide-ask-youtube-retry" hidden disabled></button>
-            </div>
-        </div>
+            <span data-i18n="popup_hide_buttons"></span>
+            <input type="checkbox" role="switch" class="switch" id="hide-all" data-i18n-title="popup_hide_all_scope">
+        </label>
+
+        <ul class="buttons" data-i18n-aria-label="popup_buttons_label">
+            <li class="row">
+                <label class="pick" for="hide-upgrade"><span class="google-button upgrade" aria-hidden="true"><span>Up<i class="cut"></i>grade</span></span></label>
+                <label class="site"><input type="checkbox" class="tick" id="calendar-access" data-pending disabled><span data-i18n="popup_calendar"></span></label>
+                <button type="button" class="more" id="hide-upgrade-more" data-i18n-aria-label="popup_details" aria-labelledby="hide-upgrade-more hide-upgrade" aria-controls="hide-upgrade-places" aria-expanded="false"><svg width="12" height="12" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <input type="checkbox" role="switch" class="switch" id="hide-upgrade" data-i18n-aria-label="popup_toggle_label">
+                <p class="status" id="calendar-access-status" role="status"></p>
+                <ul class="places" id="hide-upgrade-places" hidden>
+                    <li><b lang="en">Upgrade</b> <span data-sites="gmail drive docs sheets slides" data-optional-site="calendar"></span></li>
+                    <li><b data-i18n="popup_promo_banner"></b> <span data-sites="docs"></span></li>
+                </ul>
+            </li>
+            <li class="row">
+                <label class="pick" for="hide-gemini"><span class="google-button gemini" aria-hidden="true"><svg><use href="#sparkle"/></svg><span>Ask<i class="cut"></i> Gemini</span></span></label>
+                <button type="button" class="more" id="hide-gemini-more" data-i18n-aria-label="popup_details" aria-labelledby="hide-gemini-more hide-gemini" aria-controls="hide-gemini-places" aria-expanded="false"><svg width="12" height="12" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <input type="checkbox" role="switch" class="switch" id="hide-gemini" data-i18n-aria-label="popup_toggle_gemini_label">
+                <ul class="places" id="hide-gemini-places" hidden>
+                    <li><b lang="en">Ask Gemini</b> <span data-sites="gmail drive docs sheets slides" data-optional-site="calendar"></span></li>
+                    <li><b lang="en">Catch me up, Catch up</b> <span data-sites="drive"></span></li>
+                    <li><b data-i18n="popup_gemini_menu"></b> <span data-sites="docs sheets"></span></li>
+                    <li><b lang="en">Analyze with Gemini</b> <span data-sites="sheets"></span></li>
+                </ul>
+            </li>
+            <li class="row">
+                <label class="pick" for="hide-file-moves"><span class="google-button file-moves" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2.2 5.6c0-1 .8-1.8 1.8-1.8h3.3c.5 0 .9.2 1.3.5l1.2 1.2h6.2c1 0 1.8.8 1.8 1.8v7.1c0 1-.8 1.8-1.8 1.8H4c-1 0-1.8-.8-1.8-1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.6 11h6.2M10.6 8.7l2.3 2.3-2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suggest<i class="cut"></i> file moves</span></span></label>
+                <button type="button" class="more" id="hide-file-moves-more" data-i18n-aria-label="popup_details" aria-labelledby="hide-file-moves-more hide-file-moves" aria-controls="hide-file-moves-places" aria-expanded="false"><svg width="12" height="12" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <input type="checkbox" role="switch" class="switch" id="hide-file-moves" data-i18n-aria-label="popup_toggle_file_moves_label">
+                <ul class="places" id="hide-file-moves-places" hidden>
+                    <li data-i18n="popup_button_file_moves_scope"></li>
+                </ul>
+            </li>
+            <li class="row">
+                <label class="pick" for="hide-ask-youtube"><span class="google-button youtube" aria-hidden="true"><svg><use href="#sparkle"/></svg><span>Ask<i class="cut"></i> YouTube</span></span></label>
+                <button type="button" class="more" id="hide-ask-youtube-more" data-i18n-aria-label="popup_details" aria-labelledby="hide-ask-youtube-more hide-ask-youtube" aria-controls="hide-ask-youtube-places" aria-expanded="false"><svg width="12" height="12" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <input type="checkbox" role="switch" class="switch" id="hide-ask-youtube" data-i18n-aria-label="popup_toggle_youtube_label" data-pending disabled>
+                <p class="status is-end" id="hide-ask-youtube-status" role="status"></p>
+                <ul class="places" id="hide-ask-youtube-places" hidden>
+                    <li data-i18n="popup_button_ask_youtube_scope"></li>
+                </ul>
+            </li>
+        </ul>
+
+        <footer>
+            <a id="onboarding-link" target="_blank" data-i18n="popup_onboarding_link"></a>
+            <a id="report-link" target="_blank" rel="noreferrer" data-i18n="popup_report_link"></a>
+        </footer>
     </main>
 </body>
 </html>

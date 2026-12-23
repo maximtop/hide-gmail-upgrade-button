@@ -19,7 +19,6 @@ import { persistSettings } from './settings-writer';
 import {
     finishYouTubeAnnouncement,
     initializeYouTubeAnnouncement,
-    openYouTubeAnnouncement,
     restoreYouTubeAnnouncementBadge,
 } from './youtube-announcement';
 import { readYouTubePreferenceFailure, saveYouTubePreference } from './youtube-preference';
@@ -134,7 +133,7 @@ chrome.runtime.onMessage.addListener((
     message: ExtensionMessage | null | undefined,
     sender,
     sendResponse: (response: SaveSettingsResponse | YouTubeActionResult | YouTubePreferenceFailureResponse
-        | OkResponse | boolean) => void,
+        | OkResponse) => void,
 ) => {
     if (sender.id !== chrome.runtime.id) {
         return false;
@@ -159,17 +158,11 @@ chrome.runtime.onMessage.addListener((
             }));
             return respond(save, sendResponse, { ok: false });
         }
-        case MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE: {
-            const options = message.retry ? { refresh: true } : undefined;
-            return respond(reconcileOptionalSite(message.site, options).then(() => ({ ok: true })), sendResponse, {
-                ok: false,
-            });
-        }
         case MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE: {
             return respond(requestYouTubeEnable(), sendResponse, SITE_RESULT.FAILED);
         }
         case MESSAGE_TYPE.SAVE_YOUTUBE_PREFERENCE: {
-            return respond(saveYouTubePreference(message.enabled, message.retry), sendResponse, SITE_RESULT.FAILED);
+            return respond(saveYouTubePreference(message.enabled), sendResponse, SITE_RESULT.FAILED);
         }
         case MESSAGE_TYPE.READ_YOUTUBE_PREFERENCE_FAILURE: {
             const read = readYouTubePreferenceFailure().then<YouTubePreferenceFailureResponse>((failure) => ({
@@ -178,10 +171,9 @@ chrome.runtime.onMessage.addListener((
             }));
             return respond(read, sendResponse, { ok: false });
         }
-        case MESSAGE_TYPE.OPEN_YOUTUBE_ANNOUNCEMENT:
-            return respond(openYouTubeAnnouncement(message.openedAtMs), sendResponse, false);
-        case MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT:
+        case MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT: {
             return respond(finishYouTubeAnnouncement().then(() => ({ ok: true })), sendResponse, { ok: false });
+        }
         default:
             return false;
     }

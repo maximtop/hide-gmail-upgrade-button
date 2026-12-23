@@ -8,7 +8,6 @@ import { OPTIONAL_SITE_FAILURE_KEYS, OPTIONAL_SITE_RESTORE_KEYS, OPTIONAL_SITES 
 import { loadSettings } from '../common/settings';
 
 import { injectIntoOpenTabs } from './inject-open-tabs';
-import { finishYouTubeAnnouncement } from './youtube-announcement';
 
 import type { OptionalSite, OptionalSiteDisableMessage } from '../common/messages';
 
@@ -112,10 +111,8 @@ const rememberRestoration = async (key: string): Promise<boolean> => {
  *
  * @param site Optional integration.
  * @param options Additional lifecycle work to perform.
- *
- * @returns Whether the site's active state was reconciled.
  */
-const reconcile = async (site: OptionalSite, options: ReconciliationOptions): Promise<boolean> => {
+const reconcile = async (site: OptionalSite, options: ReconciliationOptions): Promise<void> => {
     const {
         id,
         origin,
@@ -179,7 +176,6 @@ const reconcile = async (site: OptionalSite, options: ReconciliationOptions): Pr
     if (failed) {
         await chrome.storage.local.set({ [OPTIONAL_SITE_FAILURE_KEYS[site]]: false });
     }
-    return active;
 };
 
 /**
@@ -194,12 +190,7 @@ const reconcile = async (site: OptionalSite, options: ReconciliationOptions): Pr
 export const reconcileOptionalSite = (site: OptionalSite, options: ReconciliationOptions = {}): Promise<void> => {
     const operation = pending[site].then(async () => {
         try {
-            const active = await reconcile(site, options);
-            if (site === OPTIONAL_SITE.YOUTUBE && active) {
-                await finishYouTubeAnnouncement().catch((error: unknown) => {
-                    console.debug('Could not retire the YouTube announcement:', error);
-                });
-            }
+            await reconcile(site, options);
         } catch (error) {
             await chrome.storage.local.set({ [OPTIONAL_SITE_FAILURE_KEYS[site]]: true }).catch((storageError) => {
                 console.debug(`Could not record ${site} reconciliation failure:`, storageError);

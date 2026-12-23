@@ -89,72 +89,37 @@ describe('locale files', () => {
         }
     });
 
-    it.each(locales)('%s identifies the affected services and actions in the popup', (locale) => {
+    it.each(locales)('%s calls the hidden buttons what Google calls them', (locale) => {
         const filePath = path.join(localesDir, locale, 'messages.json');
         const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-        expect(catalog.popup_calendar_with_access.message).not.toBe(catalog.popup_calendar.message);
-        expect(catalog.popup_details.message).not.toBe(catalog.popup_collapse.message);
-        expect(catalog.popup_slides.message).toBeTruthy();
-        expect(catalog.popup_button_gemini.message).toBe('Gemini');
-        expect(catalog.popup_gemini_header.message).toContain('Ask Gemini');
-        for (const action of ['Ask Gemini', 'Catch me up', 'Catch up']) {
-            expect(catalog.popup_gemini_drive.message).toContain(action);
-        }
-        expect(catalog.popup_gemini_sheets.message).toContain('Ask Gemini');
-        expect(catalog.popup_gemini_sheets.message).toContain('Analyze with Gemini');
-        for (const key of ['popup_gemini_docs', 'popup_gemini_sheets']) {
-            // The Gemini menu is listed next to the actions that have Gemini in their names.
-            const menu = catalog[key].message.replace(/Ask Gemini|Analyze with Gemini/g, '');
-            expect(menu, key).toContain('Gemini');
-        }
-    });
-
-    it.each(locales)('%s provides the YouTube controls, hints and announcement', (locale) => {
-        const filePath = path.join(localesDir, locale, 'messages.json');
-        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-        const keys = [
-            'popup_button_ask_youtube',
-            'popup_button_ask_youtube_scope',
-            'popup_button_ask_youtube_permission',
-            'youtube_access_declined',
-            'youtube_access_failed',
-            'youtube_retry',
-            'youtube_enable',
-            'youtube_enabled',
-            'youtube_explanation',
-            'youtube_announcement_title',
-            'youtube_announcement_badge',
-            'youtube_announcement_dismiss',
-        ];
-
-        expect(Object.keys(catalog)).toEqual(expect.arrayContaining(keys));
-    });
-
-    it.each(locales)('%s names both hidden buttons in the enabled onboarding explanation', (locale) => {
-        const filePath = path.join(localesDir, locale, 'messages.json');
-        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-        const explanation = catalog.onboarding_youtube_text_on?.message;
-
-        expect(explanation).toContain('Ask YouTube');
-        expect(explanation.replace('Ask YouTube', '')).toContain('Ask');
-        expect(explanation).not.toBe(catalog.youtube_explanation.message);
-    });
-
-    it.each(locales)('%s substitutes both the hidden count and the total', (locale) => {
-        const filePath = path.join(localesDir, locale, 'messages.json');
-        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-        const count = catalog.popup_buttons_count;
-        const substitute = (hidden: number, total: number): string => {
-            const values = [hidden, total];
-            return count.message.replace(/\$(\w+)\$/g, (_placeholder: string, name: string) => {
-                const { content } = count.placeholders[name.toLowerCase()];
-                return String(values[Number(content.slice(1)) - 1]);
-            });
+        const read = (key: string): string => {
+            // German joins an English name to the next word with hyphens.
+            return catalog[key].message.replaceAll('-', ' ');
         };
 
-        expect(count.placeholders.hidden.content).toBe('$1');
-        expect(count.placeholders.total.content).toBe('$2');
-        expect(substitute(3, 4).match(/\d/g)?.sort()).toEqual(['3', '4']);
-        expect(substitute(4, 4).match(/\d/g)?.sort()).toEqual(['4', '4']);
+        expect(read('popup_toggle_label')).toContain('Upgrade');
+        expect(read('popup_toggle_gemini_label')).toContain('Ask Gemini');
+        expect(read('popup_toggle_file_moves_label')).toContain('Suggest file moves');
+        expect(read('popup_toggle_youtube_label')).toContain('Ask YouTube');
+        expect(read('popup_gemini_menu')).toContain('Gemini');
+    });
+
+    it.each(locales)('%s tells what each optional access is for', (locale) => {
+        const filePath = path.join(localesDir, locale, 'messages.json');
+        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        const calendar = catalog.onboarding_calendar_text.message;
+        const youTube = catalog.youtube_explanation.message;
+
+        expect(calendar).toContain('Upgrade');
+        expect(calendar).toContain('calendar.google.com');
+        expect(youTube).toContain('Ask YouTube');
+        expect(youTube.replace('Ask YouTube', '')).toContain('Ask');
+    });
+
+    it.each(locales)('%s names the extension to pin', (locale) => {
+        const filePath = path.join(localesDir, locale, 'messages.json');
+        const catalog = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+
+        expect(catalog.onboarding_pin_text.message).toContain('Hide Upgrade Button');
     });
 });

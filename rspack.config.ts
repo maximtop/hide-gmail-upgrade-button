@@ -10,7 +10,7 @@ import rspack from '@rspack/core';
 import { ArchivePlugin } from './scripts/build/archive-plugin';
 import { GeneratedFilePlugin } from './scripts/build/generated-file-plugin';
 import { updateLocalesName, updateManifest } from './scripts/build/helpers';
-import { CHANNEL_ENVS, STORE_LISTING_URLS } from './scripts/constants';
+import { BROWSER_TARGETS, CHANNEL_ENVS, STORE_LISTING_URLS } from './scripts/constants';
 import {
     CONTENT_SCRIPT_FILE,
     ONBOARDING_PAGE_FILE,
@@ -133,12 +133,13 @@ export const createRspackConfig = (browser: BrowserTarget, buildEnv: ChannelEnv)
                 template: 'src/onboarding/index.html',
                 filename: ONBOARDING_PAGE_FILE,
                 chunks: ['onboarding'],
-                // Same as the popup: localized copy is applied before the
-                // first paint, so the page never shows empty headings.
+                // Same as the popup: localized copy is applied synchronously.
                 inject: 'body',
                 scriptLoading: 'blocking',
                 templateParameters: {
                     storeListingUrl: STORE_LISTING_URLS[browser],
+                    // The page draws the toolbar in which the extension gets pinned.
+                    toolbar: browser === BROWSER_TARGETS.FIREFOX ? 'firefox' : 'chromium',
                 },
             }),
             new ArchivePlugin(outputPath, `${outputPath}.zip`),

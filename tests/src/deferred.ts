@@ -1,5 +1,5 @@
 /**
- * @file Controllable storage and permission responses for popup tests.
+ * @file Controllable storage and permission responses for tests.
  */
 
 /**

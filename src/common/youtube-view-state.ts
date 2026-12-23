@@ -1,13 +1,8 @@
 /**
- * @file Coordinates confirmed YouTube state and retries for an open extension view.
+ * @file Coordinates the YouTube switch of an open extension view with the grant and the saved choice.
  */
 
-import {
-    MESSAGE_TYPE,
-    OPTIONAL_SITE,
-    SITE_RESULT,
-    YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY,
-} from './constants';
+import { OPTIONAL_SITE, SITE_RESULT, YOUTUBE_PREFERENCE_FAILURE_STORAGE_KEY } from './constants';
 import {
     readOptionalSiteAccess,
     readOptionalSiteFailure,
@@ -15,110 +10,58 @@ import {
 } from './optional-site-access';
 import { OPTIONAL_SITE_FAILURE_KEYS } from './optional-sites';
 import { loadSettings, SETTINGS_STORAGE_KEY } from './settings';
-import {
-    readYouTubePreferenceFailure,
-    retryYouTubePreference,
-    setYouTubeHiding,
-} from './youtube-access';
+import { readYouTubePreferenceFailure, setYouTubeHiding } from './youtube-access';
 
-import type {
-    OkResponse,
-    ReconcileOptionalSiteMessage,
-    YouTubeActionResult,
-    YouTubePreferenceFailure,
-} from './messages';
+import type { YouTubeActionResult, YouTubePreferenceFailure } from './messages';
+import type { SiteView, SiteViewState } from './site-switch';
 
 /**
- * YouTube control state shared by the popup and onboarding.
- */
-export interface YouTubeViewState {
-    /**
-     * Confirmed grant, or undefined when the browser cannot confirm it.
-     */
-    hasAccess: boolean | undefined;
-
-    /**
-     * Effective hiding, or undefined when access or preference is unavailable.
-     */
-    enabled: boolean | undefined;
-
-    /**
-     * Whether a change or retry is in progress.
-     */
-    pending: boolean;
-
-    /**
-     * Localized status key, if there is a decline or failure to report.
-     */
-    feedback: 'youtube_access_declined' | 'youtube_access_failed' | null;
-
-    /**
-     * Whether there is a retry that can be performed without a permission prompt.
-     */
-    retryAvailable: boolean;
-}
-
-/**
- * YouTube actions available to an extension view.
- */
-interface YouTubeViewActions {
-    /**
-     * Apply a deliberate enable or disable gesture.
-     */
-    setEnabled: (enabled: boolean) => Promise<void>;
-
-    /**
-     * Re-check unavailable state or retry the recorded failed operation.
-     */
-    retry: () => Promise<void>;
-}
-
-/**
- * Reads and watches authoritative YouTube state for the lifetime of this view.
- * A control's preference and permission are read together even when the popup
- * can use a synchronous settings cache for its other controls.
+ * Reads and watches the YouTube state for the lifetime of this view.
+ *
+ * A failed change leaves the switch in its previous position with a line
+ * under it, so pressing the switch again repeats the change.
  *
  * @param render Applies the latest accepted state to this view.
  *
- * @returns The actions available to the view.
+ * @returns Handle of YouTube hiding in this view.
  */
-export const createYouTubeViewState = (render: (state: YouTubeViewState) => void): YouTubeViewActions => {
+export const createYouTubeViewState = (render: (state: SiteViewState) => void): SiteView => {
     let hasAccess: boolean | undefined;
     let savedPreference: boolean | undefined;
     let pending = false;
-    let readFailed = false;
+    let requested: boolean | undefined;
     let preferenceFailure: YouTubePreferenceFailure | null = null;
     let siteFailure = false;
     let actionFeedback: {
-        key: NonNullable<YouTubeViewState['feedback']>;
+        key: NonNullable<SiteViewState['feedback']>;
         previousAccess: boolean | undefined;
         previousPreference: boolean | undefined;
     } | undefined;
     let latestRefresh: Promise<void> | undefined;
 
-    const retryablePreference = (): YouTubePreferenceFailure | null => {
-        if (preferenceFailure?.enabled && !hasAccess) {
-            return null;
-        }
-        return preferenceFailure;
+    const isKnown = (): boolean => {
+        return hasAccess !== undefined && savedPreference !== undefined;
     };
 
     const publish = (): void => {
-        let feedback: YouTubeViewState['feedback'] = null;
+        const hiding = hasAccess === true && savedPreference === true;
+        // Without access nothing is hidden, whatever has failed before.
+        const isUnsaved = hasAccess === true && preferenceFailure !== null && preferenceFailure.enabled !== hiding;
+        // The choice is saved, but the open tabs may still be in the previous state.
+        const isUnfinished = hasAccess === true && siteFailure && !isUnsaved;
+
+        let feedback: SiteViewState['feedback'] = null;
         if (!pending) {
-            feedback = readFailed || preferenceFailure || siteFailure
+            feedback = !isKnown() || isUnsaved || isUnfinished
                 ? 'youtube_access_failed'
                 : actionFeedback?.key ?? null;
         }
 
         render({
+            enabled: requested ?? (isUnfinished ? !hiding : hiding),
             hasAccess,
-            enabled: hasAccess === undefined || savedPreference === undefined
-                ? undefined
-                : hasAccess && savedPreference,
             pending,
             feedback,
-            retryAvailable: readFailed || retryablePreference() !== null || siteFailure,
         });
     };
 
@@ -139,22 +82,13 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
             if (failure.status === 'fulfilled') {
                 preferenceFailure = failure.value;
             }
-            if (preferenceFailure?.previous !== savedPreference) {
-                preferenceFailure = null;
-            }
             if (site.status === 'fulfilled') {
                 siteFailure = site.value;
             }
-            readFailed = settings.status === 'rejected'
-                || access.status === 'rejected'
-                || failure.status === 'rejected'
-                || site.status === 'rejected';
-            // A changed grant or preference supersedes the old gesture. A
-            // recorded failure takes over feedback until the worker clears it.
+            // A changed grant or preference supersedes the outcome of the old press.
             if (actionFeedback && (
                 actionFeedback.previousAccess !== hasAccess
                 || actionFeedback.previousPreference !== savedPreference
-                || (actionFeedback.key === 'youtube_access_failed' && (preferenceFailure || siteFailure))
             )) {
                 actionFeedback = undefined;
             }
@@ -165,26 +99,32 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
         return current;
     };
 
-    const run = async (operation: () => Promise<YouTubeActionResult>): Promise<void> => {
+    const change = async (enabled: boolean): Promise<void> => {
         if (pending) {
             return;
         }
         const previousAccess = hasAccess;
         const previousPreference = savedPreference;
+        // Without a prompt the switch follows the press at once. While the browser asks, it stays off.
+        requested = enabled && !hasAccess ? undefined : enabled;
         pending = true;
+        actionFeedback = undefined;
         publish();
         // Calling the operation before the first await preserves the browser's user gesture.
-        const result = await operation().catch((): YouTubeActionResult => SITE_RESULT.FAILED);
-        actionFeedback = undefined;
-        if (result === SITE_RESULT.DECLINED || result === SITE_RESULT.FAILED) {
+        // An unknown state is only read again: the switch could not show what the press would change.
+        const result: YouTubeActionResult = isKnown()
+            ? await setYouTubeHiding(enabled, hasAccess === true).catch(() => SITE_RESULT.FAILED)
+            : SITE_RESULT.APPLIED;
+        if (result !== SITE_RESULT.APPLIED) {
             actionFeedback = {
-                key: result === SITE_RESULT.DECLINED ? 'youtube_access_declined' : 'youtube_access_failed',
+                key: result === SITE_RESULT.DECLINED ? 'access_declined' : 'youtube_access_failed',
                 previousAccess,
                 previousPreference,
             };
         }
         await refresh();
         pending = false;
+        requested = undefined;
         publish();
     };
 
@@ -200,28 +140,6 @@ export const createYouTubeViewState = (render: (state: YouTubeViewState) => void
             void refresh();
         }
     });
-    void refresh();
 
-    return {
-        async setEnabled(next) {
-            if (hasAccess !== undefined && savedPreference !== undefined) {
-                await run(() => setYouTubeHiding(next, hasAccess === true));
-            }
-        },
-        async retry() {
-            const failure = retryablePreference();
-            if (failure) {
-                await run(() => retryYouTubePreference(failure));
-            } else if (siteFailure) {
-                await run(async () => {
-                    const response = await chrome.runtime.sendMessage<
-                        ReconcileOptionalSiteMessage, OkResponse | undefined
-                    >({ type: MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE, site: OPTIONAL_SITE.YOUTUBE, retry: true });
-                    return response?.ok ? SITE_RESULT.APPLIED : SITE_RESULT.FAILED;
-                });
-            } else if (readFailed) {
-                await run(() => Promise.resolve(SITE_RESULT.APPLIED));
-            }
-        },
-    };
+    return { ready: refresh(), change };
 };

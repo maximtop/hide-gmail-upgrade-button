@@ -115,7 +115,6 @@ describe('background entrypoint', () => {
                 onStartup: { addListener: onStartupAddListenerMock },
             },
             action: { setBadgeText: setBadgeTextMock },
-            i18n: { getMessage: () => 'NEW' },
             storage: {
                 local: {
                     get: storageGetMock,
@@ -211,7 +210,7 @@ describe('background entrypoint', () => {
 
     it('Chromium grants enable hiding after the requesting popup closes', async () => {
         const register = await useRealRegistration();
-        stored = { settings: { hideAskYouTube: false }, youtubeAnnouncement: 'pending' };
+        stored = { settings: { hideAskYouTube: false } };
         containsMock.mockResolvedValue(true);
         let grant: (granted: boolean) => void = () => {};
         requestMock.mockReturnValueOnce(new Promise<boolean>((resolve) => {
@@ -234,13 +233,11 @@ describe('background entrypoint', () => {
         expect(stored.settings).toMatchObject({ hideAskYouTube: true });
         expect(register).toHaveBeenCalledOnce();
         expect(injectIntoOpenTabsMock).toHaveBeenCalledWith([YOUTUBE_ORIGIN], 'youtube-content-script.js');
-        expect(stored.youtubeAnnouncement).toBe('finished');
-        expect(sendMessageMock).toHaveBeenCalledWith({ type: MESSAGE_TYPE.YOUTUBE_ANNOUNCEMENT_FINISHED });
     });
 
     it('keeps a declined Chromium choice off even if the exact permission is independently granted', async () => {
         const register = await useRealRegistration();
-        stored = { settings: { hideAskYouTube: false }, youtubeAnnouncement: 'pending' };
+        stored = { settings: { hideAskYouTube: false } };
         const added = onAddedAddListenerMock.mock.calls[0]?.[0] as PermissionsListener;
         requestMock.mockImplementationOnce(async () => {
             containsMock.mockResolvedValue(true);
@@ -251,9 +248,17 @@ describe('background entrypoint', () => {
         await expect(sendFrom('popup')({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE })).resolves.toBe('declined');
         await expect(reconcileOptionalSiteMock.mock.results[0]?.value).resolves.toBeUndefined();
         expect(stored.settings).toEqual({ hideAskYouTube: false });
-        expect(stored.youtubeAnnouncement).toBe('pending');
         expect(register).not.toHaveBeenCalled();
         expect(injectIntoOpenTabsMock).not.toHaveBeenCalled();
+    });
+
+    it('asks for YouTube again after a refusal', async () => {
+        requestMock.mockResolvedValue(false);
+
+        for (const times of [1, 2]) {
+            await expect(sendFrom('popup')({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE })).resolves.toBe('declined');
+            expect(requestMock).toHaveBeenCalledTimes(times);
+        }
     });
 
     it('distinguishes an unreadable YouTube preference failure from a missing record', async () => {
@@ -262,7 +267,7 @@ describe('background entrypoint', () => {
 
         await expect(sendFrom('popup')(message)).resolves.toEqual({ ok: false });
         await expect(sendFrom('popup')(message)).resolves.toEqual({ ok: true, failure: null });
-        const failure = { enabled: true, previous: false };
+        const failure = { enabled: true };
         stored.youtubePreferenceFailure = failure;
         await expect(sendFrom('onboarding')(message)).resolves.toEqual({ ok: true, failure });
     });
@@ -299,7 +304,7 @@ describe('background entrypoint', () => {
     }) => {
         const register = await useRealRegistration();
         const added = onAddedAddListenerMock.mock.calls[0]?.[0] as PermissionsListener;
-        stored = { settings: storedSetting, youtubeAnnouncement: 'pending' };
+        stored = { settings: storedSetting };
         containsMock.mockResolvedValue(true);
         vi.stubGlobal('chrome', {
             ...chrome,
@@ -312,14 +317,13 @@ describe('background entrypoint', () => {
         await expect(reconcileOptionalSiteMock.mock.results[0]?.value).resolves.toBeUndefined();
         expect(requestMock).not.toHaveBeenCalled();
         expect(stored.settings).toEqual(storedSetting);
-        expect(stored.youtubeAnnouncement).toBe(expected ? 'finished' : 'pending');
         expect(register).toHaveBeenCalledTimes(expected ? 1 : 0);
         expect(injectIntoOpenTabsMock).toHaveBeenCalledTimes(expected ? 1 : 0);
         const { loadSettings } = await import('../../../src/common/settings');
         await expect(loadSettings()).resolves.toMatchObject({ hideAskYouTube: expected });
     });
 
-    it('updates registrations on extension update and restores state on restart', () => {
+    it('updates registrations on extension update and restores state on restart', async () => {
         const installed = onInstalledAddListenerMock.mock.calls[0]?.[0] as InstalledListener;
         const startup = onStartupAddListenerMock.mock.calls[0]?.[0] as () => void;
         const details: chrome.runtime.InstalledDetails = { reason: 'update', previousVersion: '0.2.0' };
@@ -331,10 +335,13 @@ describe('background entrypoint', () => {
         expect(reconcileOptionalSiteMock).toHaveBeenCalledWith('calendar', { refresh: true });
         expect(reconcileOptionalSiteMock).toHaveBeenCalledWith('youtube', { refresh: true });
         reconcileOptionalSiteMock.mockClear();
+        await vi.waitFor(() => expect(setBadgeTextMock).toHaveBeenCalledExactlyOnceWith({ text: 'NEW' }));
 
         startup();
 
         expect(reconcileOptionalSiteMock.mock.calls.map(([site]) => site)).toEqual(['calendar', 'youtube']);
+        // The popup has not been opened yet, and the browser forgets the badge.
+        await vi.waitFor(() => expect(setBadgeTextMock.mock.calls).toEqual(Array(2).fill([{ text: 'NEW' }])));
     });
 
     it('reconciles a matching grant even after the requesting view closes and handles removal independently', () => {
@@ -354,7 +361,7 @@ describe('background entrypoint', () => {
     });
 
     it('applies a YouTube choice once even when storage reports the write', async () => {
-        stored = { settings: { hideAskYouTube: false }, youtubeAnnouncement: 'finished' };
+        stored = { settings: { hideAskYouTube: false } };
         containsMock.mockResolvedValue(true);
         await useRealRegistration();
         storageSetMock.mockImplementation(async (items: Record<string, unknown>) => {
@@ -374,7 +381,6 @@ describe('background entrypoint', () => {
 
         expect(stored.settings).toMatchObject({ hideAskYouTube: true });
         expect(chrome.scripting.getRegisteredContentScripts).toHaveBeenCalledTimes(1);
-        expect(setBadgeTextMock).toHaveBeenCalledTimes(1);
     });
 
     it('keeps YouTube changes out of the ordinary settings channel', () => {
@@ -386,21 +392,15 @@ describe('background entrypoint', () => {
         expect(storageSetMock).not.toHaveBeenCalled();
     });
 
-    it('only handles an optional-site retry from its own extension view', async () => {
-        const listener = onMessageAddListenerMock.mock.calls[0]?.[0] as MessageListener;
-        const message = { type: MESSAGE_TYPE.RECONCILE_OPTIONAL_SITE, site: 'youtube', retry: true };
-        const reply = vi.fn();
-        expect(listener(message, {
-            id: 'other-id',
-            url: 'chrome-extension://other-id/popup.html',
-        }, reply)).not.toBe(true);
-        expect(listener(message, { id: EXTENSION_ID, url: 'https://www.youtube.com/watch' }, reply)).not.toBe(true);
-        expect(reconcileOptionalSiteMock).not.toHaveBeenCalled();
-        expect(reply).not.toHaveBeenCalled();
+    it('removes the NEW badge once the popup reports that it was opened', async () => {
+        stored = { youtubeAnnouncement: 'pending' };
+        const message = { type: MESSAGE_TYPE.FINISH_YOUTUBE_ANNOUNCEMENT };
 
         await expect(sendFrom('popup')(message)).resolves.toEqual({ ok: true });
-        expect(reconcileOptionalSiteMock).toHaveBeenCalledWith('youtube', { refresh: true });
-        reconcileOptionalSiteMock.mockRejectedValueOnce(new Error('query failed'));
-        await expect(sendFrom('onboarding')(message)).resolves.toEqual({ ok: false });
+        expect(setBadgeTextMock).toHaveBeenCalledExactlyOnceWith({ text: '' });
+        expect(stored.youtubeAnnouncement).toBe('finished');
+
+        storageGetMock.mockRejectedValueOnce(new Error('storage unavailable'));
+        await expect(sendFrom('popup')(message)).resolves.toEqual({ ok: false });
     });
 });

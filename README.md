@@ -6,19 +6,18 @@ A small browser extension (Manifest V3) that hides selected controls in Gmail, G
 
 ## What it does
 
-Open **Buttons to hide** and check a choice to hide its controls. Uncheck it to show them again.
-Select **Details** next to **Upgrade** or **Gemini** to see the controls hidden in each app.
-**Hide all available buttons** checks all choices with site access. You can then change any choice individually.
-A dash means some choices are checked. Clearing the full selection shows everything again.
-The group never requests site access. It includes YouTube only when access is already granted.
+The popup draws four Google buttons, each with its own switch: **Upgrade**, **Ask Gemini**, **Suggest file moves** and **Ask YouTube**. A hidden button is drawn crossed out.
+Select the arrow next to a switch to see what it hides, and where.
+Turn **Hide buttons** at the top off to see every button again, and back on to hide the same ones as before.
+It never requests site access, so it includes Ask YouTube only when access is already granted.
 
 - **Upgrade** covers the headers of Gmail, Google Drive and the Docs, Sheets and Slides editors and home screens. It also hides the Docs subscription banner.
-- **Gemini** covers Ask Gemini in those headers, the My Drive and folder chips, and file selection actions on Drive Home, My Drive and in folders. It includes Catch me up in the toolbar and Catch up in file rows. It also hides the Gemini menu in the Google Docs and Sheets menu bars and Analyze with Gemini in the Sheets range context menu. Arrow keys skip the hidden menu items. Browser controls outside the page are unaffected.
+- **Ask Gemini** covers the button in those headers, the My Drive and folder chips, and file selection actions on Drive Home, My Drive and in folders. It includes Catch me up in the toolbar and Catch up in file rows. It also hides the Gemini menu in the Google Docs and Sheets menu bars and Analyze with Gemini in the Sheets range context menu. Arrow keys skip the hidden menu items. Browser controls outside the page are unaffected.
 - **Suggest file moves** covers both enabled and disabled chips in My Drive and folders.
-- Hides **Upgrade** in Google Calendar after you grant access with the separate **Enable in Google Calendar** switch. Turning that switch off also removes Calendar access.
-- Hides **Ask YouTube** next to search and **Ask** below videos on desktop YouTube after you grant access. Select **Ask YouTube** under **Buttons to hide** in the popup or use **Enable on YouTube** on the onboarding page. Uncheck the choice to restore both controls and their original layout. The browser keeps YouTube permission so you can re-enable hiding without another prompt. You can remove the permission in your browser’s extension settings.
+- Hides **Upgrade** and **Ask Gemini** in the Google Calendar header after you grant access. Check **Calendar** next to **Upgrade** in the popup or turn on **Hide in Google Calendar** on the onboarding page. Turning it off also removes Calendar access.
+- **Ask YouTube** covers that button next to search and **Ask** below videos on desktop YouTube after you grant access. Turn on its switch in the popup or on the onboarding page. Turning the switch off restores both controls and their original layout. The browser keeps YouTube permission so you can hide them again without another prompt. You can remove the permission in your browser’s extension settings.
 - Applies your choices to already-open tabs without reloading. Packaged styles and mutation watchers keep matching controls hidden as supported pages update or as you navigate within a site.
-- Opens a short onboarding page after installation to explain the choices, offer the optional permissions and show how to pin the extension. Reopen it from **How it works** in the popup.
+- Opens a short onboarding page after installation to show what gets hidden, offer the optional permissions and explain how to pin the extension. Reopen it from **How it works** in the popup.
 
 ## How it stays safe
 
@@ -47,10 +46,10 @@ Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacke
 
 | Permission | Why |
 | --- | --- |
-| `storage` | Keep preferences, announcement state and recovery flags locally |
-| `scripting` | Apply the extension to supported tabs that were already open when access was granted |
+| `storage` | Keep preferences, the state of the **NEW** badge and recovery flags locally |
+| `scripting` | Apply the extension to supported tabs that are already open. Register its packaged scripts for Google Calendar while it has access, and for YouTube while it has access and hiding is enabled |
 | `mail.google.com`, `drive.google.com`, `docs.google.com` | Required access for the extension's original supported sites |
-| `calendar.google.com` (optional) | Hide Upgrade after you grant access on the onboarding page or in the popup |
+| `calendar.google.com` (optional) | Hide Upgrade and Ask Gemini after you grant access on the onboarding page or in the popup |
 | `www.youtube.com` (optional) | Hide Ask YouTube next to search and Ask below videos after you grant access on the onboarding page or in the popup |
 
 The extension makes no network requests and collects no data. See the [privacy policy](PRIVACY.md).

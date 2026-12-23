@@ -9,81 +9,55 @@
     },
     "popup_title": {
         "message": "隱藏 Upgrade 按鈕",
-        "description": "Popup document title."
+        "description": "Title and accessible heading of the popup and the onboarding page."
     },
-    "popup_toggle_label": {
-        "message": "隱藏 Upgrade 按鈕",
-        "description": "Label of the Upgrade toggle."
+    "popup_hide_buttons": {
+        "message": "隱藏按鈕",
+        "description": "Popup heading and the name of its common switch: hides or shows all buttons listed below."
     },
-    "popup_toggle_gemini_label": {
-        "message": "隱藏 Ask Gemini 按鈕",
-        "description": "Label of the Ask Gemini toggle."
+    "popup_hide_all_scope": {
+        "message": "僅限已取得存取權的網站。",
+        "description": "Tooltip of the common switch \"Hide buttons\"."
     },
     "popup_buttons_label": {
         "message": "要隱藏的按鈕",
-        "description": "Popup row that opens the list of buttons the extension can hide; also the heading of that list."
+        "description": "Accessible name of the list of buttons the extension can hide."
     },
-    "popup_buttons_count": {
-        "message": "已隱藏 $HIDDEN$/$TOTAL$",
-        "description": "Popup count next to \"Buttons to hide\": how many of the listed buttons are hidden. Must read correctly for any number from 0 to the total.",
-        "placeholders": {
-            "hidden": {
-                "content": "$1",
-                "example": "2"
-            },
-            "total": {
-                "content": "$2",
-                "example": "4"
-            }
-        }
+    "popup_toggle_label": {
+        "message": "隱藏 Upgrade 按鈕",
+        "description": "Accessible name of the Upgrade switch. Keep \"Upgrade\" untranslated."
     },
-    "popup_back": {
-        "message": "返回",
-        "description": "Popup button that returns from the \"Buttons to hide\" list to the main view."
+    "popup_toggle_gemini_label": {
+        "message": "隱藏 Ask Gemini 按鈕",
+        "description": "Accessible name of the Ask Gemini switch. Keep \"Ask Gemini\" untranslated."
     },
-    "popup_button_upgrade": {
-        "message": "Upgrade",
-        "description": "Do not translate: the Upgrade button's English name in Google's interface."
+    "popup_toggle_file_moves_label": {
+        "message": "隱藏 Suggest file moves 按鈕",
+        "description": "Accessible name of the Suggest file moves switch. Keep \"Suggest file moves\" untranslated."
     },
-    "popup_button_gemini": {
-        "message": "Gemini",
-        "description": "Do not translate Gemini. One setting covers the buttons and menu items."
+    "popup_toggle_youtube_label": {
+        "message": "隱藏 Ask YouTube",
+        "description": "Name of the Ask YouTube switch, visible on the onboarding page. Keep \"Ask YouTube\" untranslated."
     },
-    "popup_button_file_moves": {
-        "message": "Suggest file moves",
-        "description": "Do not translate: the Suggest file moves button's English name in Google Drive."
+    "popup_details": {
+        "message": "詳細資訊",
+        "description": "Accessible name of the arrow that lists what a switch hides and where."
+    },
+    "popup_promo_banner": {
+        "message": "宣傳橫幅",
+        "description": "Popup list \"what is hidden, and where\": Google's advertisement at the top of Docs."
+    },
+    "popup_gemini_menu": {
+        "message": "Gemini 選單",
+        "description": "Popup list \"what is hidden, and where\": the Gemini menu in the menu bar of Docs and Sheets."
     },
     "popup_button_file_moves_scope": {
         "message": "「我的雲端硬碟」和資料夾工具列",
-        "description": "Drive prompt in My Drive and folder toolbars. Use Google Drive’s own name for “My Drive”."
-    },
-    "popup_button_ask_youtube": {
-        "message": "Ask YouTube",
-        "description": "Do not translate: the Ask YouTube button's English name in YouTube."
+        "description": "Popup: where Suggest file moves is hidden. Use Google Drive’s own name for “My Drive”."
     },
     "popup_button_ask_youtube_scope": {
         "message": "搜尋欄旁及影片下方",
         "description": "Popup: where the two Ask buttons are hidden on YouTube."
-    },
-    "popup_button_ask_youtube_permission": {
-        "message": "選取這個選項以允許存取 YouTube。",
-        "description": "Popup hint under the Ask YouTube choice before YouTube access is granted."
-    },
-    "popup_hide_all": {
-        "message": "隱藏所有可用按鈕",
-        "description": "Master checkbox for all authorized choices."
-    },
-    "popup_hide_all_scope": {
-        "message": "僅限已取得存取權的網站。",
-        "description": "The master checkbox only affects sites with access."
-    },
-    "popup_details": {
-        "message": "詳細資訊",
-        "description": "Show details for a button choice."
-    },
-    "popup_collapse": {
-        "message": "收合",
-        "description": "Collapse the details for a button choice."
     },
     "popup_gmail": {
         "message": "Gmail",
@@ -101,10 +75,6 @@
         "message": "日曆",
         "description": "Short service name in the popup."
     },
-    "popup_calendar_with_access": {
-        "message": "日曆（已授權時）",
-        "description": "Short Calendar name with the access requirement in the collapsed Upgrade summary."
-    },
     "popup_sheets": {
         "message": "試算表",
         "description": "Short service name in the popup."
@@ -113,97 +83,29 @@
         "message": "簡報",
         "description": "Short name of Google Slides."
     },
-    "popup_upgrade_header": {
-        "message": "頂端列",
-        "description": "Upgrade in the Gmail, Drive, Sheets and Slides headers."
-    },
-    "popup_upgrade_docs": {
-        "message": "頂端列 · 宣傳橫幅",
-        "description": "Upgrade in Docs."
-    },
-    "popup_upgrade_calendar": {
-        "message": "頂端列 · 授予存取權後生效",
-        "description": "Upgrade in Calendar requires permission."
-    },
-    "popup_gemini_header": {
-        "message": "頂端列 · Ask Gemini",
-        "description": "Gmail and Slides headers. Keep Google action names in English."
-    },
-    "popup_gemini_drive": {
-        "message": "頂端列 · 工具列和檔案列 · Ask Gemini, Catch me up, Catch up",
-        "description": "Drive header, toolbars and file rows. Keep Google action names in English."
-    },
-    "popup_gemini_docs": {
-        "message": "頂端列 · Ask Gemini, 選單 · Gemini",
-        "description": "Docs header and menu bar. Keep Google action names in English."
-    },
-    "popup_gemini_sheets": {
-        "message": "頂端列 · Ask Gemini, 選單 · Gemini, 選取範圍的右鍵選單 · Analyze with Gemini",
-        "description": "Sheets header, menu bar and range context menu. Keep Google action names in English."
-    },
-    "popup_calendar_access_label": {
-        "message": "在 Google 日曆中啟用",
-        "description": "Label of the optional Google Calendar access toggle in the popup; also the enable button on the onboarding page."
-    },
-    "popup_markup_note": {
-        "message": "如果按鈕再次出現，表示 Google 變更了介面——修正將隨擴充功能更新推出。",
-        "description": "Popup note explaining that Google interface changes are fixed by extension updates."
-    },
-    "popup_report_link": {
-        "message": "回報問題",
-        "description": "Popup link to the issue tracker."
-    },
     "popup_onboarding_link": {
         "message": "運作方式",
         "description": "Popup link that opens the onboarding page."
     },
-    "youtube_access_declined": {
-        "message": "未取得存取權。您可以稍後再試。",
-        "description": "Status hint after the user declines or closes the YouTube access prompt."
+    "popup_report_link": {
+        "message": "回報問題",
+        "description": "Popup and onboarding link to the issue tracker."
+    },
+    "access_declined": {
+        "message": "未取得存取權。",
+        "description": "Line under a switch after the user declined or closed the browser's access prompt."
     },
     "youtube_access_failed": {
         "message": "無法更新 YouTube 的按鈕隱藏設定。請再試一次。",
-        "description": "Status hint when the YouTube hiding setting could not be applied."
-    },
-    "youtube_retry": {
-        "message": "再試一次",
-        "description": "Button that retries a failed change to the YouTube hiding setting."
-    },
-    "youtube_enable": {
-        "message": "在 YouTube 上啟用",
-        "description": "Button that enables hiding on YouTube."
-    },
-    "youtube_enabled": {
-        "message": "已啟用",
-        "description": "Onboarding status shown while YouTube hiding is enabled."
+        "description": "Line under the Ask YouTube switch when its last change could not be applied. Pressing the switch tries again."
     },
     "youtube_explanation": {
         "message": "允許存取 YouTube，即可隱藏搜尋欄旁的 Ask YouTube 按鈕和影片下方的 Ask 按鈕。",
-        "description": "Explanation on onboarding and in the popup announcement. Keep the button names 'Ask YouTube' and 'Ask' untranslated."
-    },
-    "onboarding_youtube_text_on": {
-        "message": "搜尋欄旁的 Ask YouTube 按鈕和影片下方的 Ask 按鈕已隱藏。",
-        "description": "Onboarding explanation shown while YouTube hiding is enabled. Keep 'Ask YouTube' and 'Ask' untranslated."
-    },
-    "youtube_announcement_title": {
-        "message": "隱藏 Ask YouTube",
-        "description": "Heading of the announcement for YouTube hiding. Keep 'Ask YouTube' untranslated."
-    },
-    "youtube_announcement_badge": {
-        "message": "新功能",
-        "description": "Short badge that marks the announced feature as new."
-    },
-    "youtube_announcement_dismiss": {
-        "message": "關閉公告",
-        "description": "Accessible label of the button that dismisses the YouTube announcement."
-    },
-    "onboarding_title": {
-        "message": "Hide Upgrade Button 已安裝",
-        "description": "Onboarding page title and heading, shown after installation."
+        "description": "Tooltip of the Ask YouTube switch until YouTube access is granted. Keep \"Ask YouTube\" and \"Ask\" untranslated."
     },
     "onboarding_intro": {
-        "message": "Upgrade 和 Ask Gemini 按鈕現已在 Gmail、Google 雲端硬碟、文件、試算表和簡報中隱藏。「我的雲端硬碟」和資料夾中的 Suggest file moves 也已隱藏。已開啟的分頁無須重新載入。",
-        "description": "Onboarding lead line under the title."
+        "message": "已在 Gmail、Google 雲端硬碟、文件、試算表和簡報中生效。",
+        "description": "Onboarding line under the title."
     },
     "onboarding_before": {
         "message": "之前",
@@ -217,61 +119,33 @@
         "message": "Google 頂端列前後對照：Upgrade 和 Ask Gemini 按鈕已消失",
         "description": "Accessible description of the before/after illustration."
     },
-    "onboarding_calendar_heading": {
-        "message": "Google 日曆",
-        "description": "Onboarding card heading about optional Google Calendar support."
+    "onboarding_calendar_toggle": {
+        "message": "在 Google 日曆中隱藏",
+        "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
         "message": "也隱藏其中的 Upgrade 按鈕。瀏覽器會要求您允許存取 calendar.google.com。",
-        "description": "Onboarding Calendar card text while Calendar access is off."
-    },
-    "onboarding_calendar_text_on": {
-        "message": "其中的 Upgrade 按鈕也已隱藏。",
-        "description": "Onboarding Calendar card text once Calendar access is granted."
-    },
-    "onboarding_calendar_why_toggle": {
-        "message": "為什麼是選用功能？",
-        "description": "Onboarding disclosure toggle that reveals why Calendar access is optional."
-    },
-    "onboarding_calendar_why": {
-        "message": "只有需要的使用者才會被要求授予日曆存取權。如果改為必要權限，瀏覽器會對所有已安裝的使用者停用這個擴充功能，直到他們核准新的存取權。",
-        "description": "Onboarding: text revealed by the 'Why is it optional?' toggle."
-    },
-    "onboarding_calendar_enabled": {
-        "message": "已啟用",
-        "description": "Onboarding status shown when Google Calendar access is granted."
-    },
-    "onboarding_calendar_disable": {
-        "message": "關閉",
-        "description": "Onboarding button that removes Google Calendar access."
-    },
-    "onboarding_calendar_denied": {
-        "message": "未獲得存取權。您可以隨時再試一次。",
-        "description": "Onboarding hint shown after the user declined or closed the browser's Calendar access prompt."
+        "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
         "message": "固定擴充功能",
-        "description": "Onboarding card heading about pinning the extension to the toolbar."
+        "description": "Onboarding heading about pinning the extension to the toolbar."
     },
     "onboarding_pin_text": {
         "message": "開啟工具列中拼圖形狀的「擴充功能」選單並固定 Hide Upgrade Button，之後只要按一下就能開啟設定。",
-        "description": "Onboarding: how to pin the extension icon. Keep 'Hide Upgrade Button' untranslated."
+        "description": "Onboarding: how to pin the extension icon, read out in place of a drawn toolbar. Keep \"Hide Upgrade Button\" untranslated."
     },
     "onboarding_pin_done": {
         "message": "已固定",
-        "description": "Onboarding status shown when the extension icon is already pinned to the toolbar."
+        "description": "Onboarding heading shown instead when the extension icon is already pinned."
     },
     "onboarding_pin_done_text": {
-        "message": "按一下工具列中的擴充功能圖示即可開啟設定。",
-        "description": "Onboarding Pin card text once the extension icon is pinned."
-    },
-    "onboarding_report_link": {
-        "message": "按鈕又出現了？回報問題",
-        "description": "Onboarding footer link to report a hidden button that reappeared."
+        "message": "按一下工具列中這個擴充功能的圖示即可開啟設定。",
+        "description": "Onboarding line under that heading, before and after pinning."
     },
     "onboarding_rate_link": {
-        "message": "覺得實用嗎？歡迎到商店為這個擴充功能評分",
-        "description": "Onboarding unobtrusive link to the extension's store page."
+        "message": "歡迎到商店為這個擴充功能評分",
+        "description": "Onboarding link to the extension's store page."
     },
     "onboarding_privacy_text": {
         "message": "不進行數據分析，也不發出網路要求。",
