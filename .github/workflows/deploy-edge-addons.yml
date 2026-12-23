@@ -132,7 +132,7 @@ jobs:
               echo "- After Partner Center creates the submission, Microsoft reviews it" \
                 "and publishes the update if certified"
             else
-              echo "- Upload only: finish the draft (privacy, listings, certification notes)" \
+              echo "- Upload only: finish the draft (privacy, listings)" \
                 "and click Publish in Partner Center"
             fi
             echo "- [Open the product in Partner Center](https://partner.microsoft.com/en-us/dashboard/microsoftedge/$EDGE_PRODUCT_ID/packages/dashboard)"

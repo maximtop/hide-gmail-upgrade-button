@@ -79,6 +79,30 @@ export const AMO_APPROVAL_NOTES_SUMMARY = 'Hides Upgrade and Ask Gemini in Gmail
 export const AMO_APPROVAL_NOTES_OWN_LIMIT = 2500;
 
 /**
+ * Directory with the store descriptions, in the repository and in the release source archive.
+ */
+export const STORE_DESCRIPTIONS_DIRECTORY = 'docs/store';
+
+/**
+ * Directory with the locale catalogs, in the repository and in the release source archive.
+ */
+export const LOCALES_DIRECTORY = 'src/_locales';
+
+/**
+ * Catalogs of the AMO languages that have another name there. Any other AMO language uses the
+ * catalog of the same name, with an underscore: `pt-BR` is `pt_BR`.
+ */
+export const AMO_LANGUAGE_CATALOGS: Record<string, string> = {
+    'en-US': 'en',
+    'es-AR': 'es_419',
+    'es-CL': 'es_419',
+    'es-ES': 'es',
+    'es-MX': 'es_419',
+    'nb-NO': 'nb',
+    'sv-SE': 'sv',
+};
+
+/**
  * Shape of a release tag; the version is the tag without the `v` prefix.
  */
 export const RELEASE_TAG_PATTERN = /^v[0-9]+\.[0-9]+\.[0-9]+$/;

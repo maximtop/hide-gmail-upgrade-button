@@ -18,7 +18,8 @@ drift silently from the repository.
 
 Edge reads the title and short description from the uploaded package, so they
 change only with a new package version. AMO exposes name and summary as listing
-fields; keep them identical to the localized package strings.
+fields; keep them identical to the localized package strings. The `listing` mode
+described below does it for the summary.
 
 ## Generate store descriptions
 
@@ -31,8 +32,13 @@ that store. Review overrides when the shared text changes. Remove a section
 to restore the default and delete the file when no overrides remain.
 
 Run `pnpm store:descriptions` and copy the output for the target store, for
-example `build/store-descriptions/firefox/en.txt`. The flat files directly
+example `build/store-descriptions/chrome/en.txt`. The flat files directly
 under `build/store-descriptions/` contain only the shared defaults.
+
+Firefox needs no copying. After Mozilla approves the version, run
+**Deploy Firefox Add-ons** with `mode=listing`: it updates the summary and
+description in every language AMO has with the texts of that release
+([RELEASE.md](../RELEASE.md#firefox-listing-texts)).
 
 ## Chrome Web Store checklist
 
@@ -132,7 +138,8 @@ ever has to be recreated.
    `assets/store/small-promo-tile.png` (440×280) and Large promotional tile
    `assets/store/marquee-promo-tile.png` (1400×560), each uploaded once and
    duplicated; YouTube video and Search terms left empty.
-6. **Publish** → paste the certification notes below → **Publish**.
+6. **Publish** → select **No** for the
+   [credentials question](#submission-form-credentials-question) → **Publish**.
    Certification takes up to seven business days; a certified extension is
    published automatically and its status becomes **In the Store**.
 7. Afterwards: copy the Product ID from the extension overview page into the
@@ -145,7 +152,13 @@ on the owner's behalf.
 
 ### Submission form: credentials question
 
-The Edge "Submit for certification" form asks **"Do reviewers need credentials to test your extension?"** Always select **No**: the extension has no account system. Google sign-in is for the supported Google sites. The two Ask controls appear only in eligible YouTube contexts. Partner Center remembers the previous answer, so check this on every submission and correct it if needed — the No selection must also remain selected if the form already shows it.
+The "Submit for certification" form asks **"Does a tester need credentials,
+accounts, or any other info to test your extension?"** and opens with **Yes**.
+Select **No** on every submission, as decided on 2026-12-23: the extension has
+no accounts of its own, and Google sign-in is for the supported Google sites.
+
+With **No** the notes field is locked, so Microsoft gets no notes. With **Yes**
+it is required and holds 2000 characters.
 
 ### Privacy answers (copy-ready)
 
@@ -214,6 +227,10 @@ the privacy policy URL and describe the local processing of page markup and arro
 keys as above.
 
 ### Notes for certification (copy-ready)
+
+Not sent with a submission: the
+[credentials question](#submission-form-credentials-question) is answered
+**No**. Keep them for the case when Microsoft asks how to test the extension.
 
 ```text
 The extension requires no account, payment or paid feature.
