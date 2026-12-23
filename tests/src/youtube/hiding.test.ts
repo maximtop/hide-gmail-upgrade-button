@@ -20,7 +20,7 @@ import { YOUTUBE_HIDDEN_MARKER, YOUTUBE_PREHIDE_CSS } from '../../../src/youtube
 const SEARCH_PATH = 'M19 0a5 5 0 01-5 5 5 5 0 015 5 5 5 0 015-5 5 5 0 01-5-5Zm-8 2a9 9 0'
     + ' 105.641 16.013c.044.07.094.135.152.194l3.5 3.5a1 1 0 001.414-1.414l-3.5-3.5a1.001'
     + ' 1.001 0 00-.194-.152A8.96 8.96 0 0019.945 12H17.93a7 7 0 11-5.99-7.938l1.675-1.676A9 9 0 0011 2Z';
-const WATCH_PATH = 'M480-80q0-83-31.5-156T363-363q-54-54-127-85.5T80-480q83 0 156-31.5T363-597q54'
+const WATCH_POINTED_PATH = 'M480-80q0-83-31.5-156T363-363q-54-54-127-85.5T80-480q83 0 156-31.5T363-597q54'
     + '-54 85.5-127T480-880q0 83 31.5 156T597-597q54 54 127 85.5T880-480q-83 0-156 31.5T597-363q-54'
     + ' 54-85.5 127T480-80Z';
 const WATCH_ROUNDED_PATH = 'M12 2c.39 0 .71.303.763.69a10.001 10.001 0 008.547 8.533c.386.052.69.372.69.762s-.304.71'
@@ -58,13 +58,14 @@ const masthead = (cells: string): string => {
     `;
 };
 
-const WATCH_ICON = icon(WATCH_PATH, '0 -960 960 960');
+const WATCH_POINTED_ICON = icon(WATCH_POINTED_PATH, '0 -960 960 960');
+const WATCH_ROUNDED_ICON = icon(WATCH_ROUNDED_PATH, '0 0 24 24');
 
-const watchCell = (id: string, watchIcon = WATCH_ICON): string => {
+const watchCell = (id: string): string => {
     return `
         <yt-button-view-model id="${id}" style="display:inline-flex">
             <button-view-model class="you-chat-entrypoint-button">
-                <button aria-label="Demander">${watchIcon}</button>
+                <button aria-label="Demander">${WATCH_POINTED_ICON}</button>
             </button-view-model>
         </yt-button-view-model>
     `;
@@ -251,7 +252,10 @@ describe('YouTube control hiding', () => {
         expect(display('loading')).toBe('flex');
     });
 
-    it('collapses the watch Ask cell while its icon loads without hiding a neighboring action', async () => {
+    it.each([
+        { name: 'pointed', watchIcon: WATCH_POINTED_ICON },
+        { name: 'rounded', watchIcon: WATCH_ROUNDED_ICON },
+    ])('collapses the watch Ask cell while its $name icon loads and spares a neighbor', async ({ watchIcon }) => {
         const pendingButton = `
             <button class="ytSpecButtonShapeNextIconButton" aria-label="Ask">
                 <div class="ytSpecButtonShapeNextIcon" aria-hidden="true">
@@ -273,7 +277,7 @@ describe('YouTube control hiding', () => {
         expect(display('neighbor')).toBe('inline-flex');
 
         const slot = byId('pending-ask').querySelector('.yt-icon-shape')!;
-        slot.innerHTML = icon(WATCH_PATH, '0 -960 960 960');
+        slot.innerHTML = watchIcon;
         await afterMutations();
         expect(display('pending-ask')).toBe('none');
         slot.querySelector('path')!.setAttribute('d', 'M1 1Z');
@@ -281,18 +285,45 @@ describe('YouTube control hiding', () => {
         expect(display('pending-ask')).toBe('inline-flex');
     });
 
-    it('recognises the rounded icon that YouTube gave the watch action later', async () => {
-        document.body.innerHTML = watchMetadata(watchCell('ask', icon(WATCH_ROUNDED_PATH, '0 0 24 24')));
+    it.each([
+        { name: 'pointed', path: WATCH_POINTED_PATH },
+        { name: 'rounded', path: WATCH_ROUNDED_PATH },
+    ])('still knows the $name watch icon after small changes to its drawing', ({ path }) => {
+        document.body.innerHTML = watchMetadata(watchCell('ask'));
+        const svg = byId('ask').querySelector('svg')!;
+        svg.setAttribute('viewBox', '0 0 48 48');
+        svg.querySelector('path')!.setAttribute('d', `${path.slice(0, -1)}m1 1Z`);
         expect(findYouTubeTargets(document)).toEqual([byId('ask')]);
-        stop = startYouTubeHiding(document, () => true);
-        expect(display('ask')).toBe('none');
-        for (const id of ['share', 'save', 'overflow']) {
-            expect(display(id)).not.toBe('none');
-        }
 
-        byId('ask').querySelector('path')!.setAttribute('d', 'M1 1Z');
+        svg.querySelector('path')!.setAttribute('d', `M1 1Z${path}`);
+        expect(findYouTubeTargets(document)).toEqual([]);
+    });
+
+    it('still knows the search icon in another view box', () => {
+        document.body.innerHTML = masthead(searchCell('wide'));
+        byId('wide').querySelector('svg')!.setAttribute('viewBox', '0 0 48 48');
+        expect(findYouTubeTargets(document)).toEqual([byId('wide')]);
+    });
+
+    it('writes an unknown Ask icon to the console once, without the label or the address', async () => {
+        const debug = vi.spyOn(console, 'debug').mockImplementation(() => {});
+        onTestFinished(() => debug.mockRestore());
+        document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
+        stop = startYouTubeHiding(document, () => true);
+        expect(debug).not.toHaveBeenCalled();
+
+        byId('ask').querySelector('path')!.setAttribute('d', 'M7 7Z');
         await afterMutations();
         expect(display('ask')).toBe('inline-flex');
+        window.dispatchEvent(new Event('resize'));
+        await afterMutations();
+        expect(debug.mock.calls).toEqual([[
+            'Unknown icon in place of Ask (watch), the button stays visible: viewBox="0 -960 960 960" d="M7 7Z"',
+        ]]);
+
+        byId('ask').querySelector('path')!.setAttribute('d', 'M8 8Z');
+        await afterMutations();
+        expect(debug).toHaveBeenCalledTimes(2);
     });
 
     it('keeps Ask hidden when typing moves the action next to the focused search field', async () => {
@@ -336,7 +367,7 @@ describe('YouTube control hiding', () => {
             <yt-player-quick-action-buttons>${watchCell('player')}</yt-player-quick-action-buttons>
             <yt-video-description-youchat-section-view-model>${watchCell('description')}
             </yt-video-description-youchat-section-view-model>
-            <button id="elsewhere">${icon(SEARCH_PATH, '0 0 24 24')}${icon(WATCH_PATH, '0 -960 960 960')}</button>
+            <button id="elsewhere">${icon(SEARCH_PATH, '0 0 24 24')}${WATCH_POINTED_ICON}</button>
         `;
         expect(findYouTubeTargets(document)).toEqual([byId('ask')]);
 
@@ -354,7 +385,7 @@ describe('YouTube control hiding', () => {
     it('does not match the recorded wrappers if their button icons differ', () => {
         document.body.innerHTML = masthead(searchCell('search-other')) + watchMetadata(watchCell('watch-other'));
         expect(findYouTubeTargets(document)).toEqual([byId('search-other'), byId('watch-other')]);
-        byId('search-other').querySelector('path')?.setAttribute('d', WATCH_PATH);
+        byId('search-other').querySelector('path')?.setAttribute('d', WATCH_POINTED_PATH);
         byId('watch-other').querySelector('path')?.setAttribute('d', SEARCH_PATH);
 
         expect(findYouTubeTargets(document)).toEqual([]);
@@ -494,7 +525,7 @@ describe('YouTube control hiding', () => {
         stop = startYouTubeHiding(document, () => true);
         expect(display('ask')).toBe('inline-flex');
 
-        path.setAttribute('d', WATCH_PATH);
+        path.setAttribute('d', WATCH_POINTED_PATH);
         await afterMutations();
         expect(display('ask')).toBe('none');
     });
