@@ -15,10 +15,17 @@ import {
 import { DEFAULT_SETTINGS } from '../../../src/common/settings';
 import { createHidingWatcher } from '../../../src/content-script/watcher';
 
+import { CARD_NEIGHBORS, openDriveCard } from './drive-card';
 import { GROUP, openDriveMenu, visibleRows } from './drive-menu';
 import { sleep, StrongRef, stubDrivePage } from './drive-page';
 import { currentItem, enableMenuKeys, pressKey } from './editor-menu';
-import { isHidden, renderLiveMyDrive, selectFolder } from './my-drive-fixture';
+import {
+    BYSTANDERS,
+    isHidden,
+    NO_BRAND,
+    renderLiveMyDrive,
+    selectFolder,
+} from './my-drive-fixture';
 
 import type { HidingWatcher } from '../../../src/content-script/watcher';
 
@@ -88,7 +95,7 @@ describe('Gemini actions', () => {
         expect(collapsed('catch-row')).toBe(true);
     });
 
-    it('follows navigation out of Home and back into a supported folder without a remount', async () => {
+    it('keeps Ask Gemini but not Catch up hidden from Home through another section into a folder', async () => {
         const { page, variant } = startHome();
         selectFolder(variant);
         await sleep();
@@ -97,11 +104,47 @@ describe('Gemini actions', () => {
         page.navigate('/drive/u/0/shared-with-me');
         await sleep();
         expect(collapsed('catch-row')).toBe(false);
-        expect(isHidden('ask')).toBe(false);
+        expect(isHidden('ask')).toBe(true);
         page.navigate('/drive/u/0/folders/abc');
         await sleep();
         expect(isHidden('ask')).toBe(true);
         expect(collapsed('catch-row')).toBe(true);
+    });
+
+    it.each([
+        '/drive/recent',
+        '/drive/u/1/shared-with-me',
+        '/drive/search',
+        '/drive/starred',
+    ])('hides only Ask Gemini in the selection toolbar on %s and gives it back', async (pathname) => {
+        stubDrivePage(pathname);
+        const variant = { name: 'Section', labels: NO_BRAND };
+        renderLiveMyDrive(variant);
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        selectFolder(variant);
+        await sleep();
+        expect(isHidden('ask')).toBe(true);
+        expect(BYSTANDERS.filter(isHidden)).toEqual([]);
+
+        watcher.applySettings(showGemini);
+        expect(document.querySelector('[data-hgub-hidden]')).toBeNull();
+
+        watcher.applySettings(DEFAULT_SETTINGS);
+        expect(isHidden('ask')).toBe(true);
+    });
+
+    it('hides the selection action when Drive opens another section without a remount', async () => {
+        const page = stubDrivePage('/drive/recent');
+        const variant = { name: 'Section' };
+        renderLiveMyDrive(variant);
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        page.navigate('/drive/starred');
+        selectFolder(variant);
+        await sleep();
+
+        expect(isHidden('ask')).toBe(true);
     });
 
     it('does not change a page-owned element when updating a context style', () => {
@@ -297,6 +340,54 @@ describe('Gemini actions', () => {
 
         expect(visibleRows()).toEqual(['download', 'copy', '--', 'ask-item', '--', 'share-item', 'trash']);
         expect(collapsed('outside')).toBe(false);
+    });
+
+    it.each([
+        '/drive/home',
+        '/drive/u/1/my-drive',
+        '/drive/folders/abc',
+        '/drive/recent',
+        '/drive/trash',
+    ])('hides only Ask Gemini in the card of a file on %s and gives it back while the card is open', (pathname) => {
+        stubDrivePage(pathname);
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        openDriveCard();
+        expect(collapsed('card-ask')).toBe(true);
+        expect(CARD_NEIGHBORS.filter(collapsed)).toEqual([]);
+
+        watcher.applySettings(showGemini);
+        expect(collapsed('card-ask')).toBe(false);
+
+        watcher.applySettings(DEFAULT_SETTINGS);
+        openDriveCard();
+        expect(collapsed('card-ask')).toBe(true);
+    });
+
+    it.each([
+        ['another dialog', { log: '3748850' }],
+        ['another action of the card', { action: '15' }],
+        ['a button without the primary style', { primary: false }],
+    ])('keeps %s that looks like Ask Gemini', (_name, card) => {
+        stubDrivePage('/drive/home');
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        openDriveCard(card);
+
+        expect(collapsed('card-ask')).toBe(false);
+    });
+
+    it('shows Ask Gemini in the card again when the extension is gone', async () => {
+        stubDrivePage('/drive/home');
+        let alive = true;
+        watcher = createHidingWatcher(document, () => alive);
+        watcher.start();
+        alive = false;
+
+        openDriveCard();
+        await sleep();
+
+        expect(collapsed('card-ask')).toBe(false);
     });
 
     it('moves arrow keys past Ask Gemini in the file menu only while it is hidden and the watcher runs', () => {

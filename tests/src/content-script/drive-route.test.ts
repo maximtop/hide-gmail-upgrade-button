@@ -12,9 +12,13 @@ describe('getDriveRoute', () => {
         ['/drive/u/3/home/', 'home'],
         ['/drive/my-drive/', 'files'],
         ['/drive/u/1/folders/abc', 'files'],
-        ['/drive/folders/', null],
-        ['/drive/u/0/shared-with-me', null],
-        ['/drive/home/extra', null],
+        ['/drive/recent', 'section'],
+        ['/drive/u/0/shared-with-me', 'section'],
+        ['/drive/starred/', 'section'],
+        ['/drive/search', 'section'],
+        ['/drive/folders/', 'section'],
+        ['/drive/home/extra', 'section'],
+        ['/file/d/abc/view', null],
     ])('classifies %s', (pathname, route) => {
         expect(getDriveRoute({ hostname: 'drive.google.com', pathname })).toBe(route);
     });

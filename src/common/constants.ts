@@ -56,6 +56,11 @@ export const DRIVE_FILES_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?(?:my-drive|fold
 export const DRIVE_HOME_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?home\/?$/;
 
 /**
+ * Every section of Drive, such as Recent, Shared with me, Starred and the search results.
+ */
+export const DRIVE_SECTION_PATH_PREFIX = '/drive/';
+
+/**
  * The clock with a sparkle distinguishes Catch up from ordinary file actions.
  */
 const CATCH_UP_ICON_SELECTOR = 'path[d^="M480-480Zm0-400"][d*="M219-39q-6"]';
@@ -89,6 +94,16 @@ export const DRIVE_MENU_GEMINI_SELECTOR = [
     `[role="menu"] > ${DRIVE_MENU_GEMINI_ITEM}`,
     `[role="menu"] > [role="separator"] + ${DRIVE_MENU_GEMINI_ITEM} + [role="separator"]`,
 ].join(', ');
+
+/**
+ * Ask Gemini in the card that opens over the icon of a Drive file or folder. The button itself has
+ * no log id, so three signs identify it: the log id of the card, the number Drive gives the action
+ * inside the card, and the primary style. The number belongs to the wrapper, which collapses
+ * with the button. The row around it stays: with its padding, the card is exactly as tall as the
+ * one Drive shows for files without this action.
+ */
+export const DRIVE_CARD_GEMINI_SELECTOR = '[role="dialog"][jslog^="374885;"] '
+    + '[data-action="14"]:has(button[data-is-primary="true"])';
 
 /**
  * Gemini in the menu bar. Docs and Sheets share this ID in every UI language.

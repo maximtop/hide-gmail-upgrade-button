@@ -6,6 +6,7 @@ import {
     DOCS_GEMINI_MENU_SELECTOR,
     DOCS_HOSTNAME,
     DOCUMENT_PATH_PREFIX,
+    DRIVE_CARD_GEMINI_SELECTOR,
     DRIVE_CATCH_UP_SELECTOR,
     DRIVE_HOSTNAME,
     DRIVE_MENU_GEMINI_SELECTOR,
@@ -188,7 +189,14 @@ export const CONTEXT_FEATURES: readonly ContextFeature[] = [
         rules: [
             {
                 selector: DRIVE_CATCH_UP_SELECTOR,
-                appliesTo: (page) => getDriveRoute(page) !== null,
+                appliesTo: (page) => {
+                    const route = getDriveRoute(page);
+                    return route === 'home' || route === 'files';
+                },
+            },
+            {
+                selector: DRIVE_CARD_GEMINI_SELECTOR,
+                appliesTo: (page) => page.hostname === DRIVE_HOSTNAME,
             },
             {
                 selector: DRIVE_MENU_GEMINI_SELECTOR,

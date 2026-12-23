@@ -165,11 +165,12 @@ it is required and holds 2000 characters.
 Single purpose
 
 > Hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and Slides headers.
-> On Drive Home, in My Drive and in folders it hides selection actions and
-> file-row shortcuts, including Catch me up and Catch up. It hides Ask Gemini
-> and Suggest file moves prompts in My Drive and folders, Ask Gemini in the
-> menus of Drive files and folders, the Docs subscription banner, the Gemini
-> menu in Docs and Sheets, and Analyze with Gemini in the Sheets range menu.
+> In every Drive section it hides Ask Gemini in the toolbar for selected files,
+> in the menus of files and folders and in the card over a file or folder icon.
+> On Drive Home, in My Drive and in folders it hides Catch me up and Catch up.
+> It hides Ask Gemini and Suggest file moves prompts in My Drive and folders,
+> the Docs subscription banner, the Gemini menu in Docs and Sheets, and Analyze
+> with Gemini in the Sheets range menu.
 > Separate optional grants let users hide
 > Upgrade and Ask Gemini in the Google Calendar header, and hide Ask YouTube
 > next to search and Ask below videos on desktop YouTube. Choices are stored
@@ -194,9 +195,10 @@ Single purpose
 Host permissions for `mail.google.com`, `drive.google.com` and `docs.google.com`
 
 > Finds header controls in Gmail, Drive and the editors at docs.google.com.
-> On Drive Home, in My Drive and in folders it checks selection toolbars and
-> file-row actions. It also checks prompt chips in My Drive and folders, and
-> the menus of files and folders in every Drive section.
+> In every Drive section it checks the toolbar for selected files, the menus of
+> files and folders and the card over a file or folder icon. It checks file-row
+> actions on Drive Home, in My Drive and in folders, and prompt chips in My
+> Drive and folders.
 > On docs.google.com it matches the Docs banner, the Gemini menu in Docs and
 > Sheets and the Analyze with Gemini action in the Sheets range context menu.
 > It listens for arrow keys there and on drive.google.com so that menus skip
@@ -239,7 +241,7 @@ The extension requires no account, payment or paid feature.
 
 Test steps
 1. Open Gmail, Drive, Docs, Sheets and Slides, then install the extension. It works in these open tabs without reloading. An onboarding page opens once and can be reopened from "How it works" in the popup.
-2. Upgrade and Ask Gemini disappear from the headers where Google shows them. The Ask Gemini and Suggest file moves prompts disappear in My Drive and folders, Catch me up and Catch up on files, Ask Gemini in the right-click menu of a file. The Gemini menu disappears in Docs and Sheets, and Analyze with Gemini after right-clicking a range in Sheets. With "Tools" open, the Right arrow key skips the hidden menu and opens "Extensions".
+2. Upgrade and Ask Gemini disappear from the headers where Google shows them. The Ask Gemini and Suggest file moves prompts disappear in My Drive and folders, Catch me up and Catch up on files, Ask Gemini in the right-click menu of a file and in the card over its icon. The Gemini menu disappears in Docs and Sheets, and Analyze with Gemini after right-clicking a range in Sheets. With "Tools" open, the Right arrow key skips the hidden menu and opens "Extensions".
 3. In the popup, the arrow next to a button lists what is hidden and where. Turn the Ask Gemini switch off: its controls return. Turn it on: they disappear without gaps. "Hide buttons" off shows every button, on hides the same ones again. It never asks for access.
 4. Check "Calendar" next to Upgrade in the popup or turn on "Hide in Google Calendar" on the onboarding page, and accept the prompt. Upgrade disappears in open Calendar tabs. Turn it off: Upgrade returns and the permission is removed.
 5. Sign in on desktop www.youtube.com. Ask YouTube is next to search and Ask is below a video. YouTube shows them to some accounts only. Turn on "Ask YouTube" in the popup or "Hide Ask YouTube" on the onboarding page and accept the prompt. Both disappear without reloading. Turn it off: both return. Turn it on again: there is no second prompt.
