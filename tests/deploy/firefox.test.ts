@@ -19,8 +19,10 @@ import {
     AMO_STATUS,
     amoToken,
     describeAmoStatus,
+    isPublished,
     readAmo,
     shouldSubmit,
+    updateAmo,
     verifySignedXpi,
 } from '../../scripts/deploy/firefox';
 
@@ -143,5 +145,67 @@ describe('AMO read-only checks', () => {
         expect(() => {
             verifySignedXpi(signed, hash(signed), '2.0.0');
         }).toThrow('version');
+    });
+});
+
+describe('updateAmo', () => {
+    const fields = { summary: { fr: 'Résumé' }, description: { fr: 'Texte' } };
+
+    it('patches only the given fields of the listing', async () => {
+        const request = vi.fn<typeof fetch>().mockResolvedValue(new Response('{}'));
+        await updateAmo('fixture@test', fields, 'jwt', request);
+        expect(request).toHaveBeenCalledTimes(1);
+        const [url, init] = request.mock.calls[0] ?? [];
+        expect(url).toBe('https://addons.mozilla.org/api/v5/addons/addon/fixture%40test/');
+        expect(init?.method).toBe('PATCH');
+        expect(init?.redirect).toBe('error');
+        expect(init?.headers).toEqual({ Authorization: 'JWT jwt', 'Content-Type': 'application/json' });
+        expect(JSON.parse(init?.body as string)).toEqual(fields);
+    });
+    it.each([401, 403, 404, 429, 500, 503])('fails on HTTP %d', async (status) => {
+        const request = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status }));
+        await expect(updateAmo('fixture', fields, 'jwt', request)).rejects
+            .toThrow(`AMO listing update failed: HTTP ${String(status)}`);
+    });
+    it('repeats what AMO says about the sent fields and nothing else', async () => {
+        const request = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({
+            description: ['Ensure this field has no more than 15000 characters.'],
+            echo: 'do-not-log-me',
+        }), { status: 400 }));
+        await expect(updateAmo('fixture', fields, 'jwt', request)).rejects.toThrow(
+            /^AMO listing update failed: HTTP 400 \(description: \["Ensure this field has no more than 15000 characters\."\]\)$/,
+        );
+    });
+    it('repeats authentication diagnostics without echoing response secrets', async () => {
+        const request = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({
+            detail: 'Signature has expired. Sensitive diagnostic: do-not-log-me',
+        }), { status: 401 }));
+        await expect(updateAmo('fixture', fields, 'jwt', request)).rejects
+            .toThrow(/^AMO listing update failed: HTTP 401 \(expired, signature\)$/);
+    });
+    it('passes on a network failure', async () => {
+        const request = vi.fn<typeof fetch>().mockRejectedValue(new Error('network unavailable'));
+        await expect(updateAmo('fixture', fields, 'jwt', request)).rejects.toThrow('network unavailable');
+    });
+});
+
+describe('isPublished', () => {
+    const approved: AmoVersion = { ...version, file: { status: AMO_STATUS.Public } };
+
+    it('accepts the approved version that users get', () => {
+        expect(isPublished(addon, approved)).toBe(true);
+    });
+    it.each<[string, AmoAddon, AmoVersion | null]>([
+        ['an absent version', addon, null],
+        ['a version in review', addon, version],
+        ['a disabled file', addon, { ...version, file: { status: AMO_STATUS.Disabled } }],
+        ['an unknown file state', addon, { ...version, file: { status: 'future-api-state' } }],
+        ['a disabled version', addon, { ...approved, is_disabled: true }],
+        ['a disabled add-on', { ...addon, is_disabled: true }, approved],
+        ['an add-on in review', { ...addon, status: AMO_STATUS.Unreviewed }, approved],
+        ['another current version', { ...addon, current_version: { version: '1.2.4' } }, approved],
+        ['no current version', { ...addon, current_version: null }, approved],
+    ])('refuses %s', (_, listing, state) => {
+        expect(isPublished(listing, state)).toBe(false);
     });
 });
