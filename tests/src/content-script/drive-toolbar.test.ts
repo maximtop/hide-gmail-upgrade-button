@@ -12,6 +12,7 @@ import {
     describe,
     expect,
     it,
+    onTestFinished,
     vi,
 } from 'vitest';
 
@@ -555,6 +556,9 @@ describe('My Drive toolbar chips', () => {
 
     it('takes the page over from the script of the version before it', async () => {
         const oldWatcher = createHidingWatcher(document, () => false);
+        onTestFinished(() => {
+            oldWatcher.stop();
+        });
         oldWatcher.start();
         watcher.start();
 
