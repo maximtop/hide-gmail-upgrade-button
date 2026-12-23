@@ -16,7 +16,7 @@ It never requests site access, so it includes Ask YouTube only when access is al
 - **Suggest file moves** covers both enabled and disabled chips in My Drive and folders.
 - Hides **Upgrade** and **Ask Gemini** in the Google Calendar header after you grant access. Check **Calendar** next to **Upgrade** in the popup or turn on **Hide in Google Calendar** on the onboarding page. Turning it off also removes Calendar access.
 - **Ask YouTube** covers that button next to search and **Ask** below videos on desktop YouTube after you grant access. Turn on its switch in the popup or on the onboarding page. Turning the switch off restores both controls and their original layout. The browser keeps YouTube permission so you can hide them again without another prompt. You can remove the permission in your browser’s extension settings.
-- Applies your choices to already-open tabs without reloading. Packaged styles and mutation watchers keep matching controls hidden as supported pages update or as you navigate within a site.
+- Applies your choices to already-open tabs without reloading. After updating from 0.7.0 or earlier in Chrome or Edge, reload the open tabs once. Packaged styles and mutation watchers keep matching controls hidden as supported pages update or as you navigate within a site.
 - Opens a short onboarding page after installation to show what gets hidden, offer the optional permissions and explain how to pin the extension. Reopen it from **How it works** in the popup.
 
 ## How it stays safe

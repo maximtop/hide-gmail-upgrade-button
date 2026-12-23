@@ -17,7 +17,7 @@ import { HIDDEN_MARKER_ATTRIBUTE, ORIGINAL_DISPLAY_ATTRIBUTE } from '../common/c
  *
  * @returns Whether the element carries the hidden marker.
  */
-export const isHiddenByExtension = (element: HTMLElement): boolean => {
+export const isHiddenByExtension = (element: Element): boolean => {
     return element.hasAttribute(HIDDEN_MARKER_ATTRIBUTE);
 };
 

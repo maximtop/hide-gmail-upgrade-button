@@ -44,11 +44,12 @@ describe('createHidingWatcher', () => {
     beforeEach(() => {
         document.body.innerHTML = '<div role="banner"><button aria-label="Settings"></button></div><main></main>';
         banner = document.querySelector('[role="banner"]') as HTMLElement;
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
     });
 
     afterEach(() => {
         watcher.stop();
+        vi.unstubAllGlobals();
     });
 
     it('hides both feature buttons that are already present when started', () => {
@@ -150,6 +151,37 @@ describe('createHidingWatcher', () => {
         await sleep(WAIT_MS);
 
         expect(isHidden('late')).toBe(false);
+    });
+
+    it('lets go of a tab that stayed open while the extension was updated', async () => {
+        let alive = true;
+        watcher = createHidingWatcher(document, () => alive);
+        watcher.start();
+        // The browser cuts the old script off from the extension but leaves it running.
+        alive = false;
+
+        banner.insertAdjacentHTML('beforeend', upgradeButtonHtml('upgrade') + geminiButtonHtml('gemini'));
+        await sleep(WAIT_MS);
+
+        expect(isHidden('upgrade')).toBe(false);
+        expect(isHidden('gemini')).toBe(false);
+    });
+
+    it('keeps a button hidden that the script before it had already hidden', async () => {
+        banner.insertAdjacentHTML('beforeend', upgradeButtonHtml('upgrade'));
+        watcher.start();
+        watcher.stop();
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        expect(isHidden('upgrade')).toBe(true);
+
+        (document.getElementById('upgrade') as HTMLElement).style.display = 'flex';
+        (document.querySelector('main') as HTMLElement).appendChild(document.createElement('div'));
+        await sleep(WAIT_MS);
+        expect(isHidden('upgrade')).toBe(true);
+
+        watcher.applySettings({ ...DEFAULT_SETTINGS, hideUpgrade: false });
+        expect(isHidden('upgrade')).toBe(false);
     });
 
     it('start is idempotent and restart after stop resumes hiding', async () => {

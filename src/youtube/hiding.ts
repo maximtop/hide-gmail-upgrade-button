@@ -7,6 +7,7 @@ import {
     YOUTUBE_CELL_LAYOUTS,
     YOUTUBE_HIDDEN_MARKER,
     YOUTUBE_PREHIDE_CSS,
+    YOUTUBE_RETIRED_MARKERS,
 } from './prehide';
 
 const SEARCH_PATH = 'M19 0a5 5 0 01-5 5 5 5 0 015 5 5 5 0 015-5 5 5 0 01-5-5Zm-8 2a9 9 0'
@@ -312,12 +313,14 @@ const watchSurface = (doc: Document, view: NonNullable<Document['defaultView']>,
 
 /**
  * Hides confirmed cells and keeps them current as YouTube updates the layout.
+ * Stops by itself and restores the page once the extension is gone.
  *
  * @param doc YouTube document.
+ * @param isExtensionAlive Whether the extension that started the script is still there.
  *
  * @returns A function that stops observing and restores the page.
  */
-export const startYouTubeHiding = (doc: Document): (() => void) => {
+export const startYouTubeHiding = (doc: Document, isExtensionAlive: () => boolean): (() => void) => {
     const view = doc.defaultView;
     if (!view) {
         return () => {
@@ -331,7 +334,10 @@ export const startYouTubeHiding = (doc: Document): (() => void) => {
     page.adoptedStyleSheets = [...page.adoptedStyleSheets, sheet];
 
     const markedCell = `[${YOUTUBE_HIDDEN_MARKER}]`;
-    page.querySelectorAll(markedCell).forEach((element) => element.removeAttribute(YOUTUBE_HIDDEN_MARKER));
+    // An earlier script may have left marks here. They would hide the buttons from this script too.
+    [YOUTUBE_HIDDEN_MARKER, ...YOUTUBE_RETIRED_MARKERS].forEach((name) => {
+        page.querySelectorAll(`[${name}]`).forEach((element) => element.removeAttribute(name));
+    });
     const surfaces = SURFACES.map((surface) => watchSurface(page, view, surface));
 
     const reconcileMark = (element: Element): void => {
@@ -352,7 +358,38 @@ export const startYouTubeHiding = (doc: Document): (() => void) => {
         }
     };
 
-    const discoveryObserver = new view.MutationObserver((records) => {
+    const updateLayout = (): void => {
+        surfaces.forEach((surface) => surface.queueUpdate());
+    };
+    const navigation = 'navigation' in view ? view.navigation : undefined;
+
+    let discoveryObserver: MutationObserver | null = null;
+    const stop = (): void => {
+        if (!discoveryObserver) {
+            return;
+        }
+        discoveryObserver.disconnect();
+        discoveryObserver = null;
+        activeRoot?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
+        page.documentElement?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
+        page.removeEventListener(NAVIGATE_EVENT, updateLayout, true);
+        view.removeEventListener('popstate', updateLayout);
+        view.removeEventListener('resize', updateLayout);
+        navigation?.removeEventListener('currententrychange', updateLayout);
+        surfaces.forEach((surface) => surface.stop());
+        page.querySelectorAll(markedCell).forEach((cell) => {
+            cell.removeAttribute(YOUTUBE_HIDDEN_MARKER);
+        });
+        page.adoptedStyleSheets = page.adoptedStyleSheets.filter((stylesheet) => stylesheet !== sheet);
+    };
+
+    discoveryObserver = new view.MutationObserver((records) => {
+        // Checking here, before any mark is touched, keeps a script that was cut off by an
+        // update from fighting the new one over them.
+        if (!isExtensionAlive()) {
+            stop();
+            return;
+        }
         const structureChanges: MutationRecord[] = [];
         records.forEach((record) => {
             if (record.type === 'attributes') {
@@ -390,32 +427,9 @@ export const startYouTubeHiding = (doc: Document): (() => void) => {
     });
     activateRoot();
 
-    const updateLayout = (): void => {
-        surfaces.forEach((surface) => surface.queueUpdate());
-    };
-    const navigation = 'navigation' in view ? view.navigation : undefined;
     page.addEventListener(NAVIGATE_EVENT, updateLayout, true);
     view.addEventListener('popstate', updateLayout);
     view.addEventListener('resize', updateLayout);
     navigation?.addEventListener('currententrychange', updateLayout);
-
-    let stopped = false;
-    return () => {
-        if (stopped) {
-            return;
-        }
-        stopped = true;
-        discoveryObserver.disconnect();
-        activeRoot?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
-        page.documentElement?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
-        page.removeEventListener(NAVIGATE_EVENT, updateLayout, true);
-        view.removeEventListener('popstate', updateLayout);
-        view.removeEventListener('resize', updateLayout);
-        navigation?.removeEventListener('currententrychange', updateLayout);
-        surfaces.forEach((surface) => surface.stop());
-        page.querySelectorAll(markedCell).forEach((cell) => {
-            cell.removeAttribute(YOUTUBE_HIDDEN_MARKER);
-        });
-        page.adoptedStyleSheets = page.adoptedStyleSheets.filter((stylesheet) => stylesheet !== sheet);
-    };
+    return stop;
 };

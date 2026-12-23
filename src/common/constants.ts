@@ -274,12 +274,18 @@ export const PREHIDE_STYLESHEET_FILE = 'prehide.css';
 /**
  * Marker attribute set on an element hidden by this extension.
  * Also serves as the idempotency guard for repeated hide calls.
+ *
+ * Keep this name, {@link ORIGINAL_DISPLAY_ATTRIBUTE} and `CONTEXT_ATTRIBUTE` in `watcher.ts`.
+ * After an update the new script finds by them what the previous one did to the page, and in
+ * Chrome the scripts of 0.5.0 to 0.7.0 keep running in open tabs. With other names Drive tabs
+ * freeze, because the two scripts undo each other forever, or old rules stay in the page.
  */
 export const HIDDEN_MARKER_ATTRIBUTE = 'data-hgub-hidden';
 
 /**
  * Attribute preserving the element's original inline `display` value so that
  * restoring returns the element to its exact pre-hide state.
+ * Keep the name, see {@link HIDDEN_MARKER_ATTRIBUTE}.
  */
 export const ORIGINAL_DISPLAY_ATTRIBUTE = 'data-hgub-original-display';
 

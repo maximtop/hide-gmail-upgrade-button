@@ -51,7 +51,7 @@ describe('My Drive toolbar updates', () => {
 
     const start = (variant: Variant = { name: 'live' }): void => {
         renderLiveMyDrive(variant);
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
     };
 
@@ -168,7 +168,7 @@ describe('My Drive toolbar updates', () => {
             filtersCell.removeAttribute('jscontroller');
             filtersCell.removeAttribute('id');
             const panel = el('filter-panel');
-            watcher = createHidingWatcher(document);
+            watcher = createHidingWatcher(document, () => true);
             watcher.start();
 
             expect(panel.hasAttribute('data-hgub-hidden')).toBe(false);
@@ -184,7 +184,7 @@ describe('My Drive toolbar updates', () => {
         it('leaves the group alone while Drive keeps a chip mounted but not displayed', async () => {
             renderLiveMyDrive({ name: 'kept' });
             el('moves-wrap').style.display = 'none';
-            watcher = createHidingWatcher(document);
+            watcher = createHidingWatcher(document, () => true);
             watcher.applySettings({ ...DEFAULT_SETTINGS, hideFileMoves: false });
             watcher.start();
 

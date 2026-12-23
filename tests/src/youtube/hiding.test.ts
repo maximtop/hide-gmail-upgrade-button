@@ -10,6 +10,8 @@ import {
     describe,
     expect,
     it,
+    onTestFinished,
+    vi,
 } from 'vitest';
 
 import { findYouTubeTargets, startYouTubeHiding } from '../../../src/youtube/hiding';
@@ -98,6 +100,59 @@ const afterMutations = (): Promise<void> => {
     });
 };
 
+/**
+ * Two scripts that keep undoing each other never let a timer run, so the old
+ * one gives up here. Otherwise the test would hang instead of failing.
+ */
+const MAX_ANSWERS = 20;
+
+/**
+ * Stands in for the script of 0.7.0, which an update leaves in the open tab.
+ * Like the real one, it hides the buttons it knows while they are visible,
+ * takes off every other mark of the same name and keeps its rule active.
+ *
+ * @param known Surface names of the buttons it recognises, by element id.
+ *
+ * @returns Function that tells how many times it has answered a change of marks.
+ */
+const startOldScript = (known: Record<string, string>): (() => number) => {
+    const marker = 'data-hgub-youtube-hidden';
+    const activeMarker = 'data-hgub-youtube-active';
+    const root = document.documentElement;
+    let answers = 0;
+    root.setAttribute(activeMarker, '');
+    document.head.innerHTML = `<style>
+        :root[${activeMarker}] [${marker}] { display: none !important; }
+    </style>`;
+
+    const apply = (): void => {
+        document.querySelectorAll(`[${marker}]`).forEach((element) => element.removeAttribute(marker));
+        Object.entries(known).filter(([id]) => display(id) !== 'none').forEach(([id, surface]) => {
+            byId(id).setAttribute(marker, surface);
+        });
+    };
+    const observer = new MutationObserver((records) => {
+        if (!root.hasAttribute(activeMarker)) {
+            root.setAttribute(activeMarker, '');
+        }
+        if (records.every(({ attributeName }) => attributeName === activeMarker)) {
+            return;
+        }
+        answers += 1;
+        if (answers === MAX_ANSWERS) {
+            observer.disconnect();
+        }
+        apply();
+        observer.takeRecords();
+    });
+    apply();
+    observer.observe(document, { subtree: true, attributes: true, attributeFilter: [marker, activeMarker] });
+    onTestFinished(() => {
+        observer.disconnect();
+    });
+    return () => answers;
+};
+
 describe('YouTube control hiding', () => {
     let stop: (() => void) | undefined;
 
@@ -108,6 +163,8 @@ describe('YouTube control hiding', () => {
     afterEach(() => {
         stop?.();
         stop = undefined;
+        vi.unstubAllGlobals();
+        document.documentElement.removeAttribute('data-hgub-youtube-active');
         document.head.replaceChildren();
         document.body.replaceChildren();
     });
@@ -116,7 +173,7 @@ describe('YouTube control hiding', () => {
         document.body.innerHTML = masthead(searchCell('wide', '<span>YouTube に質問</span>'))
             + watchMetadata(watchCell('ask'));
         expect(findYouTubeTargets(document)).toEqual([byId('wide'), byId('ask')]);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         expect(display('wide')).toBe('none');
         expect(display('ask')).toBe('none');
@@ -129,13 +186,13 @@ describe('YouTube control hiding', () => {
         stop();
         document.body.innerHTML = masthead(searchCell('compact'));
         expect(findYouTubeTargets(document)).toEqual([byId('compact')]);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         expect(display('compact')).toBe('none');
 
         stop();
         document.body.innerHTML = masthead('') + watchMetadata(watchCell('ask'));
         expect(findYouTubeTargets(document)).toEqual([byId('ask')]);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         expect(display('ask')).toBe('none');
     });
 
@@ -143,7 +200,7 @@ describe('YouTube control hiding', () => {
         ['wide', 'Ask YouTube', '<div class="ytSpecButtonShapeNextButtonTextContent">Ask YouTube</div>'],
         ['compact', 'YouTube に質問', ''],
     ])('hides the %s search action while its icon is still loading', async (_, label, caption) => {
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         document.body.innerHTML = masthead(`
             <div client-ve-type="307188" id="loading" style="display:flex">
                 <button-view-model class="ytSpecButtonViewModelHost">
@@ -197,7 +254,7 @@ describe('YouTube control hiding', () => {
                 </div>
             </button>
         `;
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         document.body.innerHTML = watchMetadata(`
             <yt-button-view-model id="pending-ask" style="display:inline-flex">
                 <button-view-model class="you-chat-entrypoint-button">${pendingButton}</button-view-model>
@@ -221,7 +278,7 @@ describe('YouTube control hiding', () => {
 
     it('keeps Ask hidden when typing moves the action next to the focused search field', async () => {
         document.body.innerHTML = masthead(searchCell('moving'));
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         const cell = byId('moving');
         const inputBox = cell.parentElement!;
         expect(display('moving')).toBe('none');
@@ -268,7 +325,7 @@ describe('YouTube control hiding', () => {
         byId('wide').insertAdjacentHTML('beforeend', '<div id="extra" role="button" tabindex="0">Another action</div>');
         byId('ask').insertAdjacentHTML('afterend', watchCell('duplicate-ask'));
         expect(findYouTubeTargets(document)).toEqual([]);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         for (const id of ['wide', 'extra', 'ask', 'duplicate-ask', 'player', 'description', 'elsewhere']) {
             expect(display(id)).not.toBe('none');
@@ -290,7 +347,7 @@ describe('YouTube control hiding', () => {
             ${watchMetadata(watchCell('ask'))}
             <div id="inactive" hidden>${watchMetadata(watchCell('duplicate-ask'))}</div>
         `;
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         window.history.pushState(null, '', '/results?search_query=fixture');
         document.dispatchEvent(new Event('yt-navigate-finish'));
@@ -329,7 +386,7 @@ describe('YouTube control hiding', () => {
         const packaged = document.createElement('style');
         packaged.textContent = YOUTUBE_PREHIDE_CSS;
         document.head.append(packaged);
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         document.body.innerHTML = `
             ${masthead(searchCell('wide'))}
             ${watchMetadata(watchCell('ask'))}
@@ -367,7 +424,7 @@ describe('YouTube control hiding', () => {
             'beforeend',
             '<div id="description-actions"><div id="actions"></div></div>',
         );
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         expect(display('wide')).toBe('none');
         expect(display('ask')).toBe('none');
@@ -396,7 +453,7 @@ describe('YouTube control hiding', () => {
         const root = document.documentElement;
         root.remove();
         try {
-            stop = startYouTubeHiding(document);
+            stop = startYouTubeHiding(document, () => true);
         } finally {
             document.append(root);
         }
@@ -415,7 +472,7 @@ describe('YouTube control hiding', () => {
 
         const path = saved.querySelector('path')!;
         path.setAttribute('d', 'M1 1Z');
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         expect(display('ask')).toBe('inline-flex');
 
         path.setAttribute('d', WATCH_PATH);
@@ -425,7 +482,7 @@ describe('YouTube control hiding', () => {
 
     it('repairs page-side removal and replacement of the marker on a still-confirmed cell', async () => {
         document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
         const cell = byId('wide');
 
         expect(display('wide')).toBe('none');
@@ -441,10 +498,103 @@ describe('YouTube control hiding', () => {
         expect(display('ask')).toBe('none');
     });
 
+    it('restores the page and stops once an update has cut it off from the extension', async () => {
+        document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
+        let alive = true;
+        stop = startYouTubeHiding(document, () => alive);
+        alive = false;
+        expect(display('wide')).toBe('none');
+
+        document.body.append(document.createElement('div'));
+        await afterMutations();
+        expect(display('wide')).toBe('flex');
+        expect(display('ask')).toBe('inline-flex');
+
+        document.dispatchEvent(new Event('yt-navigate-finish'));
+        byId('wide').insertAdjacentHTML('afterend', '<span></span>');
+        await afterMutations();
+        expect(display('wide')).toBe('flex');
+        expect(display('ask')).toBe('inline-flex');
+    });
+
+    it('gives the marks up to the script of the new version instead of fighting over them', async () => {
+        document.body.innerHTML = masthead(searchCell('wide'));
+        let alive = true;
+        stop = startYouTubeHiding(document, () => alive);
+        const cell = byId('wide');
+        alive = false;
+
+        // Like the new script, puts the mark back whenever it disappears.
+        let repairs = 0;
+        const newScript = new MutationObserver(() => {
+            if (!cell.hasAttribute(YOUTUBE_HIDDEN_MARKER) && repairs < 10) {
+                repairs += 1;
+                cell.setAttribute(YOUTUBE_HIDDEN_MARKER, 'search');
+            }
+        });
+        newScript.observe(cell, { attributes: true });
+        window.dispatchEvent(new Event('resize'));
+        await vi.waitFor(() => {
+            expect(repairs).toBe(1);
+        });
+        await afterMutations();
+        newScript.disconnect();
+
+        expect(repairs).toBe(1);
+        expect(cell.getAttribute(YOUTUBE_HIDDEN_MARKER)).toBe('search');
+    });
+
+    it.each([
+        { known: {} },
+        { known: { wide: 'search' } },
+        { known: { ask: 'watch' } },
+        { known: { wide: 'search', ask: 'watch' } },
+    ])('shares an open tab with the script of 0.7.0 that only knows $known', async ({ known }) => {
+        document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
+        const answers = startOldScript(known);
+        stop = startYouTubeHiding(document, () => true);
+        await afterMutations();
+
+        expect(answers()).toBeLessThan(MAX_ANSWERS);
+        expect(display('wide')).toBe('none');
+        expect(display('ask')).toBe('none');
+
+        stop();
+        await afterMutations();
+        expect(display('wide')).toBe('flex');
+        expect(display('ask')).toBe('inline-flex');
+    });
+
+    it('takes over the page from a script of 0.7.0 that is gone', async () => {
+        document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
+        document.documentElement.setAttribute('data-hgub-youtube-active', '');
+        document.head.innerHTML = `<style>
+            :root[data-hgub-youtube-active] [data-hgub-youtube-hidden] { display: none !important; }
+        </style>`;
+        byId('wide').setAttribute('data-hgub-youtube-hidden', 'search');
+        byId('ask').setAttribute('data-hgub-youtube-hidden', 'watch');
+        const saved = byId('ask').cloneNode(true) as HTMLElement;
+        saved.id = 'saved';
+        saved.querySelector('button')!.textContent = 'Another action';
+
+        stop = startYouTubeHiding(document, () => true);
+        expect(display('wide')).toBe('none');
+        expect(display('ask')).toBe('none');
+
+        // YouTube reuses a copy it made while the old script was still there.
+        byId('ask').after(saved);
+        await afterMutations();
+        expect(display('saved')).toBe('inline-flex');
+
+        stop();
+        expect(display('wide')).toBe('flex');
+        expect(display('ask')).toBe('inline-flex');
+    });
+
     it('releases a wrapper when YouTube changes its native visibility or content', async () => {
         document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
         const searchButton = byId('wide').querySelector('button')!;
-        stop = startYouTubeHiding(document);
+        stop = startYouTubeHiding(document, () => true);
 
         searchButton.style.visibility = 'hidden';
         byId('ask').insertAdjacentHTML('beforeend', '<button>Another action</button>');

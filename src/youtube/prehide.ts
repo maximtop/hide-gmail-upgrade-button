@@ -5,12 +5,22 @@
 /**
  * Marks a cell whose identity, visibility and dedicated layout were confirmed.
  */
-export const YOUTUBE_HIDDEN_MARKER = 'data-hgub-youtube-hidden';
+export const YOUTUBE_HIDDEN_MARKER = 'data-hgub-ask-youtube-hidden';
 
 /**
  * Enables the packaged rule on the document root while the watcher is running.
  */
-export const YOUTUBE_ACTIVE_MARKER = 'data-hgub-youtube-active';
+export const YOUTUBE_ACTIVE_MARKER = 'data-hgub-ask-youtube-active';
+
+/**
+ * Both markers as 0.6.0 and 0.7.0 named them. Do not use these names again.
+ *
+ * After an update Chrome leaves the script of such a version in the open tabs. It takes off every
+ * mark of its own name that it does not expect, so a newer script that recognises other buttons
+ * would keep putting its marks back, and the tab would freeze. Firefox removes the script but not
+ * its rule. With the same name on the root, that rule would hide reused copies of marked cells.
+ */
+export const YOUTUBE_RETIRED_MARKERS: readonly string[] = ['data-hgub-youtube-hidden', 'data-hgub-youtube-active'];
 
 /**
  * Selects only the layout cells dedicated to the two Ask buttons.

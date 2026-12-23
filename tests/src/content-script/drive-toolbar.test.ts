@@ -12,6 +12,7 @@ import {
     describe,
     expect,
     it,
+    onTestFinished,
     vi,
 } from 'vitest';
 
@@ -85,7 +86,7 @@ describe('My Drive toolbar chips', () => {
     beforeEach(() => {
         ({ location, navigation, navigate } = stubDrivePage(MY_DRIVE_PATH));
         renderMyDrive();
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
     });
 
     afterEach(() => {
@@ -318,7 +319,7 @@ describe('My Drive toolbar chips', () => {
 
     it('polls the route where the Navigation API is missing', async () => {
         vi.stubGlobal('navigation', undefined);
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
         watcher.start();
 
         location.pathname = '/drive/u/0/starred';
@@ -511,6 +512,70 @@ describe('My Drive toolbar chips', () => {
         expect(isHidden('gemini')).toBe(true);
     });
 
+    it('drops a check that was still pending when it stopped', async () => {
+        navigate('/drive/u/0/shared-with-me');
+        watcher.start();
+
+        navigate(MY_DRIVE_PATH);
+        watcher.stop();
+        await sleep(WAIT_MS);
+
+        expect(isHidden('gemini')).toBe(false);
+    });
+
+    it('leaves the page to the script of a new version, even when only the route changes', async () => {
+        navigate('/drive/u/0/shared-with-me');
+        let alive = true;
+        watcher = createHidingWatcher(document, () => alive);
+        watcher.start();
+        alive = false;
+
+        navigate(MY_DRIVE_PATH);
+        await sleep(WAIT_MS);
+
+        expect(isHidden('gemini')).toBe(false);
+        expect(isHidden('moves')).toBe(false);
+        expect(document.querySelector('style')).toBeNull();
+    });
+
+    it('gives everything back when the extension is turned off and no new script comes', async () => {
+        let alive = true;
+        watcher = createHidingWatcher(document, () => alive);
+        watcher.start();
+        expect(isHidden('divider')).toBe(true);
+        alive = false;
+
+        document.getElementById('files')?.append(document.createElement('div'));
+        await sleep(WAIT_MS);
+
+        for (const id of ['gemini', 'moves', 'divider']) {
+            expect(isHidden(id)).toBe(false);
+        }
+        expect(document.querySelector('style, [data-hgub-hidden]')).toBeNull();
+    });
+
+    it('takes the page over from the script of the version before it', async () => {
+        const oldWatcher = createHidingWatcher(document, () => false);
+        onTestFinished(() => {
+            oldWatcher.stop();
+        });
+        oldWatcher.start();
+        watcher.start();
+
+        document.getElementById('files')?.append(document.createElement('div'));
+        await sleep(WAIT_MS);
+        for (const id of ['gemini', 'moves', 'divider']) {
+            expect(isHidden(id)).toBe(true);
+        }
+
+        watcher.applySettings({ ...DEFAULT_SETTINGS, hideGemini: false, hideFileMoves: false });
+        document.getElementById('files')?.append(document.createElement('div'));
+        await sleep(WAIT_MS);
+        for (const id of ['gemini', 'moves', 'divider']) {
+            expect(isHidden(id)).toBe(false);
+        }
+    });
+
     it('removes exactly the route listeners it added when stopped', () => {
         const navigationAdd = vi.spyOn(navigation, 'addEventListener');
         const navigationRemove = vi.spyOn(navigation, 'removeEventListener');
@@ -531,7 +596,7 @@ describe('My Drive toolbar chips', () => {
         vi.useFakeTimers();
         try {
             vi.stubGlobal('navigation', undefined);
-            watcher = createHidingWatcher(document);
+            watcher = createHidingWatcher(document, () => true);
             watcher.start();
             expect(vi.getTimerCount()).toBe(1);
 
@@ -789,6 +854,17 @@ describe('touchesToolbar', () => {
 
         expect(touchesToolbar(attribute('wrap', 'style', 'display: none;'), hidden, ancestors, EMPTY)).toBe(false);
         expect(touchesToolbar(attribute('wrap', 'class', 'old'), hidden, ancestors, EMPTY)).toBe(true);
+    });
+
+    it('ignores the style of an element that the script of an earlier version hid', () => {
+        const ancestors = new Set<Element>([byId('panel'), byId('toolbar'), byId('wrap'), byId('chip')]);
+        byId('wrap').setAttribute('style', 'display: none;');
+        expect(touchesToolbar(attribute('wrap', 'style', ''), NONE, ancestors, EMPTY)).toBe(true);
+
+        byId('wrap').setAttribute('data-hgub-hidden', 'gemini-drive-toolbar');
+
+        expect(touchesToolbar(attribute('wrap', 'style', ''), NONE, ancestors, EMPTY)).toBe(false);
+        expect(touchesToolbar(attribute('wrap', 'class', 'old'), NONE, ancestors, EMPTY)).toBe(true);
     });
 
     it('ignores an attribute rewritten with the same value, and counts one without an old value', () => {

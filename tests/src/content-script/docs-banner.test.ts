@@ -146,7 +146,7 @@ describe('hiding the promo banner with the watcher', () => {
 
     beforeEach(() => {
         vi.stubGlobal('location', { hostname: DOCS_HOSTNAME, pathname: '/document/d/example/edit' });
-        watcher = createHidingWatcher(document);
+        watcher = createHidingWatcher(document, () => true);
     });
 
     afterEach(() => {

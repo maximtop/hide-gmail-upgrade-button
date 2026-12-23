@@ -3,6 +3,7 @@
  */
 
 import { MESSAGE_TYPE, OPTIONAL_SITE, YOUTUBE_HOSTNAME } from '../common/constants';
+import { isExtensionAlive } from '../common/extension-alive';
 
 import { startYouTubeHiding } from './hiding';
 
@@ -21,7 +22,7 @@ declare global {
 }
 
 if (window.location.hostname === YOUTUBE_HOSTNAME && !window.hgubYouTubeContentScriptLoaded) {
-    const stop = startYouTubeHiding(document);
+    const stop = startYouTubeHiding(document, isExtensionAlive);
     window.hgubYouTubeContentScriptLoaded = true;
 
     const handleMessage = (
