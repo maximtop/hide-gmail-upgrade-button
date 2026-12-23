@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<!--
+    The pictures of the store pages, one below the other. `pnpm store:assets` puts the texts of one language and
+    the built popup into `window.picture`, lets Chrome draw the sheet and cuts it: see assets.ts for the sizes.
+-->
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="assets/controls.css">
+    <style>
+        :root {
+            color-scheme: light;
+            --stage: #0f766e;
+            --shadow: 0 2px 6px rgb(0 0 0 / .12), 0 30px 70px -20px rgb(0 0 0 / .45);
+        }
+
+        section {
+            /* Every picture is cut out at the left edge, right-to-left languages included. */
+            margin-right: auto;
+            overflow: hidden;
+            background: var(--stage);
+            color: #fff;
+        }
+
+        .shot {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 540px;
+            align-items: center;
+            gap: 64px;
+            width: 1280px;
+            height: 800px;
+            padding-inline: 88px;
+        }
+
+        h2 {
+            font-size: 60px;
+            line-height: 1.14;
+            font-weight: 700;
+            letter-spacing: -.022em;
+            text-wrap: balance;
+        }
+
+        .note {
+            margin-block-start: 24px;
+            font-size: 27px;
+            line-height: 38px;
+            color: #dff1ee;
+            text-wrap: balance;
+        }
+
+        /* The extension's icon with a word in it: a white button, a gap and a white slash. */
+        h2 .google-button {
+            --behind: var(--stage);
+            --teal: #fff;
+            --ghost: #fff;
+            --ghost-ink: var(--stage);
+            --start: .42em;
+            --end: .42em;
+            --gap: .44em;
+            --gap-length: 1.98em;
+            --slash-shift: .01em;
+            --slash-length: 2.06em;
+            --slash-thickness: .115em;
+            height: 1.36em;
+            font-size: .88em;
+            letter-spacing: -.015em;
+        }
+
+        h2 .cut::before {
+            --thickness: .31em;
+        }
+
+        /* ---------- Google's top bar before and after ---------- */
+
+        .is-wide {
+            grid-template-columns: minmax(0, 1fr);
+            align-content: center;
+            gap: 72px;
+        }
+
+        .is-wide h2 {
+            font-size: 72px;
+            white-space: nowrap;
+        }
+
+        .bars {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 28px 36px;
+        }
+
+        .caption {
+            font-size: 27px;
+            line-height: 36px;
+            font-weight: 500;
+            color: #b9dcd7;
+        }
+
+        .caption.is-now {
+            color: #fff;
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            height: 118px;
+            padding-inline: 32px;
+            border-radius: 30px;
+            background: #fff;
+            color: #7f8a98;
+            font-size: 28px;
+        }
+
+        .bar > svg {
+            flex: none;
+        }
+
+        .bar .google-button {
+            --gap: 0em;
+        }
+
+        .search {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            height: 64px;
+            padding-inline-start: 22px;
+            border-radius: 32px;
+            background: #edf0f3;
+        }
+
+        .face {
+            flex: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #c3cad3;
+        }
+
+        /* ---------- The built popup at one and a half of its size ---------- */
+
+        .popup {
+            overflow: hidden;
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        iframe {
+            display: block;
+            width: 360px;
+            border: 0;
+            zoom: 1.5;
+        }
+
+        /* ---------- Facts ---------- */
+
+        .facts {
+            margin: 0;
+            padding: 12px 40px;
+            border-radius: 22px;
+            background: var(--bg);
+            box-shadow: var(--shadow);
+            color: var(--ink);
+            list-style: none;
+            font-size: 28px;
+            line-height: 36px;
+            font-weight: 500;
+        }
+
+        .facts li {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            min-height: 116px;
+        }
+
+        .facts li + li {
+            border-block-start: 1px solid var(--rule);
+        }
+
+        .facts svg {
+            flex: none;
+            color: var(--teal);
+        }
+
+        /* ---------- Promotional tiles, one for all languages ---------- */
+
+        .small-tile {
+            display: grid;
+            place-items: center;
+            width: 440px;
+            height: 280px;
+        }
+
+        .small-tile h2 {
+            font-size: 82px;
+        }
+
+        .marquee-tile {
+            width: 1400px;
+            height: 560px;
+            padding-inline: 96px;
+        }
+
+        .marquee-tile h2 {
+            font-size: 84px;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+    <svg hidden>
+        <symbol id="sparkle" viewBox="0 0 20 20"><path d="M10 1.2c.75 5 3.8 8.05 8.8 8.8-5 .75-8.05 3.8-8.8 8.8-.75-5-3.8-8.05-8.8-8.8 5-.75 8.05-3.8 8.8-8.8z" fill="currentColor"/></symbol>
+        <symbol id="lines" viewBox="0 0 20 20"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+        <symbol id="lens" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.3 10.3 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+        <symbol id="apps" viewBox="0 0 18 18"><g fill="currentColor"><circle cx="3.5" cy="3.5" r="1.6"/><circle cx="9" cy="3.5" r="1.6"/><circle cx="14.5" cy="3.5" r="1.6"/><circle cx="3.5" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="14.5" cy="9" r="1.6"/><circle cx="3.5" cy="14.5" r="1.6"/><circle cx="9" cy="14.5" r="1.6"/><circle cx="14.5" cy="14.5" r="1.6"/></g></symbol>
+        <symbol id="tick" viewBox="0 0 20 20"><path d="m3.6 10.8 4.2 4.2 8.6-9.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <main>
+        <section class="shot is-wide">
+            <div>
+                <h2 data-text="hide.0"></h2>
+                <p class="note" data-text="hide.1"></p>
+            </div>
+            <div class="bars">
+                <span class="caption" data-message="onboarding_before"></span>
+                <div class="bar">
+                    <svg width="40" height="40"><use href="#lines"/></svg>
+                    <span class="search"><svg width="32" height="32"><use href="#lens"/></svg></span>
+                    <span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Ask Gemini</span></span>
+                    <span class="google-button upgrade"><span>Upgrade</span></span>
+                    <svg width="36" height="36"><use href="#apps"/></svg>
+                    <i class="face"></i>
+                </div>
+                <span class="caption is-now" data-message="onboarding_after"></span>
+                <div class="bar">
+                    <svg width="40" height="40"><use href="#lines"/></svg>
+                    <span class="search"><svg width="32" height="32"><use href="#lens"/></svg></span>
+                    <svg width="36" height="36"><use href="#apps"/></svg>
+                    <i class="face"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="shot">
+            <div>
+                <h2 data-text="choose.0"></h2>
+                <p class="note" data-text="choose.1"></p>
+            </div>
+            <div class="popup"><iframe></iframe></div>
+        </section>
+
+        <section class="shot">
+            <div>
+                <h2 data-text="places.0"></h2>
+                <p class="note" data-text="places.1"></p>
+            </div>
+            <div class="popup"><iframe data-access="calendar" data-press="hide-gemini-more"></iframe></div>
+        </section>
+
+        <section class="shot">
+            <h2 data-text="private.0"></h2>
+            <ul class="facts">
+                <li><svg width="40" height="40"><use href="#tick"/></svg><span data-text="private.1"></span></li>
+                <li><svg width="40" height="40"><use href="#tick"/></svg><span data-text="private.2"></span></li>
+                <li><svg width="40" height="40"><use href="#tick"/></svg><span data-text="private.3"></span></li>
+            </ul>
+        </section>
+    </main>
+
+    <section class="small-tile"><h2>Upgrade</h2></section>
+
+    <section class="shot marquee-tile">
+        <h2>Hide Upgrade Button</h2>
+        <div class="popup"><iframe></iframe></div>
+    </section>
+
+    <script>
+        const { captions, messages, popup } = window.picture;
+
+        const main = document.querySelector('main');
+        main.lang = messages.locale_code;
+        main.dir = messages.locale_dir;
+
+        for (const element of document.querySelectorAll('[data-text]')) {
+            const [name, line] = element.dataset.text.split('.');
+            // No line ends inside a word: Hungarian "YouTube-on".
+            element.textContent = captions[name][line].replaceAll('-', '\u2011');
+        }
+        for (const element of document.querySelectorAll('[data-message]')) {
+            element.textContent = messages[element.dataset.message];
+        }
+
+        for (const heading of document.querySelectorAll('h2')) {
+            // The name of the button becomes the button, cut in two.
+            heading.innerHTML = heading.innerHTML.replace(
+                'Upgrade',
+                '<bdi class="is-hidden"><span class="google-button upgrade"><span>Up<i class="cut"></i>grade</span></span></bdi>',
+            );
+            // Two lines read best, with slightly smaller letters if necessary. A longer heading takes three.
+            const full = parseFloat(getComputedStyle(heading).fontSize);
+            const fit = (lines, smallest) => {
+                for (let size = full; size > smallest; size -= 1) {
+                    heading.style.fontSize = `${size}px`;
+                    if (heading.scrollWidth <= heading.clientWidth && heading.offsetHeight < (lines + 1) * size) {
+                        return true;
+                    }
+                }
+                return false;
+            };
+            if (!fit(2, full * .8)) {
+                fit(3, 0);
+            }
+        }
+
+        /**
+         * What the popup asks a browser for: everything is hidden wherever the extension has access.
+         */
+        window.browserWith = (access) => {
+            const event = { addListener: () => {} };
+            return {
+                i18n: { getMessage: (key) => messages[key] },
+                permissions: {
+                    contains: async ({ origins }) => Boolean(access) && origins.every((origin) => origin.includes(access)),
+                    onAdded: event,
+                    onRemoved: event,
+                },
+                runtime: {
+                    getManifest: () => ({ version: '' }),
+                    getURL: (file) => file,
+                    sendMessage: async () => ({ ok: true, failure: null }),
+                },
+                storage: { local: { get: async () => ({}) }, onChanged: event },
+            };
+        };
+
+        for (const frame of document.querySelectorAll('iframe')) {
+            const { access = '', press } = frame.dataset;
+            frame.addEventListener('load', async () => {
+                const page = frame.contentDocument;
+                while (!page.body.classList.contains('ready')) {
+                    await new Promise(requestAnimationFrame);
+                }
+                if (press) {
+                    page.getElementById(press).click();
+                }
+                frame.style.height = `${page.querySelector('main').offsetHeight}px`;
+            });
+            frame.srcdoc = popup.replace('<head>', `<head><script>chrome = parent.browserWith('${access}');<\/script>`);
+        }
+    </script>
+</body>
+</html>

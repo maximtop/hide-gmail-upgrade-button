@@ -48,6 +48,10 @@ available. Run `pnpm dev chrome --watch` for a watched Chrome development build.
 Use `pnpm icons` to re-render icon PNGs from `assets/icon/*.svg` after changing
 the master artwork.
 
+Use `pnpm store:assets` to redraw the pictures of the store pages after changing
+the popup or its texts. An installed Chrome draws them with the built popup. Set
+`CHROME_PATH` to its executable if it is not in the usual place.
+
 ## Build output
 
 ```
@@ -85,6 +89,7 @@ scripts/
   constants.ts            build constants (targets, channels, gecko id)
   build/                  Rspack pipeline: bundle CLI, manifest/locales transforms, zip, generated files
   icons/                  icon PNG generator (sharp)
+  store/                  pictures and plain-text descriptions of the store pages
 tests/                    Vitest suites: build transforms, content-script DOM behavior, popup cache
 assets/icon/              master icon SVGs + design/export spec
 rspack.config.ts          per-browser config factory
