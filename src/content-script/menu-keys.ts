@@ -1,11 +1,14 @@
 /**
- * @file Moves arrow keys past editor menu items hidden with CSS.
+ * @file Moves arrow keys past menu items hidden with CSS.
  *
  * Menus in the Google editors track the current item themselves and ignore
  * CSS, so an arrow key still stops on a hidden item. In the menu bar that
  * also opens the hidden item's menu in the top left corner of the page. If
  * the mouse pointer rests there, the menu bar jumps back to File (verified
  * in live Docs and Sheets).
+ *
+ * Drive menus move the keyboard focus itself from item to item. A hidden item cannot take it, so
+ * the focus stays where it was, and every next press fails the same way (verified on live Drive).
  */
 
 const ARROW_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
@@ -13,6 +16,19 @@ const ARROW_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'Arr
 const MENU_SELECTOR = '[role="menu"], [role="menubar"]';
 
 const CURRENT_ITEM_ATTRIBUTE = 'aria-activedescendant';
+
+const MENU_ITEM_SELECTOR = '[role^="menuitem"]';
+
+/**
+ * Checks whether CSS hides an item from the user.
+ *
+ * @param item Menu item.
+ *
+ * @returns Whether the item is hidden.
+ */
+const isHiddenItem = (item: Element): boolean => {
+    return getComputedStyle(item).display === 'none';
+};
 
 /**
  * Checks whether a menu has stopped on an item the user cannot see.
@@ -24,7 +40,7 @@ const CURRENT_ITEM_ATTRIBUTE = 'aria-activedescendant';
 const isOnHiddenItem = (menu: Element): boolean => {
     const id = menu.getAttribute(CURRENT_ITEM_ATTRIBUTE);
     const item = id ? menu.ownerDocument.getElementById(id) : null;
-    return item !== null && getComputedStyle(item).display === 'none';
+    return item !== null && isHiddenItem(item);
 };
 
 /**
@@ -71,6 +87,62 @@ export const skipHiddenMenuItems = (doc: Document): () => void => {
     doc.addEventListener('keydown', handleKeyDown, true);
     return () => {
         observer?.disconnect();
+        doc.removeEventListener('keydown', handleKeyDown, true);
+    };
+};
+
+/**
+ * Lists the items an arrow key can reach from the focused one, nearest first. Drive passes over
+ * disabled items. Items of submenus are inside the same element but belong to another menu.
+ *
+ * @param item Focused item.
+ * @param key Arrow key, up or down.
+ *
+ * @returns Items ahead, hidden ones included.
+ */
+const getItemsAhead = (item: Element, key: string): HTMLElement[] => {
+    const menu = item.closest('[role="menu"]');
+    const items = Array.from(menu?.querySelectorAll<HTMLElement>(MENU_ITEM_SELECTOR) ?? [])
+        .filter((candidate) => candidate.closest('[role="menu"]') === menu);
+    const index = items.indexOf(item as HTMLElement);
+    const ahead = key === 'ArrowUp' ? items.slice(0, index).reverse() : items.slice(index + 1);
+    return ahead.filter((candidate) => candidate.getAttribute('aria-disabled') !== 'true');
+};
+
+/**
+ * Takes over an arrow key in a Drive menu when the next item is hidden, and focuses the visible
+ * one after it. Drive reads the focused item on every press, so it goes on from there.
+ *
+ * @param doc Document with the menus.
+ *
+ * @returns Function that stops the correction.
+ */
+export const skipHiddenDriveMenuItems = (doc: Document): () => void => {
+    /**
+     * Moves the focus past hidden items; any other press is left to Drive.
+     *
+     * @param event Key press on its way to the page.
+     */
+    const handleKeyDown = (event: KeyboardEvent): void => {
+        const item = event.target;
+        if (
+            (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')
+            || !(item instanceof Element)
+            || !item.matches(MENU_ITEM_SELECTOR)
+        ) {
+            return;
+        }
+        const ahead = getItemsAhead(item, event.key);
+        const next = ahead.find((candidate) => !isHiddenItem(candidate));
+        if (next && next !== ahead[0]) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            next.focus();
+        }
+    };
+
+    doc.addEventListener('keydown', handleKeyDown, true);
+    return () => {
         doc.removeEventListener('keydown', handleKeyDown, true);
     };
 };

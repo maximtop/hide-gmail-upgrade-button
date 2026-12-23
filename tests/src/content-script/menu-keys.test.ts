@@ -1,5 +1,5 @@
 /**
- * @file Tests for arrow keys in editor menus with hidden items.
+ * @file Tests for arrow keys in editor and Drive menus with hidden items.
  *
  * @vitest-environment happy-dom
  */
@@ -13,8 +13,9 @@ import {
     vi,
 } from 'vitest';
 
-import { skipHiddenMenuItems } from '../../../src/content-script/menu-keys';
+import { skipHiddenDriveMenuItems, skipHiddenMenuItems } from '../../../src/content-script/menu-keys';
 
+import { GROUP, openDriveMenu } from './drive-menu';
 import { sleep, StrongRef } from './drive-page';
 import { currentItem, enableMenuKeys, pressKey } from './editor-menu';
 
@@ -149,5 +150,74 @@ describe('skipHiddenMenuItems', () => {
         await sleep();
 
         expect(currentItem(menu)).toBe('gemini');
+    });
+});
+
+describe('skipHiddenDriveMenuItems', () => {
+    let stop: () => void;
+
+    beforeEach(() => {
+        stop = skipHiddenDriveMenuItems(document);
+    });
+
+    afterEach(() => {
+        stop();
+        document.body.replaceChildren();
+    });
+
+    const open = (group: string, hidden = 'ask-item'): void => {
+        openDriveMenu(group);
+        document.getElementById(hidden)?.style.setProperty('display', 'none');
+    };
+
+    const press = (from: string, key: string): string | undefined => {
+        const item = document.getElementById(from) as HTMLElement;
+        item.focus();
+        pressKey(item, key);
+        return document.activeElement?.id;
+    };
+
+    it.each([
+        ['alone in its group', GROUP.alone, 'share-item'],
+        ['next to an enabled item', GROUP.document, 'audio'],
+        ['next to a disabled item', GROUP.folder, 'share-item'],
+    ])('passes a hidden item %s in both directions', (_name, group, after) => {
+        open(group);
+
+        expect(press('copy', 'ArrowDown')).toBe(after);
+        expect(press(after, 'ArrowUp')).toBe('copy');
+    });
+
+    it('leaves every other move to Drive', () => {
+        open(GROUP.alone);
+        const received = vi.fn();
+        document.querySelector('ul')?.addEventListener('keydown', received);
+
+        expect(press('download', 'ArrowDown')).toBe('copy');
+        expect(press('copy', 'ArrowUp')).toBe('download');
+        expect(press('copy', 'Enter')).toBe('copy');
+        expect(press('trash', 'ArrowDown')).toBe('trash');
+        expect(press('link', 'ArrowDown')).toBe('link');
+
+        expect(received).toHaveBeenCalledTimes(5);
+    });
+
+    it('stops on the item while it is shown', () => {
+        openDriveMenu(GROUP.alone);
+
+        expect(press('copy', 'ArrowDown')).toBe('ask-item');
+    });
+
+    it('leaves the key to Drive when nothing visible is ahead', () => {
+        open(GROUP.alone, 'trash');
+
+        expect(press('share-item', 'ArrowDown')).toBe('share-item');
+    });
+
+    it('stops correcting the menus when the returned function runs', () => {
+        open(GROUP.alone);
+        stop();
+
+        expect(press('copy', 'ArrowDown')).toBe('copy');
     });
 });

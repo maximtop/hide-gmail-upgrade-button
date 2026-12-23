@@ -75,6 +75,22 @@ export const DRIVE_CATCH_UP_SELECTOR = [
 ].join(', ');
 
 /**
+ * Ask Gemini in the menus of Drive files and folders, by the id Drive gives the action in its own
+ * usage log. The id is the same for files, folders and selections in every Drive section. Neither
+ * the sparkle nor `data-key` would do: other actions draw a sparkle, and the key depends on the menu.
+ */
+const DRIVE_MENU_GEMINI_ITEM = '[role="menuitem"][jslog^="258207;"]';
+
+/**
+ * Matches that item and, when it is alone between two separators, the second of them. In a group
+ * with Suggest file moves or Create an audio overview both separators stay.
+ */
+export const DRIVE_MENU_GEMINI_SELECTOR = [
+    `[role="menu"] > ${DRIVE_MENU_GEMINI_ITEM}`,
+    `[role="menu"] > [role="separator"] + ${DRIVE_MENU_GEMINI_ITEM} + [role="separator"]`,
+].join(', ');
+
+/**
  * Gemini in the menu bar. Docs and Sheets share this ID in every UI language.
  */
 export const DOCS_GEMINI_MENU_SELECTOR = '#docs-menubar > #docs-gemini-menu[role="menuitem"]';

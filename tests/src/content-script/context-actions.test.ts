@@ -15,6 +15,7 @@ import {
 import { DEFAULT_SETTINGS } from '../../../src/common/settings';
 import { createHidingWatcher } from '../../../src/content-script/watcher';
 
+import { GROUP, openDriveMenu, visibleRows } from './drive-menu';
 import { sleep, StrongRef, stubDrivePage } from './drive-page';
 import { currentItem, enableMenuKeys, pressKey } from './editor-menu';
 import { isHidden, renderLiveMyDrive, selectFolder } from './my-drive-fixture';
@@ -248,5 +249,87 @@ describe('Gemini actions', () => {
             document.getElementById('analyze')?.setAttribute('name', 'w1163');
             expect(collapsed('analyze')).toBe(false);
         }
+    });
+
+    it.each([
+        '/drive/home',
+        '/drive/u/1/my-drive',
+        '/drive/folders/abc',
+        '/drive/shared-with-me',
+        '/drive/recent',
+        '/drive/search',
+    ])('hides Ask Gemini with one separator in the file menu on %s and gives both back', (pathname) => {
+        stubDrivePage(pathname);
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        openDriveMenu(GROUP.alone);
+        expect(visibleRows()).toEqual(['download', 'copy', '--', 'share-item', 'trash']);
+
+        watcher.applySettings(showGemini);
+        expect(visibleRows()).toEqual(['download', 'copy', '--', 'ask-item', '--', 'share-item', 'trash']);
+
+        watcher.applySettings(DEFAULT_SETTINGS);
+        openDriveMenu(GROUP.alone);
+        expect(visibleRows()).toEqual(['download', 'copy', '--', 'share-item', 'trash']);
+    });
+
+    it.each([
+        ['Create an audio overview, even with the same icon,', GROUP.document, 'audio'],
+        ['Suggest file moves', GROUP.folder, 'moves'],
+    ])('keeps %s and both separators around it', (_name, group, neighbor) => {
+        stubDrivePage('/drive/home');
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        openDriveMenu(group);
+
+        expect(visibleRows()).toEqual(['download', 'copy', '--', neighbor, '--', 'share-item', 'trash']);
+    });
+
+    it('keeps a menu item that only looks like Ask Gemini, and the same log id outside a menu', () => {
+        stubDrivePage('/drive/home');
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        openDriveMenu(GROUP.alone);
+        document.body.insertAdjacentHTML('beforeend', '<div id="outside" jslog="258207; track:click"></div>');
+
+        // Drive reuses the element for another action; its label, icon and key stay the same.
+        document.getElementById('ask-item')?.setAttribute('jslog', '2582070; track:click');
+
+        expect(visibleRows()).toEqual(['download', 'copy', '--', 'ask-item', '--', 'share-item', 'trash']);
+        expect(collapsed('outside')).toBe(false);
+    });
+
+    it('moves arrow keys past Ask Gemini in the file menu only while it is hidden and the watcher runs', () => {
+        stubDrivePage('/drive/home');
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        openDriveMenu(GROUP.alone);
+        const down = (): string | undefined => {
+            const copy = document.getElementById('copy') as HTMLElement;
+            copy.focus();
+            pressKey(copy, 'ArrowDown');
+            return document.activeElement?.id;
+        };
+        expect(down()).toBe('share-item');
+
+        watcher.applySettings(showGemini);
+        expect(down()).toBe('ask-item');
+
+        watcher.applySettings(DEFAULT_SETTINGS);
+        watcher.stop();
+        expect(down()).toBe('copy');
+    });
+
+    it('shows Ask Gemini in the file menu again when the extension is gone', async () => {
+        stubDrivePage('/drive/home');
+        let alive = true;
+        watcher = createHidingWatcher(document, () => alive);
+        watcher.start();
+        alive = false;
+
+        openDriveMenu(GROUP.alone);
+        await sleep();
+
+        expect(visibleRows()).toContain('ask-item');
     });
 });

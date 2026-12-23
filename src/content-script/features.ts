@@ -7,6 +7,8 @@ import {
     DOCS_HOSTNAME,
     DOCUMENT_PATH_PREFIX,
     DRIVE_CATCH_UP_SELECTOR,
+    DRIVE_HOSTNAME,
+    DRIVE_MENU_GEMINI_SELECTOR,
     DRIVE_PRIMARY_CHIP_SELECTOR,
     SHEETS_ANALYZE_SELECTOR,
     SPREADSHEET_PATH_PREFIX,
@@ -187,6 +189,10 @@ export const CONTEXT_FEATURES: readonly ContextFeature[] = [
             {
                 selector: DRIVE_CATCH_UP_SELECTOR,
                 appliesTo: (page) => getDriveRoute(page) !== null,
+            },
+            {
+                selector: DRIVE_MENU_GEMINI_SELECTOR,
+                appliesTo: (page) => page.hostname === DRIVE_HOSTNAME,
             },
             {
                 selector: DOCS_GEMINI_MENU_SELECTOR,

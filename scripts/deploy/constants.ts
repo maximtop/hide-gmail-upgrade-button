@@ -62,8 +62,8 @@ export const AMO_APPROVAL_NOTES_FILENAME = 'approval-notes.txt';
 export const AMO_APPROVAL_NOTES_SUMMARY = 'Hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and Slides '
     + 'headers. On Drive Home, in My Drive and in folders it hides Ask Gemini and Catch me up for selections '
     + 'and Catch up in file rows. It hides Ask Gemini and Suggest file moves prompts in My Drive and folders, '
-    + 'the Docs subscription banner, the Gemini menu in Docs and Sheets, and Analyze with Gemini in the Sheets '
-    + 'range menu. '
+    + 'Ask Gemini in the menus of Drive files and folders, the Docs subscription banner, the Gemini menu in '
+    + 'Docs and Sheets, and Analyze with Gemini in the Sheets range menu. '
     + 'After the user grants optional Calendar access, it hides Upgrade and Ask Gemini in the Calendar header. '
     + 'After the user grants optional YouTube access, it hides Ask YouTube next to search and Ask below videos. '
     + 'No extension account, no remote code, no network requests.';
