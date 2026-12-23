@@ -16,6 +16,10 @@ const SEARCH_PATH = 'M19 0a5 5 0 01-5 5 5 5 0 015 5 5 5 0 015-5 5 5 0 01-5-5Zm-8
 const WATCH_PATH = 'M480-80q0-83-31.5-156T363-363q-54-54-127-85.5T80-480q83 0 156-31.5T363-597q54'
     + '-54 85.5-127T480-880q0 83 31.5 156T597-597q54 54 127 85.5T880-480q-83 0-156 31.5T597-363q-54'
     + ' 54-85.5 127T480-80Z';
+// Replaced the path above in December 2026. Both stay, because YouTube rolls changes out gradually.
+const WATCH_ROUNDED_PATH = 'M12 2c.39 0 .71.303.763.69a10.001 10.001 0 008.547 8.533c.386.052.69.372.69.762s-.304.71'
+    + '-.69.763a10 10 0 00-8.551 8.565A.78.78 0 0112 22a.78.78 0 01-.759-.688 10.002 10.002 0 00-8.552-8.565.784.784'
+    + ' 0 01-.689-.763c0-.39.303-.709.69-.761a10.002 10.002 0 008.547-8.534A.784.784 0 0112 2Z';
 
 const SURFACES = [
     {
@@ -32,7 +36,8 @@ const SURFACES = [
         rootCandidate: '#actions',
         layout: '#above-the-fold, #top-row, #actions',
         button: ':scope > button-view-model.you-chat-entrypoint-button > button',
-        icon: `svg[viewBox="0 -960 960 960"] path[d="${WATCH_PATH}"]`,
+        icon: `svg[viewBox="0 -960 960 960"] path[d="${WATCH_PATH}"], `
+            + `svg[viewBox="0 0 24 24"] path[d="${WATCH_ROUNDED_PATH}"]`,
     },
 ] as const;
 

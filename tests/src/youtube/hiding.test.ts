@@ -23,6 +23,9 @@ const SEARCH_PATH = 'M19 0a5 5 0 01-5 5 5 5 0 015 5 5 5 0 015-5 5 5 0 01-5-5Zm-8
 const WATCH_PATH = 'M480-80q0-83-31.5-156T363-363q-54-54-127-85.5T80-480q83 0 156-31.5T363-597q54'
     + '-54 85.5-127T480-880q0 83 31.5 156T597-597q54 54 127 85.5T880-480q-83 0-156 31.5T597-363q-54'
     + ' 54-85.5 127T480-80Z';
+const WATCH_ROUNDED_PATH = 'M12 2c.39 0 .71.303.763.69a10.001 10.001 0 008.547 8.533c.386.052.69.372.69.762s-.304.71'
+    + '-.69.763a10 10 0 00-8.551 8.565A.78.78 0 0112 22a.78.78 0 01-.759-.688 10.002 10.002 0 00-8.552-8.565.784.784'
+    + ' 0 01-.689-.763c0-.39.303-.709.69-.761a10.002 10.002 0 008.547-8.534A.784.784 0 0112 2Z';
 
 const icon = (path: string, viewBox: string): string => {
     return `<div aria-hidden="true"><span><svg viewBox="${viewBox}"><path d="${path}"></path></svg></span></div>`;
@@ -55,11 +58,13 @@ const masthead = (cells: string): string => {
     `;
 };
 
-const watchCell = (id: string): string => {
+const WATCH_ICON = icon(WATCH_PATH, '0 -960 960 960');
+
+const watchCell = (id: string, watchIcon = WATCH_ICON): string => {
     return `
         <yt-button-view-model id="${id}" style="display:inline-flex">
             <button-view-model class="you-chat-entrypoint-button">
-                <button aria-label="Demander">${icon(WATCH_PATH, '0 -960 960 960')}</button>
+                <button aria-label="Demander">${watchIcon}</button>
             </button-view-model>
         </yt-button-view-model>
     `;
@@ -274,6 +279,20 @@ describe('YouTube control hiding', () => {
         slot.querySelector('path')!.setAttribute('d', 'M1 1Z');
         await afterMutations();
         expect(display('pending-ask')).toBe('inline-flex');
+    });
+
+    it('recognises the rounded icon that YouTube gave the watch action later', async () => {
+        document.body.innerHTML = watchMetadata(watchCell('ask', icon(WATCH_ROUNDED_PATH, '0 0 24 24')));
+        expect(findYouTubeTargets(document)).toEqual([byId('ask')]);
+        stop = startYouTubeHiding(document, () => true);
+        expect(display('ask')).toBe('none');
+        for (const id of ['share', 'save', 'overflow']) {
+            expect(display(id)).not.toBe('none');
+        }
+
+        byId('ask').querySelector('path')!.setAttribute('d', 'M1 1Z');
+        await afterMutations();
+        expect(display('ask')).toBe('inline-flex');
     });
 
     it('keeps Ask hidden when typing moves the action next to the focused search field', async () => {
