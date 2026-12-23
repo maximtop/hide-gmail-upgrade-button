@@ -8,7 +8,7 @@
 | `make build [browser]` | `pnpm build [browser]` | Build once in development mode; Chrome by default. |
 | `make dev [browser]` | `pnpm dev [browser]` | Alias for the one-shot development build. |
 | `make start [browser]` | `pnpm start [browser]` | Watch development files; Chrome by default. |
-| `make release [browser]` | `pnpm release [browser]` | Build local production archives; all store targets by default. |
+| `make release [browser]` | `pnpm release [browser]` | Build local production archives; all browser targets by default. |
 | `make package [browser]` | `pnpm package [browser]` | Alias for local release packaging. |
 | `make check` | `pnpm check` | Static checks and automated tests, without store submission. |
 
@@ -42,7 +42,7 @@ Apple's packager; the ZIP itself is not an installable Safari app.
 | `make test` | Run unit tests (Vitest, DOM tests via happy-dom) |
 
 The build commands also accept `edge`, `firefox`, and `safari`; omit the browser to build
-Chrome for development, all four targets for release. Lower-level `pnpm dev [browser]`, `pnpm release [browser]`,
+Chrome for development, every target for release. Lower-level `pnpm dev [browser]`, `pnpm release [browser]`,
 `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm check` scripts remain
 available. Run `pnpm dev chrome --watch` for a watched Chrome development build.
 
@@ -57,7 +57,7 @@ the popup or its texts. An installed Chrome draws them with the built popup. Set
 
 ```
 build/<channel>/<browser>/      # unpacked extension
-build/<channel>/<browser>.zip   # store-ready archive
+build/<channel>/<browser>.zip   # archive for the store; Safari's goes to Apple's packager
 ```
 
 Channels: `dev` (unminified, inline source maps, "(Dev)" name suffix) and `release`. The extension `version` is stamped into every manifest from `package.json` — the single source of truth.
@@ -74,59 +74,60 @@ pnpm release safari
 This produces `build/release/safari/` and `build/release/safari.zip`, with a root
 `manifest.json` stamped from `package.json`. No Xcode project or native layer is
 needed for this resource build. The publication path is ZIP → Safari Web
-Extension Packager in App Store Connect → TestFlight → App Review. The first
-upload must confirm that the web packager accepts the archive and preserves the
-extension version; acceptance and behavior in a real Safari session are manual
-checks, separate from CI. There is no Safari store submission workflow here.
+Extension Packager in App Store Connect → TestFlight → App Review. There is no
+Safari store submission workflow here.
 
-The local CLI can package the unpacked resources with
-`xcrun safari-web-extension-packager build/release/safari --macos-only`.
-In the previously observed CLI behavior, the containing app's bundle identifier
-comes from `--app-name`, while `--bundle-identifier` applies only to the
-extension; a mismatch fails packaging. The CLI sets the app version to `1.0`
-instead of reading the manifest version. Confirm the web packager's behavior
-on the first upload before submitting. Packaging does not prove live Safari
-compatibility: check hide/restore toggles, optional Calendar grants, onboarding,
-and re-injection after installation/update in Safari 16.4 or newer.
+The Safari package keeps the permissions and optional site access from
+`src/manifest.json`. What only it contains is in `src/safari/`: a 512 px icon,
+which the packager needs for a sharp app icon, and catalogs that override or
+extend `src/_locales`. App Store Connect rejects an extension (error 90862) whose
+name is longer than 40 characters or whose description is longer than 112 in any
+language. Developers report these limits; Apple does not document them. Tests
+check the built texts against them.
 
-Settings use `storage.local`; Safari's lack of `storage.sync` synchronization
-does not affect them. Until a Safari listing exists, its onboarding store link
-points to this project's installation instructions.
+Safari grants no sites at install and puts the extension's button on the toolbar
+itself. The onboarding page therefore asks for Gmail, Drive and Docs, says that
+the extension works only after the browser confirms access, and has no pinning
+section. It has no link to rate the extension until there is a Safari listing
+(`STORE_LISTING_URLS`).
 
-### Reusing the build conventions
+To package the resources locally:
 
-[Kode Injector](https://github.com/maximtop/kode-injector) and this extension
-already use Rspack/SWC, per-browser manifest transforms, an `ArchivePlugin`,
-`pnpm dev safari` / `pnpm release safari`, and matching
-`build/<channel>/<browser>/` and `<browser>.zip` outputs. Kode Injector 0.9.2
-has a published Safari app ([App Store](https://apps.apple.com/app/id6796361552));
-its native messaging and containing-app build are additional requirements of
-that extension. Hide Upgrade only needs the resource archive described above.
+```sh
+xcrun safari-web-extension-packager build/release/safari --macos-only --copy-resources --project-location build/safari-app
+```
 
-The existing `.github/actions/package-extension` action now accepts a
-space-separated `browsers` input. Existing callers retain the default
-`chrome edge firefox`; this repo passes `chrome edge firefox safari`. Other
-extensions can copy the updated action, set their browser list, `build-dir`,
-`asset-prefix`, and `locale-dir`, and retain the `extension-archives` artifact
-and `SHA256SUMS.txt` release contract. The action accepts Safari background
-scripts, pages, or a service worker; each extension's manifest tests define its
-own minimum Safari version and background choice. It validates resources, not
-native apps or signing. The release workflow downloads that one artifact,
-verifies its checksums, and publishes every contained asset without a second
-browser list. Store deploy validation selects exact asset names, so adding a
-Safari archive does not change Chrome, Edge, or Firefox submission inputs.
+Keep the project under `build/`: elsewhere in the repository it is not ignored
+and fails the lint. Without `--copy-resources` it refers to `build/release/safari`,
+which every release build cleans.
 
-To adopt Safari resources in another extension, add the target to its build
-constants/Makefile, implement its manifest transform and target-specific links,
-and test permission preservation. Keep native-app packaging separate when the
-extension needs it. No new shared dependency or cross-repository migration is
-required; adopting these files in other repositories is a separate change.
+The bundle identifiers come from two options. The app takes its prefix from
+`--bundle-identifier` and its last part from `--app-name`, with spaces and
+punctuation replaced by hyphens. The extension gets `--bundle-identifier` plus
+`.Extension`. The last part of `--bundle-identifier` must therefore repeat the
+app name, including its case: `--app-name "Hide Upgrade"` needs
+`dev.example.Hide-Upgrade`. On a mismatch the packager still exits with 0, and
+the Xcode build fails later with "Embedded binary's bundle identifier is not
+prefixed with the parent app's bundle identifier". The packager sets the app
+version to `1.0` instead of reading the manifest.
+
+Packaging and CI do not prove that the extension works in Safari. Before the
+first release, check by hand:
+
+- the web packager accepts the archive and keeps the extension version;
+- in Safari 16.4 and in the current version: hiding and restoring, the request on
+  the onboarding page (allowed, declined, allowed from the toolbar button), both
+  optional sites from the popup and from the onboarding page, and open tabs after
+  granting access and after an update;
+- add Safari to the removal steps in `README.md` and `PRIVACY.md`, and its listing
+  to `STORE_LISTING_URLS`.
 
 ## Loading unpacked builds
 
 - **Chrome:** `chrome://extensions` → Developer mode → Load unpacked → pick `build/dev/chrome`.
 - **Edge:** `edge://extensions` → Developer mode → Load unpacked → pick `build/dev/edge`.
 - **Firefox:** `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → pick any file inside `build/dev/firefox`.
+- **Safari 18.4 or later on macOS:** Settings → Advanced → Show features for web developers, then Settings → Developer → Add Temporary Extension… → pick `build/dev/safari`. Safari removes it after 24 hours or when it quits. Earlier versions need the [packaged app](#safari-packaging-and-publication).
 
 After a rebuild, hit the reload (⟳) button on the extension card; open Gmail/Drive/Docs tabs are re-injected automatically on extension updates.
 
@@ -141,9 +142,10 @@ src/
   background/             settings writes, open tabs, onboarding, Calendar and YouTube registration
   common/                 settings contract + storage adapter, runtime constants, optional-site switches of both pages
   content-script/         detector, hide/restore, mutation watcher and Drive toolbar handling, contextual CSS, arrow keys in editor menus and pre-hide overrides
+  safari/                 texts and the large icon that only the Safari package contains
   youtube/                detect and hide the two Ask controls and restore them on disable
   popup/                  a switch per button, one for all of them, what is hidden where, optional access
-  onboarding/             first-install page with Calendar and YouTube access, pinning and support links
+  onboarding/             first-install page with Calendar and YouTube access, pinning and support links; asks for the required sites in Safari
 scripts/
   constants.ts            build constants (targets, channels, gecko id)
   build/                  Rspack pipeline: bundle CLI, manifest/locales transforms, zip, generated files
@@ -156,28 +158,29 @@ rspack.config.ts          per-browser config factory
 
 Styling note: there is no CSS pipeline. The popup and the onboarding page link the packaged `assets/controls.css` and keep their own layout in their HTML; the content script injects only tiny generated/inline styles.
 
-The onboarding page's store link is resolved per build target (`STORE_LISTING_URLS` in `scripts/constants.ts`), with the project installation page as Safari's pre-publication fallback.
+What the onboarding page shows is resolved per build target in `scripts/constants.ts`: the store link (`STORE_LISTING_URLS`), the drawn toolbar (`ONBOARDING_TOOLBARS`) and the request for the required sites (`GRANTS_SITES_ON_INSTALL`). A browser with an empty value gets the page without that part.
 
 ## CI and releases
 
 - **CI** (`.github/workflows/ci.yml`) runs on every push to `master` and every
   PR, and supports manual runs: separate lint, typecheck, test and package
-  jobs, release builds for all four browsers, a manifest
+  jobs, release builds for every browser, a manifest
   sanity check (version stamped, Chrome service worker, Firefox background
-  scripts + gecko id, Safari background resources) and retains the four ZIPs,
-  source archive, and checksums as `extension-archives`.
+  scripts + gecko id, Safari background scripts) and retains every built ZIP,
+  the source archive and checksums as `extension-archives`.
 - **Please release** (`.github/workflows/please-release.yml`) is manual. It
   takes an exact newer `X.Y.Z` version and creates or updates the release PR.
 - **Release** (`.github/workflows/release.yml`) runs after that PR is merged or
   on a manual-fallback `vX.Y.Z` tag. It verifies the version and `master`
   ancestry, reuses CI and its checked artifacts, and publishes a GitHub Release with the
-  four browser zips, a source archive and `SHA256SUMS.txt`. Running it by hand
+  browser ZIPs, a source archive and `SHA256SUMS.txt`. Running it by hand
   is a dry run that publishes nothing.
 - **Deploy Chrome Web Store**, **Deploy Edge Add-ons** and **Deploy Firefox
   Add-ons** run only when manually dispatched in GitHub Actions. A GitHub
   Release never submits to any store. All three validate the release with the
   `scripts/deploy` code and use existing release assets with matching checksums; the
-  package is not rebuilt. Every workflow offers a `validate` mode that stops
+  package is not rebuilt. They pick assets by exact name, so the Safari archive
+  does not affect them. Every workflow offers a `validate` mode that stops
   before the store. Chrome requires manual publication after approval. Edge
   is published by Microsoft after certification and offers an upload-only
   mode for releases that need listing or privacy changes in Partner Center.
