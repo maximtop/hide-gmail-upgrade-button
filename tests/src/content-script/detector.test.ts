@@ -172,6 +172,20 @@ describe('findUpgradeButton', () => {
     });
 });
 
+describe('a header without the buttons', () => {
+    it('is searched without reading the style of its controls', () => {
+        // The search repeats on every DOM change, and a style read can force a layout.
+        renderPage('<div><button aria-label="Apps"></button><a href="#">Help</a></div>');
+        const readStyle = vi.spyOn(window, 'getComputedStyle');
+
+        expect(findUpgradeButton(document)).toBeNull();
+        expect(findGeminiButton(document)).toBeNull();
+
+        expect(readStyle).not.toHaveBeenCalled();
+        readStyle.mockRestore();
+    });
+});
+
 describe('findGeminiButton', () => {
     beforeEach(() => {
         document.body.innerHTML = '';

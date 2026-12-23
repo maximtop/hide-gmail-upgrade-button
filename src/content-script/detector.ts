@@ -189,6 +189,9 @@ const pickCandidate = (
  * Drive), and matching the duplicate lets the cell collapse before the
  * visible button ever mounts.
  *
+ * Labels are compared before styles are read: this runs on every DOM change,
+ * and most header controls match nothing.
+ *
  * @param root Document or element to search in.
  * @param labels Known exact labels, lowercase.
  * @param fallback Locale-independent predicate used when no label matched.
@@ -200,12 +203,11 @@ const findByLabelWithFallback = (
     labels: readonly string[],
     fallback: (element: HTMLElement) => boolean,
 ): HTMLElement | null => {
-    const clickables = getHeaderClickables(root);
-    const matchesFeature = (el: HTMLElement): boolean => {
+    const matches = getHeaderClickables(root).filter((el) => {
         return labels.includes(getAccessibleLabel(el)) || fallback(el);
-    };
+    });
 
-    const displayed = clickables.filter(isDisplayed);
+    const displayed = matches.filter(isDisplayed);
     const displayedMatch = pickCandidate(displayed, labels, fallback);
     if (displayedMatch) {
         return displayedMatch;
@@ -213,12 +215,11 @@ const findByLabelWithFallback = (
 
     // Ambiguity among displayed candidates stays a safe no-op; the hidden
     // phase runs only when nothing displayed matches at all.
-    if (displayed.some(matchesFeature)) {
+    if (displayed.length > 0) {
         return null;
     }
 
-    const hidden = clickables.filter((el) => !isDisplayed(el));
-    return pickCandidate(hidden, labels, fallback);
+    return pickCandidate(matches, labels, fallback);
 };
 
 /**
