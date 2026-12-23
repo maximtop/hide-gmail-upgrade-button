@@ -108,10 +108,26 @@ jobs:
           RELEASE_BRANCH: release/${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
-          PRS="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
-            --base master --head "$RELEASE_BRANCH" --label "autorelease: pending" \
-            --json isCrossRepository,url --jq 'map(select(.isCrossRepository == false))')"
-          test "$(jq length <<< "$PRS")" = 1
+          # gh's --label filter uses GitHub search, which misses a PR created
+          # seconds ago. Read the branch's PRs directly, check the label here,
+          # and retry for up to a minute.
+          for DELAY_SECONDS in 0 5 5 10 10 15 15; do
+            sleep "$DELAY_SECONDS"
+            PRS="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
+              --base master --head "$RELEASE_BRANCH" --json isCrossRepository,labels,url \
+              --jq 'map(select(.isCrossRepository == false
+                and any(.labels[]; .name == "autorelease: pending")))')"
+            COUNT="$(jq length <<< "$PRS")"
+            if [[ "$COUNT" != 0 ]]; then
+              break
+            fi
+          done
+          if [[ "$COUNT" != 1 ]]; then
+            echo "Expected one open PR from $RELEASE_BRANCH to master with the" \
+              "\"autorelease: pending\" label, found $COUNT" >&2
+            jq -r '.[].url' <<< "$PRS" >&2
+            exit 1
+          fi
           echo "pr-url=$(jq -er '.[0].url' <<< "$PRS")" >> "$GITHUB_OUTPUT"
 
       - name: Write summary
