@@ -11,6 +11,7 @@ import {
     AMO_APPROVAL_NOTES_OWN_LIMIT,
     AMO_REVIEW_NOTES_PATH,
     GECKO_ID,
+    RELEASE_ASSET_PREFIX,
     RELEASE_TAG_PATTERN,
     SOURCE_REQUIRED_FILES,
     Store,
@@ -70,6 +71,17 @@ export const releaseVersion = (release: PublishedRelease): string => {
         throw new Error('Select a published stable release with a vX.Y.Z tag.');
     }
     return release.tagName.slice(1);
+};
+
+/**
+ * Name the source archive of a release.
+ *
+ * @param version Release version without the `v` prefix.
+ *
+ * @returns File name of the release asset.
+ */
+export const sourceArchiveName = (version: string): string => {
+    return `${RELEASE_ASSET_PREFIX}-${version}-source.zip`;
 };
 
 /**

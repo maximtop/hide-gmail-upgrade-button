@@ -4,11 +4,12 @@
  * @file Verify Firefox preflight and status orchestration with simulated AMO responses.
  */
 
-import { createHash } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 
 import AdmZip from 'adm-zip';
 import {
+    afterAll,
     afterEach,
     beforeEach,
     describe,
@@ -66,6 +67,14 @@ const signedXpiFixture = (): { bytes: Buffer; hash: string } => {
     const bytes = zip.toBuffer();
     const hash = `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
     return { bytes, hash };
+};
+
+const pack = (files: Record<string, string>): Buffer<ArrayBuffer> => {
+    const zip = new AdmZip();
+    Object.entries(files).forEach(([name, value]) => {
+        zip.addFile(name, Buffer.from(value));
+    });
+    return Buffer.from(zip.toBuffer());
 };
 
 beforeEach(() => {
@@ -183,5 +192,171 @@ describe('Firefox deployment orchestration', () => {
         await expect(run({ ...env, AMO_OPERATION: AMO_OPERATION.Status })).rejects
             .toThrow('hash does not match');
         expect(writeFileSync).not.toHaveBeenCalled();
+    });
+});
+
+describe('Firefox listing texts', () => {
+    const published = { ...addon, status: AMO_STATUS.Public, current_version: { version: '1.2.3' } };
+    const approved = { ...pending, file: { status: AMO_STATUS.Public } };
+    const matching = {
+        summary: { 'en-US': 'Summary', fr: 'Résumé' },
+        description: { 'en-US': 'Text', fr: 'Texte' },
+    };
+    const outdated = { ...matching, description: { 'en-US': 'Text', fr: 'Ancien texte' } };
+    const catalog = (summary: string): string => {
+        return JSON.stringify({ description: { message: summary } });
+    };
+    const source = pack({
+        'docs/store/STORE_DESCRIPTIONS.md': '## English (en)\nText\n## French (fr)\nTexte\n## Arabic (ar)\nنص',
+        'src/_locales/en/messages.json': catalog('Summary'),
+        'src/_locales/fr/messages.json': catalog('Résumé'),
+        'src/_locales/ar/messages.json': catalog('ملخص'),
+    });
+    const diff = { ...env, AMO_OPERATION: AMO_OPERATION.ListingDiff };
+    const update = { ...env, AMO_OPERATION: AMO_OPERATION.Listing };
+
+    /**
+     * Queue the AMO answers of one run: the add-on, the version and whatever the test needs next.
+     *
+     * @param state Listing state.
+     * @param version Version state, or null for an absent one.
+     * @param responses Answers to the requests that follow.
+     */
+    const answer = (state: unknown, version: unknown, ...responses: Response[]): void => {
+        request.mockReset().mockResolvedValueOnce(json(state));
+        request.mockResolvedValueOnce(version ? json(version) : new Response(null, { status: 404 }));
+        responses.forEach((response) => {
+            request.mockResolvedValueOnce(response);
+        });
+    };
+    const methods = (): string[] => {
+        return request.mock.calls.map(([, init]) => init?.method ?? 'GET');
+    };
+    const summary = (): string => {
+        return vi.mocked(appendFileSync).mock.calls
+            .filter(([file]) => file === 'fixture-summary')
+            .map(([, text]) => String(text))
+            .join('');
+    };
+    const log = vi.spyOn(process.stdout, 'write');
+    const printed = (): string => {
+        return log.mock.calls.map(([text]) => String(text)).join('');
+    };
+
+    beforeEach(() => {
+        log.mockReturnValue(true);
+        vi.mocked(readFileSync).mockReturnValue(source);
+    });
+    afterAll(() => {
+        log.mockRestore();
+    });
+
+    it('compares without sending anything', async () => {
+        answer(published, approved, json(outdated));
+        await run(diff);
+        expect(methods()).toEqual(['GET', 'GET', 'GET']);
+        expect(readFileSync).toHaveBeenCalledWith(expect.stringContaining('-1.2.3-source.zip'));
+        expect(printed()).toContain('description fr\n- Ancien texte\n+ Texte\n');
+        expect(summary()).toContain('v1.2.3');
+        expect(summary()).toContain('- Not on AMO, never added: ar\n');
+        expect(summary()).toContain('- Different on AMO: description: fr\n');
+        expect(summary()).toContain('- Nothing was sent to AMO\n');
+    });
+    it('compares before the approval too and reports the review state', async () => {
+        answer(addon, pending, json(outdated));
+        await run(diff);
+        expect(methods()).toEqual(['GET', 'GET', 'GET']);
+        expect(summary()).toContain('awaiting Mozilla');
+    });
+    it.each([
+        ['absent', published, null],
+        ['in review', published, pending],
+        ['disabled', published, { ...pending, file: { status: AMO_STATUS.Disabled } }],
+        ['no longer current', { ...published, current_version: { version: '1.2.4' } }, approved],
+    ])('changes nothing while the version is %s', async (_, state, version) => {
+        answer(state, version);
+        await expect(run(update)).rejects.toThrow('v1.2.3 is not the current public version');
+        expect(methods()).toEqual(['GET', 'GET']);
+    });
+    it('shows the difference, sends only what differs and reads the listing again', async () => {
+        let shownBeforeUpdate = '';
+        answer(published, approved, json(outdated));
+        request.mockImplementationOnce(async () => {
+            shownBeforeUpdate = printed();
+            return json({});
+        });
+        request.mockResolvedValueOnce(json(matching));
+        await run(update);
+        expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH', 'GET']);
+        expect(JSON.parse(request.mock.calls[3]?.[1]?.body as string)).toEqual({ description: { fr: 'Texte' } });
+        expect(shownBeforeUpdate).toContain('+ Texte');
+        expect(summary()).toContain('- Read again: AMO has the release texts\n');
+    });
+    it('signs every request with a token of its own', async () => {
+        answer(published, approved, json(outdated), json({}), json(matching));
+        await run(update);
+        const tokens = request.mock.calls.map(([, init]) => new Headers(init?.headers).get('Authorization') ?? '');
+        expect(new Set(tokens).size).toBe(5);
+        tokens.forEach((token) => {
+            const [, message = '', signature] = /^JWT (.+)\.(.+)$/.exec(token) ?? [];
+            const expected = createHmac('sha256', env.FIREFOX_CLIENT_SECRET).update(message).digest('base64url');
+            expect(signature).toBe(expected);
+        });
+    });
+    it('sends nothing when AMO already has the texts', async () => {
+        answer(published, approved, json(matching));
+        await run(update);
+        expect(methods()).toEqual(['GET', 'GET', 'GET']);
+        expect(summary()).toContain('nothing to update');
+    });
+    it('leaves a language without a release text alone and names it', async () => {
+        const basque = {
+            summary: { ...matching.summary, eu: 'Laburpena' },
+            description: { ...outdated.description, eu: 'Testua' },
+        };
+        answer(published, approved, json(basque), json({}), json({
+            ...basque,
+            description: { ...matching.description, eu: 'Testua' },
+        }));
+        await run(update);
+        expect(JSON.parse(request.mock.calls[3]?.[1]?.body as string)).toEqual({ description: { fr: 'Texte' } });
+        expect(summary()).toContain('- No text in the release, left unchanged: eu\n');
+    });
+    it.each([400, 401, 403, 429, 500, 503])('stops when AMO answers the update with HTTP %d', async (status) => {
+        answer(published, approved, json(outdated), new Response(null, { status }));
+        await expect(run(update)).rejects.toThrow(`AMO listing update failed: HTTP ${String(status)}`);
+        expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH']);
+        expect(summary()).not.toContain('accepted');
+    });
+    it.each([
+        ['keeps the old text', outdated],
+        ['loses a language', { ...matching, description: { 'en-US': 'Text' } }],
+    ])('fails when AMO accepts the update but %s', async (_, after) => {
+        answer(published, approved, json(outdated), json({}), json(after));
+        await expect(run(update)).rejects.toThrow('still has other texts after the update: description: fr');
+        expect(summary()).not.toContain('Read again');
+    });
+    it('fails when the updated listing cannot be read again', async () => {
+        answer(published, approved, json(outdated), json({}), new Response(null, { status: 503 }));
+        await expect(run(update)).rejects.toThrow('HTTP 503');
+        expect(summary()).toContain('- AMO accepted the new texts\n');
+        expect(summary()).not.toContain('Read again');
+    });
+    it('sends nothing when the listing cannot be read', async () => {
+        answer(published, approved, new Response(null, { status: 500 }));
+        await expect(run(update)).rejects.toThrow('HTTP 500');
+        expect(methods()).not.toContain('PATCH');
+    });
+    it('sends nothing when the release has no descriptions', async () => {
+        vi.mocked(readFileSync).mockReturnValue(pack({ 'package.json': '{}' }));
+        answer(published, approved, json(outdated));
+        await expect(run(update)).rejects.toThrow('No language sections');
+        expect(methods()).not.toContain('PATCH');
+    });
+    it('works outside GitHub Actions', async () => {
+        answer(published, approved, json(outdated));
+        await run({ ...diff, GITHUB_STEP_SUMMARY: undefined, GITHUB_OUTPUT: undefined });
+        expect(appendFileSync).not.toHaveBeenCalled();
+        expect(printed()).toContain('Nothing was sent to AMO');
     });
 });

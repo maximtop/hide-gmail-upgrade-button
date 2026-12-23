@@ -1,5 +1,5 @@
 /**
- * @file Minimal read-only AMO client for duplicate prevention and signed artifact verification.
+ * @file Minimal AMO client for duplicate prevention, signed artifact verification and listing updates.
  * Repository specifics live in ./constants.
  */
 
@@ -23,6 +23,13 @@ export const AMO_REQUEST_TIMEOUT_MS = 30000;
 const AMO_JWT_LIFETIME_SECONDS = 60;
 
 const MILLISECONDS_PER_SECOND = 1000;
+
+/**
+ * Words of an AMO authentication failure that are safe to repeat in public logs.
+ */
+const AUTHENTICATION_DIAGNOSTICS = [
+    'expired', 'not yet valid', 'signature', 'issuer', 'credentials', 'authentication',
+];
 
 /**
  * AMO states understood by status reporting and signed artifact checks. Unknown API states
@@ -155,6 +162,27 @@ export const amoToken = (issuer: string, secret: string): string => {
 };
 
 /**
+ * Explain a failed AMO response. Only known authentication diagnostics and the verdict on the fields that were sent
+ * are repeated, never arbitrary response values or credentials.
+ *
+ * @param response Failed response.
+ * @param sentFields Names of the listing fields in the request.
+ *
+ * @returns Reason in brackets, empty when AMO gave none of these.
+ */
+const failureReason = async (response: Response, sentFields: string[] = []): Promise<string> => {
+    const body = await response.json().catch((): null => null) as Record<string, unknown> | null;
+    const detail = typeof body?.detail === 'string' ? body.detail.toLowerCase() : '';
+    const reasons = [
+        ...AUTHENTICATION_DIAGNOSTICS.filter((word) => detail.includes(word)),
+        ...sentFields
+            .filter((field) => body?.[field] !== undefined)
+            .map((field) => `${field}: ${JSON.stringify(body?.[field])}`),
+    ];
+    return reasons.length ? ` (${reasons.join(', ')})` : '';
+};
+
+/**
  * Read one AMO entity. Only an actual 404 represents absence.
  *
  * @param id AMO listing identifier.
@@ -181,18 +209,54 @@ export const readAmo = async <T>(
         return null;
     }
     if (!response.ok) {
-        const body = await response.json().catch((): null => null) as { detail?: unknown } | null;
-        const detail = typeof body?.detail === 'string' ? body.detail : '';
-        // Report only known authentication diagnostics, never arbitrary response values or
-        // credentials.
-        const diagnostics = [
-            'expired', 'not yet valid', 'signature', 'issuer', 'credentials', 'authentication',
-        ];
-        const reason = diagnostics.filter((word) => detail.toLowerCase().includes(word)).join(', ');
-        const suffixText = reason ? ` (${reason})` : '';
-        throw new Error(`AMO status request failed: HTTP ${response.status}${suffixText}`);
+        throw new Error(`AMO status request failed: HTTP ${response.status}${await failureReason(response)}`);
     }
     return response.json() as Promise<T>;
+};
+
+/**
+ * Change fields of an AMO listing. In a localized field AMO keeps every language that is not sent.
+ *
+ * @param id AMO listing identifier.
+ * @param fields New values by field name.
+ * @param token Short-lived bearer token.
+ * @param request Injectable transport for behavioral tests.
+ *
+ * @throws If AMO does not accept the change.
+ */
+export const updateAmo = async (
+    id: string,
+    fields: Record<string, unknown>,
+    token: string,
+    request = fetch,
+): Promise<void> => {
+    const response = await request(`${AMO_API_URL}${encodeURIComponent(id)}/`, {
+        method: 'PATCH',
+        headers: { Authorization: `JWT ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields),
+        signal: AbortSignal.timeout(AMO_REQUEST_TIMEOUT_MS),
+        redirect: 'error',
+    });
+    if (!response.ok) {
+        const reason = await failureReason(response, Object.keys(fields));
+        throw new Error(`AMO listing update failed: HTTP ${response.status}${reason}`);
+    }
+};
+
+/**
+ * Tell whether the listing offers exactly this version to users.
+ *
+ * @param addon Current listing state.
+ * @param version Version state, or null if confirmed absent.
+ *
+ * @returns Whether the version is approved and is the current public one.
+ */
+export const isPublished = (addon: AmoAddon, version: AmoVersion | null): boolean => {
+    return version?.file.status === AMO_STATUS.Public
+        && !version.is_disabled
+        && !addon.is_disabled
+        && addon.status === AMO_STATUS.Public
+        && addon.current_version?.version === version.version;
 };
 
 /**
@@ -214,8 +278,7 @@ export const describeAmoStatus = (addon: AmoAddon, version: AmoVersion | null): 
         return 'Submitted; awaiting Mozilla review and signing';
     }
     if (version.file.status === AMO_STATUS.Public) {
-        const isCurrent = addon.current_version?.version === version.version;
-        return addon.status === AMO_STATUS.Public && isCurrent
+        return isPublished(addon, version)
             ? 'Approved and published on AMO'
             : 'Approved; not the current publicly listed version';
     }
