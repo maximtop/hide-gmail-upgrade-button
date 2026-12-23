@@ -7,6 +7,7 @@ import {
     ONBOARDING_PAGE_FILE,
     OPTIONAL_SITE,
     POPUP_PAGE_FILE,
+    REQUIRED_URL_PATTERNS,
     SITE_RESULT,
 } from '../common/constants';
 import { requestOptionalSiteAccess } from '../common/optional-site-access';
@@ -123,6 +124,14 @@ chrome.runtime.onStartup.addListener(() => {
 
 chrome.permissions.onAdded.addListener((permissions) => {
     schedulePermissionChange(permissions, false);
+
+    // Access to the required sites can also be given later, in the browser's own settings.
+    const requiredOrigins = REQUIRED_URL_PATTERNS.filter((pattern) => permissions.origins?.includes(pattern));
+    if (requiredOrigins.length > 0) {
+        injectIntoOpenTabs(requiredOrigins).catch((error: unknown) => {
+            console.debug('Injection into open tabs failed:', error);
+        });
+    }
 });
 
 chrome.permissions.onRemoved.addListener((permissions) => {

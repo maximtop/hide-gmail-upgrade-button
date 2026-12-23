@@ -36,7 +36,7 @@ minified. No Git checkout is needed.
 
 `storage` keeps preferences, the state of the NEW badge and recovery flags local.
 `scripting` applies packaged scripts to matching tabs already open at install
-or when optional access is granted. It also registers packaged scripts for
+or when access is granted. It also registers packaged scripts for
 Calendar while the extension has access and for YouTube while it has access and
 hiding is enabled. The required hosts are mail.google.com, drive.google.com and
 docs.google.com (Docs, Sheets and Slides). Calendar and desktop YouTube each

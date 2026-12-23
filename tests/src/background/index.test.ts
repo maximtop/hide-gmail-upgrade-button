@@ -351,6 +351,7 @@ describe('background entrypoint', () => {
         added({ origins: ['https://example.com/*'] });
         removed({ origins: ['https://example.com/*'] });
         expect(reconcileOptionalSiteMock).not.toHaveBeenCalled();
+        expect(injectIntoOpenTabsMock).not.toHaveBeenCalled();
 
         added({ origins: [CALENDAR_URL_PATTERN, YOUTUBE_ORIGIN] });
         expect(reconcileOptionalSiteMock.mock.calls.map(([site]) => site)).toEqual(['calendar', 'youtube']);
@@ -358,6 +359,22 @@ describe('background entrypoint', () => {
 
         removed({ origins: [YOUTUBE_ORIGIN] });
         expect(reconcileOptionalSiteMock).toHaveBeenCalledExactlyOnceWith('youtube', { restore: true });
+    });
+
+    it('applies access to Gmail, Drive and Docs given later to the tabs that are already open', async () => {
+        const added = onAddedAddListenerMock.mock.calls[0]?.[0] as PermissionsListener;
+        const failure = new Error('tabs unavailable');
+        injectIntoOpenTabsMock.mockRejectedValueOnce(failure);
+
+        added({ origins: ['https://mail.google.com/*'] });
+        await vi.waitFor(() => expect(console.debug).toHaveBeenCalledWith(expect.any(String), failure));
+        added({ origins: ['https://docs.google.com/*', CALENDAR_URL_PATTERN, 'https://drive.google.com/*'] });
+
+        expect(injectIntoOpenTabsMock.mock.calls).toEqual([
+            [['https://mail.google.com/*']],
+            [['https://drive.google.com/*', 'https://docs.google.com/*']],
+        ]);
+        expect(reconcileOptionalSiteMock).toHaveBeenCalledExactlyOnceWith('calendar', undefined);
     });
 
     it('applies a YouTube choice once even when storage reports the write', async () => {

@@ -511,6 +511,19 @@ describe('My Drive toolbar chips', () => {
         expect(isHidden('gemini')).toBe(true);
     });
 
+    it('leaves the page to the script of a new version, even when only the route changes', async () => {
+        navigate('/drive/u/0/shared-with-me');
+        watcher.start();
+        vi.stubGlobal('chrome', { runtime: {} });
+
+        navigate(MY_DRIVE_PATH);
+        await sleep(WAIT_MS);
+
+        expect(isHidden('gemini')).toBe(false);
+        expect(isHidden('moves')).toBe(false);
+        expect(document.querySelector('style')).toBeNull();
+    });
+
     it('removes exactly the route listeners it added when stopped', () => {
         const navigationAdd = vi.spyOn(navigation, 'addEventListener');
         const navigationRemove = vi.spyOn(navigation, 'removeEventListener');

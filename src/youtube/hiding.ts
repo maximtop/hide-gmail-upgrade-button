@@ -352,7 +352,38 @@ export const startYouTubeHiding = (doc: Document): (() => void) => {
         }
     };
 
-    const discoveryObserver = new view.MutationObserver((records) => {
+    const updateLayout = (): void => {
+        surfaces.forEach((surface) => surface.queueUpdate());
+    };
+    const navigation = 'navigation' in view ? view.navigation : undefined;
+
+    let discoveryObserver: MutationObserver | null = null;
+    const stop = (): void => {
+        if (!discoveryObserver) {
+            return;
+        }
+        discoveryObserver.disconnect();
+        discoveryObserver = null;
+        activeRoot?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
+        page.documentElement?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
+        page.removeEventListener(NAVIGATE_EVENT, updateLayout, true);
+        view.removeEventListener('popstate', updateLayout);
+        view.removeEventListener('resize', updateLayout);
+        navigation?.removeEventListener('currententrychange', updateLayout);
+        surfaces.forEach((surface) => surface.stop());
+        page.querySelectorAll(markedCell).forEach((cell) => {
+            cell.removeAttribute(YOUTUBE_HIDDEN_MARKER);
+        });
+        page.adoptedStyleSheets = page.adoptedStyleSheets.filter((stylesheet) => stylesheet !== sheet);
+    };
+
+    discoveryObserver = new view.MutationObserver((records) => {
+        // Chrome leaves the script of the previous version running after an update. Checking
+        // here, before any mark is touched, keeps it from fighting the new script over them.
+        if (!chrome.runtime?.id) {
+            stop();
+            return;
+        }
         const structureChanges: MutationRecord[] = [];
         records.forEach((record) => {
             if (record.type === 'attributes') {
@@ -390,32 +421,9 @@ export const startYouTubeHiding = (doc: Document): (() => void) => {
     });
     activateRoot();
 
-    const updateLayout = (): void => {
-        surfaces.forEach((surface) => surface.queueUpdate());
-    };
-    const navigation = 'navigation' in view ? view.navigation : undefined;
     page.addEventListener(NAVIGATE_EVENT, updateLayout, true);
     view.addEventListener('popstate', updateLayout);
     view.addEventListener('resize', updateLayout);
     navigation?.addEventListener('currententrychange', updateLayout);
-
-    let stopped = false;
-    return () => {
-        if (stopped) {
-            return;
-        }
-        stopped = true;
-        discoveryObserver.disconnect();
-        activeRoot?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
-        page.documentElement?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
-        page.removeEventListener(NAVIGATE_EVENT, updateLayout, true);
-        view.removeEventListener('popstate', updateLayout);
-        view.removeEventListener('resize', updateLayout);
-        navigation?.removeEventListener('currententrychange', updateLayout);
-        surfaces.forEach((surface) => surface.stop());
-        page.querySelectorAll(markedCell).forEach((cell) => {
-            cell.removeAttribute(YOUTUBE_HIDDEN_MARKER);
-        });
-        page.adoptedStyleSheets = page.adoptedStyleSheets.filter((stylesheet) => stylesheet !== sheet);
-    };
+    return stop;
 };

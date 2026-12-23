@@ -1,6 +1,6 @@
 /**
  * @file Programmatic content-script injection into tabs already open when
- * the extension is installed, updated or activated for an optional site.
+ * the extension is installed, updated or given access to a site.
  */
 
 import { CONTENT_SCRIPT_FILE, REQUIRED_URL_PATTERNS } from '../common/constants';

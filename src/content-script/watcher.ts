@@ -190,11 +190,27 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
         observer?.takeRecords();
     };
 
+    const stop = (): void => {
+        stopped = true;
+        if (observer) {
+            observer.disconnect();
+            observer = null;
+        }
+        drive?.stop();
+        stopMenuKeys?.();
+    };
+
     /**
      * Coalesces bursts into a single check per microtask — still within the
      * current frame, so hiding lands before the next paint.
      */
     const scheduleCheck = (): void => {
+        // Chrome leaves the script of the previous version running in open tabs after an
+        // update. It no longer hears about settings, so the new script takes the tab over.
+        if (!chrome.runtime?.id) {
+            stop();
+            return;
+        }
         if (checkQueued) {
             return;
         }
@@ -251,15 +267,7 @@ export const createHidingWatcher = (doc: Document): HidingWatcher => {
             });
         },
 
-        stop: (): void => {
-            stopped = true;
-            if (observer) {
-                observer.disconnect();
-                observer = null;
-            }
-            drive?.stop();
-            stopMenuKeys?.();
-        },
+        stop,
 
         applySettings: (next: Settings): void => {
             for (const feature of HEADER_FEATURES) {

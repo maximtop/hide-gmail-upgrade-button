@@ -10,6 +10,7 @@ import {
     describe,
     expect,
     it,
+    vi,
 } from 'vitest';
 
 import { findYouTubeTargets, startYouTubeHiding } from '../../../src/youtube/hiding';
@@ -108,6 +109,7 @@ describe('YouTube control hiding', () => {
     afterEach(() => {
         stop?.();
         stop = undefined;
+        vi.unstubAllGlobals();
         document.head.replaceChildren();
         document.body.replaceChildren();
     });
@@ -439,6 +441,50 @@ describe('YouTube control hiding', () => {
         await afterMutations();
         expect(display('wide')).toBe('none');
         expect(display('ask')).toBe('none');
+    });
+
+    it('restores the page and stops once an update has cut it off from the extension', async () => {
+        document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
+        stop = startYouTubeHiding(document);
+        vi.stubGlobal('chrome', { runtime: {} });
+        expect(display('wide')).toBe('none');
+
+        document.body.append(document.createElement('div'));
+        await afterMutations();
+        expect(display('wide')).toBe('flex');
+        expect(display('ask')).toBe('inline-flex');
+
+        document.dispatchEvent(new Event('yt-navigate-finish'));
+        byId('wide').insertAdjacentHTML('afterend', '<span></span>');
+        await afterMutations();
+        expect(display('wide')).toBe('flex');
+        expect(display('ask')).toBe('inline-flex');
+    });
+
+    it('gives the marks up to the script of the new version instead of fighting over them', async () => {
+        document.body.innerHTML = masthead(searchCell('wide'));
+        stop = startYouTubeHiding(document);
+        const cell = byId('wide');
+        vi.stubGlobal('chrome', { runtime: {} });
+
+        // Like the new script, puts the mark back whenever it disappears.
+        let repairs = 0;
+        const newScript = new MutationObserver(() => {
+            if (!cell.hasAttribute(YOUTUBE_HIDDEN_MARKER) && repairs < 10) {
+                repairs += 1;
+                cell.setAttribute(YOUTUBE_HIDDEN_MARKER, 'search');
+            }
+        });
+        newScript.observe(cell, { attributes: true });
+        window.dispatchEvent(new Event('resize'));
+        await vi.waitFor(() => {
+            expect(repairs).toBe(1);
+        });
+        await afterMutations();
+        newScript.disconnect();
+
+        expect(repairs).toBe(1);
+        expect(cell.getAttribute(YOUTUBE_HIDDEN_MARKER)).toBe('search');
     });
 
     it('releases a wrapper when YouTube changes its native visibility or content', async () => {
