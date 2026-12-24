@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.8.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.7.0...v0.8.0) (2026-12-24)
+
+
+### Features
+
+* hide Ask Gemini in the Drive file card and every section's toolbar, and Catch up everywhere in Drive ([#57](https://github.com/maximtop/hide-gmail-upgrade-button/issues/57)) ([db56b00](https://github.com/maximtop/hide-gmail-upgrade-button/commit/db56b00f8b782014592a723cef09df99cc5a3481))
+* hide Ask Gemini in the menus of Drive files and folders ([#56](https://github.com/maximtop/hide-gmail-upgrade-button/issues/56)) ([70893f8](https://github.com/maximtop/hide-gmail-upgrade-button/commit/70893f8c8d505e67e32a21819498bc52054f0e74))
+* restore Safari resource builds (MT-1301) ([#34](https://github.com/maximtop/hide-gmail-upgrade-button/issues/34)) ([cc2e438](https://github.com/maximtop/hide-gmail-upgrade-button/commit/cc2e4388601d5cbf9f1b714fd51610e04fc7ccd3))
+* simplify the popup and the onboarding page ([#51](https://github.com/maximtop/hide-gmail-upgrade-button/issues/51)) ([a2a3e69](https://github.com/maximtop/hide-gmail-upgrade-button/commit/a2a3e69e56fc6412f99adeec5fcfcbf392111969))
+
+
+### Bug Fixes
+
+* hide Ask below YouTube videos again after its icon changed ([#55](https://github.com/maximtop/hide-gmail-upgrade-button/issues/55)) ([50f1821](https://github.com/maximtop/hide-gmail-upgrade-button/commit/50f1821a202809795c4f86e0bc687c967c745ab0))
+* make open tabs follow the popup after an update or a later access grant ([#54](https://github.com/maximtop/hide-gmail-upgrade-button/issues/54)) ([364f8fc](https://github.com/maximtop/hide-gmail-upgrade-button/commit/364f8fc859fb1ebd37f3f8d5dd1daa299691d90c))
+
 ## [0.7.0](https://github.com/maximtop/hide-gmail-upgrade-button/compare/v0.6.0...v0.7.0) (2026-12-22)
 
 
