@@ -2,7 +2,7 @@
 
 **Hide Upgrade Button for Gmail, Drive & More**
 
-Effective date: December 23, 2026
+Effective date: December 24, 2026
 
 ## Summary
 
@@ -28,15 +28,16 @@ state described below stay on your device.
 - **Page markup in memory.** The extension checks controls in the headers of
   Gmail, Google Drive, Docs, Sheets, Slides and, with permission, Google Calendar.
   On Drive Home, in My Drive and in folders, it matches toolbar and file-row
-  actions. It also matches the Docs subscription banner, the Gemini menu in
+  actions. In the menus of Drive files and folders it matches Ask Gemini. It
+  also matches the Docs subscription banner, the Gemini menu in
   Docs and Sheets and the Analyze with Gemini command in the Sheets range menu.
   With optional YouTube access and hiding enabled, it inspects markup around
   search and the actions below videos to find the two Ask controls.
   It never stores page HTML, viewed URLs, search
   queries, video titles or account details.
-- **Arrow keys in menus.** On docs.google.com, the extension listens for arrow
-  keys so that menus skip hidden items. It ignores all other keys and never
-  records or stores key presses.
+- **Arrow keys in menus.** On docs.google.com and drive.google.com, the
+  extension listens for arrow keys so that menus skip hidden items. It ignores
+  all other keys and never records or stores key presses.
 
 The extension uses device-local storage. It leaves email, file, document and
 calendar contents alone.

@@ -3,7 +3,8 @@
 The extension hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and
 Slides headers. On Drive Home, in My Drive and in folders, it hides Ask Gemini
 and Catch me up for selected files and Catch up in file rows. My Drive and
-folders also support hiding Ask Gemini and Suggest file moves prompts. It hides the
+folders also support hiding Ask Gemini and Suggest file moves prompts. In every
+Drive section it hides Ask Gemini in the menus of files and folders. It hides the
 Docs subscription banner, the Gemini menu in Docs and Sheets and the Sheets range
 command Analyze with Gemini. Separate optional permissions
 let it hide Upgrade and Ask Gemini in the Google Calendar header, and hide
@@ -11,7 +12,9 @@ Ask YouTube next to search and Ask below videos on desktop YouTube.
 
 On docs.google.com a `keydown` listener makes arrow keys skip hidden menu items.
 When an arrow key stops on a hidden item, the script sends the same key to that
-menu once more. It ignores all other keys and stores nothing.
+menu once more. On drive.google.com a `keydown` listener moves the focus past
+hidden items in the menus of files and folders. Both listeners ignore all other
+keys and store nothing.
 
 No extension account, payment, analytics, telemetry, remote code or network
 requests. Preferences, the state of the NEW badge and access recovery flags remain local.
@@ -54,7 +57,9 @@ require no permission.
 2. Where Google shows Upgrade or Ask Gemini in the header, confirm they hide.
    Check Ask Gemini and Suggest file moves in My Drive and a folder. In both
    views and on Drive Home, look for Catch up on file rows. Select a file and
-   check Ask Gemini and Catch me up. Check the Gemini menu in Docs and Sheets and
+   check Ask Gemini and Catch me up. Right-click a file and confirm that its menu
+   has no Ask Gemini and no double separator, and that the Up and Down arrow keys
+   move through all the items left. Check the Gemini menu in Docs and Sheets and
    Analyze with Gemini when right-clicking a selected range in Sheets. Open
    **Tools** in Docs or Sheets and press the Right arrow key. It skips the hidden
    Gemini menu and opens **Extensions**.

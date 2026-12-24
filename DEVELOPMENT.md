@@ -81,7 +81,7 @@ src/
   assets/controls.css     look shared by the popup and the onboarding page: colours, switches, drawn buttons
   background/             settings writes, open tabs, onboarding, Calendar and YouTube registration
   common/                 settings contract + storage adapter, runtime constants, optional-site switches of both pages
-  content-script/         detector, hide/restore, mutation watcher and Drive toolbar handling, contextual CSS, arrow keys in editor menus and pre-hide overrides
+  content-script/         detector, hide/restore, mutation watcher and Drive toolbar handling, contextual CSS, arrow keys in editor and Drive menus and pre-hide overrides
   youtube/                detect and hide the two Ask controls and restore them on disable
   popup/                  a switch per button, one for all of them, what is hidden where, optional access
   onboarding/             first-install page with Calendar and YouTube access, pinning and support links
