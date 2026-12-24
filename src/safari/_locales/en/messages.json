@@ -1,0 +1,18 @@
+{
+    "name": {
+        "message": "Hide Upgrade Button for Gmail",
+        "description": "Extension name in Safari, where App Store Connect accepts at most 40 characters."
+    },
+    "description": {
+        "message": "Hide Upgrade and Ask Gemini in Gmail, Drive and Docs, and the Ask buttons on YouTube.",
+        "description": "Extension short description in Safari, where App Store Connect accepts at most 112 characters."
+    },
+    "onboarding_access_text": {
+        "message": "Allow access to Gmail, Google Drive and Docs to hide the buttons there.",
+        "description": "Onboarding line under the title until the user lets the extension work on these sites."
+    },
+    "onboarding_access_button": {
+        "message": "Allow access",
+        "description": "Onboarding button under that line: opens the browser's access prompt."
+    }
+}

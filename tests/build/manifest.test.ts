@@ -13,6 +13,7 @@ import {
     BROWSER_TARGETS,
     CHROMIUM_STRICT_MIN_VERSION,
     FIREFOX_STRICT_MIN_VERSION,
+    SAFARI_STRICT_MIN_VERSION,
 } from '../../scripts/constants';
 import { CONTENT_SCRIPT_FILE, PREHIDE_STYLESHEET_FILE, REQUIRED_URL_PATTERNS } from '../../src/common/constants';
 import { OPTIONAL_SITES } from '../../src/common/optional-sites';
@@ -39,6 +40,14 @@ describe.each(ALL_BROWSER_TARGETS)('updateManifest for %s', (browser) => {
             expect(result.background).toEqual({ scripts: ['background.js'] });
             expect(result.browser_specific_settings.gecko.id).toContain('@');
             expect(result.browser_specific_settings.gecko.strict_min_version).toBe(FIREFOX_STRICT_MIN_VERSION);
+            expect(result.minimum_chrome_version).toBeUndefined();
+        } else if (browser === BROWSER_TARGETS.SAFARI) {
+            expect(result.background).toEqual({ scripts: ['background.js'] });
+            expect(result.browser_specific_settings).toEqual({
+                safari: { strict_min_version: SAFARI_STRICT_MIN_VERSION },
+            });
+            // Apple's packager makes the app icon from the largest one.
+            expect(Object.keys(result.icons).map(Number)).toContain(512);
             expect(result.minimum_chrome_version).toBeUndefined();
         } else {
             expect(result.background).toEqual({ service_worker: 'background.js' });

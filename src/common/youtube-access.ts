@@ -28,7 +28,11 @@ const sendAction = async (message: YouTubeMessage): Promise<YouTubeActionResult>
 
 /**
  * Changes YouTube hiding directly from a user gesture, prompting only for an
- * enable without an existing grant. Firefox must request from the initiating view.
+ * enable without an existing grant.
+ *
+ * Only Chromium lets the worker ask: it carries the gesture over with the
+ * message, and the choice survives the popup closing under the prompt.
+ * Firefox and Safari 26 or earlier drop the gesture, so their view asks itself.
  *
  * @param enabled Desired hiding preference.
  * @param hasAccess Most recent permission state confirmed by this view.
@@ -37,7 +41,7 @@ const sendAction = async (message: YouTubeMessage): Promise<YouTubeActionResult>
  */
 export const setYouTubeHiding = async (enabled: boolean, hasAccess: boolean): Promise<YouTubeActionResult> => {
     if (enabled && !hasAccess) {
-        if (!chrome.runtime.getURL('').startsWith('moz-extension://')) {
+        if (chrome.runtime.getURL('').startsWith('chrome-extension://')) {
             return sendAction({ type: MESSAGE_TYPE.REQUEST_YOUTUBE_ENABLE });
         }
         const result = await requestOptionalSiteAccess(OPTIONAL_SITE.YOUTUBE);

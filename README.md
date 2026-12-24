@@ -17,7 +17,7 @@ It never requests site access, so it includes Ask YouTube only when access is al
 - Hides **Upgrade** and **Ask Gemini** in the Google Calendar header after you grant access. Check **Calendar** next to **Upgrade** in the popup or turn on **Hide in Google Calendar** on the onboarding page. Turning it off also removes Calendar access.
 - **Ask YouTube** covers that button next to search and **Ask** below videos on desktop YouTube after you grant access. Turn on its switch in the popup or on the onboarding page. Turning the switch off restores both controls and their original layout. The browser keeps YouTube permission so you can hide them again without another prompt. You can remove the permission in your browser’s extension settings.
 - Applies your choices to already-open tabs without reloading. After updating from 0.7.0 or earlier in Chrome or Edge, reload the open tabs once. Packaged styles and mutation watchers keep matching controls hidden as supported pages update or as you navigate within a site.
-- Opens a short onboarding page after installation to show what gets hidden, offer the optional permissions and explain how to pin the extension. Reopen it from **How it works** in the popup.
+- Opens a short onboarding page after installation to show what gets hidden, offer the optional permissions and explain how to pin the extension. In Safari, which grants no sites at install, the page asks for Gmail, Drive and Docs instead of explaining the pinning. Reopen it from **How it works** in the popup.
 
 ## How it stays safe
 
@@ -29,9 +29,11 @@ The extension leaves controls alone when it cannot identify them confidently. If
 
 ## Install
 
-This version requires Chrome or Edge 105 or later, or Firefox 128 or later.
+The store versions require Chrome or Edge 105 or later, or Firefox 128 or later.
 
 Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/hide-upgrade-button-for-g/flakajdfnklpgiefoffmecgbfbckmpcb), [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hide-upgrade-button-for-g/oifpjlhikjiifjlcihandpghdiechhik) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/hide-upgrade-gmail-drive-docs/).
+
+There is no App Store listing for Safari yet. `pnpm release safari` builds the resources for Safari 16.4 or later. To distribute them, Apple's Safari Web Extension Packager has to turn them into an app: see [Safari packaging](DEVELOPMENT.md#safari-packaging-and-publication). To try the extension in Safari 18.4 or later on macOS, [load the build directly](DEVELOPMENT.md#loading-unpacked-builds).
 
 For local development, install from source:
 
@@ -40,7 +42,7 @@ make install
 make dev chrome
 ```
 
-Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and pick `build/dev/chrome/`. See [DEVELOPMENT.md](DEVELOPMENT.md) for Firefox/Edge and all other commands.
+Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and pick `build/dev/chrome/`. See [DEVELOPMENT.md](DEVELOPMENT.md) for the other browsers and all other commands.
 
 ## Permissions
 

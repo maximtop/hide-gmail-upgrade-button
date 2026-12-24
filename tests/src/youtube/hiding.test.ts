@@ -615,6 +615,22 @@ describe('YouTube control hiding', () => {
         expect(display('ask')).toBe('inline-flex');
     });
 
+    it('stops the script of an earlier version that cannot tell it was cut off, as in Safari', async () => {
+        document.body.innerHTML = masthead(searchCell('ask')) + watchMetadata(watchCell('watch-ask'));
+        startYouTubeHiding(document, () => true);
+        stop = startYouTubeHiding(document, () => true);
+        expect([display('ask'), display('watch-ask')]).toEqual(['none', 'none']);
+
+        // The old script would hide both buttons again.
+        stop();
+        document.body.append(document.createElement('div'));
+        await afterMutations();
+
+        expect([display('ask'), display('watch-ask')]).toEqual(['flex', 'inline-flex']);
+        expect(document.documentElement.hasAttribute('data-hgub-ask-youtube-active')).toBe(false);
+        expect(document.adoptedStyleSheets).toEqual([]);
+    });
+
     it('takes over the page from a script of 0.7.0 that is gone', async () => {
         document.body.innerHTML = masthead(searchCell('wide')) + watchMetadata(watchCell('ask'));
         document.documentElement.setAttribute('data-hgub-youtube-active', '');

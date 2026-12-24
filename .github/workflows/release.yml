@@ -184,8 +184,11 @@ jobs:
           set -euo pipefail
           # gh creates the release as a draft, uploads every asset, and
           # publishes it last; a failed upload deletes the draft again.
-          NOTES="Store-ready extension archives, the source archive, and SHA-256 checksums."
-          NOTES="$NOTES Store submissions are run separately with the deploy workflows."
+          NOTES="Extension archives, the source archive, and SHA-256 checksums."
+          NOTES="$NOTES The Chrome, Edge and Firefox archives are store-ready;"
+          NOTES="$NOTES their submissions are run separately with the deploy workflows."
+          NOTES="$NOTES The Safari archive holds WebExtension resources for Apple's"
+          NOTES="$NOTES Safari Web Extension Packager and is not an installable app."
           gh release create "$RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
@@ -221,7 +224,8 @@ jobs:
               elif [[ "$PUBLISH_OUTCOME" == "success" ]]; then
                 echo "## Release $RELEASE_TAG"
                 echo
-                echo "Submit it to the stores with the deploy workflows (Actions tab or \`gh workflow run\`)."
+                echo "Submit it to the Chrome, Edge and Firefox stores with the deploy workflows (Actions tab or \`gh workflow run\`)."
+                echo "The Safari archive has no deploy workflow: it goes through Apple's packager by hand."
               else
                 echo "## Release $RELEASE_TAG was not published"
                 echo "Publish step outcome: \`$PUBLISH_OUTCOME\`"

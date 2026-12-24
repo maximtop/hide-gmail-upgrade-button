@@ -173,7 +173,14 @@ describe.each(STORE_TARGETS)('release preparation protocol for %s', (target) => 
         expect(views).toHaveLength(1);
         expect(views[0]?.[1] ?? []).not.toContain('v1.2.3');
         expect(downloadArguments()).toContain('v1.2.3');
-        expect(downloadArguments()).toContain(assetName(target));
+        // Nothing else of the release is downloaded, such as the Safari archive no store takes.
+        const patterns = (downloadArguments() ?? []).filter((_, index, all) => all[index - 1] === '--pattern');
+        const store: string = target;
+        expect(patterns).toEqual([
+            assetName(target),
+            ...store === Store.Firefox ? [assetName('source')] : [],
+            'SHA256SUMS.txt',
+        ]);
         const outputs = `asset=${assetName(target)}\nsource=${assetName('source')}\n`;
         expect(appendFileSync).toHaveBeenCalledWith(
             'fixture-output',

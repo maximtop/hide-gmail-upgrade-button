@@ -15,8 +15,9 @@ The mutation watchers keep controls hidden across re-renders. The background
 applies the relevant packaged assets to already-open tabs after a grant. The
 onboarding page opens once after a fresh install and can be reopened from the
 popup. It explains the feature, offers the two optional grants and uses
-`action.getUserSettings` to show the pinned state. It links to support, the privacy
-policy and the target store. Icons and store assets are separate tasks.
+`action.getUserSettings` to show the pinned state. In Safari it asks for the required
+sites instead, since installing grants none. It links to support, the privacy
+policy and the target store, if there is one. Icons and store assets are separate tasks.
 
 ## Code style
 

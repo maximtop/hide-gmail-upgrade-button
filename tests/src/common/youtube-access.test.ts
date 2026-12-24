@@ -44,8 +44,11 @@ describe('YouTube access from a view', () => {
         await expect(result).resolves.toBe('applied');
     });
 
-    it('requests exactly the YouTube grant before yielding in Firefox and writes only after confirmation', async () => {
-        getURL.mockReturnValue('moz-extension://local-id/');
+    it.each([
+        ['Firefox', 'moz-extension://local-id/'],
+        ['Safari', 'safari-web-extension://local-id/'],
+    ])('requests exactly the YouTube grant before yielding in %s and writes only after it', async (_, url) => {
+        getURL.mockReturnValue(url);
         const result = setYouTubeHiding(true, false);
 
         expect(request).toHaveBeenCalledExactlyOnceWith(youtube);

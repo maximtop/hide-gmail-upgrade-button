@@ -134,7 +134,23 @@
             margin-block-start: 4px;
             color: var(--muted);
             text-wrap: balance;
+        }<% if (asksForSites) { %>
+
+        .allow {
+            margin-block: 20px 6px;
+            padding: 10px 20px;
+            border: 0;
+            border-radius: 99px;
+            background: var(--switch-on);
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
         }
+
+        .allow:hover {
+            filter: brightness(1.1);
+        }<% } %>
 
         /* ---------- The panel: the picture, the four buttons, two settings ---------- */
 
@@ -657,10 +673,17 @@
                     <span class="visually-hidden" data-i18n="popup_title"></span>
                     <bdi lang="en" aria-hidden="true">Hide <span class="is-hidden"><span class="google-button upgrade"><span>Up<i class="cut"></i>grade</span></span></span> Button</bdi>
                 </h1>
-                <p class="lede" data-i18n="onboarding_intro"></p>
+                <% if (asksForSites) { %><div id="site-access" data-pending>
+                    <p class="lede" id="site-access-granted" tabindex="-1" data-i18n="onboarding_intro" hidden></p>
+                    <div id="site-access-request">
+                        <p class="lede" data-i18n="onboarding_access_text"></p>
+                        <button type="button" class="allow" id="allow-sites" data-i18n="onboarding_access_button"></button>
+                        <p class="status" id="allow-sites-status" role="status"></p>
+                    </div>
+                </div><% } else { %><p class="lede" data-i18n="onboarding_intro"></p><% } %>
             </section>
 
-            <section class="pin" id="pin" data-pending>
+            <% if (toolbar) { %><section class="pin" id="pin" data-pending>
                 <h2 id="pin-heading" data-i18n="onboarding_pin_heading"></h2>
                 <h2 class="done" id="pin-done" hidden>
                     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -687,7 +710,7 @@
                         </div>
                     </div>
                 </div>
-            </section>
+            </section><% } %>
         </div>
 
         <section class="panel">
@@ -735,7 +758,7 @@
     <footer>
         <div>
             <a id="report-link" target="_blank" rel="noreferrer" data-i18n="popup_report_link"></a>
-            <a href="<%= storeListingUrl %>" target="_blank" rel="noreferrer" data-i18n="onboarding_rate_link"></a>
+            <% if (storeListingUrl) { %><a href="<%= storeListingUrl %>" target="_blank" rel="noreferrer" data-i18n="onboarding_rate_link"></a><% } %>
         </div>
         <p>
             <span data-i18n="onboarding_privacy_text"></span>

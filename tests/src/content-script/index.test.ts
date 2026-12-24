@@ -87,6 +87,20 @@ describe('content-script lifecycle', () => {
         expect(upgrade.style.display).toBe('none');
     });
 
+    it('ignores a second run in the same tab, as when Safari and the background both answer a grant', async () => {
+        storageGetMock.mockResolvedValue({ settings: { hideUpgrade: false } });
+        await import('../../../src/content-script');
+        const upgrade = document.getElementById('upgrade') as HTMLElement;
+        await vi.waitFor(() => expect(upgrade.style.display).toBe(''));
+
+        vi.resetModules();
+        await import('../../../src/content-script');
+
+        // A script that started over would hide the button again until it reads the settings.
+        expect(upgrade.style.display).toBe('');
+        expect(addMessageListenerMock).toHaveBeenCalledOnce();
+    });
+
     it('ignores the broadcast cleanup message on required non-Calendar hosts', async () => {
         vi.stubGlobal('location', { hostname: 'mail.google.com' });
         await import('../../../src/content-script');

@@ -55,11 +55,14 @@ The manual version-and-tag fallback remains available:
      `hide-gmail-upgrade-button-<version>-edge.zip`, and
      `hide-gmail-upgrade-button-<version>-firefox.zip`, the store-ready
      archives
+   - `hide-gmail-upgrade-button-<version>-safari.zip`, WebExtension resources
+     for Safari Web Extension Packager in App Store Connect; see
+     [Safari packaging and publication](../DEVELOPMENT.md#safari-packaging-and-publication)
    - `hide-gmail-upgrade-button-<version>-source.zip`, the tagged repository
      state, which Firefox submissions attach as the reviewable source
    - `SHA256SUMS.txt`, GNU `sha256sum` lines with the bare asset names
 
-Release notes are a fixed sentence followed by the notes GitHub generates from
+Release notes are a fixed text followed by the notes GitHub generates from
 the pull requests merged since the previous tag. Edit them afterwards with
 `gh release edit vX.Y.Z --notes` when needed.
 

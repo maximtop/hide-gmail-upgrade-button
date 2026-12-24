@@ -3,7 +3,7 @@ description: Check the actual browser ZIPs and retain one release candidate
 inputs:
   build-dir:
     required: true
-    description: Directory containing the browser ZIPs
+    description: Directory containing the browser ZIPs; every one of them is retained
   asset-prefix:
     required: true
     description: Release asset name prefix
@@ -23,9 +23,10 @@ runs:
         set -euo pipefail
         VERSION="$(jq -er '.version' package.json)"
         mkdir -p release-artifacts
-        for BROWSER in chrome edge firefox; do
-          ZIP="$BUILD_DIR/$BROWSER.zip"
+        for ZIP in "$BUILD_DIR"/*.zip; do
+          # Without any archive the pattern itself gets here and fails the check.
           test -s "$ZIP"
+          BROWSER="$(basename "$ZIP" .zip)"
           unzip -tq "$ZIP"
           MANIFEST="$(unzip -p "$ZIP" manifest.json)"
           jq -e --arg version "$VERSION" \
@@ -35,6 +36,10 @@ runs:
               (.background.page | length > 0)' <<< "$MANIFEST"
             jq -e '(.background | has("service_worker") | not) and
               (.browser_specific_settings.gecko.id | length > 0)' <<< "$MANIFEST"
+          elif [[ "$BROWSER" == safari ]]; then
+            jq -e '(.background.scripts | length > 0) and
+              (.background | has("service_worker") | not) and
+              (has("minimum_chrome_version") | not)' <<< "$MANIFEST"
           else
             jq -e '(.background.service_worker | length > 0) and
               (.background | has("scripts") | not)' <<< "$MANIFEST"
@@ -46,7 +51,7 @@ runs:
             test -f "$CATALOG"
             LOCALE="$(basename "$(dirname "$CATALOG")")"
             # Chromium builds may retain nb or emit its supported alias no.
-            if [[ "$BROWSER" != firefox && "$LOCALE" == nb ]] &&
+            if [[ "$BROWSER" =~ ^(chrome|edge)$ && "$LOCALE" == nb ]] &&
               ! unzip -Z1 "$ZIP" | grep -Fx "_locales/nb/messages.json" >/dev/null; then
               LOCALE=no
             fi

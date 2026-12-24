@@ -1,6 +1,6 @@
 /**
  * @file Build entrypoint: `CHANNEL_ENV=dev|release tsx scripts/build/bundle.ts [browser] [--watch]`.
- * Builds Chrome in development and all store targets in release when no browser is given.
+ * Builds Chrome in development and all browser targets in release when no browser is given.
  */
 
 import rspack from '@rspack/core';
@@ -38,7 +38,7 @@ const readChannelEnv = (): ChannelEnv => {
  *
  * @param buildEnv Selected development or release channel.
  *
- * @returns Requested targets (Chrome in development, all store targets in release) and watch mode.
+ * @returns Requested targets (Chrome in development, all browser targets in release) and watch mode.
  *
  * @throws Error when an argument is not a known browser target.
  */

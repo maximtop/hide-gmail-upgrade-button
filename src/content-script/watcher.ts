@@ -27,6 +27,7 @@
  */
 
 import { DOCS_HOSTNAME, DRIVE_HOSTNAME, DRIVE_TOOLBAR_MATCHING_ATTRIBUTES } from '../common/constants';
+import { TAKEOVER_EVENT } from '../common/extension-alive';
 import { DEFAULT_SETTINGS } from '../common/settings';
 
 import { createDriveToolbarPass } from './drive-toolbar';
@@ -75,12 +76,6 @@ const HEADER_FEATURES = HIDE_FEATURES.filter((feature) => !feature.driveToolbar)
  * Marks the stylesheet of a setting. Keep the name, see {@link HIDDEN_MARKER_ATTRIBUTE}.
  */
 const CONTEXT_ATTRIBUTE = 'data-hgub-context';
-
-/**
- * Sent on the document by a starting watcher, so that the one of an earlier version leaves
- * the page to it. Keep the name: the two watchers come from different versions.
- */
-const TAKEOVER_EVENT = 'hgub-takeover';
 
 /**
  * Creates a watcher that hides the enabled buttons and re-applies hiding
