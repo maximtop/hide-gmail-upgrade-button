@@ -3,8 +3,8 @@
  *
  * The Drive toolbar controls work differently from the header buttons:
  *
- * - Of the two toolbars, only the selection toolbar applies on Home.
- *   Drive changes routes with
+ * - Of the two toolbars, only the selection toolbar applies outside My Drive
+ *   and folders. Drive changes routes with
  *   `history.pushState` while keeping the same toolbar, so the pass follows
  *   the route itself (Navigation API, `popstate`, and a poll where the
  *   Navigation API is missing).
@@ -24,6 +24,7 @@
 
 import {
     DRIVE_CHIP_DIVIDER_ID,
+    DRIVE_ROUTE,
     DRIVE_TOOLBAR_SELECTOR,
     DRIVE_VISIBILITY_ATTRIBUTES,
     HIDDEN_MARKER_ATTRIBUTE,
@@ -64,7 +65,7 @@ const OWN_ATTRIBUTES: readonly string[] = ['style', HIDDEN_MARKER_ATTRIBUTE, ORI
  * @returns Whether the feature belongs on this route.
  */
 const isSupported = (route: DriveRoute, feature: HideFeature): boolean => {
-    return route === 'files' || (route === 'home' && feature.driveToolbar === 'selection');
+    return route === DRIVE_ROUTE.FILES || (route !== null && feature.driveToolbar === 'selection');
 };
 
 /**

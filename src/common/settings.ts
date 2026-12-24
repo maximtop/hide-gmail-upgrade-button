@@ -18,8 +18,9 @@ export interface Settings {
     hideUpgrade: boolean;
 
     /**
-     * Hide Gemini in headers, Drive toolbars, file rows and file menus, the
-     * Docs and Sheets menu bars and the Sheets range context menu.
+     * Hide Gemini in headers, in Drive toolbars, file rows, file menus and the
+     * card over a file or folder icon, in the Docs and Sheets menu bars and in
+     * the Sheets range context menu.
      */
     hideGemini: boolean;
 

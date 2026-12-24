@@ -19,7 +19,7 @@
  *   buttons in the toolbar next to the filters, told apart by a data
  *   attribute and an icon path rather than by translated labels. The watcher
  *   limits them to My Drive and folder views.
- * - Selection action on Home, My Drive and in folders: requires at least
+ * - Selection action in every Drive section: requires at least
  *   two of three Gemini signals (AI badge reference, sparkle icon, brand name
  *   in the label). No generated class or controller id takes part.
  * - What the hidden chips leave behind: containers proven to hold nothing
