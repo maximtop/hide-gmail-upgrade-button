@@ -13,9 +13,10 @@ import {
 const SEARCH_PATH = 'M19 0a5 5 0 01-5 5 5 5 0 015 5 5 5 0 015-5 5 5 0 01-5-5Zm-8 2a9 9 0'
     + ' 105.641 16.013c.044.07.094.135.152.194l3.5 3.5a1 1 0 001.414-1.414l-3.5-3.5a1.001'
     + ' 1.001 0 00-.194-.152A8.96 8.96 0 0019.945 12H17.93a7 7 0 11-5.99-7.938l1.675-1.676A9 9 0 0011 2Z';
-const WATCH_PATH = 'M480-80q0-83-31.5-156T363-363q-54-54-127-85.5T80-480q83 0 156-31.5T363-597q54'
-    + '-54 85.5-127T480-880q0 83 31.5 156T597-597q54 54 127 85.5T880-480q-83 0-156 31.5T597-363q-54'
-    + ' 54-85.5 127T480-80Z';
+// YouTube switched from the pointed icon to the rounded one in December 2026. The rollout is gradual, so both are
+// recognised. The start of the path is enough, because the watch button also has its own component class.
+const WATCH_POINTED_PATH_START = 'M480-80q0-83-31.5-156T363-363';
+const WATCH_ROUNDED_PATH_START = 'M12 2c.39 0 .71.303.763.69';
 
 const SURFACES = [
     {
@@ -24,7 +25,7 @@ const SURFACES = [
         rootCandidate: 'yt-searchbox',
         layout: 'yt-searchbox',
         button: ':scope > button-view-model > button',
-        icon: `svg[viewBox="0 0 24 24"] path[d="${SEARCH_PATH}"]`,
+        icon: `svg path[d="${SEARCH_PATH}"]`,
     },
     {
         name: 'watch',
@@ -32,7 +33,9 @@ const SURFACES = [
         rootCandidate: '#actions',
         layout: '#above-the-fold, #top-row, #actions',
         button: ':scope > button-view-model.you-chat-entrypoint-button > button',
-        icon: `svg[viewBox="0 -960 960 960"] path[d="${WATCH_PATH}"]`,
+        icon: [WATCH_POINTED_PATH_START, WATCH_ROUNDED_PATH_START].map((start) => {
+            return `svg path[d^="${start}"]`;
+        }).join(', '),
     },
 ] as const;
 
@@ -53,7 +56,6 @@ const MATCHING_ATTRIBUTES = [
     'id',
     'client-ve-type',
     'aria-label',
-    'viewBox',
     'd',
 ];
 
@@ -88,10 +90,32 @@ const isVisible = (button: HTMLElement, view: Window): boolean => {
     return true;
 };
 
+const reportedIcons = new Set<string>();
+
+/**
+ * Leaves a trace in the console when YouTube changes an Ask icon, once per icon.
+ * Only the drawing is written, never the label or the address of the page.
+ *
+ * @param surface Layout that identified the button.
+ * @param svg Icon that is not recognised.
+ */
+const reportUnknownIcon = (surface: Surface, svg: SVGElement): void => {
+    const paths = Array.from(svg.querySelectorAll('path'), (path) => path.getAttribute('d')).join(' | ');
+    const icon = `viewBox="${svg.getAttribute('viewBox')}" d="${paths}"`;
+    if (reportedIcons.has(icon)) {
+        return;
+    }
+    reportedIcons.add(icon);
+    console.debug(`Unknown icon in place of Ask (${surface.name}), the button stays visible: ${icon}`);
+};
+
 /**
  * YouTube renders both Ask buttons with an empty icon slot before inserting the SVG.
  * The watch action already has a dedicated chat component. The search action also
- * needs the product name in its label. Once present, the SVG takes precedence.
+ * needs the product name in its label. Once present, the SVG takes precedence:
+ * an unknown icon releases even the button with the chat component class, because
+ * YouTube may put another action into that component. Showing Ask again is the
+ * smaller mistake than hiding an action that the user did not choose to hide.
  *
  * @param surface Layout that identified the button.
  * @param button Candidate inside that layout.
@@ -99,8 +123,13 @@ const isVisible = (button: HTMLElement, view: Window): boolean => {
  * @returns Whether the icon matches or the dedicated action is waiting for its icon.
  */
 const matchesAskIcon = (surface: Surface, button: HTMLElement): boolean => {
-    if (button.querySelector('svg')) {
-        return button.querySelector(surface.icon) !== null;
+    const svg = button.querySelector('svg');
+    if (svg) {
+        const isKnown = button.querySelector(surface.icon) !== null;
+        if (!isKnown) {
+            reportUnknownIcon(surface, svg);
+        }
+        return isKnown;
     }
     const label = button.getAttribute('aria-label')?.trim();
     if (!label || (surface.name === 'search' && !label.includes('YouTube'))) {
