@@ -11,9 +11,11 @@
  * the focus stays where it was, and every next press fails the same way (verified on live Drive).
  */
 
-const ARROW_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+const ARROW_UP_KEY = 'ArrowUp';
 
-const VERTICAL_ARROW_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown'];
+const VERTICAL_ARROW_KEYS: readonly string[] = [ARROW_UP_KEY, 'ArrowDown'];
+
+const ARROW_KEYS: readonly string[] = [...VERTICAL_ARROW_KEYS, 'ArrowLeft', 'ArrowRight'];
 
 const MENU_SELECTOR = '[role="menu"], [role="menubar"]';
 
@@ -112,7 +114,7 @@ const getItemsAhead = (item: HTMLElement, key: string): HTMLElement[] => {
     const items = Array.from(menu?.querySelectorAll<HTMLElement>(MENU_ITEM_SELECTOR) ?? [])
         .filter((candidate) => candidate.closest(DRIVE_MENU_SELECTOR) === menu);
     const index = items.indexOf(item);
-    const ahead = key === 'ArrowUp' ? items.slice(0, index).reverse() : items.slice(index + 1);
+    const ahead = key === ARROW_UP_KEY ? items.slice(0, index).reverse() : items.slice(index + 1);
     return ahead.filter((candidate) => candidate.getAttribute('aria-disabled') !== 'true');
 };
 
