@@ -200,25 +200,15 @@ const findByLabelWithFallback = (
     labels: readonly string[],
     fallback: (element: HTMLElement) => boolean,
 ): HTMLElement | null => {
-    const clickables = getHeaderClickables(root);
-    const matchesFeature = (el: HTMLElement): boolean => {
+    // Labels and attributes come first: computed styles are costly to read, and most controls never match.
+    const candidates = getHeaderClickables(root).filter((el) => {
         return labels.includes(getAccessibleLabel(el)) || fallback(el);
-    };
-
-    const displayed = clickables.filter(isDisplayed);
-    const displayedMatch = pickCandidate(displayed, labels, fallback);
-    if (displayedMatch) {
-        return displayedMatch;
-    }
+    });
+    const displayed = candidates.filter(isDisplayed);
 
     // Ambiguity among displayed candidates stays a safe no-op; the hidden
     // phase runs only when nothing displayed matches at all.
-    if (displayed.some(matchesFeature)) {
-        return null;
-    }
-
-    const hidden = clickables.filter((el) => !isDisplayed(el));
-    return pickCandidate(hidden, labels, fallback);
+    return pickCandidate(displayed.length > 0 ? displayed : candidates, labels, fallback);
 };
 
 /**
