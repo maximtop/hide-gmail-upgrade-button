@@ -191,7 +191,7 @@ export const CONTEXT_FEATURES: readonly ContextFeature[] = [
                 selector: DRIVE_CATCH_UP_SELECTOR,
                 appliesTo: (page) => {
                     const route = getDriveRoute(page);
-                    return route === 'home' || route === 'files';
+                    return route === 'home' || route === 'files' || route === 'search';
                 },
             },
             {

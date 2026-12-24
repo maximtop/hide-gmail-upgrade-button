@@ -56,6 +56,11 @@ export const DRIVE_FILES_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?(?:my-drive|fold
 export const DRIVE_HOME_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?home\/?$/;
 
 /**
+ * Search results show Catch up in file rows, like Home and the file views.
+ */
+export const DRIVE_SEARCH_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?search\/?$/;
+
+/**
  * Every section of Drive, such as Recent, Shared with me, Starred and the search results.
  */
 export const DRIVE_SECTION_PATH_PREFIX = '/drive/';

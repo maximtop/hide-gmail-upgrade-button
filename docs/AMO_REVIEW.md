@@ -3,10 +3,10 @@
 The extension hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and
 Slides headers. In every Drive section it hides Ask Gemini in the toolbar for
 selected files, in the menus of files and folders and in the card that opens over
-a file or folder icon. On Drive Home, in My Drive and in folders, it hides Catch
-me up for selected files and Catch up in file rows. My Drive and folders also
-support hiding Ask Gemini and Suggest file moves prompts. It hides the
-Docs subscription banner, the Gemini menu in Docs and Sheets and the Sheets range
+a file or folder icon. On Drive Home, in My Drive, in folders and in search
+results, it hides Catch me up for selected files and Catch up in file rows. My
+Drive and folders also support hiding Ask Gemini and Suggest file moves prompts.
+It hides the Docs subscription banner, the Gemini menu in Docs and Sheets and the Sheets range
 command Analyze with Gemini. Separate optional permissions
 let it hide Upgrade and Ask Gemini in the Google Calendar header, and hide
 Ask YouTube next to search and Ask below videos on desktop YouTube.
@@ -57,8 +57,8 @@ require no permission.
    the open tabs without reloading.
 2. Where Google shows Upgrade or Ask Gemini in the header, confirm they hide.
    Check Ask Gemini and Suggest file moves in My Drive and a folder. In both
-   views and on Drive Home, look for Catch up on file rows. Select a file and
-   check Ask Gemini and Catch me up. Right-click a file and confirm that its menu
+   views, on Drive Home and in search results, look for Catch up on file rows.
+   Select a file and check Ask Gemini and Catch me up. Right-click a file and confirm that its menu
    has no Ask Gemini and no double separator, and that the Up and Down arrow keys
    move through all the items left. Point at the icon of a file and confirm that
    the card has no Ask Gemini. Select a file in Recent, Shared with me, Starred

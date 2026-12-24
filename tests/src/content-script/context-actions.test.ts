@@ -111,6 +111,21 @@ describe('Gemini actions', () => {
         expect(collapsed('catch-row')).toBe(true);
     });
 
+    it.each(['/drive/search', '/drive/u/1/search'])('hides Catch up on %s and gives it back', async (path) => {
+        const { page, variant } = startHome();
+        page.navigate('/drive/u/0/recent');
+        await sleep();
+        expect(collapsed('catch-row')).toBe(false);
+        page.navigate(path);
+        selectFolder(variant);
+        await sleep();
+        expect(['catch', 'catch-row', 'icon'].map(collapsed)).toEqual([true, true, true]);
+        expect(['share', 'download', 'more', 'outside'].map(collapsed)).toEqual([false, false, false, false]);
+
+        watcher.applySettings(showGemini);
+        expect(['catch', 'catch-row', 'icon'].map(collapsed)).toEqual([false, false, false]);
+    });
+
     it.each([
         '/drive/recent',
         '/drive/u/1/shared-with-me',

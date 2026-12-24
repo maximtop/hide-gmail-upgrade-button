@@ -167,7 +167,8 @@ Single purpose
 > Hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and Slides headers.
 > In every Drive section it hides Ask Gemini in the toolbar for selected files,
 > in the menus of files and folders and in the card over a file or folder icon.
-> On Drive Home, in My Drive and in folders it hides Catch me up and Catch up.
+> On Drive Home, in My Drive, in folders and in search results it hides Catch me
+> up and Catch up.
 > It hides Ask Gemini and Suggest file moves prompts in My Drive and folders,
 > the Docs subscription banner, the Gemini menu in Docs and Sheets, and Analyze
 > with Gemini in the Sheets range menu.
