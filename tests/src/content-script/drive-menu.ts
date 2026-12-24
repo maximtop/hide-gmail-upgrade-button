@@ -28,18 +28,17 @@ export const GROUP = {
 /**
  * Opens a menu the way Drive does: as new nodes at the end of the page.
  *
- * @param group Items after Ask Gemini in its group.
- *
- * @returns Menu element.
+ * @param after Items after Ask Gemini in its group.
+ * @param before Items before it in the same group.
  */
-export const openDriveMenu = (group: string): HTMLElement => {
+export const openDriveMenu = (after: string, before = ''): void => {
     document.querySelector('ul[role="menu"]')?.remove();
     document.body.insertAdjacentHTML('beforeend', `
         <ul role="menu" tabindex="-1">
             ${item('download', '59058')}
             ${item('copy', '178489')}
             ${SEPARATOR}
-            ${ASK}${group}
+            ${before}${ASK}${after}
             ${SEPARATOR}
             <li role="presentation">
                 <div id="share-item" role="menuitem" tabindex="-1">Share</div>
@@ -58,7 +57,6 @@ export const openDriveMenu = (group: string): HTMLElement => {
             next.focus();
         }
     });
-    return menu;
 };
 
 /**

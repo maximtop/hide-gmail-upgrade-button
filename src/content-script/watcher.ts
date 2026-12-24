@@ -20,8 +20,8 @@
  *
  * On Drive the same observer also watches attributes for the Drive
  * toolbar pass ({@link createDriveToolbarPass}), which decides what they mean.
- * Route-specific styles hide file actions and editor menus as the page reuses them.
- * {@link skipHiddenMenuItems} in the editors and {@link skipHiddenDriveMenuItems} on Drive keep
+ * Page-specific styles hide file actions and items in editor and Drive menus as the page reuses them.
+ * {@link skipHiddenEditorMenuItems} in the editors and {@link skipHiddenDriveMenuItems} on Drive keep
  * arrow keys off the hidden menu items.
  */
 
@@ -30,7 +30,7 @@ import { DEFAULT_SETTINGS } from '../common/settings';
 
 import { createDriveToolbarPass } from './drive-toolbar';
 import { CONTEXT_FEATURES, HIDE_FEATURES } from './features';
-import { skipHiddenDriveMenuItems, skipHiddenMenuItems } from './menu-keys';
+import { skipHiddenDriveMenuItems, skipHiddenEditorMenuItems } from './menu-keys';
 import { syncPrehideOverrides } from './prehide';
 import {
     ensureHidden,
@@ -269,7 +269,7 @@ export const createHidingWatcher = (doc: Document, isExtensionAlive: () => boole
             doc.addEventListener(TAKEOVER_EVENT, stop);
             drive?.start();
             if (window.location.hostname === DOCS_HOSTNAME) {
-                stopMenuKeys = skipHiddenMenuItems(doc);
+                stopMenuKeys = skipHiddenEditorMenuItems(doc);
             } else if (window.location.hostname === DRIVE_HOSTNAME) {
                 stopMenuKeys = skipHiddenDriveMenuItems(doc);
             }

@@ -13,7 +13,14 @@
 
 const ARROW_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 
+const VERTICAL_ARROW_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown'];
+
 const MENU_SELECTOR = '[role="menu"], [role="menubar"]';
+
+/**
+ * Menu or submenu that owns a Drive item. Unlike `MENU_SELECTOR`, it leaves menu bars out.
+ */
+const DRIVE_MENU_SELECTOR = '[role="menu"]';
 
 const CURRENT_ITEM_ATTRIBUTE = 'aria-activedescendant';
 
@@ -44,18 +51,18 @@ const isOnHiddenItem = (menu: Element): boolean => {
 };
 
 /**
- * Repeats an arrow key once when it leaves a menu on a hidden item. Once is
- * enough because no menu has two hidden items in a row.
+ * Repeats an arrow key once when it leaves an editor menu on a hidden item. Once is
+ * enough because no editor menu has two hidden items in a row.
  *
  * The page stops the key event, so no listener can check the result after it.
  * The observer runs as soon as the menu changes its current item, before the
  * page can paint the misplaced menu or the mouse pointer can hover it.
  *
- * @param doc Document with the menus.
+ * @param doc Document with the editor menus.
  *
  * @returns Function that stops the correction.
  */
-export const skipHiddenMenuItems = (doc: Document): () => void => {
+export const skipHiddenEditorMenuItems = (doc: Document): () => void => {
     let observer: MutationObserver | null = null;
 
     /**
@@ -100,11 +107,11 @@ export const skipHiddenMenuItems = (doc: Document): () => void => {
  *
  * @returns Items ahead, hidden ones included.
  */
-const getItemsAhead = (item: Element, key: string): HTMLElement[] => {
-    const menu = item.closest('[role="menu"]');
+const getItemsAhead = (item: HTMLElement, key: string): HTMLElement[] => {
+    const menu = item.closest(DRIVE_MENU_SELECTOR);
     const items = Array.from(menu?.querySelectorAll<HTMLElement>(MENU_ITEM_SELECTOR) ?? [])
-        .filter((candidate) => candidate.closest('[role="menu"]') === menu);
-    const index = items.indexOf(item as HTMLElement);
+        .filter((candidate) => candidate.closest(DRIVE_MENU_SELECTOR) === menu);
+    const index = items.indexOf(item);
     const ahead = key === 'ArrowUp' ? items.slice(0, index).reverse() : items.slice(index + 1);
     return ahead.filter((candidate) => candidate.getAttribute('aria-disabled') !== 'true');
 };
@@ -126,8 +133,8 @@ export const skipHiddenDriveMenuItems = (doc: Document): () => void => {
     const handleKeyDown = (event: KeyboardEvent): void => {
         const item = event.target;
         if (
-            (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')
-            || !(item instanceof Element)
+            !VERTICAL_ARROW_KEYS.includes(event.key)
+            || !(item instanceof HTMLElement)
             || !item.matches(MENU_ITEM_SELECTOR)
         ) {
             return;
