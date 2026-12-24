@@ -92,15 +92,15 @@ export const DRIVE_CATCH_UP_SELECTOR = [
  * usage log. The id is the same for files, folders and selections in every Drive section. Neither
  * the sparkle nor `data-key` would do: other actions draw a sparkle, and the key depends on the menu.
  */
-const DRIVE_MENU_GEMINI_ITEM = '[role="menuitem"][jslog^="258207;"]';
+const DRIVE_MENU_GEMINI_ITEM_SELECTOR = '[role="menuitem"][jslog^="258207;"]';
 
 /**
  * Matches that item and, when it is alone between two separators, the second of them. In a group
  * with Suggest file moves or Create an audio overview both separators stay.
  */
 export const DRIVE_MENU_GEMINI_SELECTOR = [
-    `[role="menu"] > ${DRIVE_MENU_GEMINI_ITEM}`,
-    `[role="menu"] > [role="separator"] + ${DRIVE_MENU_GEMINI_ITEM} + [role="separator"]`,
+    `[role="menu"] > ${DRIVE_MENU_GEMINI_ITEM_SELECTOR}`,
+    `[role="menu"] > [role="separator"] + ${DRIVE_MENU_GEMINI_ITEM_SELECTOR} + [role="separator"]`,
 ].join(', ');
 
 /**

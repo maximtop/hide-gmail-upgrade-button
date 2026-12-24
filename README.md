@@ -21,7 +21,7 @@ It never requests site access, so it includes Ask YouTube only when access is al
 
 ## How it stays safe
 
-The extension uses accessible labels, roles and page structure to identify controls in Gmail, Drive, Docs, Sheets, Slides and Calendar. On YouTube it checks the layout, the expected icon and markup markers, including a class on the component around the Ask button below videos. It marks a layout cell for hiding only after confirming that the cell contains the expected Ask button and no other interactive controls.
+The extension uses accessible labels, roles, icons, page structure and Google’s own action ids to identify controls in Gmail, Drive, Docs, Sheets, Slides and Calendar. On YouTube it checks the layout, the expected icon and markup markers, including a class on the component around the Ask button below videos. It marks a layout cell for hiding only after confirming that the cell contains the expected Ask button and no other interactive controls.
 
 In My Drive and folders, the extension also hides the layout cell around the hidden chips, but only when its structure shows nothing inside except those chips and empty decoration. If anything else appears there, the cell stays and a gap can remain before the filters.
 

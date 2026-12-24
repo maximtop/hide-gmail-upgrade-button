@@ -13,7 +13,7 @@ import {
     vi,
 } from 'vitest';
 
-import { skipHiddenDriveMenuItems, skipHiddenMenuItems } from '../../../src/content-script/menu-keys';
+import { skipHiddenDriveMenuItems, skipHiddenEditorMenuItems } from '../../../src/content-script/menu-keys';
 
 import { GROUP, openDriveMenu } from './drive-menu';
 import { sleep, StrongRef } from './drive-page';
@@ -21,12 +21,12 @@ import { currentItem, enableMenuKeys, pressKey } from './editor-menu';
 
 const HIDDEN = 'style="display: none"';
 
-describe('skipHiddenMenuItems', () => {
+describe('skipHiddenEditorMenuItems', () => {
     let stop: () => void;
 
     beforeEach(() => {
         vi.stubGlobal('WeakRef', StrongRef);
-        stop = skipHiddenMenuItems(document);
+        stop = skipHiddenEditorMenuItems(document);
     });
 
     afterEach(() => {
@@ -208,10 +208,35 @@ describe('skipHiddenDriveMenuItems', () => {
         expect(press('copy', 'ArrowDown')).toBe('ask-item');
     });
 
+    it('passes over the items of a submenu when it looks for the next visible one', () => {
+        open(GROUP.alone, 'share-item');
+
+        expect(press('trash', 'ArrowUp')).toBe('ask-item');
+    });
+
+    it('cancels the default action only for a key it takes over', () => {
+        open(GROUP.alone);
+        const pressed: KeyboardEvent[] = [];
+        const record = (event: KeyboardEvent): void => {
+            pressed.push(event);
+        };
+        // The window sees the key first, before the handler can stop it.
+        window.addEventListener('keydown', record, true);
+
+        press('copy', 'ArrowDown');
+        press('download', 'ArrowDown');
+        window.removeEventListener('keydown', record, true);
+
+        expect(pressed.map((event) => event.defaultPrevented)).toEqual([true, false]);
+    });
+
     it('leaves the key to Drive when nothing visible is ahead', () => {
         open(GROUP.alone, 'trash');
+        const received = vi.fn();
+        document.querySelector('ul')?.addEventListener('keydown', received);
 
         expect(press('share-item', 'ArrowDown')).toBe('share-item');
+        expect(received).toHaveBeenCalledOnce();
     });
 
     it('stops correcting the menus when the returned function runs', () => {
