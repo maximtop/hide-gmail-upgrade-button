@@ -2,6 +2,8 @@
  * @file Confirms and collapses the two dedicated YouTube Ask button cells.
  */
 
+import { TAKEOVER_EVENT } from '../common/extension-alive';
+
 import {
     YOUTUBE_ACTIVE_MARKER,
     YOUTUBE_CELL_LAYOUTS,
@@ -342,7 +344,7 @@ const watchSurface = (doc: Document, view: NonNullable<Document['defaultView']>,
 
 /**
  * Hides confirmed cells and keeps them current as YouTube updates the layout.
- * Stops by itself and restores the page once the extension is gone.
+ * Stops by itself and restores the page once the extension is gone or a newer script starts.
  *
  * @param doc YouTube document.
  * @param isExtensionAlive Whether the extension that started the script is still there.
@@ -358,6 +360,7 @@ export const startYouTubeHiding = (doc: Document, isExtensionAlive: () => boolea
     }
 
     const { document: page } = view;
+    page.dispatchEvent(new view.Event(TAKEOVER_EVENT));
     const sheet = new view.CSSStyleSheet();
     sheet.replaceSync(YOUTUBE_PREHIDE_CSS);
     page.adoptedStyleSheets = [...page.adoptedStyleSheets, sheet];
@@ -399,6 +402,7 @@ export const startYouTubeHiding = (doc: Document, isExtensionAlive: () => boolea
         }
         discoveryObserver.disconnect();
         discoveryObserver = null;
+        page.removeEventListener(TAKEOVER_EVENT, stop);
         activeRoot?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
         page.documentElement?.removeAttribute(YOUTUBE_ACTIVE_MARKER);
         page.removeEventListener(NAVIGATE_EVENT, updateLayout, true);
@@ -456,6 +460,7 @@ export const startYouTubeHiding = (doc: Document, isExtensionAlive: () => boolea
     });
     activateRoot();
 
+    page.addEventListener(TAKEOVER_EVENT, stop);
     page.addEventListener(NAVIGATE_EVENT, updateLayout, true);
     view.addEventListener('popstate', updateLayout);
     view.addEventListener('resize', updateLayout);
