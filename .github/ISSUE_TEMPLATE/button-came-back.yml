@@ -23,8 +23,11 @@ body:
         - Upgrade
         - Ask Gemini
         - Suggest file moves
+        - Ask Gemini (Drive selection)
         - Catch me up (Drive selection)
         - Catch up (Drive file row)
+        - Ask Gemini (Drive file or folder menu)
+        - Ask Gemini (Drive file or folder card)
         - Gemini menu (Docs and Sheets)
         - Analyze with Gemini (Sheets)
         - Ask YouTube (search)

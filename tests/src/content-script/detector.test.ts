@@ -172,20 +172,6 @@ describe('findUpgradeButton', () => {
     });
 });
 
-describe('a header without the buttons', () => {
-    it('is searched without reading the style of its controls', () => {
-        // The search repeats on every DOM change, and a style read can force a layout.
-        renderPage('<div><button aria-label="Apps"></button><a href="#">Help</a></div>');
-        const readStyle = vi.spyOn(window, 'getComputedStyle');
-
-        expect(findUpgradeButton(document)).toBeNull();
-        expect(findGeminiButton(document)).toBeNull();
-
-        expect(readStyle).not.toHaveBeenCalled();
-        readStyle.mockRestore();
-    });
-});
-
 describe('findGeminiButton', () => {
     beforeEach(() => {
         document.body.innerHTML = '';
@@ -233,6 +219,49 @@ describe('findGeminiButton', () => {
         renderPage('', '<button aria-label="Ask Gemini"></button>');
 
         expect(findGeminiButton(document)).toBeNull();
+    });
+});
+
+describe.each([
+    {
+        name: 'findUpgradeButton',
+        find: findUpgradeButton,
+        labeled: '<button id="labeled" aria-label="Upgrade"></button>',
+        fallback: '<button id="fallback" role="link">Actualizar</button>',
+    },
+    {
+        name: 'findGeminiButton',
+        find: findGeminiButton,
+        labeled: '<button id="labeled" aria-label="Ask Gemini"></button>',
+        fallback: '<button id="fallback" aria-label="Preguntar a Gemini"></button>',
+    },
+])('$name among displayed and hidden candidates', ({ find, labeled, fallback }) => {
+    const hide = (html: string): string => {
+        return `<div style="display: none">${html}</div>`;
+    };
+
+    it.each([
+        ['a displayed fallback match over a hidden labeled one', fallback + hide(labeled), 'fallback'],
+        ['a hidden labeled match over a hidden fallback one', hide(fallback) + hide(labeled), 'labeled'],
+        ['a hidden fallback match when it is the only one', hide(fallback), 'fallback'],
+        ['nothing when two are displayed and one is hidden', labeled + labeled + hide(labeled), undefined],
+    ])('picks %s', (_name, html, expected) => {
+        renderPage(html);
+
+        expect(find(document)?.id).toBe(expected);
+    });
+
+    it('reads computed styles only for matching controls and their ancestors', () => {
+        renderPage(`<div id="other-cell"><button aria-label="Apps"></button></div><div id="cell">${labeled}</div>`);
+        const getStyle = vi.spyOn(window, 'getComputedStyle');
+
+        expect(find(document)?.id).toBe('labeled');
+
+        const button = document.getElementById('labeled');
+        const read = getStyle.mock.calls.map(([element]) => element);
+        getStyle.mockRestore();
+        expect(read).toContain(button);
+        expect(read.filter((element) => !element.contains(button))).toEqual([]);
     });
 });
 

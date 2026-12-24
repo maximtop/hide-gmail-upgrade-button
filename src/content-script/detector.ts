@@ -19,7 +19,7 @@
  *   buttons in the toolbar next to the filters, told apart by a data
  *   attribute and an icon path rather than by translated labels. The watcher
  *   limits them to My Drive and folder views.
- * - Selection action on Home, My Drive and in folders: requires at least
+ * - Selection action in every Drive section: requires at least
  *   two of three Gemini signals (AI badge reference, sparkle icon, brand name
  *   in the label). No generated class or controller id takes part.
  * - What the hidden chips leave behind: containers proven to hold nothing
@@ -189,9 +189,6 @@ const pickCandidate = (
  * Drive), and matching the duplicate lets the cell collapse before the
  * visible button ever mounts.
  *
- * Labels are compared before styles are read: this runs on every DOM change,
- * and most header controls match nothing.
- *
  * @param root Document or element to search in.
  * @param labels Known exact labels, lowercase.
  * @param fallback Locale-independent predicate used when no label matched.
@@ -203,23 +200,15 @@ const findByLabelWithFallback = (
     labels: readonly string[],
     fallback: (element: HTMLElement) => boolean,
 ): HTMLElement | null => {
-    const matches = getHeaderClickables(root).filter((el) => {
+    // Labels and attributes come first: computed styles are costly to read, and most controls never match.
+    const candidates = getHeaderClickables(root).filter((el) => {
         return labels.includes(getAccessibleLabel(el)) || fallback(el);
     });
-
-    const displayed = matches.filter(isDisplayed);
-    const displayedMatch = pickCandidate(displayed, labels, fallback);
-    if (displayedMatch) {
-        return displayedMatch;
-    }
+    const displayed = candidates.filter(isDisplayed);
 
     // Ambiguity among displayed candidates stays a safe no-op; the hidden
     // phase runs only when nothing displayed matches at all.
-    if (displayed.length > 0) {
-        return null;
-    }
-
-    return pickCandidate(matches, labels, fallback);
+    return pickCandidate(displayed.length > 0 ? displayed : candidates, labels, fallback);
 };
 
 /**

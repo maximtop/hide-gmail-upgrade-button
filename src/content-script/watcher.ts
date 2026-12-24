@@ -20,8 +20,10 @@
  *
  * On Drive the same observer also watches attributes for the Drive
  * toolbar pass ({@link createDriveToolbarPass}), which decides what they mean.
- * Route-specific styles hide file actions and editor menus as the page reuses them.
- * In the editors {@link skipHiddenMenuItems} keeps arrow keys off the hidden menu items.
+ * Page-specific styles hide file actions, the action in the Drive file card and items in editor and
+ * Drive menus as the page reuses them.
+ * {@link skipHiddenEditorMenuItems} in the editors and {@link skipHiddenDriveMenuItems} on Drive keep
+ * arrow keys off the hidden menu items.
  */
 
 import { DOCS_HOSTNAME, DRIVE_HOSTNAME, DRIVE_TOOLBAR_MATCHING_ATTRIBUTES } from '../common/constants';
@@ -29,7 +31,7 @@ import { DEFAULT_SETTINGS } from '../common/settings';
 
 import { createDriveToolbarPass } from './drive-toolbar';
 import { CONTEXT_FEATURES, HIDE_FEATURES } from './features';
-import { skipHiddenMenuItems } from './menu-keys';
+import { skipHiddenDriveMenuItems, skipHiddenEditorMenuItems } from './menu-keys';
 import { syncPrehideOverrides } from './prehide';
 import {
     ensureHidden,
@@ -268,7 +270,9 @@ export const createHidingWatcher = (doc: Document, isExtensionAlive: () => boole
             doc.addEventListener(TAKEOVER_EVENT, stop);
             drive?.start();
             if (window.location.hostname === DOCS_HOSTNAME) {
-                stopMenuKeys = skipHiddenMenuItems(doc);
+                stopMenuKeys = skipHiddenEditorMenuItems(doc);
+            } else if (window.location.hostname === DRIVE_HOSTNAME) {
+                stopMenuKeys = skipHiddenDriveMenuItems(doc);
             }
             // Replace the sheets of an earlier version instead of sharing them. If its script is
             // still in the tab, it puts its own rules back, and the two would rewrite a shared one forever.

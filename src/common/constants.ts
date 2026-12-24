@@ -51,9 +51,22 @@ export const DRIVE_HOSTNAME = 'drive.google.com';
 export const DRIVE_FILES_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?(?:my-drive|folders\/[^/]+)\/?$/;
 
 /**
- * Home shares the selection toolbar but does not own folder prompt chips.
+ * Every section of Drive, such as Home, My Drive, Recent, Shared with me and the search results.
  */
-export const DRIVE_HOME_PATH_PATTERN = /^\/drive\/(?:u\/\d+\/)?home\/?$/;
+export const DRIVE_SECTION_PATH_PREFIX = '/drive/';
+
+/**
+ * Drive views by the toolbars they can show: My Drive and folders, and every other section.
+ */
+export const DRIVE_ROUTE = {
+    FILES: 'files',
+    OTHER: 'other',
+} as const;
+
+/**
+ * Drive marks its prompt chips and the main action of the file card as primary buttons.
+ */
+const DRIVE_PRIMARY_BUTTON_SELECTOR = 'button[data-is-primary="true"]';
 
 /**
  * The clock with a sparkle distinguishes Catch up from ordinary file actions.
@@ -73,6 +86,32 @@ export const DRIVE_CATCH_UP_SELECTOR = [
     `${DRIVE_ACTION_SELECTOR}[aria-label="Catch up"]`,
     `${DRIVE_ACTION_SELECTOR}:has(${CATCH_UP_ICON_SELECTOR})`,
 ].join(', ');
+
+/**
+ * Ask Gemini in the menus of Drive files and folders, by the id Drive gives the action in its own
+ * usage log. The id is the same for files, folders and selections in every Drive section. Neither
+ * the sparkle nor `data-key` would do: other actions draw a sparkle, and the key depends on the menu.
+ */
+const DRIVE_MENU_GEMINI_ITEM_SELECTOR = '[role="menuitem"][jslog^="258207;"]';
+
+/**
+ * Matches that item and, when it is alone between two separators, the second of them. In a group
+ * with Suggest file moves or Create an audio overview both separators stay.
+ */
+export const DRIVE_MENU_GEMINI_SELECTOR = [
+    `[role="menu"] > ${DRIVE_MENU_GEMINI_ITEM_SELECTOR}`,
+    `[role="menu"] > [role="separator"] + ${DRIVE_MENU_GEMINI_ITEM_SELECTOR} + [role="separator"]`,
+].join(', ');
+
+/**
+ * Ask Gemini in the card that opens over the icon of a Drive file or folder. The button itself has
+ * no log id, so three signs identify it: the log id of the card, the number Drive gives the action
+ * inside the card, and the primary style. The number belongs to the wrapper, which collapses
+ * with the button. The row around it stays: with its padding, the card is exactly as tall as the
+ * one Drive shows for files without this action.
+ */
+export const DRIVE_CARD_GEMINI_SELECTOR = '[role="dialog"][jslog^="374885;"] '
+    + `[data-action="14"]:has(${DRIVE_PRIMARY_BUTTON_SELECTOR})`;
 
 /**
  * Gemini in the menu bar. Docs and Sheets share this ID in every UI language.
@@ -104,8 +143,8 @@ export const DRIVE_TOOLBAR_SELECTOR = '[role="toolbar"]';
  * Ask Gemini chip in the My Drive and folder toolbars. Verified on live My Drive: one
  * match each in English, French, Spanish and German.
  */
-export const DRIVE_GEMINI_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} [data-onramp="1459"] `
-    + 'button[data-is-primary="true"]';
+export const DRIVE_GEMINI_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} `
+    + `[data-onramp="1459"] ${DRIVE_PRIMARY_BUTTON_SELECTOR}`;
 
 /**
  * Actions of a Drive toolbar that are not native buttons: the selection
@@ -134,7 +173,7 @@ export const DRIVE_SELECTION_GEMINI_ICON_SELECTOR = 'svg path[d^="M480-80q0-83-3
 /**
  * Primary chips of My Drive and folder toolbars; the filters are not primary.
  */
-export const DRIVE_PRIMARY_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} button[data-is-primary="true"]`;
+export const DRIVE_PRIMARY_CHIP_SELECTOR = `${DRIVE_TOOLBAR_SELECTOR} ${DRIVE_PRIMARY_BUTTON_SELECTOR}`;
 
 /**
  * Icon path that tells the Suggest file moves chip apart from the other
