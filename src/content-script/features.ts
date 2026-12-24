@@ -27,7 +27,6 @@ import {
     findToolbarHideTarget,
     findUpgradeButton,
 } from './detector';
-import { getDriveRoute } from './drive-route';
 
 import type { Settings } from '../common/settings';
 
@@ -181,7 +180,19 @@ const isEditor = (page: Location, ...prefixes: string[]): boolean => {
 };
 
 /**
- * CSS follows reused file rows and menus without tracking their inline display values.
+ * Checks whether the page belongs to Drive. The host is enough for the rules below: their selectors
+ * are precise, so they match nothing else on pages outside the sections, such as a file preview.
+ *
+ * @param page Current location.
+ *
+ * @returns Whether the page is on the Drive host.
+ */
+const isDrive = (page: Location): boolean => {
+    return page.hostname === DRIVE_HOSTNAME;
+};
+
+/**
+ * CSS follows reused file rows, menus and the file card without tracking their inline display values.
  */
 export const CONTEXT_FEATURES: readonly ContextFeature[] = [
     {
@@ -189,18 +200,15 @@ export const CONTEXT_FEATURES: readonly ContextFeature[] = [
         rules: [
             {
                 selector: DRIVE_CATCH_UP_SELECTOR,
-                appliesTo: (page) => {
-                    const route = getDriveRoute(page);
-                    return route === 'home' || route === 'files' || route === 'search';
-                },
+                appliesTo: isDrive,
             },
             {
                 selector: DRIVE_CARD_GEMINI_SELECTOR,
-                appliesTo: (page) => page.hostname === DRIVE_HOSTNAME,
+                appliesTo: isDrive,
             },
             {
                 selector: DRIVE_MENU_GEMINI_SELECTOR,
-                appliesTo: (page) => page.hostname === DRIVE_HOSTNAME,
+                appliesTo: isDrive,
             },
             {
                 selector: DOCS_GEMINI_MENU_SELECTOR,

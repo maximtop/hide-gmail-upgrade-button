@@ -40,11 +40,11 @@ export const openDriveCard = (variant: CardVariant = {}): void => {
                 <div role="dialog" data-action="7">
                     <div id="card-title"><button id="card-star" data-action="10"></button></div>
                     <div id="card-preview" role="button"></div>
-                    <div id="card-location"><span role="link">My Drive</span></div>
+                    <div id="card-location"><span role="link"></span></div>
                     <div id="card-actions">
                         <span id="card-ask" data-action="${action}"><span>
                             <button type="button" data-is-primary="${primary}">
-                                <svg><path d="${SPARKLE_ICON}"></path></svg><span>Ask Gemini</span>
+                                <svg><path d="${SPARKLE_ICON}"></path></svg><span></span>
                             </button>
                         </span></span>
                     </div>
@@ -56,4 +56,11 @@ export const openDriveCard = (variant: CardVariant = {}): void => {
 /**
  * Ids in the card that must stay visible whatever the extension hides.
  */
-export const CARD_NEIGHBORS: readonly string[] = ['card-title', 'card-star', 'card-preview', 'card-location'];
+export const CARD_NEIGHBORS: readonly string[] = [
+    'card-title',
+    'card-star',
+    'card-preview',
+    'card-location',
+    // The row around the button: its padding gives the card the right height.
+    'card-actions',
+];

@@ -1,23 +1,22 @@
 /**
- * @file Shared route classification for Drive toolbars and file rows.
+ * @file Classifies Drive pages by the toolbars they can show.
  */
 
 import {
     DRIVE_FILES_PATH_PATTERN,
-    DRIVE_HOME_PATH_PATTERN,
     DRIVE_HOSTNAME,
-    DRIVE_SEARCH_PATH_PATTERN,
+    DRIVE_ROUTE,
     DRIVE_SECTION_PATH_PREFIX,
 } from '../common/constants';
 
 /**
- * Every view supports the Gemini selection action. My Drive and folders (`files`) also have
- * prompt chips. Catch up is hidden there, on Home and in the search results, not in the other sections.
+ * Every view supports the Gemini selection action. My Drive and folders also have prompt chips.
+ * Null stands for a page outside the sections of Drive.
  */
-export type DriveRoute = 'home' | 'files' | 'search' | 'section' | null;
+export type DriveRoute = typeof DRIVE_ROUTE[keyof typeof DRIVE_ROUTE] | null;
 
 /**
- * Classifies a page for the Drive controls.
+ * Classifies a page for the Drive toolbars.
  *
  * @param page Current hostname and path.
  *
@@ -28,14 +27,8 @@ export const getDriveRoute = (page: Pick<Location, 'hostname' | 'pathname'>): Dr
     if (hostname !== DRIVE_HOSTNAME) {
         return null;
     }
-    if (DRIVE_HOME_PATH_PATTERN.test(pathname)) {
-        return 'home';
-    }
     if (DRIVE_FILES_PATH_PATTERN.test(pathname)) {
-        return 'files';
+        return DRIVE_ROUTE.FILES;
     }
-    if (DRIVE_SEARCH_PATH_PATTERN.test(pathname)) {
-        return 'search';
-    }
-    return pathname.startsWith(DRIVE_SECTION_PATH_PREFIX) ? 'section' : null;
+    return pathname.startsWith(DRIVE_SECTION_PATH_PREFIX) ? DRIVE_ROUTE.OTHER : null;
 };

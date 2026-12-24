@@ -45,8 +45,8 @@ describe('Gemini actions', () => {
         vi.unstubAllGlobals();
     });
 
-    const startHome = () => {
-        const page = stubDrivePage('/drive/u/0/home');
+    const startDrive = (pathname = '/drive/u/0/home') => {
+        const page = stubDrivePage(pathname);
         const variant = { name: 'Home' };
         renderLiveMyDrive(variant);
         document.getElementById('selection-actions')?.insertAdjacentHTML(
@@ -66,7 +66,7 @@ describe('Gemini actions', () => {
     };
 
     it('hides both Home selection actions and restores them together', async () => {
-        const { variant } = startHome();
+        const { variant } = startDrive();
         selectFolder(variant);
         await sleep();
         expect(isHidden('ask')).toBe(true);
@@ -79,7 +79,7 @@ describe('Gemini actions', () => {
     });
 
     it('matches row actions by label or icon and releases a reused button', () => {
-        startHome();
+        startDrive();
         expect(collapsed('icon')).toBe(true);
         expect(collapsed('catch-row')).toBe(true);
         expect(collapsed('more')).toBe(false);
@@ -95,28 +95,25 @@ describe('Gemini actions', () => {
         expect(collapsed('catch-row')).toBe(true);
     });
 
-    it('keeps Ask Gemini but not Catch up hidden from Home through another section into a folder', async () => {
-        const { page, variant } = startHome();
+    it('keeps both Gemini actions hidden from Home through another section into a folder', async () => {
+        const { page, variant } = startDrive();
         selectFolder(variant);
         await sleep();
-        expect(isHidden('ask')).toBe(true);
-        expect(collapsed('catch-row')).toBe(true);
-        page.navigate('/drive/u/0/shared-with-me');
-        await sleep();
-        expect(collapsed('catch-row')).toBe(false);
-        expect(isHidden('ask')).toBe(true);
-        page.navigate('/drive/u/0/folders/abc');
-        await sleep();
-        expect(isHidden('ask')).toBe(true);
-        expect(collapsed('catch-row')).toBe(true);
+        for (const pathname of ['/drive/u/0/home', '/drive/u/0/shared-with-me', '/drive/u/0/folders/abc']) {
+            page.navigate(pathname);
+            await sleep();
+            expect(isHidden('ask')).toBe(true);
+            expect(['catch', 'catch-row'].map(collapsed)).toEqual([true, true]);
+        }
     });
 
-    it.each(['/drive/search', '/drive/u/1/search'])('hides Catch up on %s and gives it back', async (path) => {
-        const { page, variant } = startHome();
-        page.navigate('/drive/u/0/recent');
-        await sleep();
-        expect(collapsed('catch-row')).toBe(false);
-        page.navigate(path);
+    it.each([
+        '/drive/recent',
+        '/drive/u/1/shared-with-me',
+        '/drive/search',
+        '/drive/starred',
+    ])('hides Catch up on %s and gives it back', async (pathname) => {
+        const { variant } = startDrive(pathname);
         selectFolder(variant);
         await sleep();
         expect(['catch', 'catch-row', 'icon'].map(collapsed)).toEqual([true, true, true]);
@@ -124,6 +121,14 @@ describe('Gemini actions', () => {
 
         watcher.applySettings(showGemini);
         expect(['catch', 'catch-row', 'icon'].map(collapsed)).toEqual([false, false, false]);
+    });
+
+    it('leaves a look-alike of Catch up on another Google site', () => {
+        vi.stubGlobal('location', { hostname: 'docs.google.com', pathname: '/document/d/example/edit' });
+        document.body.innerHTML = '<div role="toolbar"><button id="catch" aria-label="Catch up"></button></div>';
+        watcher = createHidingWatcher(document, () => true);
+        watcher.start();
+        expect(collapsed('catch')).toBe(false);
     });
 
     it.each([
@@ -149,17 +154,20 @@ describe('Gemini actions', () => {
         expect(isHidden('ask')).toBe(true);
     });
 
-    it('hides the selection action when Drive opens another section without a remount', async () => {
+    it('keeps the selection action hidden when Drive opens another section with the same toolbar', async () => {
         const page = stubDrivePage('/drive/recent');
         const variant = { name: 'Section' };
         renderLiveMyDrive(variant);
         watcher = createHidingWatcher(document, () => true);
         watcher.start();
-        page.navigate('/drive/starred');
         selectFolder(variant);
         await sleep();
-
         expect(isHidden('ask')).toBe(true);
+
+        page.navigate('/drive/starred');
+        await sleep();
+        expect(isHidden('ask')).toBe(true);
+        expect(isHidden('share')).toBe(false);
     });
 
     it('does not change a page-owned element when updating a context style', () => {

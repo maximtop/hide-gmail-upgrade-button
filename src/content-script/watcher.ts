@@ -20,7 +20,8 @@
  *
  * On Drive the same observer also watches attributes for the Drive
  * toolbar pass ({@link createDriveToolbarPass}), which decides what they mean.
- * Route-specific styles hide file actions and editor menus as the page reuses them.
+ * Page-specific styles hide file actions, the action in the Drive file card and editor menus as the
+ * page reuses them.
  * {@link skipHiddenMenuItems} in the editors and {@link skipHiddenDriveMenuItems} on Drive keep
  * arrow keys off the hidden menu items.
  */

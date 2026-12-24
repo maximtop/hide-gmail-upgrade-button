@@ -27,12 +27,12 @@ state described below stay on your device.
   the controls or retry the operation.
 - **Page markup in memory.** The extension checks controls in the headers of
   Gmail, Google Drive, Docs, Sheets, Slides and, with permission, Google Calendar.
-  On Drive Home, in My Drive, in folders and in search results, it matches
-  toolbar and file-row actions. In every Drive section it matches Ask Gemini in
-  the toolbar for selected files, in the menus of files and folders and in the
-  card that opens over a file or folder icon. It also matches the Docs subscription banner, the
-  Gemini menu in Docs and Sheets and the Analyze with Gemini command in the
-  Sheets range menu.
+  In every Drive section it matches Ask Gemini and Catch me up in the toolbar
+  for selected files, Catch up in file rows, and Ask Gemini in the menus of
+  files and folders and in the card that opens over a file or folder icon. In My
+  Drive and folders it matches the prompt chips. It also matches the Docs
+  subscription banner, the Gemini menu in Docs and Sheets and the Analyze with
+  Gemini command in the Sheets range menu.
   With optional YouTube access and hiding enabled, it inspects markup around
   search and the actions below videos to find the two Ask controls.
   It never stores page HTML, viewed URLs, search

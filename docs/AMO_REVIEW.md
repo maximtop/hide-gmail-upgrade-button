@@ -1,11 +1,10 @@
 # Firefox Add-ons reviewer notes
 
 The extension hides Upgrade and Ask Gemini in Gmail, Drive, Docs, Sheets and
-Slides headers. In every Drive section it hides Ask Gemini in the toolbar for
-selected files, in the menus of files and folders and in the card that opens over
-a file or folder icon. On Drive Home, in My Drive, in folders and in search
-results, it hides Catch me up for selected files and Catch up in file rows. My
-Drive and folders also support hiding Ask Gemini and Suggest file moves prompts.
+Slides headers. In every Drive section it hides Ask Gemini and Catch me up in the
+toolbar for selected files, Catch up in file rows, and Ask Gemini in the menus of
+files and folders and in the card that opens over a file or folder icon. My Drive
+and folders also support hiding Ask Gemini and Suggest file moves prompts.
 It hides the Docs subscription banner, the Gemini menu in Docs and Sheets and the Sheets range
 command Analyze with Gemini. Separate optional permissions
 let it hide Upgrade and Ask Gemini in the Google Calendar header, and hide
@@ -56,13 +55,13 @@ require no permission.
    install the extension. The onboarding page opens. The buttons disappear in
    the open tabs without reloading.
 2. Where Google shows Upgrade or Ask Gemini in the header, confirm they hide.
-   Check Ask Gemini and Suggest file moves in My Drive and a folder. In both
-   views, on Drive Home and in search results, look for Catch up on file rows.
-   Select a file and check Ask Gemini and Catch me up. Right-click a file and confirm that its menu
-   has no Ask Gemini and no double separator, and that the Up and Down arrow keys
-   move through all the items left. Point at the icon of a file and confirm that
-   the card has no Ask Gemini. Select a file in Recent, Shared with me, Starred
-   and search results and check that Ask Gemini is hidden there too. Check the
+   Check Ask Gemini and Suggest file moves in My Drive and a folder. In any Drive
+   section, look for Catch up on file rows. Select a file and check Ask Gemini
+   and Catch me up. Right-click a file and confirm that its menu has no Ask Gemini
+   and no double separator, and that the Up and Down arrow keys move through all
+   the items left. Point at the icon of a file and confirm that the card has no
+   Ask Gemini. Select a file in Recent, Shared with me, Starred and search results
+   and check that Ask Gemini and Catch me up are hidden there too. Check the
    Gemini menu in Docs and Sheets and Analyze with Gemini when right-clicking a
    selected range in Sheets. Open **Tools** in Docs or Sheets and press the Right
    arrow key. It skips the hidden Gemini menu and opens **Extensions**.
