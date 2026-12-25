@@ -51,9 +51,10 @@ const STORE_CONFIGURATION: Record<string, string[]> = {
 };
 
 /**
- * Deployment modes of the store workflows. `Submit` is the default everywhere; `Validate`
- * resolves and verifies the release without touching the store; Edge `Upload` only fills the
- * draft. Firefox `Status` only reports the review state, `ListingDiff` only compares the listing
+ * Deployment modes of the store workflows. `Submit` is the default of the workflows for one store;
+ * `Validate` verifies the release and checks that the store configuration is set, without touching
+ * the store; Edge `Upload` only fills the draft. Firefox `Status` reports the review state and, once
+ * AMO offers the signed package, verifies it and keeps it; `ListingDiff` only compares the listing
  * texts with the release and `Listing` also updates the ones that differ.
  */
 export const DeployMode = {

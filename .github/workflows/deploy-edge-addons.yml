@@ -26,7 +26,7 @@ on:
         required: false
         type: string
       mode:
-        description: 'submit: upload and request certification; upload: fill the draft only; validate: only resolve and verify the release'
+        description: 'submit: upload and request certification; upload: fill the draft only; validate: verify the release and check that the store configuration is set'
         required: false
         type: choice
         default: submit

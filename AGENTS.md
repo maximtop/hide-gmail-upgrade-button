@@ -47,7 +47,7 @@ Every dependency must have a clear, explainable need for this small extension. N
 
 ## Safety
 
-- Never commit secrets, store credentials or extension store IDs.
+- Never commit secrets or store credentials. The store IDs of this extension are not secret.
 - Keep manifest permissions minimal. Use `storage`, `scripting`, required Gmail/Drive/Docs hosts and separate optional Calendar and desktop YouTube access. Any addition must be justified.
 - No analytics or data collection of any kind.
 

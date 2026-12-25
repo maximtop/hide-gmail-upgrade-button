@@ -186,7 +186,10 @@ What the onboarding page shows is resolved per build target in `scripts/constant
   `scripts/deploy` code and use existing release assets with matching checksums; the
   package is not rebuilt. They pick assets by exact name, so the Safari archive
   does not affect them. Every workflow offers a `validate` mode that stops
-  before the store. Chrome requires manual publication after approval. Edge
+  before the store. **Deploy stores** runs them for one store or for all three
+  with one release tag. Google publishes an approved Chrome version to 100% by
+  default; with `publish_policy=staged` (`chrome_publish_policy=staged` in
+  **Deploy stores**) you publish it by hand. Edge
   is published by Microsoft after certification and offers an upload-only
   mode for releases that need listing or privacy changes in Partner Center.
   Firefox publishes after Mozilla approval and offers a separate read-only
