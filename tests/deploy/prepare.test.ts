@@ -206,8 +206,7 @@ describe.each(STORE_TARGETS)('release preparation protocol for %s', (target) => 
         }).toThrow('published stable');
         expect(execFileSync).toHaveBeenCalledTimes(1);
     });
-    it('stops before assets if store credentials are absent', () => {
-        const name = Object.keys(STORE_CONFIG[target] ?? {})[0] ?? '';
+    it.each(Object.keys(STORE_CONFIG[target] ?? {}))('stops before assets if %s is absent', (name) => {
         expect(() => {
             prepare({ ...envFor(target), [name]: '' });
         }).toThrow(name);

@@ -79,6 +79,7 @@ def exercise(job, inputs, expected_flags, state: 'PENDING_REVIEW', reject: false
     File.write(stub, <<~'SH')
       #!/usr/bin/env bash
       set -euo pipefail
+      : "${CHROME_CLIENT_ID:?}" "${CHROME_CLIENT_SECRET:?}" "${CHROME_REFRESH_TOKEN:?}"
       printf '%s\n' "$*" >> "$STUB_CALLS"
       case "$1" in
         update) printf '%s\n' 'Upload State: SUCCEEDED' 'Version: 1.2.3' ;;
