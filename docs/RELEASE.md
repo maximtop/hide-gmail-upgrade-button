@@ -114,7 +114,9 @@ refuses to continue unless the store confirms the upload of that exact version
 status to the job summary. With the default `publish_policy=auto`, Google
 publishes the approved version to 100%. A successful `submit` reports
 whether Google returned pending review, staged, or published. A `validate`
-run only verifies the release archive. Verify public availability separately.
+run verifies the release archive and stops if a store ID or credential is
+missing. It does not check that the credentials work. Verify public
+availability separately.
 
 Choose `publish_policy=staged` to publish the approved version yourself in the
 Chrome Web Store Developer Dashboard within 30 days of approval. If the
@@ -301,11 +303,12 @@ update the repository secret right away. Push a value to the repository without
 printing it:
 
 ```sh
-op read op://Private/chrome-web-store-api/CHROME_REFRESH_TOKEN | gh secret set CHROME_REFRESH_TOKEN
+value="$(op read op://Private/chrome-web-store-api/CHROME_REFRESH_TOKEN)" && [ -n "$value" ] \
+  && printf '%s' "$value" | gh secret set CHROME_REFRESH_TOKEN
 ```
 
-Always capture a value before piping it into `gh secret set`: a failed `op`
-command otherwise stores an empty secret without any error.
+Do not pipe `op read` straight into `gh secret set`: if `op` fails, that stores
+an empty secret without any error.
 
 ## Local store commands
 
@@ -319,11 +322,15 @@ filled in, and resolve the credentials for one command with `op run`:
 | `op run --env-file=.env.1password -- make chrome_status` | Print the published and submitted state of the Chrome item. |
 | `op run --env-file=.env.1password -- make chrome_update` | Build the Chrome release archive and upload it as the store draft. |
 | `op run --env-file=.env.1password -- make chrome_publish` | Submit the Chrome draft for review with deferred publishing. |
-| `op run --env-file=.env.1password -- go-webext status edge -a "$EDGE_PRODUCT_ID"` | Print the Edge product state. |
-| `op run --env-file=.env.1password -- go-webext status firefox` | Print the AMO listing state (limited by the `categories` parsing issue above). |
+| `op run --env-file=.env.1password -- env VERSION=X.Y.Z pnpm exec tsx scripts/deploy/firefox-cli.ts` | Print the AMO review state of that version. If it is approved, also download the signed package to `store-upload/signed` and verify it. |
 
-Without 1Password, a `.env` filled in from `.env.example` works the same way;
-`go-webext` reads it itself. Never commit either file.
+`go-webext` has no status command for Edge. See the state of the product in
+[Partner Center](https://partner.microsoft.com/en-us/dashboard/microsoftedge/).
+
+Without 1Password, fill in a `.env` from `.env.example`. The `make` commands
+work with it as they are, because `go-webext` reads it itself. For Firefox run
+`VERSION=X.Y.Z pnpm exec tsx --env-file=.env scripts/deploy/firefox-cli.ts`.
+Never commit either file.
 
 ## Failure playbook
 

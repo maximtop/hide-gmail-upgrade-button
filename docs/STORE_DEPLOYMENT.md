@@ -41,9 +41,11 @@ For Chrome, choose `publish_policy=staged` in **Deploy Chrome Web Store** or
 `chrome_publish_policy=staged` in **Deploy stores** to publish manually in the
 Developer Dashboard within 30 days of approval. If the staged version expires
 back to draft, submit the same tag for review again. A successful Chrome
-`submit` reports the state returned by the store for this submission. A
-`validate` run only verifies the release archive. Check the store separately
-for public availability.
+`submit` reports the state returned by the store for this submission. Check the
+store separately for public availability.
+
+For every store, a `validate` run verifies the release archive and stops if a
+store ID or credential is missing. It does not check that the credentials work.
 
 Edge publishes a certified submission, and Firefox publishes a reviewed and
 signed listed version. A successful workflow proves only the action and state reported in its
@@ -64,8 +66,6 @@ gh workflow run deploy-firefox-amo.yml -f tag=vX.Y.Z -f mode=listing
 
 The store deployment flow consists of these files:
 
-- `.github/actions/setup-toolchain/action.yml`
-- `.github/actions/package-extension/action.yml`
 - `.github/workflows/deploy-stores.yml`
 - `.github/workflows/deploy-chrome-store.yml`
 - `.github/workflows/deploy-edge-addons.yml`
