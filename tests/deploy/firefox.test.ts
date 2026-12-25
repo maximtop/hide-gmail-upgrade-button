@@ -176,6 +176,13 @@ describe('updateAmo', () => {
             /^AMO listing update failed: HTTP 400 \(description: \["Ensure this field has no more than 15000 characters\."\]\)$/,
         );
     });
+    it('leaves out the name of the field when only one was sent', async () => {
+        const request = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({
+            summary: ['Too long.'],
+        }), { status: 400 }));
+        await expect(updateAmo('fixture', { summary: fields.summary }, 'jwt', request)).rejects
+            .toThrow(/^AMO listing update failed: HTTP 400 \(\["Too long\."\]\)$/);
+    });
     it('repeats authentication diagnostics without echoing response secrets', async () => {
         const request = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({
             detail: 'Signature has expired. Sensitive diagnostic: do-not-log-me',

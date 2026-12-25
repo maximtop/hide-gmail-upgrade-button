@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { STORE_DESCRIPTIONS_DIRECTORY, STORE_TARGETS } from '../deploy/constants';
 
-import { convertMarkdownToPlainText, extractLanguageSections } from './convert';
+import { convertMarkdownToPlainText, extractLanguageSections, findUnsafeAddresses } from './convert';
 
 import type { StoreTarget } from '../deploy/constants';
 
@@ -59,12 +59,15 @@ export const resolveDescriptions = (
 
 /**
  * Writes one complete locale set per store. The flat output keeps the shared
- * copy available.
+ * copy available. Addresses are checked here and not in `resolveDescriptions`,
+ * which also reads the texts of published releases: one bad text there must
+ * not keep the others from the store.
  *
  * @param sourceDir Directory containing STORE_DESCRIPTIONS.md and optional overrides.
  * @param outputDir Destination for the plain-text files.
  *
- * @throws Error for missing language sections, empty descriptions or unknown override locales.
+ * @throws Error for missing language sections, empty descriptions, unknown override locales or
+ * addresses that a store cannot turn into links.
  */
 export const generateStoreDescriptions = (sourceDir: string, outputDir: string): void => {
     const readFile = (name: string): string | null => {
@@ -73,6 +76,13 @@ export const generateStoreDescriptions = (sourceDir: string, outputDir: string):
     };
 
     const write = (directory: string, descriptions: Record<string, string>): void => {
+        const unsafe = Object.entries(descriptions).flatMap(([locale, text]) => {
+            const addresses = findUnsafeAddresses(text);
+            return addresses.length ? [`${locale}: ${addresses.join(', ')}`] : [];
+        });
+        if (unsafe.length) {
+            throw new Error(`Put a space after the site name. ${unsafe.join('; ')}`);
+        }
         fs.mkdirSync(directory, { recursive: true });
         for (const [locale, text] of Object.entries(descriptions)) {
             fs.writeFileSync(path.join(directory, `${locale}.txt`), `${text}\n`);

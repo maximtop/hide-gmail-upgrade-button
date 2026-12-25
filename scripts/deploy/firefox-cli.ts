@@ -66,15 +66,29 @@ const createToken = (env: NodeJS.ProcessEnv): string => {
 };
 
 /**
+ * Read the message of a caught value.
+ *
+ * @param error Caught value.
+ *
+ * @returns Its message, or the value as text if it is not an error.
+ */
+const messageOf = (error: unknown): string => {
+    return error instanceof Error ? error.message : String(error);
+};
+
+/**
  * Compare the listing texts with the release. When asked to update, send only the ones that differ,
- * read the listing again and confirm that it has the release texts.
+ * read the listing again and confirm that it has the release texts. Every field goes in a request of
+ * its own, so a text that AMO cannot process does not keep the other field from being updated.
+ * Languages are not split further, because AMO limits the number of requests.
  *
  * @param env Deployment configuration.
  * @param version Release version.
  * @param status One-line review status of the version.
  * @param update Whether to change the listing.
  *
- * @throws If AMO does not accept the update or has other texts after it.
+ * @throws If AMO does not accept one of the fields, cannot be read again or has other texts after
+ * the update.
  */
 const compareListing = async (
     env: NodeJS.ProcessEnv,
@@ -113,13 +127,29 @@ const compareListing = async (
         report('Nothing was sent to AMO');
         return;
     }
-    await updateAmo(id, differences, createToken(env));
-    report('AMO accepted the new texts');
-    const left = findDifferences(await readListing(id, createToken(env)), expected);
-    if (Object.keys(left).length) {
-        throw new Error(`AMO still has other texts after the update: ${listLanguages(left)}`);
+    const problems: string[] = [];
+    for (const [field, texts] of Object.entries(differences)) {
+        try {
+            await updateAmo(id, { [field]: texts }, createToken(env));
+            report(`AMO accepted the new texts: ${field}`);
+        } catch (error) {
+            problems.push(`${field}: ${messageOf(error)}`);
+        }
     }
-    report('Read again: AMO has the release texts');
+    // AMO can save a part of the languages before it fails, so read the listing after a failure too.
+    try {
+        const left = findDifferences(await readListing(id, createToken(env)), expected);
+        if (Object.keys(left).length) {
+            problems.push(`AMO still has other texts after the update: ${listLanguages(left)}`);
+        } else {
+            report('Read again: AMO has the release texts');
+        }
+    } catch (error) {
+        problems.push(`The listing could not be read again: ${messageOf(error)}`);
+    }
+    if (problems.length) {
+        throw new Error(problems.join('; '));
+    }
 };
 
 /**
@@ -222,7 +252,7 @@ export const run = async (env: NodeJS.ProcessEnv = process.env): Promise<void> =
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     run().catch((error: unknown) => {
-        const message = error instanceof Error ? error.message : 'AMO status check failed';
+        const message = messageOf(error);
         process.stderr.write(`${message}\n`);
         if (process.env.GITHUB_STEP_SUMMARY) {
             appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\nAMO check failed: ${message}\n`);
