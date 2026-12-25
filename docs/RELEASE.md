@@ -232,8 +232,9 @@ gh workflow run deploy-firefox-amo.yml -f tag=vX.Y.Z -f mode=listing
 `listing` first prints the changed lines to the log, then sends only the texts
 that differ, reads the listing again and fails if AMO has anything else. The
 summary and the description go in separate requests: if AMO rejects one, the
-other is still sent and the error names the languages that are left. It
-refuses to run unless the selected version is the one AMO offers to users.
+other is still sent. The run then fails, even if AMO turns out to have every
+text, and names the languages that are left, unless the listing cannot be read
+again. It refuses to run unless the selected version is the one AMO offers to users.
 `listing-diff` stops after printing and also works before the approval.
 
 The texts come from the source archive of the selected release, never from
@@ -400,9 +401,12 @@ Firefox Add-ons:
   is still in review, or the tag is not the newest approved release. Follow the
   review with `status`, then run `listing` again.
 - **`AMO listing update failed: HTTP 400`:** AMO refused a text and changed
-  nothing; the message repeats its reason.
+  nothing in the field named in the error; the message repeats its reason. The
+  other field can already be updated.
 - **`AMO listing update failed` with 429 or 5xx, or no answer from AMO:** run
-  `listing` again later. It sends only what still differs.
+  `listing` again later. It sends only what still differs. If the same
+  languages are left after the second run, AMO probably cannot process one of
+  the texts: look for a site name without a space after it and fix the text.
 - **`AMO still has other texts after the update`:** run `listing-diff` to see
   the lines that differ and check them in the Developer Hub.
 

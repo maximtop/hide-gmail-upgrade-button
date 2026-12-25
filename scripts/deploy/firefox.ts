@@ -163,7 +163,8 @@ export const amoToken = (issuer: string, secret: string): string => {
 
 /**
  * Explain a failed AMO response. Only known authentication diagnostics and the verdict on the fields that were sent
- * are repeated, never arbitrary response values or credentials.
+ * are repeated, never arbitrary response values or credentials. The verdict has the name of its field only when
+ * several were sent.
  *
  * @param response Failed response.
  * @param sentFields Names of the listing fields in the request.
@@ -177,7 +178,7 @@ const failureReason = async (response: Response, sentFields: string[] = []): Pro
         ...AUTHENTICATION_DIAGNOSTICS.filter((word) => detail.includes(word)),
         ...sentFields
             .filter((field) => body?.[field] !== undefined)
-            .map((field) => `${field}: ${JSON.stringify(body?.[field])}`),
+            .map((field) => `${sentFields.length > 1 ? `${field}: ` : ''}${JSON.stringify(body?.[field])}`),
     ];
     return reasons.length ? ` (${reasons.join(', ')})` : '';
 };

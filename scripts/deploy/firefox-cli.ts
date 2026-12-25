@@ -70,10 +70,10 @@ const createToken = (env: NodeJS.ProcessEnv): string => {
  *
  * @param error Caught value.
  *
- * @returns Its message, or a general one for a value that is not an error.
+ * @returns Its message, or the value as text if it is not an error.
  */
 const messageOf = (error: unknown): string => {
-    return error instanceof Error ? error.message : 'AMO status check failed';
+    return error instanceof Error ? error.message : String(error);
 };
 
 /**

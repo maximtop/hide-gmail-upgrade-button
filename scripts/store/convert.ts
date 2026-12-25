@@ -6,10 +6,15 @@
  */
 
 /**
- * A site name with everything that a store may read as part of it: the text up to the next space
- * or the start of a path.
+ * An address with everything that a store may read as part of it: the text up to the next space.
+ * The scheme or `www.` also finds names that are not ASCII.
  */
-const SITE_NAME_PATTERN = /(?:[a-z0-9-]+\.)+[a-z]{2,}[^\s/?#]*/gi;
+const ADDRESS_PATTERN = /(?:https?:\/\/|www\.|(?:[a-z0-9-]+\.)+[a-z]{2,})\S*/gi;
+
+/**
+ * Parts of an address around the site name: the scheme and everything from the path on.
+ */
+const AROUND_SITE_NAME_PATTERN = /^https?:\/\/|[/?#].*$/gi;
 
 /**
  * Characters that separate the parts of an address.
@@ -71,11 +76,12 @@ export const extractLanguageSections = (content: string): Record<string, string>
  *
  * @param text Plain-text description.
  *
- * @returns Each site name up to and including the character.
+ * @returns Each site name up to and including the character. A path is not checked: such a
+ * character is harmless there.
  */
 export const findUnsafeAddresses = (text: string): string[] => {
-    return Array.from(text.matchAll(SITE_NAME_PATTERN)).flatMap(([address]) => {
-        const characters = Array.from(address);
+    return Array.from(text.matchAll(ADDRESS_PATTERN)).flatMap(([address]) => {
+        const characters = Array.from(address.replace(AROUND_SITE_NAME_PATTERN, ''));
         const unsafe = characters.findIndex((character) => {
             return !ADDRESS_DELIMITER_PATTERN.test(character)
                 && ADDRESS_DELIMITER_PATTERN.test(character.normalize('NFKC'));

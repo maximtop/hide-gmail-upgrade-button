@@ -3,6 +3,8 @@
 Shared full descriptions for Chrome Web Store, Edge Add-ons and Firefox AMO.
 See [store overrides](STORE_LISTING.md#generate-store-descriptions) and the
 [Chrome checklist](STORE_LISTING.md#chrome-web-store-checklist) before editing.
+When a phrase with a full-width colon follows a site name, leave a space right
+after the name (`www.youtube.com 网站：`), or Firefox AMO can fail on the text.
 Keep the independence statement short. Repeating the brand list in the
 footer triggered a keyword spam rejection.
 

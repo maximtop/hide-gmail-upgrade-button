@@ -63,6 +63,9 @@ describe('findUnsafeAddresses', () => {
         ['a sign that normalizes to several characters', 'example.com℀', 'example.com℀'],
         ['a word without a space before the colon', 'www.example.com网站：需要', 'www.example.com网站：'],
         ['a scheme', 'https://example.com：需要', 'example.com：'],
+        ['capital letters', 'WWW.EXAMPLE.COM：需要', 'WWW.EXAMPLE.COM：'],
+        ['a name that is not ASCII', 'https://例子.中国：需要', '例子.中国：'],
+        ['a full-width dot', 'https://example．com：需要', 'example．com：'],
     ])('finds %s', (_, text, address) => {
         expect(findUnsafeAddresses(text)).toEqual([address]);
     });
@@ -77,6 +80,8 @@ describe('findUnsafeAddresses', () => {
         ['an ASCII colon', 'www.example.com: needed'],
         ['punctuation that is not a delimiter', 'mail.example.com、www.example.com،‏ docs.example.com。'],
         ['a colon in the path', 'https://example.com/path：需要'],
+        ['a colon after a dot in the path', 'https://example.com/blob/master/PRIVACY.md：需要'],
+        ['a colon in the query', 'example.com?a.example.com：需要'],
         ['a colon before the address', '隐私权政策：https://example.com/privacy'],
         ['no address', '隐私：无需账号'],
     ])('accepts %s', (_, text) => {
@@ -153,7 +158,10 @@ describe('generateStoreDescriptions', () => {
         ['## English (en)\n', 'Empty description'],
         ['## Unknown (xx)\nExample', 'Unknown locale xx'],
         ['Missing heading', 'No language sections'],
-        ['## French (fr)\nwww.example.com：requis', 'Put a space after the site name in fr: www.example.com：'],
+        [
+            '## English (en)\nwww.example.com：a b.example.com：c\n## French (fr)\nwww.example.com：requis',
+            'Put a space after the site name. en: www.example.com：, b.example.com：; fr: www.example.com：',
+        ],
     ])('rejects an invalid override %s', (markdown, message) => {
         const file = path.join(overrides, 'edge.md');
         fs.writeFileSync(file, markdown);

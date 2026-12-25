@@ -76,11 +76,12 @@ export const generateStoreDescriptions = (sourceDir: string, outputDir: string):
     };
 
     const write = (directory: string, descriptions: Record<string, string>): void => {
-        for (const [locale, text] of Object.entries(descriptions)) {
+        const unsafe = Object.entries(descriptions).flatMap(([locale, text]) => {
             const addresses = findUnsafeAddresses(text);
-            if (addresses.length) {
-                throw new Error(`Put a space after the site name in ${locale}: ${addresses.join(', ')}`);
-            }
+            return addresses.length ? [`${locale}: ${addresses.join(', ')}`] : [];
+        });
+        if (unsafe.length) {
+            throw new Error(`Put a space after the site name. ${unsafe.join('; ')}`);
         }
         fs.mkdirSync(directory, { recursive: true });
         for (const [locale, text] of Object.entries(descriptions)) {
