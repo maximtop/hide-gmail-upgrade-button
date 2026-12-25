@@ -54,6 +54,7 @@ jobs:
     concurrency:
       group: chrome-store-deploy
       cancel-in-progress: false
+    # Store credentials are set only on the steps that use them.
     env:
       GH_TOKEN: ${{ github.token }}
       GO_WEBEXT_VERSION: v0.4.2
@@ -62,9 +63,6 @@ jobs:
       CHROME_API_VERSION: v2
       CHROME_APP_ID: ${{ vars.CHROME_APP_ID }}
       CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
-      CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
-      CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
-      CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
     steps:
       - name: Check deployment inputs
         id: check-inputs
@@ -104,6 +102,9 @@ jobs:
         env:
           STORE_TARGET: chrome
           INPUT_TAG: ${{ inputs.tag }}
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
         run: pnpm exec tsx scripts/deploy/cli.ts
 
       - name: Set up Go
@@ -126,6 +127,9 @@ jobs:
         env:
           ASSET: ${{ steps.release.outputs.asset }}
           VERSION: ${{ steps.release.outputs.version }}
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
         run: |
           set -euo pipefail
           go-webext update chrome -a "$CHROME_APP_ID" -f "store-upload/$ASSET" 2>&1 \
@@ -146,6 +150,10 @@ jobs:
       - name: Submit for review
         id: submit
         if: env.DEPLOY_MODE == 'submit'
+        env:
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
         run: |
           set -euo pipefail
           if [[ "$CHROME_PUBLISH_POLICY" == "staged" ]]; then
@@ -176,6 +184,9 @@ jobs:
           UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
           SUBMIT_OUTCOME: ${{ steps.submit.outcome }}
           PUBLISH_STATE: ${{ steps.submit.outputs.state }}
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
         run: |
           set -euo pipefail
           # The summary is written even when the status call fails, which is

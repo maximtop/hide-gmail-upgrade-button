@@ -46,14 +46,13 @@ jobs:
     concurrency:
       group: edge-addons-deploy
       cancel-in-progress: false
+    # Store credentials are set only on the steps that use them.
     env:
       GH_TOKEN: ${{ github.token }}
       GO_WEBEXT_VERSION: v0.4.4
       DEPLOY_MODE: ${{ inputs.mode || 'submit' }}
       EDGE_API_VERSION: v1.1
       EDGE_PRODUCT_ID: ${{ vars.EDGE_PRODUCT_ID }}
-      EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
-      EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
     steps:
       - name: Check out deployment helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,6 +77,8 @@ jobs:
         env:
           STORE_TARGET: edge
           INPUT_TAG: ${{ inputs.tag }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
         run: pnpm exec tsx scripts/deploy/cli.ts
 
       - name: Set up Go
@@ -99,6 +100,8 @@ jobs:
         if: env.DEPLOY_MODE != 'validate'
         env:
           ASSET: ${{ steps.release.outputs.asset }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
         run: |
           set -euo pipefail
           # go-webext polls Partner Center and exits non-zero unless package
@@ -109,6 +112,9 @@ jobs:
 
       - name: Submit the draft for certification
         if: env.DEPLOY_MODE == 'submit'
+        env:
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
         run: |
           set -euo pipefail
           # go-webext polls the publish operation and returns success if it
