@@ -54,9 +54,8 @@ jobs:
     concurrency:
       group: chrome-store-deploy
       cancel-in-progress: false
-    # Store credentials are set only on the steps that use them.
+    # The GitHub token and store credentials are set only on the steps that use them.
     env:
-      GH_TOKEN: ${{ github.token }}
       GO_WEBEXT_VERSION: v0.4.2
       DEPLOY_MODE: ${{ inputs.mode || 'submit' }}
       CHROME_PUBLISH_POLICY: ${{ inputs.publish_policy }}
@@ -100,11 +99,13 @@ jobs:
       - name: Resolve and validate release
         id: release
         env:
+          GH_TOKEN: ${{ github.token }}
           STORE_TARGET: chrome
           INPUT_TAG: ${{ inputs.tag }}
-          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
-          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
-          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          # This step only checks that the credentials exist, so it does not get their values.
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID && 'set' }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET && 'set' }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN && 'set' }}
         run: pnpm exec tsx scripts/deploy/cli.ts
 
       - name: Set up Go
