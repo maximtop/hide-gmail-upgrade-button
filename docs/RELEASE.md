@@ -11,6 +11,8 @@ The deploy files and the values specific to this repository are described in [St
 - [Store configuration](#store-configuration)
 - [Local store commands](#local-store-commands)
 - [Failure playbook](#failure-playbook)
+- [CI and branch protection](#ci-and-branch-protection)
+- [Deploy one store or all three](#deploy-one-store-or-all-three)
 
 ## Cut a release
 
@@ -49,8 +51,9 @@ The manual version-and-tag fallback remains available:
 
 3. `.github/workflows/release.yml` rejects a tag that does not match
    `package.json`, is not reachable from `master`, or already has a release,
-   then runs `pnpm check`, builds the extension for every browser, verifies
-   the manifest versions, and publishes a GitHub Release with:
+   then runs the CI workflow, which checks the code, builds the extension for
+   every browser and verifies the manifest versions, and publishes a GitHub
+   Release with:
    - `hide-gmail-upgrade-button-<version>-chrome.zip`,
      `hide-gmail-upgrade-button-<version>-edge.zip`, and
      `hide-gmail-upgrade-button-<version>-firefox.zip`, the store-ready
@@ -64,7 +67,7 @@ The manual version-and-tag fallback remains available:
 
 Release notes are a fixed text followed by the notes GitHub generates from
 the pull requests merged since the previous tag. Edit them afterwards with
-`gh release edit vX.Y.Z --notes` when needed.
+`gh release edit vX.Y.Z --notes-file notes.md` when needed.
 
 Running `release.yml` by hand from the Actions tab (or
 `gh workflow run release.yml`) is a dry run: it builds and verifies everything
@@ -88,9 +91,10 @@ gh workflow run deploy-firefox-amo.yml -f tag=vX.Y.Z
 
 The `tag` input is optional; blank deploys the latest published release,
 resolved once at the start of the run. The `mode` input defaults to `submit`;
-`validate` resolves and verifies the release without touching the store, which
-is the way to test a workflow. Each store has its own concurrency group, so
-simultaneous runs for the same store are serialized.
+`validate` verifies the release archive and stops if a store ID or credential
+is missing, without touching the store, which is the way to test a workflow. It
+does not check that the credentials work. Each store has its own concurrency
+group, so simultaneous runs for the same store are serialized.
 
 Every deploy workflow runs `scripts/deploy/cli.ts` first, which refuses tags
 that do not match `vX.Y.Z`, draft and pre-release releases, release commits
@@ -113,9 +117,7 @@ refuses to continue unless the store confirms the upload of that exact version
 (`Upload State: SUCCEEDED`), submits the draft for review, and writes store
 status to the job summary. With the default `publish_policy=auto`, Google
 publishes the approved version to 100%. A successful `submit` reports
-whether Google returned pending review, staged, or published. A `validate`
-run verifies the release archive and stops if a store ID or credential is
-missing. It does not check that the credentials work. Verify public
+whether Google returned pending review, staged, or published. Verify public
 availability separately.
 
 Choose `publish_policy=staged` to publish the approved version yourself in the
@@ -286,8 +288,8 @@ the listing. One-time setup per store:
    `mode: submit`.
 
 Configure these in the GitHub repository under **Settings → Secrets and
-variables → Actions**. Workflows reference them by name only; no value is ever
-committed.
+variables → Actions**. Workflows reference them by name only; credentials are
+never committed.
 
 | Kind | Name | Description |
 | --- | --- | --- |
@@ -311,28 +313,33 @@ update the repository secret right away. Push a value to the repository without
 printing it:
 
 ```sh
-value="$(op read op://Private/chrome-web-store-api/CHROME_REFRESH_TOKEN)" && [ -n "$value" ] \
-  && printf '%s' "$value" | gh secret set CHROME_REFRESH_TOKEN
+(value="$(op read op://VAULT_NAME/chrome-web-store-api/CHROME_REFRESH_TOKEN)" && [ -n "$value" ] \
+  && printf '%s' "$value" | gh secret set CHROME_REFRESH_TOKEN)
 ```
+
+Replace `VAULT_NAME` with the vault that holds the store items. The outer
+parentheses keep the value out of your shell after the command.
 
 Do not pipe `op read` straight into `gh secret set`: if `op` fails, that stores
 an empty secret without any error.
 
 ## Local store commands
 
-The deploy workflows are the normal path. For a local fallback, install Go and
-`go-webext` (`go install github.com/adguardteam/go-webext@v0.4.2`), copy
+The deploy workflows are the normal path. For a local fallback, copy
 `1password.env.example` to `.env.1password` (gitignored) with the vault name
-filled in, and resolve the credentials for one command with `op run`:
+filled in, and resolve the credentials for one command with `op run`. The
+Chrome commands need Go and `go-webext`
+(`go install github.com/adguardteam/go-webext@v0.4.2`). The Firefox command
+needs only the [development setup](../DEVELOPMENT.md) with `pnpm install`.
 
 | Command | Result |
 | --- | --- |
 | `op run --env-file=.env.1password -- make chrome_status` | Print the published and submitted state of the Chrome item. |
 | `op run --env-file=.env.1password -- make chrome_update` | Build the Chrome release archive and upload it as the store draft. |
 | `op run --env-file=.env.1password -- make chrome_publish` | Submit the Chrome draft for review with deferred publishing. |
-| `op run --env-file=.env.1password -- env VERSION=X.Y.Z pnpm exec tsx scripts/deploy/firefox-cli.ts` | Print the AMO review state of that version. If it is approved, also download the signed package to `store-upload/signed` and verify it. |
+| `op run --env-file=.env.1password -- env VERSION=X.Y.Z pnpm exec tsx scripts/deploy/firefox-cli.ts` | Print the AMO review state of that version. Once AMO offers the signed package, also download it to `store-upload/signed` and verify it. |
 
-`go-webext` has no status command for Edge. See the state of the product in
+There are no local commands for Edge. See the state of the product in
 [Partner Center](https://partner.microsoft.com/en-us/dashboard/microsoftedge/).
 
 Without 1Password, fill in a `.env` from `.env.example`. The `make` commands
@@ -420,13 +427,13 @@ Firefox Add-ons:
 ## CI and branch protection
 
 CI runs for pull requests, master pushes, and manual dispatch, and is reusable
-by `Release`. Lint, type checking, tests, packaging, and applicable locale,
-E2E, or platform checks appear as separate jobs. `check` aggregates their
-results and fails if any required job fails or is cancelled.
+by `Release`. Lint, type checking, tests and packaging are separate jobs.
+`check` aggregates their results and fails if any of them fails or is
+cancelled.
 
-All jobs have explicit timeouts and use the pinned package manager with the
-pnpm cache. Release candidates and failure diagnostics are retained for 14
-days. The common package action verifies actual ZIP integrity, version,
+All jobs have explicit timeouts, and the four that run the project's code use
+the pinned package manager with the pnpm cache. Release candidates are retained
+for 14 days. The common package action verifies actual ZIP integrity, version,
 background entry points, icons, and presence of source locale catalogs; it
 does not re-review translations or require byte identity with source JSON.
 

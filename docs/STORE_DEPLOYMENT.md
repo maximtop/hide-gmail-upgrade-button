@@ -7,10 +7,9 @@ GitHub Release never changes a store listing by itself.
 ## Release contract
 
 A `vX.Y.Z` tag reachable from `master` must match `package.json`. The release
-workflow reuses CI and publishes its verified candidate after all checks and
-applicable native signing jobs succeed. It publishes the
-browser ZIPs, a source ZIP, and `SHA256SUMS.txt`. Running `release.yml` manually
-is a dry run and publishes nothing.
+workflow reuses CI and publishes its verified candidate after all checks
+succeed. It publishes the browser ZIPs, a source ZIP, and `SHA256SUMS.txt`.
+Running `release.yml` manually is a dry run and publishes nothing.
 
 Every store workflow is manually dispatched and reads an existing immutable
 GitHub Release. It downloads the exact browser archive, verifies the checksum
@@ -35,7 +34,7 @@ gh workflow run deploy-stores.yml -f target=firefox -f tag=vX.Y.Z -f mode=submit
 | --- | --- | --- |
 | Chrome | `validate`, `submit` | `submit` requests review and automatic publishing to 100% after approval by default. |
 | Edge | `validate`, `upload`, `submit` | `upload` fills the draft; `submit` also requests certification. |
-| Firefox | `validate`, `status`, `submit`, `listing-diff`, `listing` | `status` reads review state; `submit` uploads package, source, and short reviewer notes that link the full instructions; `listing-diff` compares the listing texts with the release; `listing` also updates the ones that differ. |
+| Firefox | `validate`, `status`, `submit`, `listing-diff`, `listing` | `status` reads review state and, once AMO offers the signed package, verifies it and keeps it for 14 days; `submit` uploads package, source, and short reviewer notes that link the full instructions; `listing-diff` compares the listing texts with the release; `listing` also updates the ones that differ. |
 
 For Chrome, choose `publish_policy=staged` in **Deploy Chrome Web Store** or
 `chrome_publish_policy=staged` in **Deploy stores** to publish manually in the
@@ -71,6 +70,7 @@ The store deployment flow consists of these files:
 - `.github/workflows/deploy-edge-addons.yml`
 - `.github/workflows/deploy-firefox-amo.yml`
 - `scripts/deploy/cli.ts`
+- `scripts/deploy/constants.ts`
 - `scripts/deploy/prepare.ts`
 - `scripts/deploy/release.ts`
 - `scripts/deploy/firefox.ts`
@@ -79,6 +79,8 @@ The store deployment flow consists of these files:
 - `scripts/store/convert-descriptions.ts` and `scripts/store/convert.ts`, shared
   with `pnpm store:descriptions`
 - the matching files under `tests/deploy` and `tests/build`
+- `.github/tests/chrome-deploy.rb`, which tests the Chrome and the combined
+  workflow
 
 Repository-specific values live in `scripts/deploy/constants.ts`: the release
 asset prefix, enabled stores, Firefox extension ID, required source files,
@@ -92,20 +94,10 @@ language names. Build and package inputs stay in
 Public identifiers are repository variables. Credentials are repository
 secrets.
 
-| Kind | Name |
-| --- | --- |
-| Variable | `CHROME_APP_ID` |
-| Variable | `CHROME_PUBLISHER_ID` |
-| Variable | `EDGE_PRODUCT_ID` |
-| Variable | `FIREFOX_AMO_ID` |
-| Secret | `CHROME_CLIENT_ID` |
-| Secret | `CHROME_CLIENT_SECRET` |
-| Secret | `CHROME_REFRESH_TOKEN` |
-| Secret | `EDGE_CLIENT_ID` |
-| Secret | `EDGE_API_KEY` |
-| Secret | `FIREFOX_CLIENT_ID` |
-| Secret | `FIREFOX_CLIENT_SECRET` |
+The [release guide](RELEASE.md#store-configuration) lists them all.
 
-The store products must already exist. `.env.example` lists the same names for
-local fallback commands, and `1password.env.example` contains references only.
-Never commit resolved credential values.
+The store products must already exist. `.env.example` and
+`1password.env.example` list the names that the local Chrome and Firefox
+commands need. They contain store IDs of this extension, but no credentials:
+the first leaves them empty, the second has 1Password references. Never commit
+resolved credential values.

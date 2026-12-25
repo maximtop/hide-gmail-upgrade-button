@@ -111,7 +111,7 @@ the GUID from the Partner Center overview page and lives only in the
 `EDGE_PRODUCT_ID` repository variable. The Edge API cannot create a product
 or edit listing metadata, so every change to Availability, Properties,
 Privacy or Store listings is made in Partner Center; package updates go
-through **Deploy Edge** ([RELEASE.md](../RELEASE.md)). The checklist below
+through **Deploy Edge Add-ons** ([RELEASE.md](../RELEASE.md)). The checklist below
 documents how the initial submission was assembled, in case the product
 ever has to be recreated.
 
@@ -144,7 +144,7 @@ ever has to be recreated.
    published automatically and its status becomes **In the Store**.
 7. Afterwards: copy the Product ID from the extension overview page into the
    `EDGE_PRODUCT_ID` repository variable and create the Publish API
-   credentials (RELEASE.md), so later versions can use **Deploy Edge**.
+   credentials (RELEASE.md), so later versions can use **Deploy Edge Add-ons**.
 
 The privacy, certification and market confirmations are the account owner's
 declarations: fill the forms with the texts below, but never tick those boxes

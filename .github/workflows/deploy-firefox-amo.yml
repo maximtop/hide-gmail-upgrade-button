@@ -27,7 +27,7 @@ on:
         required: false
         type: string
       mode:
-        description: 'submit: upload once with source and reviewer notes; status: only report review and signing state; listing-diff: only show how the listing texts differ from the release; listing: after approval, update the texts that differ; validate: only resolve and verify the release'
+        description: 'submit: upload once with source and reviewer notes; status: report review and signing state and, once AMO offers the signed package, verify it and keep it for 14 days; listing-diff: only show how the listing texts differ from the release; listing: after approval, update the texts that differ; validate: verify the release and check that the store configuration is set'
         required: false
         type: choice
         default: submit

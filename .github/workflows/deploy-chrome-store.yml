@@ -29,7 +29,7 @@ on:
         required: false
         type: string
       mode:
-        description: 'submit: upload and submit for review; validate: only resolve and verify the release'
+        description: 'submit: upload and submit for review; validate: verify the release and check that the store configuration is set'
         required: false
         type: choice
         default: submit
