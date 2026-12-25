@@ -3,6 +3,8 @@
 Shared full descriptions for Chrome Web Store, Edge Add-ons and Firefox AMO.
 See [store overrides](STORE_LISTING.md#generate-store-descriptions) and the
 [Chrome checklist](STORE_LISTING.md#chrome-web-store-checklist) before editing.
+When a phrase with a full-width colon follows a site name, leave a space right
+after the name (`www.youtube.com 网站：`), or Firefox AMO can fail on the text.
 Keep the independence statement short. Repeating the brand list in the
 footer triggered a keyword spam rejection.
 
@@ -1367,8 +1369,8 @@ Gmail, Google Drive, Docs, Sheets, Slides에서 Upgrade 버튼과 Ask Gemini 버
 
 - 存储：将您的选择和扩展程序自身的状态保存在您的设备上。
 - 运行脚本：将扩展程序应用到已打开的标签页。
-- 访问 mail.google.com、drive.google.com 和 docs.google.com：需要此权限才能找到按钮。
-- 访问 calendar.google.com 和 www.youtube.com：仅在您选择隐藏这些网站上的按钮时才会请求。取消勾选“日历”后，相应的访问权限会随之撤销。YouTube 的访问权限会一直保留，直到您在浏览器的扩展程序设置中将其移除。
+- 访问 mail.google.com、drive.google.com 和 docs.google.com 网站：需要此权限才能找到按钮。
+- 访问 calendar.google.com 和 www.youtube.com 网站：仅在您选择隐藏这些网站上的按钮时才会请求。取消勾选“日历”后，相应的访问权限会随之撤销。YouTube 的访问权限会一直保留，直到您在浏览器的扩展程序设置中将其移除。
 
 #### 隐私
 
@@ -1403,8 +1405,8 @@ Gmail, Google Drive, Docs, Sheets, Slides에서 Upgrade 버튼과 Ask Gemini 버
 
 - 儲存空間：將您的選擇和擴充功能本身的狀態儲存在您的裝置上。
 - 執行指令碼：將擴充功能套用到已開啟的分頁。
-- 存取 mail.google.com、drive.google.com 和 docs.google.com：需要這項權限才能找到按鈕。
-- 存取 calendar.google.com 和 www.youtube.com：只有在您選擇隱藏這些網站上的按鈕時，才會提出要求。取消勾選「日曆」後，相應的存取權會隨之撤銷。YouTube 的存取權會一直保留，直到您在瀏覽器的擴充功能設定中將其移除為止。
+- 存取 mail.google.com、drive.google.com 和 docs.google.com 網站：需要這項權限才能找到按鈕。
+- 存取 calendar.google.com 和 www.youtube.com 網站：只有在您選擇隱藏這些網站上的按鈕時，才會提出要求。取消勾選「日曆」後，相應的存取權會隨之撤銷。YouTube 的存取權會一直保留，直到您在瀏覽器的擴充功能設定中將其移除為止。
 
 #### 隱私權
 

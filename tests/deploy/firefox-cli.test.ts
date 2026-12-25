@@ -6,6 +6,7 @@
 
 import { createHash, createHmac } from 'node:crypto';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 
 import AdmZip from 'adm-zip';
 import {
@@ -203,6 +204,10 @@ describe('Firefox listing texts', () => {
         description: { 'en-US': 'Text', fr: 'Texte' },
     };
     const outdated = { ...matching, description: { 'en-US': 'Text', fr: 'Ancien texte' } };
+    const old = {
+        summary: { 'en-US': 'Old summary', fr: 'Ancien résumé' },
+        description: { 'en-US': 'Old text', fr: 'Ancien texte' },
+    };
     const catalog = (summary: string): string => {
         return JSON.stringify({ description: { message: summary } });
     };
@@ -231,6 +236,14 @@ describe('Firefox listing texts', () => {
     };
     const methods = (): string[] => {
         return request.mock.calls.map(([, init]) => init?.method ?? 'GET');
+    };
+    const sent = (): unknown[] => {
+        return request.mock.calls
+            .filter(([, init]) => init?.method === 'PATCH')
+            .map(([, init]) => JSON.parse(init?.body as string) as unknown);
+    };
+    const failed = (): Response => {
+        return new Response(null, { status: 500 });
     };
     const summary = (): string => {
         return vi.mocked(appendFileSync).mock.calls
@@ -288,15 +301,16 @@ describe('Firefox listing texts', () => {
         request.mockResolvedValueOnce(json(matching));
         await run(update);
         expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH', 'GET']);
-        expect(JSON.parse(request.mock.calls[3]?.[1]?.body as string)).toEqual({ description: { fr: 'Texte' } });
+        expect(sent()).toEqual([{ description: { fr: 'Texte' } }]);
         expect(shownBeforeUpdate).toContain('+ Texte');
         expect(summary()).toContain('- Read again: AMO has the release texts\n');
     });
     it('signs every request with a token of its own', async () => {
-        answer(published, approved, json(outdated), json({}), json(matching));
+        answer(published, approved, json(old), json({}), json({}), json(matching));
         await run(update);
         const tokens = request.mock.calls.map(([, init]) => new Headers(init?.headers).get('Authorization') ?? '');
-        expect(new Set(tokens).size).toBe(5);
+        expect(tokens).toHaveLength(6);
+        expect(new Set(tokens).size).toBe(6);
         tokens.forEach((token) => {
             const [, message = '', signature] = /^JWT (.+)\.(.+)$/.exec(token) ?? [];
             const expected = createHmac('sha256', env.FIREFOX_CLIENT_SECRET).update(message).digest('base64url');
@@ -319,14 +333,117 @@ describe('Firefox listing texts', () => {
             description: { ...matching.description, eu: 'Testua' },
         }));
         await run(update);
-        expect(JSON.parse(request.mock.calls[3]?.[1]?.body as string)).toEqual({ description: { fr: 'Texte' } });
+        expect(sent()).toEqual([{ description: { fr: 'Texte' } }]);
         expect(summary()).toContain('- No text in the release, left unchanged: eu\n');
     });
-    it.each([400, 401, 403, 429, 500, 503])('stops when AMO answers the update with HTTP %d', async (status) => {
-        answer(published, approved, json(outdated), new Response(null, { status }));
-        await expect(run(update)).rejects.toThrow(`AMO listing update failed: HTTP ${String(status)}`);
-        expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH']);
+    it('fails when AMO rejects the only field that differs', async () => {
+        answer(published, approved, json(outdated), failed(), json(outdated));
+        await expect(run(update)).rejects.toThrow(
+            /^description: AMO listing update failed: HTTP 500; AMO still has other texts after the update: description: fr$/,
+        );
+        expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH', 'GET']);
         expect(summary()).not.toContain('accepted');
+        expect(summary()).not.toContain('Read again');
+    });
+
+    describe('when both fields differ', () => {
+        it('sends each field with all its languages in a request of its own', async () => {
+            answer(published, approved, json(old), json({}), json({}), json(matching));
+            await run(update);
+            expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH', 'PATCH', 'GET']);
+            expect(sent()).toEqual([{ summary: matching.summary }, { description: matching.description }]);
+            expect(summary()).toContain('- AMO accepted the new texts: summary\n');
+            expect(summary()).toContain('- AMO accepted the new texts: description\n');
+            expect(summary()).toContain('- Read again: AMO has the release texts\n');
+        });
+        it.each([400, 401, 403, 429, 500, 503])(
+            'updates the description when AMO answers the summary with HTTP %d',
+            async (status) => {
+                const after = { ...matching, summary: old.summary };
+                answer(published, approved, json(old), new Response(null, { status }), json({}), json(after));
+                await expect(run(update)).rejects.toThrow(
+                    `summary: AMO listing update failed: HTTP ${String(status)}; `
+                    + 'AMO still has other texts after the update: summary: en-US, fr',
+                );
+                expect(sent()).toEqual([{ summary: matching.summary }, { description: matching.description }]);
+                expect(summary()).toContain('- AMO accepted the new texts: description\n');
+                expect(summary()).not.toContain('accepted the new texts: summary');
+            },
+        );
+        it('updates the summary when the description fails and names the languages that are left', async () => {
+            answer(published, approved, json(old), json({}), failed(), json(outdated));
+            await expect(run(update)).rejects.toThrow(
+                /^description: AMO listing update failed: HTTP 500; AMO still has other texts after the update: description: fr$/,
+            );
+            expect(summary()).toContain('- AMO accepted the new texts: summary\n');
+            expect(summary()).not.toContain('accepted the new texts: description');
+        });
+        it('names both fields when both fail', async () => {
+            answer(published, approved, json(old), failed(), failed(), json(old));
+            await expect(run(update)).rejects.toThrow(
+                'summary: AMO listing update failed: HTTP 500; description: AMO listing update failed: HTTP 500; '
+                + 'AMO still has other texts after the update: summary: en-US, fr; description: en-US, fr',
+            );
+        });
+        it.each([
+            ['an error', new Error('network unavailable')],
+            ['a value that is not an error', 'network unavailable'],
+        ])('sends the other field after a network failure with %s', async (_, reason) => {
+            answer(published, approved, json(old));
+            request.mockRejectedValueOnce(reason);
+            request.mockResolvedValueOnce(json({}));
+            request.mockResolvedValueOnce(json({ ...matching, summary: old.summary }));
+            await expect(run(update)).rejects.toThrow('summary: network unavailable; AMO still has other texts');
+            expect(sent()).toHaveLength(2);
+        });
+        it('fails after a rejected field even if AMO has every text', async () => {
+            answer(published, approved, json(old), json({}), failed(), json(matching));
+            await expect(run(update)).rejects.toThrow(/^description: AMO listing update failed: HTTP 500$/);
+            expect(summary()).toContain('- Read again: AMO has the release texts\n');
+        });
+        it('keeps the rejected field in the error when the listing cannot be read again', async () => {
+            answer(published, approved, json(old), json({}), failed(), new Response(null, { status: 503 }));
+            await expect(run(update)).rejects.toThrow(
+                'description: AMO listing update failed: HTTP 500; '
+                + 'The listing could not be read again: AMO status request failed: HTTP 503',
+            );
+        });
+    });
+
+    describe('when started from the command line', () => {
+        const script = path.resolve(import.meta.dirname, '../../scripts/deploy/firefox-cli.ts');
+        const errors = vi.spyOn(process.stderr, 'write');
+        const [node = '', ...rest] = process.argv;
+
+        beforeEach(() => {
+            errors.mockReturnValue(true);
+            vi.resetModules();
+            process.argv = [node, script];
+            Object.entries(update).forEach(([name, value]) => {
+                vi.stubEnv(name, value);
+            });
+        });
+        afterEach(() => {
+            process.argv = [node, ...rest];
+            process.exitCode = undefined;
+            vi.unstubAllEnvs();
+        });
+        afterAll(() => {
+            errors.mockRestore();
+        });
+
+        it('fails the step and puts the whole error in the log and the summary', async () => {
+            answer(published, approved, json(old), failed(), failed(), json(old));
+            await import('../../scripts/deploy/firefox-cli');
+            await vi.waitFor(() => {
+                expect(process.exitCode).toBe(1);
+            });
+            const message = 'summary: AMO listing update failed: HTTP 500; '
+                + 'description: AMO listing update failed: HTTP 500; '
+                + 'AMO still has other texts after the update: summary: en-US, fr; description: en-US, fr';
+            expect(errors).toHaveBeenCalledWith(`${message}\n`);
+            expect(summary()).toContain(`\nAMO check failed: ${message}\n`);
+        });
     });
     it.each([
         ['keeps the old text', outdated],
@@ -339,7 +456,7 @@ describe('Firefox listing texts', () => {
     it('fails when the updated listing cannot be read again', async () => {
         answer(published, approved, json(outdated), json({}), new Response(null, { status: 503 }));
         await expect(run(update)).rejects.toThrow('HTTP 503');
-        expect(summary()).toContain('- AMO accepted the new texts\n');
+        expect(summary()).toContain('- AMO accepted the new texts: description\n');
         expect(summary()).not.toContain('Read again');
     });
     it('sends nothing when the listing cannot be read', async () => {

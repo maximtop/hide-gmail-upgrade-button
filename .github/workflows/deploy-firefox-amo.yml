@@ -49,13 +49,11 @@ jobs:
     concurrency:
       group: firefox-amo-deploy
       cancel-in-progress: false
+    # The GitHub token and store credentials are set only on the steps that use them.
     env:
-      GH_TOKEN: ${{ github.token }}
       GO_WEBEXT_VERSION: v0.4.2
       DEPLOY_MODE: ${{ inputs.mode || 'submit' }}
       FIREFOX_AMO_ID: ${{ vars.FIREFOX_AMO_ID }}
-      FIREFOX_CLIENT_ID: ${{ secrets.FIREFOX_CLIENT_ID }}
-      FIREFOX_CLIENT_SECRET: ${{ secrets.FIREFOX_CLIENT_SECRET }}
     steps:
       - name: Check out deployment helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,8 +76,12 @@ jobs:
       - name: Resolve and validate release
         id: release
         env:
+          GH_TOKEN: ${{ github.token }}
           STORE_TARGET: firefox
           INPUT_TAG: ${{ inputs.tag }}
+          # This step only checks that the credentials exist, so it does not get their values.
+          FIREFOX_CLIENT_ID: ${{ secrets.FIREFOX_CLIENT_ID && 'set' }}
+          FIREFOX_CLIENT_SECRET: ${{ secrets.FIREFOX_CLIENT_SECRET && 'set' }}
         run: pnpm exec tsx scripts/deploy/cli.ts
 
       - name: Check whether this version already exists
@@ -88,6 +90,8 @@ jobs:
         env:
           AMO_OPERATION: preflight
           VERSION: ${{ steps.release.outputs.version }}
+          FIREFOX_CLIENT_ID: ${{ secrets.FIREFOX_CLIENT_ID }}
+          FIREFOX_CLIENT_SECRET: ${{ secrets.FIREFOX_CLIENT_SECRET }}
         run: pnpm exec tsx scripts/deploy/firefox-cli.ts
 
       - name: Set up Go
@@ -109,6 +113,8 @@ jobs:
         env:
           ASSET: ${{ steps.release.outputs.asset }}
           SOURCE: ${{ steps.release.outputs.source }}
+          FIREFOX_CLIENT_ID: ${{ secrets.FIREFOX_CLIENT_ID }}
+          FIREFOX_CLIENT_SECRET: ${{ secrets.FIREFOX_CLIENT_SECRET }}
         run: |
           set -euo pipefail
           go-webext update firefox \
@@ -127,6 +133,8 @@ jobs:
         continue-on-error: ${{ steps.upload.outcome == 'success' }}
         env:
           VERSION: ${{ steps.release.outputs.version }}
+          FIREFOX_CLIENT_ID: ${{ secrets.FIREFOX_CLIENT_ID }}
+          FIREFOX_CLIENT_SECRET: ${{ secrets.FIREFOX_CLIENT_SECRET }}
         run: pnpm exec tsx scripts/deploy/firefox-cli.ts
 
       - name: Retain verified signed package
@@ -143,6 +151,8 @@ jobs:
         env:
           AMO_OPERATION: ${{ env.DEPLOY_MODE }}
           VERSION: ${{ steps.release.outputs.version }}
+          FIREFOX_CLIENT_ID: ${{ secrets.FIREFOX_CLIENT_ID }}
+          FIREFOX_CLIENT_SECRET: ${{ secrets.FIREFOX_CLIENT_SECRET }}
         run: pnpm exec tsx scripts/deploy/firefox-cli.ts
 
       - name: Report validation
