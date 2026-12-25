@@ -1,8 +1,20 @@
 /**
  * @file Conversion of the store description markdown into the plain text
- * store description fields accept (they render no markdown), and extraction
- * of per-language sections from the single source-of-truth document.
+ * store description fields accept (they render no markdown), extraction
+ * of per-language sections from the single source-of-truth document, and a
+ * search for addresses that a store cannot turn into links.
  */
+
+/**
+ * A site name with everything that a store may read as part of it: the text up to the next space
+ * or the start of a path.
+ */
+const SITE_NAME_PATTERN = /(?:[a-z0-9-]+\.)+[a-z]{2,}[^\s/?#]*/gi;
+
+/**
+ * Characters that separate the parts of an address.
+ */
+const ADDRESS_DELIMITER_PATTERN = /[/?#@:]/;
 
 /**
  * Converts markdown to store-ready plain text: headings become plain lines,
@@ -49,4 +61,25 @@ export const extractLanguageSections = (content: string): Record<string, string>
     });
 
     return sections;
+};
+
+/**
+ * Finds site names that run into a character such as the full-width colon, which Unicode
+ * normalization (NFKC) turns into an address delimiter. Python refuses to parse such an address, so
+ * a store that makes links from site names can fail on the whole text. A word between the name and
+ * the character does not help without a space after the name.
+ *
+ * @param text Plain-text description.
+ *
+ * @returns Each site name up to and including the character.
+ */
+export const findUnsafeAddresses = (text: string): string[] => {
+    return Array.from(text.matchAll(SITE_NAME_PATTERN)).flatMap(([address]) => {
+        const characters = Array.from(address);
+        const unsafe = characters.findIndex((character) => {
+            return !ADDRESS_DELIMITER_PATTERN.test(character)
+                && ADDRESS_DELIMITER_PATTERN.test(character.normalize('NFKC'));
+        });
+        return unsafe === -1 ? [] : [characters.slice(0, unsafe + 1).join('')];
+    });
 };

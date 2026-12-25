@@ -15,7 +15,7 @@ import {
 } from 'vitest';
 
 import { STORE_TARGETS, Store } from '../../scripts/deploy/constants';
-import { convertMarkdownToPlainText, extractLanguageSections } from '../../scripts/store/convert';
+import { convertMarkdownToPlainText, extractLanguageSections, findUnsafeAddresses } from '../../scripts/store/convert';
 import { generateStoreDescriptions, resolveDescriptions } from '../../scripts/store/convert-descriptions';
 import { OPTIONAL_SITES } from '../../src/common/optional-sites';
 
@@ -53,6 +53,37 @@ describe('extractLanguageSections', () => {
     });
 });
 
+describe('findUnsafeAddresses', () => {
+    it.each([
+        ['a full-width colon', '访问 www.example.com：需要', 'www.example.com：'],
+        ['a full-width slash', 'example.com／path', 'example.com／'],
+        ['a full-width question mark', 'example.com？', 'example.com？'],
+        ['a full-width number sign', 'example.com＃top', 'example.com＃'],
+        ['a full-width at sign', 'example.com＠host', 'example.com＠'],
+        ['a sign that normalizes to several characters', 'example.com℀', 'example.com℀'],
+        ['a word without a space before the colon', 'www.example.com网站：需要', 'www.example.com网站：'],
+        ['a scheme', 'https://example.com：需要', 'example.com：'],
+    ])('finds %s', (_, text, address) => {
+        expect(findUnsafeAddresses(text)).toEqual([address]);
+    });
+
+    it('finds every address', () => {
+        expect(findUnsafeAddresses('a.example.com：one\nb.example.com, c.example.com：two'))
+            .toEqual(['a.example.com：', 'c.example.com：']);
+    });
+
+    it.each([
+        ['a space after the name', '访问 www.example.com 网站：需要'],
+        ['an ASCII colon', 'www.example.com: needed'],
+        ['punctuation that is not a delimiter', 'mail.example.com、www.example.com،‏ docs.example.com。'],
+        ['a colon in the path', 'https://example.com/path：需要'],
+        ['a colon before the address', '隐私权政策：https://example.com/privacy'],
+        ['no address', '隐私：无需账号'],
+    ])('accepts %s', (_, text) => {
+        expect(findUnsafeAddresses(text)).toEqual([]);
+    });
+});
+
 describe('resolveDescriptions', () => {
     const files: Record<string, string> = {
         'STORE_DESCRIPTIONS.md': '## English (en)\n**Shared**\n## French (fr)\nPartagé',
@@ -68,6 +99,11 @@ describe('resolveDescriptions', () => {
         expect(resolveDescriptions(readFrom(files), Store.Firefox)).toEqual({ en: '• Firefox only', fr: 'Partagé' });
         expect(resolveDescriptions(readFrom(files), Store.Chrome)).toEqual({ en: 'Shared', fr: 'Partagé' });
         expect(resolveDescriptions(readFrom(files))).toEqual({ en: 'Shared', fr: 'Partagé' });
+    });
+
+    it('returns a published text with an unsafe address, so that the other texts can be sent', () => {
+        const readFile = readFrom({ 'STORE_DESCRIPTIONS.md': '## Chinese (zh_CN)\nwww.example.com：需要' });
+        expect(resolveDescriptions(readFile, Store.Firefox)).toEqual({ zh_CN: 'www.example.com：需要' });
     });
 
     it.each([
@@ -117,6 +153,7 @@ describe('generateStoreDescriptions', () => {
         ['## English (en)\n', 'Empty description'],
         ['## Unknown (xx)\nExample', 'Unknown locale xx'],
         ['Missing heading', 'No language sections'],
+        ['## French (fr)\nwww.example.com：requis', 'Put a space after the site name in fr: www.example.com：'],
     ])('rejects an invalid override %s', (markdown, message) => {
         const file = path.join(overrides, 'edge.md');
         fs.writeFileSync(file, markdown);

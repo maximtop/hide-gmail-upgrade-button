@@ -322,11 +322,86 @@ describe('Firefox listing texts', () => {
         expect(JSON.parse(request.mock.calls[3]?.[1]?.body as string)).toEqual({ description: { fr: 'Texte' } });
         expect(summary()).toContain('- No text in the release, left unchanged: eu\n');
     });
-    it.each([400, 401, 403, 429, 500, 503])('stops when AMO answers the update with HTTP %d', async (status) => {
-        answer(published, approved, json(outdated), new Response(null, { status }));
-        await expect(run(update)).rejects.toThrow(`AMO listing update failed: HTTP ${String(status)}`);
-        expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH']);
+    it.each([400, 401, 403, 429, 500, 503])('fails when AMO answers the update with HTTP %d', async (status) => {
+        answer(published, approved, json(outdated), new Response(null, { status }), json(outdated));
+        await expect(run(update)).rejects.toThrow(
+            `description: AMO listing update failed: HTTP ${String(status)}; `
+            + 'AMO still has other texts after the update: description: fr',
+        );
+        expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH', 'GET']);
         expect(summary()).not.toContain('accepted');
+    });
+
+    describe('when both fields differ', () => {
+        const old = {
+            summary: { 'en-US': 'Old summary', fr: 'Ancien résumé' },
+            description: { 'en-US': 'Old text', fr: 'Ancien texte' },
+        };
+        const failed = (): Response => {
+            return new Response(null, { status: 500 });
+        };
+        const sent = (): unknown[] => {
+            return request.mock.calls
+                .filter(([, init]) => init?.method === 'PATCH')
+                .map(([, init]) => JSON.parse(init?.body as string) as unknown);
+        };
+
+        it('sends each field with all its languages in a request of its own', async () => {
+            answer(published, approved, json(old), json({}), json({}), json(matching));
+            await run(update);
+            expect(methods()).toEqual(['GET', 'GET', 'GET', 'PATCH', 'PATCH', 'GET']);
+            expect(sent()).toEqual([{ summary: matching.summary }, { description: matching.description }]);
+            expect(summary()).toContain('- AMO accepted the new texts: summary\n');
+            expect(summary()).toContain('- AMO accepted the new texts: description\n');
+            expect(summary()).toContain('- Read again: AMO has the release texts\n');
+        });
+        it('updates the summary when the description fails and names the languages that are left', async () => {
+            answer(published, approved, json(old), json({}), failed(), json({
+                summary: matching.summary,
+                description: { ...matching.description, fr: 'Ancien texte' },
+            }));
+            await expect(run(update)).rejects.toThrow(
+                /^description: AMO listing update failed: HTTP 500; AMO still has other texts after the update: description: fr$/,
+            );
+            expect(summary()).toContain('- AMO accepted the new texts: summary\n');
+            expect(summary()).not.toContain('accepted the new texts: description');
+            expect(summary()).not.toContain('Read again');
+        });
+        it('updates the description when the summary fails', async () => {
+            answer(published, approved, json(old), failed(), json({}), json({ ...matching, summary: old.summary }));
+            await expect(run(update)).rejects.toThrow(
+                /^summary: AMO listing update failed: HTTP 500; AMO still has other texts after the update: summary: en-US, fr$/,
+            );
+            expect(sent()).toHaveLength(2);
+            expect(summary()).toContain('- AMO accepted the new texts: description\n');
+        });
+        it('names both fields when both fail', async () => {
+            answer(published, approved, json(old), failed(), failed(), json(old));
+            await expect(run(update)).rejects.toThrow(
+                'summary: AMO listing update failed: HTTP 500; description: AMO listing update failed: HTTP 500; '
+                + 'AMO still has other texts after the update: summary: en-US, fr; description: en-US, fr',
+            );
+        });
+        it('sends the other field after a network failure', async () => {
+            answer(published, approved, json(old));
+            request.mockRejectedValueOnce(new Error('network unavailable'));
+            request.mockResolvedValueOnce(json({}));
+            request.mockResolvedValueOnce(json({ ...matching, summary: old.summary }));
+            await expect(run(update)).rejects.toThrow('summary: network unavailable; AMO still has other texts');
+            expect(sent()).toHaveLength(2);
+        });
+        it('fails after a rejected field even if AMO has every text', async () => {
+            answer(published, approved, json(old), json({}), failed(), json(matching));
+            await expect(run(update)).rejects.toThrow(/^description: AMO listing update failed: HTTP 500$/);
+            expect(summary()).toContain('- Read again: AMO has the release texts\n');
+        });
+        it('keeps the rejected field in the error when the listing cannot be read again', async () => {
+            answer(published, approved, json(old), json({}), failed(), new Response(null, { status: 503 }));
+            await expect(run(update)).rejects.toThrow(
+                'description: AMO listing update failed: HTTP 500; '
+                + 'The listing could not be read again: AMO status request failed: HTTP 503',
+            );
+        });
     });
     it.each([
         ['keeps the old text', outdated],
@@ -339,7 +414,7 @@ describe('Firefox listing texts', () => {
     it('fails when the updated listing cannot be read again', async () => {
         answer(published, approved, json(outdated), json({}), new Response(null, { status: 503 }));
         await expect(run(update)).rejects.toThrow('HTTP 503');
-        expect(summary()).toContain('- AMO accepted the new texts\n');
+        expect(summary()).toContain('- AMO accepted the new texts: description\n');
         expect(summary()).not.toContain('Read again');
     });
     it('sends nothing when the listing cannot be read', async () => {
