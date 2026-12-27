@@ -113,7 +113,8 @@ const approvalNotes = (repository: string, tag: string): string => {
     return [
         AMO_APPROVAL_NOTES_SUMMARY,
         '',
-        `Build and test instructions: https://github.com/${repository}/blob/${tag}/${AMO_REVIEW_NOTES_PATH}`,
+        'Full list of hidden controls, build and test instructions: '
+            + `https://github.com/${repository}/blob/${tag}/${AMO_REVIEW_NOTES_PATH}`,
         `The same file is ${AMO_REVIEW_NOTES_PATH} in the attached source ZIP.`,
     ].join('\n');
 };

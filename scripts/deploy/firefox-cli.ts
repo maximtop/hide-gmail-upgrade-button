@@ -14,6 +14,7 @@ import { pathToFileURL } from 'node:url';
 
 import {
     AMO_APPROVAL_NOTES_FILENAME,
+    AMO_REVIEW_NOTES_PATH,
     GECKO_ID,
     RELEASE_TAG_PATTERN,
     STORE_UPLOAD_DIRECTORY,
@@ -188,7 +189,7 @@ export const run = async (env: NodeJS.ProcessEnv = process.env): Promise<void> =
         const submit = shouldSubmit(result);
         const notesPath = path.join(STORE_UPLOAD_DIRECTORY, AMO_APPROVAL_NOTES_FILENAME);
         if (submit && !readFileSync(notesPath, 'utf8').trim()) {
-            throw new Error('New submissions require docs/AMO_REVIEW.md in the release source ZIP');
+            throw new Error(`New submissions require ${AMO_REVIEW_NOTES_PATH} in the release source ZIP`);
         }
         if (env.GITHUB_OUTPUT) {
             appendFileSync(env.GITHUB_OUTPUT, `submit=${submit}\n`);
