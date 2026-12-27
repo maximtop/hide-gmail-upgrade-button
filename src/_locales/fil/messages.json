@@ -124,7 +124,7 @@
         "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "Itago rin doon ang button na Upgrade. Hihilingin ng browser mo na payagan ang access sa calendar.google.com.",
+        "message": "Itago rin doon ang mga button na Upgrade at Ask Gemini. Hihilingin ng browser mo na payagan ang access sa calendar.google.com.",
         "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {

@@ -153,26 +153,21 @@ describe('published release contract', () => {
             }).toThrow('background');
         },
     );
-    it('requires matching source and notes for new submissions, permits historical checks', () => {
-        expect(verifySource(pack(sourceFiles), '1.2.3', true)).toContain('Reviewer instructions');
+    it('returns the reviewer instructions of a matching source, empty when it has none', () => {
+        expect(verifySource(pack(sourceFiles), '1.2.3')).toContain('Reviewer instructions');
         expect(() => {
-            verifySource(pack(sourceFiles), '2.0.0', true);
+            verifySource(pack(sourceFiles), '2.0.0');
         }).toThrow('version');
-        const historical = Object.fromEntries(
+        const withoutInstructions = Object.fromEntries(
             Object.entries(sourceFiles).filter(([file]) => file !== AMO_REVIEW_NOTES_PATH),
         );
-        expect(() => {
-            verifySource(pack(historical), '1.2.3', true);
-        }).toThrow(AMO_REVIEW_NOTES_PATH);
-        expect(() => {
-            verifySource(pack(historical), '1.2.3', false);
-        }).not.toThrow();
+        expect(verifySource(pack(withoutInstructions), '1.2.3')).toBe('');
         const last = SOURCE_REQUIRED_FILES[SOURCE_REQUIRED_FILES.length - 1] ?? '';
         const incomplete = Object.fromEntries(
             Object.entries(sourceFiles).filter(([file]) => file !== last),
         );
         expect(() => {
-            verifySource(pack(incomplete), '1.2.3', false);
+            verifySource(pack(incomplete), '1.2.3');
         }).toThrow('missing');
     });
     it('counts approval notes trimmed, in code points', () => {

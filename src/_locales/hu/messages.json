@@ -124,7 +124,7 @@
         "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "Rejtse el ott is az Upgrade gombot. A böngésző engedélyt kér a calendar.google.com oldalhoz való hozzáféréshez.",
+        "message": "Rejtse el ott is az Upgrade és az Ask Gemini gombot. A böngésző engedélyt kér a calendar.google.com oldalhoz való hozzáféréshez.",
         "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {

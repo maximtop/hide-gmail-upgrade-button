@@ -124,7 +124,7 @@
         "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "Oculte o botão Upgrade na Agenda também. O navegador vai pedir que você permita o acesso a calendar.google.com.",
+        "message": "Oculte os botões Upgrade e Ask Gemini na Agenda também. O navegador vai pedir que você permita o acesso a calendar.google.com.",
         "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {

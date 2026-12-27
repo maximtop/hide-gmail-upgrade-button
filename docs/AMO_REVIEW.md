@@ -55,27 +55,37 @@ require no permission.
    install the extension. The onboarding page opens. The buttons disappear in
    the open tabs without reloading.
 2. Where Google shows Upgrade or Ask Gemini in the header, confirm they hide.
-   Check Ask Gemini and Suggest file moves in My Drive and a folder. In any Drive
+   Where Google shows a subscription banner in Docs, confirm it hides too. Check
+   Ask Gemini and Suggest file moves in My Drive and a folder. In any Drive
    section, look for Catch up on file rows. Select a file and check Ask Gemini
-   and Catch me up. Right-click a file and confirm that its menu has no Ask Gemini
-   and no double separator, and that the Up and Down arrow keys move through all
-   the items left. Point at the icon of a file and confirm that the card has no
-   Ask Gemini. Select a file in Recent, Shared with me, Starred and search results
+   and Catch me up. Right-click a file, then a folder, and confirm that each
+   menu has no Ask Gemini and no double separator, and that the Up and Down
+   arrow keys move through all the enabled items left. The menu of a folder can
+   have its own **Suggest file moves** item, which the extension keeps. Point at
+   the icon of a file, then of a folder, and confirm that the card has no Ask
+   Gemini. Select a file in Recent, Shared with me, Starred and search results
    and check that Ask Gemini and Catch me up are hidden there too. Check the
    Gemini menu in Docs and Sheets and Analyze with Gemini when right-clicking a
-   selected range in Sheets. Open **Tools** in Docs or Sheets and press the Right
-   arrow key. It skips the hidden Gemini menu and opens **Extensions**.
-3. Open the popup and press the arrow next to **Ask Gemini**. The list of what is
-   hidden opens and the switch stays as it was. Turn the switch off to restore
-   these actions. Turn it on again and verify adjacent controls remain usable
-   with no empty spaces. Turn **Hide buttons** off to restore every button and
-   on to hide the same ones again. It never requests access.
-   Reload or navigate within a supported site and verify the setting persists.
-4. In Calendar, confirm the extension leaves the Upgrade button visible before
-   access is granted. Check **Calendar** next to Upgrade in the popup or turn on
-   **Hide in Google Calendar** on the onboarding page. Confirm the button hides
-   in the existing tab. Turn either control off and confirm the button returns
-   and the permission is removed.
+   selected range in Sheets. Open **Tools** in Docs or Sheets and press the
+   Right arrow key. It skips the hidden Gemini menu and opens **Extensions**.
+3. Open the popup and press the arrow next to **Ask Gemini**. The list of what
+   is hidden opens and the switch stays as it was. Turn the switch off to
+   restore these actions. Turn it on again and verify adjacent controls remain
+   usable with no empty spaces. One exception: in My Drive and folders a gap can
+   stay before the filters if Google puts anything else next to the hidden
+   buttons. Where Google shows Suggest file moves in My Drive or a folder, turn
+   the separate **Suggest file moves** switch off and on. Confirm that only this
+   button above the files returns and hides again. Turn **Hide buttons** off to
+   restore every button and on to hide the same ones again. It never requests
+   access. Reload or navigate within a supported site and verify the setting
+   persists.
+4. In Calendar, where Google shows Upgrade or Ask Gemini in the header, confirm
+   the extension leaves them visible before access is granted. Check
+   **Calendar** next to Upgrade in the popup or turn on **Hide in Google
+   Calendar** on the onboarding page, and accept the browser prompt for
+   Calendar. Confirm every button that was visible hides in the existing tab.
+   Turn either control off and confirm the same buttons return and the
+   permission is removed.
 5. With YouTube hiding off and a signed-in account, open desktop
    `www.youtube.com` and a video watch page. Establish that **Ask YouTube**
    is visible next to search and **Ask** is visible below a video before

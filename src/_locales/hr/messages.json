@@ -124,7 +124,7 @@
         "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "Sakrijte i ondje gumb Upgrade. Preglednik će zatražiti da dopustite pristup stranici calendar.google.com.",
+        "message": "Sakrijte i ondje gumbe Upgrade i Ask Gemini. Preglednik će zatražiti da dopustite pristup stranici calendar.google.com.",
         "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {

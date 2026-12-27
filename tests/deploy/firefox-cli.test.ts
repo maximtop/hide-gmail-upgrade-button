@@ -19,7 +19,7 @@ import {
     vi,
 } from 'vitest';
 
-import { GECKO_ID } from '../../scripts/deploy/constants';
+import { AMO_REVIEW_NOTES_PATH, GECKO_ID } from '../../scripts/deploy/constants';
 import { AMO_STATUS } from '../../scripts/deploy/firefox';
 import { AMO_OPERATION, run } from '../../scripts/deploy/firefox-cli';
 
@@ -109,7 +109,7 @@ describe('Firefox deployment orchestration', () => {
         request.mockResolvedValueOnce(new Response(null, { status: 404 }));
         vi.mocked(readFileSync).mockReturnValue('');
         await expect(run({ ...env, AMO_OPERATION: AMO_OPERATION.Preflight })).rejects
-            .toThrow('AMO_REVIEW.md');
+            .toThrow(AMO_REVIEW_NOTES_PATH);
         expect(appendFileSync).not.toHaveBeenCalled();
     });
     it('skips an existing historical version without requiring new source notes', async () => {

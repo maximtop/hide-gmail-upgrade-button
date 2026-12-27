@@ -275,6 +275,8 @@ describe('Firefox approval notes', () => {
         const notes = writtenNotes() ?? '';
         expect(notes).toContain(`https://github.com/fixture/repository/blob/v1.2.3/${AMO_REVIEW_NOTES_PATH}`);
         expect(notes).toContain(AMO_APPROVAL_NOTES_SUMMARY);
+        // The summary does not name the hidden controls, so the note has to say where they are listed.
+        expect(notes).toContain('list of hidden controls');
         expect(notes).not.toContain(REVIEW_INSTRUCTIONS);
         expect(amoNotesLength(notes)).toBeLessThanOrEqual(AMO_APPROVAL_NOTES_OWN_LIMIT);
     });

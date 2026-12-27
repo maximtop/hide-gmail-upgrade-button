@@ -124,7 +124,7 @@
         "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "也隱藏其中的 Upgrade 按鈕。瀏覽器會要求您允許存取 calendar.google.com。",
+        "message": "也隱藏其中的 Upgrade 和 Ask Gemini 按鈕。瀏覽器會要求您允許存取 calendar.google.com。",
         "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {

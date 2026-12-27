@@ -124,7 +124,7 @@
         "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "Dölj Upgrade-knappen där också. Webbläsaren ber dig tillåta åtkomst till calendar.google.com.",
+        "message": "Dölj knapparna Upgrade och Ask Gemini där också. Webbläsaren ber dig tillåta åtkomst till calendar.google.com.",
         "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
