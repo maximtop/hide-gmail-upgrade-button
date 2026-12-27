@@ -124,7 +124,7 @@
         "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "Paslėpkite mygtuką „Upgrade“ ir Kalendoriuje. Naršyklė paprašys leisti prieigą prie calendar.google.com.",
+        "message": "Ir Kalendoriuje paslėpkite mygtukus „Upgrade“ ir „Ask Gemini“. Naršyklė paprašys leisti prieigą prie calendar.google.com.",
         "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {

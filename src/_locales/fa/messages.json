@@ -124,7 +124,7 @@
         "description": "Onboarding switch that also hides the button in Google Calendar."
     },
     "onboarding_calendar_text": {
-        "message": "دکمهٔ Upgrade را آنجا هم پنهان کنید. مرورگر از شما می‌خواهد اجازهٔ دسترسی به calendar.google.com را بدهید.",
+        "message": "دکمه‌های Upgrade و Ask Gemini را آنجا هم پنهان کنید. مرورگر از شما می‌خواهد اجازهٔ دسترسی به calendar.google.com را بدهید.",
         "description": "Tooltip of the Calendar switch until Calendar access is granted."
     },
     "onboarding_pin_heading": {
