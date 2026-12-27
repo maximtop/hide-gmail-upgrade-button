@@ -187,13 +187,12 @@ export const verifyAmoNotes = (notes: string): void => {
  *
  * @param bytes Source ZIP from the same release.
  * @param version Selected package version.
- * @param requireNotes Whether this is a new Firefox submission.
  *
  * @returns Reviewer instructions, empty when the archive has none.
  *
  * @throws If the source is incomplete or belongs to another version.
  */
-export const verifySource = (bytes: Buffer, version: string, requireNotes: boolean): string => {
+export const verifySource = (bytes: Buffer, version: string): string => {
     const zip = new AdmZip(bytes);
     const missing = SOURCE_REQUIRED_FILES.filter((file) => !zip.getEntry(file));
     if (missing.length) {
@@ -203,11 +202,5 @@ export const verifySource = (bytes: Buffer, version: string, requireNotes: boole
     if (read(pkg, 'version') !== version) {
         throw new Error('Source package version does not match the selected release');
     }
-    const notes = zip.getEntry(AMO_REVIEW_NOTES_PATH) ? zip.readAsText(AMO_REVIEW_NOTES_PATH) : '';
-    if (requireNotes && !notes.trim()) {
-        throw new Error(
-            `Source has no ${AMO_REVIEW_NOTES_PATH}; use the Developer Hub for this release`,
-        );
-    }
-    return notes;
+    return zip.getEntry(AMO_REVIEW_NOTES_PATH) ? zip.readAsText(AMO_REVIEW_NOTES_PATH) : '';
 };

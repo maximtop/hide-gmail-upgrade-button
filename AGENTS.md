@@ -6,8 +6,11 @@ Build commands, structure and environment setup live in [DEVELOPMENT.md](DEVELOP
 
 [What it does](README.md#what-it-does) lists the supported sites, controls and
 optional grants. The first paragraph of the [Firefox reviewer guide](docs/AMO_REVIEW.md)
-lists the hidden controls for Mozilla, and its test steps check them. Keep both files
-current whenever coverage changes.
+lists the hidden controls for Mozilla, and its test steps check them. "Page markup in memory"
+in [PRIVACY.md](PRIVACY.md), the single purpose text and the certification notes in
+[STORE_LISTING.md](docs/store/STORE_LISTING.md) and the options of the
+[report form](.github/ISSUE_TEMPLATE/button-came-back.yml) name them too. Keep all of these
+files current whenever coverage changes.
 
 The background is the only writer of button choices in `chrome.storage.local`.
 The popup keeps a separate display cache and the choice that its common switch

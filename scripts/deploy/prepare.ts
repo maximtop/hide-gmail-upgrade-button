@@ -172,13 +172,14 @@ export const prepare = (env: NodeJS.ProcessEnv = process.env): void => {
         '--repo', repository, '--dir', STORE_UPLOAD_DIRECTORY, ...patterns,
     ]);
     const checksums = readFileSync(path.join(STORE_UPLOAD_DIRECTORY, CHECKSUMS_FILE), 'utf8');
-    assets.forEach((asset) => {
-        verifyChecksum(asset, readFileSync(path.join(STORE_UPLOAD_DIRECTORY, asset)), checksums);
-    });
-    verifyManifest(readFileSync(path.join(STORE_UPLOAD_DIRECTORY, archive)), version, browser);
+    const readVerified = (asset: string): Buffer => {
+        const bytes = readFileSync(path.join(STORE_UPLOAD_DIRECTORY, asset));
+        verifyChecksum(asset, bytes, checksums);
+        return bytes;
+    };
+    verifyManifest(readVerified(archive), version, browser);
     if (store === Store.Firefox) {
-        const sourceBytes = readFileSync(path.join(STORE_UPLOAD_DIRECTORY, source));
-        const instructions = verifySource(sourceBytes, version, false);
+        const instructions = verifySource(readVerified(source), version);
         // Empty notes mark a release source without reviewer instructions; preflight refuses to
         // submit a new version with them.
         const notes = instructions.trim() ? approvalNotes(repository, release.tagName) : '';
