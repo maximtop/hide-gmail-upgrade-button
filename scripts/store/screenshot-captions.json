@@ -4,19 +4,11 @@
             "Hide the Upgrade button",
             "In Gmail, Google Drive, Docs, Sheets and Slides"
         ],
-        "choose": [
-            "A switch for every button",
-            "Changes apply at once, even in open tabs"
-        ],
-        "places": [
-            "See what it hides, and where",
+        "optional": [
             "Calendar and YouTube only if you allow it"
         ],
-        "private": [
-            "Nothing leaves your browser",
-            "No analytics",
-            "No network requests",
-            "Open source"
+        "choose": [
+            "A switch for every button"
         ]
     },
     "ru": {
@@ -24,19 +16,11 @@
             "Скройте кнопку Upgrade",
             "В Gmail, Google Диске, Документах, Таблицах и Презентациях"
         ],
-        "choose": [
-            "У каждой кнопки свой переключатель",
-            "Изменения видны сразу, даже в открытых вкладках"
-        ],
-        "places": [
-            "Посмотрите, что и где скрыто",
+        "optional": [
             "Календарь и YouTube — только с вашего разрешения"
         ],
-        "private": [
-            "Всё остаётся в браузере",
-            "Без аналитики",
-            "Без сетевых запросов",
-            "Открытый исходный код"
+        "choose": [
+            "У каждой кнопки свой переключатель"
         ]
     },
     "de": {
@@ -44,19 +28,11 @@
             "Schaltfläche Upgrade ausblenden",
             "In Gmail, Google Drive, Docs, Sheets und Präsentationen"
         ],
-        "choose": [
-            "Ein Schalter für jede Schaltfläche",
-            "Änderungen gelten sofort, auch in offenen Tabs"
-        ],
-        "places": [
-            "Sehen Sie, was wo ausgeblendet wird",
+        "optional": [
             "Kalender und YouTube nur mit Ihrer Erlaubnis"
         ],
-        "private": [
-            "Nichts verlässt Ihren Browser",
-            "Keine Analysedienste",
-            "Keine Netzwerkanfragen",
-            "Open Source"
+        "choose": [
+            "Ein Schalter für jede Schaltfläche"
         ]
     },
     "fr": {
@@ -64,19 +40,11 @@
             "Masquez le bouton Upgrade",
             "Dans Gmail, Google Drive, Docs, Sheets et Slides"
         ],
-        "choose": [
-            "Un interrupteur par bouton",
-            "Effet immédiat, même dans les onglets déjà ouverts"
-        ],
-        "places": [
-            "Voyez ce qui est masqué, et où",
+        "optional": [
             "Dans Agenda et sur YouTube, uniquement avec votre accord"
         ],
-        "private": [
-            "Rien ne quitte votre navigateur",
-            "Aucune statistique d’utilisation",
-            "Aucune requête réseau",
-            "Open source"
+        "choose": [
+            "Un interrupteur par bouton"
         ]
     },
     "es": {
@@ -84,19 +52,11 @@
             "Oculta el botón Upgrade",
             "En Gmail, Google Drive, Documentos, Hojas de cálculo y Presentaciones"
         ],
-        "choose": [
-            "Un interruptor para cada botón",
-            "Cambios al instante, incluso en las pestañas ya abiertas"
-        ],
-        "places": [
-            "Mira qué se oculta y dónde",
+        "optional": [
             "En Calendar y YouTube, solo con tu permiso"
         ],
-        "private": [
-            "Nada sale de tu navegador",
-            "Sin estadísticas de uso",
-            "Sin solicitudes de red",
-            "Código abierto"
+        "choose": [
+            "Un interruptor para cada botón"
         ]
     },
     "es_419": {
@@ -104,19 +64,11 @@
             "Oculta el botón Upgrade",
             "En Gmail, Google Drive, Documentos, Hojas de cálculo y Presentaciones"
         ],
-        "choose": [
-            "Un interruptor para cada botón",
-            "Cambios al instante, incluso en las pestañas ya abiertas"
-        ],
-        "places": [
-            "Mira qué se oculta y dónde",
+        "optional": [
             "En Calendario y YouTube, solo con tu permiso"
         ],
-        "private": [
-            "Nada sale de tu navegador",
-            "Sin análisis de uso",
-            "Sin solicitudes de red",
-            "Código abierto"
+        "choose": [
+            "Un interruptor para cada botón"
         ]
     },
     "it": {
@@ -124,19 +76,11 @@
             "Nascondi il pulsante Upgrade",
             "In Gmail, Google Drive, Documenti, Fogli e Presentazioni"
         ],
-        "choose": [
-            "Un interruttore per ogni pulsante",
-            "Modifiche immediate, anche nelle schede già aperte"
-        ],
-        "places": [
-            "Vedi cosa viene nascosto e dove",
+        "optional": [
             "In Calendar e su YouTube, solo con il tuo permesso"
         ],
-        "private": [
-            "Nulla esce dal tuo browser",
-            "Nessuna analisi dei dati",
-            "Nessuna richiesta di rete",
-            "Open source"
+        "choose": [
+            "Un interruttore per ogni pulsante"
         ]
     },
     "pt_BR": {
@@ -144,19 +88,11 @@
             "Oculte o botão Upgrade",
             "No Gmail, Google Drive, Docs, Planilhas e Slides"
         ],
-        "choose": [
-            "Um interruptor para cada botão",
-            "As mudanças valem na hora, até nas abas já abertas"
-        ],
-        "places": [
-            "Veja o que fica oculto e onde",
+        "optional": [
             "Agenda e YouTube, só com a sua permissão"
         ],
-        "private": [
-            "Nada sai do seu navegador",
-            "Sem ferramentas de análise",
-            "Sem solicitações de rede",
-            "Código aberto"
+        "choose": [
+            "Um interruptor para cada botão"
         ]
     },
     "pt_PT": {
@@ -164,19 +100,11 @@
             "Oculte o botão Upgrade",
             "No Gmail, Google Drive, Docs, Sheets e Slides"
         ],
-        "choose": [
-            "Um interruptor para cada botão",
-            "As alterações são imediatas, mesmo nos separadores abertos"
-        ],
-        "places": [
-            "Veja o que fica oculto e onde",
+        "optional": [
             "Calendário e YouTube, só com a sua autorização"
         ],
-        "private": [
-            "Nada sai do seu navegador",
-            "Sem ferramentas de análise",
-            "Sem pedidos de rede",
-            "Código aberto"
+        "choose": [
+            "Um interruptor para cada botão"
         ]
     },
     "nl": {
@@ -184,19 +112,11 @@
             "Verberg de knop Upgrade",
             "In Gmail, Google Drive, Documenten, Spreadsheets en Presentaties"
         ],
-        "choose": [
-            "Voor elke knop een schakelaar",
-            "Wijzigingen zijn meteen zichtbaar, ook in open tabbladen"
-        ],
-        "places": [
-            "Bekijk wat er verdwijnt, en waar",
+        "optional": [
             "Agenda en YouTube alleen met toestemming"
         ],
-        "private": [
-            "Niets verlaat de browser",
-            "Geen analytics",
-            "Geen netwerkverzoeken",
-            "Open source"
+        "choose": [
+            "Voor elke knop een schakelaar"
         ]
     },
     "da": {
@@ -204,19 +124,11 @@
             "Skjul knappen Upgrade",
             "I Gmail, Google Drev, Docs, Sheets og Slides"
         ],
-        "choose": [
-            "En kontakt til hver knap",
-            "Ændringer gælder straks, også i åbne faner"
-        ],
-        "places": [
-            "Se, hvad der skjules, og hvor",
+        "optional": [
             "Kalender og YouTube kun med din tilladelse"
         ],
-        "private": [
-            "Intet forlader din browser",
-            "Ingen analyseværktøjer",
-            "Ingen netværksanmodninger",
-            "Åben kildekode"
+        "choose": [
+            "En kontakt til hver knap"
         ]
     },
     "sv": {
@@ -224,19 +136,11 @@
             "Dölj knappen Upgrade",
             "I Gmail, Google Drive, Dokument, Kalkylark och Presentationer"
         ],
-        "choose": [
-            "Eget reglage för varje knapp",
-            "Ändringar gäller direkt, även i öppna flikar"
-        ],
-        "places": [
-            "Se vad som döljs och var",
+        "optional": [
             "Kalender och YouTube bara om du tillåter det"
         ],
-        "private": [
-            "Inget lämnar din webbläsare",
-            "Inga analysverktyg",
-            "Inga nätverksanrop",
-            "Öppen källkod"
+        "choose": [
+            "Eget reglage för varje knapp"
         ]
     },
     "nb": {
@@ -244,19 +148,11 @@
             "Skjul knappen Upgrade",
             "I Gmail, Google Disk, Dokumenter, Regneark og Presentasjoner"
         ],
-        "choose": [
-            "Egen bryter for hver knapp",
-            "Endringer gjelder umiddelbart, også i åpne faner"
-        ],
-        "places": [
-            "Se hva som skjules, og hvor",
+        "optional": [
             "Kalender og YouTube bare hvis du tillater det"
         ],
-        "private": [
-            "Ingenting forlater nettleseren",
-            "Ingen analyseverktøy",
-            "Ingen nettverksforespørsler",
-            "Åpen kildekode"
+        "choose": [
+            "Egen bryter for hver knapp"
         ]
     },
     "fi": {
@@ -264,19 +160,11 @@
             "Piilota Upgrade näkyvistä",
             "Gmailissa, Google Drivessa, Docsissa, Sheetsissä ja Slidesissa"
         ],
-        "choose": [
-            "Oma kytkin joka painikkeelle",
-            "Muutokset näkyvät heti, myös avoimilla välilehdillä"
-        ],
-        "places": [
-            "Katso, mitä piilotetaan ja missä",
+        "optional": [
             "Kalenterissa ja YouTubessa vain luvallasi"
         ],
-        "private": [
-            "Kaikki pysyy selaimessasi",
-            "Ei analytiikkaa",
-            "Ei verkkopyyntöjä",
-            "Avoin lähdekoodi"
+        "choose": [
+            "Oma kytkin joka painikkeelle"
         ]
     },
     "pl": {
@@ -284,19 +172,11 @@
             "Ukryj przycisk Upgrade",
             "W Gmailu, na Dysku Google oraz w Dokumentach, Arkuszach i Prezentacjach"
         ],
-        "choose": [
-            "Każdy przycisk ma swój przełącznik",
-            "Zmiany widać od razu, także na otwartych kartach"
-        ],
-        "places": [
-            "Zobacz, co i gdzie znika",
+        "optional": [
             "Kalendarz i YouTube tylko za Twoją zgodą"
         ],
-        "private": [
-            "Nic nie opuszcza przeglądarki",
-            "Bez analityki",
-            "Bez żądań sieciowych",
-            "Otwarty kod źródłowy"
+        "choose": [
+            "Każdy przycisk ma swój przełącznik"
         ]
     },
     "cs": {
@@ -304,19 +184,11 @@
             "Skryjte tlačítko Upgrade",
             "V Gmailu, na Disku Google, v Dokumentech, Tabulkách a Prezentacích"
         ],
-        "choose": [
-            "Každé tlačítko má svůj přepínač",
-            "Změny se projeví hned, i na otevřených kartách"
-        ],
-        "places": [
-            "Podívejte se, co se kde skryje",
+        "optional": [
             "Kalendář a YouTube jen s vaším svolením"
         ],
-        "private": [
-            "Nic neopustí váš prohlížeč",
-            "Žádná analytika",
-            "Žádné síťové požadavky",
-            "Otevřený zdrojový kód"
+        "choose": [
+            "Každé tlačítko má svůj přepínač"
         ]
     },
     "sk": {
@@ -324,19 +196,11 @@
             "Skryte tlačidlo Upgrade",
             "V Gmaile, na Disku Google a v Dokumentoch, Tabuľkách a Prezentáciách"
         ],
-        "choose": [
-            "Každé tlačidlo má svoj prepínač",
-            "Zmeny sa prejavia hneď, aj v otvorených kartách"
-        ],
-        "places": [
-            "Pozrite sa, čo sa kde skryje",
+        "optional": [
             "Kalendár a YouTube len s vaším súhlasom"
         ],
-        "private": [
-            "Nič neopustí váš prehliadač",
-            "Žiadna analytika",
-            "Žiadne sieťové požiadavky",
-            "Otvorený zdrojový kód"
+        "choose": [
+            "Každé tlačidlo má svoj prepínač"
         ]
     },
     "hu": {
@@ -344,19 +208,11 @@
             "Rejtse el az Upgrade gombot",
             "Gmail, Google Drive, Dokumentumok, Táblázatok és Diák"
         ],
-        "choose": [
-            "Külön kapcsoló minden gombhoz",
-            "A módosítások azonnal életbe lépnek, a nyitott lapokon is"
-        ],
-        "places": [
-            "Nézze meg, mi tűnik el, és honnan",
+        "optional": [
             "A Naptárban és a YouTube-on csak az Ön engedélyével"
         ],
-        "private": [
-            "Semmi sem hagyja el a böngészőt",
-            "Nincs analitika",
-            "Nincsenek hálózati kérések",
-            "Nyílt forráskód"
+        "choose": [
+            "Külön kapcsoló minden gombhoz"
         ]
     },
     "ro": {
@@ -364,19 +220,11 @@
             "Ascunde butonul Upgrade",
             "În Gmail, Google Drive, Documente, Foi de calcul și Prezentări"
         ],
-        "choose": [
-            "Fiecare buton cu comutatorul lui",
-            "Modificările se aplică imediat, chiar și în filele deschise"
-        ],
-        "places": [
-            "Vezi ce ascunde și unde",
+        "optional": [
             "În Calendar și pe YouTube, doar cu permisiunea ta"
         ],
-        "private": [
-            "Nimic nu iese din browserul tău",
-            "Fără instrumente de analiză",
-            "Fără solicitări de rețea",
-            "Cod sursă deschis"
+        "choose": [
+            "Fiecare buton cu comutatorul lui"
         ]
     },
     "bg": {
@@ -384,19 +232,11 @@
             "Скрийте бутона Upgrade",
             "В Gmail, Google Диск, Документи, Таблици и Презентации"
         ],
-        "choose": [
-            "Превключвател за всеки бутон",
-            "Промените се виждат веднага, дори в отворените раздели"
-        ],
-        "places": [
-            "Вижте какво се скрива и къде",
+        "optional": [
             "Календар и YouTube – само с ваше разрешение"
         ],
-        "private": [
-            "Всичко остава в браузъра ви",
-            "Без инструменти за анализ",
-            "Без мрежови заявки",
-            "Отворен код"
+        "choose": [
+            "Превключвател за всеки бутон"
         ]
     },
     "el": {
@@ -404,19 +244,11 @@
             "Κρύψτε το κουμπί Upgrade",
             "Σε Gmail, Google Drive, Έγγραφα, Υπολογιστικά φύλλα και Παρουσιάσεις"
         ],
-        "choose": [
-            "Ένας διακόπτης για κάθε κουμπί",
-            "Οι αλλαγές ισχύουν αμέσως, ακόμη και σε ανοιχτές καρτέλες"
-        ],
-        "places": [
-            "Δείτε τι κρύβει και πού",
+        "optional": [
             "Ημερολόγιο και YouTube μόνο με την άδειά σας"
         ],
-        "private": [
-            "Όλα μένουν στο πρόγραμμα περιήγησης",
-            "Χωρίς εργαλεία ανάλυσης",
-            "Χωρίς αιτήματα δικτύου",
-            "Ανοιχτός κώδικας"
+        "choose": [
+            "Ένας διακόπτης για κάθε κουμπί"
         ]
     },
     "uk": {
@@ -424,19 +256,11 @@
             "Приховайте кнопку Upgrade",
             "У Gmail, Google Диску, Документах, Таблицях і Презентаціях"
         ],
-        "choose": [
-            "Кожна кнопка має свій перемикач",
-            "Зміни видно одразу, навіть у відкритих вкладках"
-        ],
-        "places": [
-            "Подивіться, що й де приховано",
+        "optional": [
             "Календар і YouTube — лише з вашого дозволу"
         ],
-        "private": [
-            "Усе залишається в браузері",
-            "Без аналітики",
-            "Без мережевих запитів",
-            "Відкритий код"
+        "choose": [
+            "Кожна кнопка має свій перемикач"
         ]
     },
     "hr": {
@@ -444,19 +268,11 @@
             "Sakrijte gumb Upgrade",
             "U Gmailu, na Google disku te u Dokumentima, Tablicama i Prezentacijama"
         ],
-        "choose": [
-            "Svaki gumb ima svoj prekidač",
-            "Promjene vrijede odmah, čak i na otvorenim karticama"
-        ],
-        "places": [
-            "Pogledajte što se skriva i gdje",
+        "optional": [
             "Kalendar i YouTube samo uz vaše dopuštenje"
         ],
-        "private": [
-            "Ništa ne napušta vaš preglednik",
-            "Bez analitike",
-            "Bez mrežnih zahtjeva",
-            "Otvoreni kod"
+        "choose": [
+            "Svaki gumb ima svoj prekidač"
         ]
     },
     "sl": {
@@ -464,19 +280,11 @@
             "Skrijte gumb Upgrade",
             "V Gmailu, Google Drivu, Dokumentih, Preglednicah in Predstavitvah"
         ],
-        "choose": [
-            "Vsak gumb ima svoje stikalo",
-            "Spremembe veljajo takoj, tudi v odprtih zavihkih"
-        ],
-        "places": [
-            "Poglejte, kaj se skrije in kje",
+        "optional": [
             "Koledar in YouTube le z vašim dovoljenjem"
         ],
-        "private": [
-            "Nič ne zapusti vašega brskalnika",
-            "Brez analitike",
-            "Brez omrežnih zahtev",
-            "Odprta koda"
+        "choose": [
+            "Vsak gumb ima svoje stikalo"
         ]
     },
     "sr": {
@@ -484,19 +292,11 @@
             "Сакријте дугме Upgrade",
             "У Gmail-у, Google диску, Документима, Табелама и Презентацијама"
         ],
-        "choose": [
-            "Прекидач за свако дугме",
-            "Промене се виде одмах, чак и на отвореним картицама"
-        ],
-        "places": [
-            "Погледајте шта се скрива и где",
+        "optional": [
             "Календар и YouTube само уз вашу дозволу"
         ],
-        "private": [
-            "Све остаје у вашем прегледачу",
-            "Без аналитике",
-            "Без мрежних захтева",
-            "Отворени код"
+        "choose": [
+            "Прекидач за свако дугме"
         ]
     },
     "lt": {
@@ -504,19 +304,11 @@
             "Paslėpkite mygtuką Upgrade",
             "„Gmail“, „Google“ diskas, Dokumentai, Skaičiuoklės ir Skaidrės"
         ],
-        "choose": [
-            "Jungiklis kiekvienam mygtukui",
-            "Pakeitimai taikomi iškart, net ir atidarytuose skirtukuose"
-        ],
-        "places": [
-            "Pažiūrėkite, kas ir kur paslepiama",
+        "optional": [
             "Kalendorius ir „YouTube“ – tik jums leidus"
         ],
-        "private": [
-            "Viskas lieka jūsų naršyklėje",
-            "Jokios analitikos",
-            "Jokių tinklo užklausų",
-            "Atvirasis kodas"
+        "choose": [
+            "Jungiklis kiekvienam mygtukui"
         ]
     },
     "tr": {
@@ -524,19 +316,11 @@
             "Upgrade düğmesini gizleyin",
             "Gmail, Google Drive, Dokümanlar, E‑Tablolar ve Slaytlar’da"
         ],
-        "choose": [
-            "Her düğmeye ayrı anahtar",
-            "Değişiklikler açık sekmelerde bile anında uygulanır"
-        ],
-        "places": [
-            "Neyin nerede gizlendiğini görün",
+        "optional": [
             "Takvim ve YouTube’da yalnızca sizin izninizle"
         ],
-        "private": [
-            "Her şey tarayıcınızda kalır",
-            "Kullanım analizi yok",
-            "Ağ isteği yok",
-            "Açık kaynaklı"
+        "choose": [
+            "Her düğmeye ayrı anahtar"
         ]
     },
     "ar": {
@@ -544,19 +328,11 @@
             "أخفِ زر Upgrade",
             "في Gmail وGoogle Drive والمستندات وجداول البيانات والعروض التقديمية"
         ],
-        "choose": [
-            "مفتاح لكل زر",
-            "تسري التغييرات فورًا، حتى في علامات التبويب المفتوحة"
-        ],
-        "places": [
-            "اعرف ماذا تخفي الإضافة وأين",
+        "optional": [
             "التقويم وYouTube بإذنك فقط"
         ],
-        "private": [
-            "لا شيء يغادر متصفحك",
-            "بلا تحليلات",
-            "بلا طلبات شبكة",
-            "مفتوحة المصدر"
+        "choose": [
+            "مفتاح لكل زر"
         ]
     },
     "he": {
@@ -564,19 +340,11 @@
             "הסתירו את הכפתור Upgrade",
             "ב‑Gmail, ב‑Google Drive, ב‑Docs, ב‑Sheets וב‑Slides"
         ],
-        "choose": [
-            "מתג לכל כפתור",
-            "השינויים חלים מיד, גם בכרטיסיות פתוחות"
-        ],
-        "places": [
-            "ראו מה התוסף מסתיר ואיפה",
+        "optional": [
             "ביומן וב‑YouTube רק אם תאשרו"
         ],
-        "private": [
-            "שום דבר לא יוצא מהדפדפן שלכם",
-            "בלי ניתוח נתוני שימוש",
-            "בלי בקשות רשת",
-            "קוד פתוח"
+        "choose": [
+            "מתג לכל כפתור"
         ]
     },
     "fa": {
@@ -584,19 +352,11 @@
             "دکمهٔ Upgrade را پنهان کنید",
             "در Gmail،‏ Google Drive، سندنگار، کاربرگ‌نگار و اسلایدنگار"
         ],
-        "choose": [
-            "برای هر دکمه یک کلید",
-            "تغییرات بلافاصله اعمال می‌شوند، حتی در زبانه‌های باز"
-        ],
-        "places": [
-            "ببینید چه چیزی کجا پنهان می‌شود",
+        "optional": [
             "تقویم و YouTube فقط با اجازهٔ شما"
         ],
-        "private": [
-            "هیچ‌چیز از مرورگرتان خارج نمی‌شود",
-            "بدون تحلیل آماری",
-            "بدون درخواست شبکه",
-            "متن‌باز"
+        "choose": [
+            "برای هر دکمه یک کلید"
         ]
     },
     "hi": {
@@ -604,19 +364,11 @@
             "Upgrade बटन छिपाएँ",
             "Gmail, Google Drive, Docs, Sheets और Slides में"
         ],
-        "choose": [
-            "हर बटन का अपना स्विच",
-            "बदलाव तुरंत लागू होते हैं, खुले हुए टैब में भी"
-        ],
-        "places": [
-            "देखें क्या छिपता है और कहाँ",
+        "optional": [
             "Calendar और YouTube पर सिर्फ़ आपकी अनुमति से"
         ],
-        "private": [
-            "ब्राउज़र से कुछ भी बाहर नहीं जाता",
-            "कोई एनालिटिक्स नहीं",
-            "कोई नेटवर्क अनुरोध नहीं",
-            "ओपन सोर्स"
+        "choose": [
+            "हर बटन का अपना स्विच"
         ]
     },
     "th": {
@@ -624,19 +376,11 @@
             "ซ่อนปุ่ม Upgrade",
             "ใน Gmail, Google ไดรฟ์, เอกสาร, ชีต และสไลด์"
         ],
-        "choose": [
-            "มีสวิตช์แยกทุกปุ่ม",
-            "เปลี่ยนแล้วมีผลทันที แม้ในแท็บที่เปิดอยู่"
-        ],
-        "places": [
-            "ดูได้ว่าซ่อนอะไร และที่ไหนบ้าง",
+        "optional": [
             "ปฏิทินและ YouTube เฉพาะเมื่อคุณอนุญาต"
         ],
-        "private": [
-            "ข้อมูลไม่ออกไปไหน อยู่แค่ในเบราว์เซอร์",
-            "ไม่วิเคราะห์ข้อมูลการใช้งาน",
-            "ไม่ส่งคำขอผ่านเครือข่าย",
-            "โอเพนซอร์ส"
+        "choose": [
+            "มีสวิตช์แยกทุกปุ่ม"
         ]
     },
     "id": {
@@ -644,19 +388,11 @@
             "Sembunyikan tombol Upgrade",
             "Di Gmail, Google Drive, Dokumen, Spreadsheet, dan Slide"
         ],
-        "choose": [
-            "Satu sakelar untuk tiap tombol",
-            "Perubahan langsung berlaku, bahkan di tab yang sudah terbuka"
-        ],
-        "places": [
-            "Lihat apa yang disembunyikan dan di mana",
+        "optional": [
             "Kalender dan YouTube hanya dengan izin Anda"
         ],
-        "private": [
-            "Semua data tetap di browser Anda",
-            "Tanpa analitik",
-            "Tanpa permintaan jaringan",
-            "Open source"
+        "choose": [
+            "Satu sakelar untuk tiap tombol"
         ]
     },
     "fil": {
@@ -664,19 +400,11 @@
             "Itago ang button na Upgrade",
             "Sa Gmail, Google Drive, Docs, Sheets, at Slides"
         ],
-        "choose": [
-            "May switch ang bawat button",
-            "Epektibo agad ang mga pagbabago, kahit sa mga bukas na tab"
-        ],
-        "places": [
-            "Tingnan kung ano ang itinatago at saan",
+        "optional": [
             "Sa Calendar at YouTube, kung papayagan mo lang"
         ],
-        "private": [
-            "Nasa browser mo lang ang lahat",
-            "Walang analytics",
-            "Walang network request",
-            "Open source"
+        "choose": [
+            "May switch ang bawat button"
         ]
     },
     "vi": {
@@ -684,19 +412,11 @@
             "Ẩn nút Upgrade",
             "Trong Gmail, Google Drive, Tài liệu, Trang tính và Trang trình bày"
         ],
-        "choose": [
-            "Mỗi nút một công tắc",
-            "Thay đổi có hiệu lực ngay, kể cả trong các thẻ đang mở"
-        ],
-        "places": [
-            "Xem tiện ích ẩn gì, ở đâu",
+        "optional": [
             "Chỉ ẩn trên Lịch và YouTube khi bạn cho phép"
         ],
-        "private": [
-            "Dữ liệu không rời khỏi trình duyệt",
-            "Không dùng công cụ phân tích",
-            "Không gửi yêu cầu mạng",
-            "Mã nguồn mở"
+        "choose": [
+            "Mỗi nút một công tắc"
         ]
     },
     "ja": {
@@ -704,19 +424,11 @@
             "Upgrade ボタンを非表示に",
             "Gmail、Google ドライブ、ドキュメント、スプレッドシート、スライドに対応"
         ],
-        "choose": [
-            "ボタンごとにオン・オフ",
-            "変更は開いているタブにもすぐに反映"
-        ],
-        "places": [
-            "何がどこで非表示かわかる",
+        "optional": [
             "YouTube とカレンダーは、許可したときだけ"
         ],
-        "private": [
-            "すべてブラウザ内で完結",
-            "アナリティクスなし",
-            "外部への通信なし",
-            "オープンソース"
+        "choose": [
+            "ボタンごとにオン・オフ"
         ]
     },
     "ko": {
@@ -724,19 +436,11 @@
             "Upgrade 버튼 숨기기",
             "Gmail, Google Drive, Docs, Sheets, Slides에서"
         ],
-        "choose": [
-            "버튼마다 스위치 하나씩",
-            "설정을 바꾸면 열려 있는 탭에도 바로 적용"
-        ],
-        "places": [
-            "어디서 무엇을 숨기는지 한눈에",
+        "optional": [
             "Calendar와 YouTube는 허용한 경우에만"
         ],
-        "private": [
-            "데이터는 브라우저 안에만",
-            "분석 도구 없음",
-            "네트워크 요청 없음",
-            "오픈 소스"
+        "choose": [
+            "버튼마다 스위치 하나씩"
         ]
     },
     "zh_CN": {
@@ -744,19 +448,11 @@
             "隐藏 Upgrade 按钮",
             "适用于 Gmail、Google 云端硬盘、文档、表格和幻灯片"
         ],
-        "choose": [
-            "每个按钮一个开关",
-            "更改立即生效，已打开的标签页也一样"
-        ],
-        "places": [
-            "哪里隐藏了什么，一眼就能看清楚",
+        "optional": [
             "经您允许，才会在日历和 YouTube 中生效"
         ],
-        "private": [
-            "数据不离开浏览器",
-            "无数据分析",
-            "无网络请求",
-            "开放源代码"
+        "choose": [
+            "每个按钮一个开关"
         ]
     },
     "zh_TW": {
@@ -764,19 +460,11 @@
             "隱藏 Upgrade 按鈕",
             "適用於 Gmail、Google 雲端硬碟、文件、試算表和簡報"
         ],
-        "choose": [
-            "每個按鈕一個開關",
-            "變更立即生效，已開啟的分頁也一樣"
-        ],
-        "places": [
-            "哪裡隱藏了什麼，一眼就能看清楚",
+        "optional": [
             "經您允許，才會在日曆和 YouTube 中生效"
         ],
-        "private": [
-            "資料不離開瀏覽器",
-            "不進行數據分析",
-            "不發出網路要求",
-            "開放原始碼"
+        "choose": [
+            "每個按鈕一個開關"
         ]
     },
     "ca": {
@@ -784,19 +472,11 @@
             "Amaga el botó Upgrade",
             "A Gmail, Google Drive, Documents, Fulls de càlcul i Presentacions"
         ],
-        "choose": [
-            "Un interruptor per a cada botó",
-            "Canvis a l’instant, fins i tot a les pestanyes ja obertes"
-        ],
-        "places": [
-            "Mira què s’amaga i on",
+        "optional": [
             "A Calendar i YouTube, només amb el teu permís"
         ],
-        "private": [
-            "Res no surt del navegador",
-            "Sense estadístiques d’ús",
-            "Sense sol·licituds de xarxa",
-            "Codi obert"
+        "choose": [
+            "Un interruptor per a cada botó"
         ]
     }
 }

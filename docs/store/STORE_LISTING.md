@@ -98,8 +98,16 @@ independence from Google and omit the repeated brand list.
   `AMO_APPROVAL_NOTES_SUMMARY` in `scripts/deploy/constants.ts`. The release
   source archive must also contain the matching [reviewer instructions](../AMO_REVIEW.md).
 - Use the four English 1280×800 screenshots as AMO's one shared image set and
-  localize their descriptions in the listing with the captions from
-  `scripts/store/screenshot-captions.json`.
+  localize their descriptions in the listing with the text drawn on them.
+  `captions` below is `scripts/store/screenshot-captions.json` and `messages` is
+  `src/_locales/<locale>/messages.json`:
+
+  | Screenshot | Heading | Second line |
+  | --- | --- | --- |
+  | 1 | `captions`: `hide.0` | `captions`: `hide.1` |
+  | 2 | `captions`: `hide.0`, naming Ask YouTube instead of Upgrade | `captions`: `optional.0` |
+  | 3 | `captions`: `hide.0`, naming Ask Gemini instead of Upgrade | `messages`: `popup_drive`, then ": Ask Gemini, Suggest file moves, Catch up" |
+  | 4 | `captions`: `choose.0` | `messages`: `onboarding_privacy_text`, without the final full stop |
 
 ## Edge Add-ons
 

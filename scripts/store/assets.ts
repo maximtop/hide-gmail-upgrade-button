@@ -5,6 +5,8 @@
  *
  * Sizes follow the Chrome Web Store: screenshots 1280x800, small tile 440x280, marquee 1400x560. Edge and AMO
  * accept the same screenshots.
+ *
+ * `pnpm store:assets en de` draws only the given languages.
  */
 
 import { execFile } from 'node:child_process';
@@ -54,7 +56,7 @@ const SHEET = {
 /**
  * How many copies of Chrome draw at the same time.
  */
-const WORKERS = 4;
+const WORKERS = Math.max(1, Math.floor(os.availableParallelism() / 2));
 
 /**
  * Time the page may spend on its own work before the picture is taken. Chrome
@@ -167,7 +169,10 @@ const main = async (): Promise<void> => {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'store-assets-'));
     try {
         fs.cpSync(BUILD_DIR, directory, { recursive: true });
-        const locales = Object.keys(captions) as Locale[];
+        const requested = process.argv.slice(2);
+        const locales = (Object.keys(captions) as Locale[]).filter((locale) => {
+            return requested.length === 0 || requested.includes(locale);
+        });
         await Promise.all(Array.from({ length: WORKERS }, async () => {
             for (let locale = locales.shift(); locale; locale = locales.shift()) {
                 const sheet = await draw(chrome, writeSheet(directory, locale));
