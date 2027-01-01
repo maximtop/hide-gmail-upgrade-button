@@ -2,10 +2,11 @@
 <html>
 <!--
     The pictures of the store pages, one below the other. `pnpm store:assets` puts the texts of one language and
-    the built popup into `window.picture`, lets Chrome draw the sheet and cuts it: see assets.ts for the sizes.
+    the built popup into `window.picture`, lets Chrome draw the sheet and cuts it: the sizes come from sheet.ts.
 
     A screenshot is a caption over a page that reaches the other three edges. The pages are invented and stay
-    in English, like the names of the buttons. Only what the extension hides has a colour of its own.
+    in English, like the names of the buttons. Among the controls of a page, only those that the extension hides
+    have a colour of their own.
 -->
 <head>
     <meta charset="utf-8">
@@ -18,6 +19,27 @@
             --page-muted: #6b7583;
             --page-rule: #e4e8ec;
             --page-field: #edf0f3;
+        }
+
+        /* At the size of a heading the system font of macOS falls back to thin Arabic letters. Only Arabic letters
+           and the joiners between them come from here, so names in Latin letters look like everywhere else. */
+        @font-face {
+            font-family: "Arabic letters";
+            font-weight: 400;
+            src: local("Tahoma");
+            unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF;
+        }
+
+        @font-face {
+            font-family: "Arabic letters";
+            font-weight: 700;
+            src: local("Tahoma Bold"), local("Tahoma-Bold");
+            unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF;
+        }
+
+        main:lang(ar),
+        main:lang(fa) {
+            font-family: "Arabic letters", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
 
         section {
@@ -33,8 +55,8 @@
         .shot {
             display: grid;
             grid-template: 172px minmax(0, 1fr) / minmax(0, 1fr);
-            width: 1280px;
-            height: 800px;
+            width: var(--screenshot-width);
+            height: var(--screenshot-height);
         }
 
         .band {
@@ -432,8 +454,8 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            width: 440px;
-            height: 280px;
+            width: var(--small-tile-width);
+            height: var(--small-tile-height);
             padding-inline: 36px;
         }
 
@@ -458,8 +480,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            width: 1400px;
-            height: 560px;
+            width: var(--marquee-tile-width);
+            height: var(--marquee-tile-height);
             text-align: center;
         }
 
@@ -521,7 +543,6 @@
         <symbol id="moves" viewBox="0 0 20 20"><path d="M2.2 5.6c0-1 .8-1.8 1.8-1.8h3.3c.5 0 .9.2 1.3.5l1.2 1.2h6.2c1 0 1.8.8 1.8 1.8v7.1c0 1-.8 1.8-1.8 1.8H4c-1 0-1.8-.8-1.8-1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.6 11h6.2M10.6 8.7l2.3 2.3-2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="back" viewBox="0 0 20 20"><path d="M16.5 10h-13M9 4.5 3.5 10 9 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="reload" viewBox="0 0 20 20"><path d="M16.2 10a6.2 6.2 0 1 1-1.9-4.5M16.4 2.6v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="mark" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0f766e"/><rect x="26" y="52" width="76" height="24" rx="12" fill="#fff"/><path d="m34 98 60-68" stroke="#0f766e" stroke-width="16" stroke-linecap="round"/><path d="m34 98 60-68" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
         <symbol id="lake" viewBox="0 0 638 316"><path fill="#c8e4e2" d="M0 0h638v316H0z"/><circle cx="452" cy="92" r="44" fill="#fbeec2"/><path d="m0 176 118-108 92 82 76-56 118 98 96-64 138 82v106H0z" fill="#86b8b4"/><path d="m0 214 96-46 118 60 142-74 122 70 160-62v154H0z" fill="#4a8784"/><path d="M0 240h638v76H0z" fill="#2b5d64"/><path d="M404 250h96M388 264h128M418 278h68" stroke="#fbeec2" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M24 296h590" stroke="#fff" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/><path d="M24 296h186" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="210" cy="296" r="9" fill="#fff"/></symbol>
     </svg>
 
@@ -550,17 +571,6 @@
                 </div>
                 <div class="half">
                     <div class="label is-now" data-message="onboarding_after"></div>
-                    <div class="page mail">
-                        <div class="top">
-                            <svg width="40" height="40"><use href="#lines"/></svg>
-                            <span class="product">Gmail</span>
-                            <span class="search"><svg width="32" height="32"><use href="#lens"/></svg><span>Search mail</span></span>
-                            <svg width="36" height="36"><use href="#apps"/></svg>
-                            <i class="face"></i>
-                        </div>
-                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>City Library</b><span><em>Your books are ready</em> – Pick them up by Friday</span><span class="push">9:41 AM</span></div>
-                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Corner Cinema</b><span><em>Two tickets for Saturday</em> – Show this email at the door</span><span class="push">8:15 AM</span></div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -597,25 +607,6 @@
                 </div>
                 <div class="half">
                     <div class="label is-now" data-message="onboarding_after"></div>
-                    <div class="page video">
-                        <div class="top">
-                            <span class="search">
-                                <span>lake sunrise</span>
-                                <i class="push"></i>
-                                <span class="go"><svg width="32" height="32"><use href="#lens"/></svg></span>
-                            </span>
-                            <span class="round"><svg width="30" height="30"><use href="#mic"/></svg></span>
-                        </div>
-                        <svg class="frame" viewBox="0 0 638 316" preserveAspectRatio="xMidYMid slice"><use href="#lake"/></svg>
-                        <h3>Sunrise at the mountain lake</h3>
-                        <div class="line">
-                            <i class="face"></i>
-                            <span>Quiet Trails</span>
-                            <i class="push"></i>
-                            <span class="action"><svg width="26" height="26"><use href="#share"/></svg>Share</span>
-                            <span class="round"><svg width="26" height="26"><use href="#more"/></svg></span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -646,26 +637,10 @@
                         <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Floor plan</span><i class="push"></i><span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Catch up</span></span><svg width="26" height="26"><use href="#more"/></svg></div>
                         <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Reading list</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
                         <div class="line"><svg width="34" height="34"><use href="#folder"/></svg><span>Garden photos</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
-                        <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Meeting notes</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
                     </div>
                 </div>
                 <div class="half">
                     <div class="label is-now" data-message="onboarding_after"></div>
-                    <div class="page files">
-                        <div class="top">
-                            <span class="search"><svg width="30" height="30"><use href="#lens"/></svg><span>Search in Drive</span></span>
-                            <i class="face"></i>
-                        </div>
-                        <h3>My Drive</h3>
-                        <div class="chips"><span class="filter">Type</span><span class="filter">People</span><span class="filter">Modified</span></div>
-                        <div class="line"><svg width="34" height="34"><use href="#sheet"/></svg><span>Budget 2027</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
-                        <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Trip to the coast</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
-                        <div class="line"><svg width="34" height="34"><use href="#folder"/></svg><span>Recipes</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
-                        <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Floor plan</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
-                        <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Reading list</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
-                        <div class="line"><svg width="34" height="34"><use href="#folder"/></svg><span>Garden photos</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
-                        <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Meeting notes</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -680,23 +655,23 @@
                     <svg width="32" height="32"><use href="#back"/></svg>
                     <svg width="32" height="32"><use href="#reload"/></svg>
                     <span class="address"><bdi>mail.google.com</bdi></span>
-                    <span class="pinned"><svg width="38" height="38"><use href="#mark"/></svg></span>
+                    <span class="pinned"><img src="assets/icons/icon-128.png" width="38" height="38" alt=""></span>
                     <svg width="32" height="32"><use href="#more"/></svg>
                 </div>
                 <div class="page mail">
-                        <div class="top">
-                            <svg width="40" height="40"><use href="#lines"/></svg>
-                            <span class="product">Gmail</span>
-                            <span class="search"><svg width="32" height="32"><use href="#lens"/></svg><span>Search mail</span></span>
-                            <svg width="36" height="36"><use href="#apps"/></svg>
-                            <i class="face"></i>
-                        </div>
-                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>City Library</b><span><em>Your books are ready</em> – Pick them up by Friday</span></div>
-                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Corner Cinema</b><span><em>Two tickets for Saturday</em> – Show this email at the door</span></div>
-                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Bike Workshop</b><span><em>Your bike is ready</em> – New brakes and a clean chain</span></div>
-                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Pottery Class</b><span><em>Spring schedule</em> – Evening groups start in March</span></div>
-                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Green Grocer</b><span><em>Order delivered</em> – Left at the front door</span></div>
-                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Train Tickets</b><span><em>Platform change</em> – Your train leaves from platform 4</span></div>
+                    <div class="top">
+                        <svg width="40" height="40"><use href="#lines"/></svg>
+                        <span class="product">Gmail</span>
+                        <span class="search"><svg width="32" height="32"><use href="#lens"/></svg><span>Search mail</span></span>
+                        <svg width="36" height="36"><use href="#apps"/></svg>
+                        <i class="face"></i>
+                    </div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>City Library</b><span><em>Your books are ready</em> – Pick them up by Friday</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Corner Cinema</b><span><em>Two tickets for Saturday</em> – Show this email at the door</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Bike Workshop</b><span><em>Your bike is ready</em> – New brakes and a clean chain</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Pottery Class</b><span><em>Spring schedule</em> – Evening groups start in March</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Green Grocer</b><span><em>Order delivered</em> – Left at the front door</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Train Tickets</b><span><em>Platform change</em> – Your train leaves from platform 4</span></div>
                 </div>
                 <div class="popup"><iframe></iframe></div>
             </div>
@@ -705,12 +680,12 @@
 
     <section class="small-tile">
         <h2>Hide Upgrade<br>Button</h2>
-        <p>Gmail, Drive &amp; YouTube</p>
+        <p>Gmail, Drive &amp; More</p>
     </section>
 
     <section class="marquee-tile">
         <h2>Hide Upgrade Button</h2>
-        <p>Gmail, Drive &amp; YouTube</p>
+        <p>Gmail, Drive &amp; More</p>
         <div class="bar">
             <svg width="40" height="40"><use href="#lines"/></svg>
             <span class="search"><svg width="32" height="32"><use href="#lens"/></svg></span>
@@ -736,17 +711,29 @@
         for (const element of document.querySelectorAll('[data-text], [data-message]')) {
             const { text, message, names } = element.dataset;
             const [name, line] = text?.split('.') ?? [];
-            // No line ends inside a word: Hungarian "YouTube-on".
             // A caption has no full stop at the end, unlike the same sentence in the extension.
-            element.textContent = (text ? captions[name][line] : messages[message])
-                .replaceAll('-', '\u2011')
-                .replace(/[.。।]$/, '');
+            const content = (text ? captions[name][line] : messages[message]).replace(/[.。।]$/, '');
             if (names) {
-                // The names of the buttons keep their order in a line that runs from right to left.
-                const list = document.createElement('bdi');
-                list.textContent = names;
-                element.append(': ', list);
+                // Service, colon and names of the buttons are one phrase, also in a line that runs from right to left.
+                const phrase = document.createElement('bdi');
+                phrase.textContent = `${content}${captions.colon[0]}${names}`;
+                element.append(phrase);
+            } else {
+                element.textContent = content;
             }
+        }
+
+        // "After" is the same page without the buttons and without a row that held only them.
+        for (const halves of document.querySelectorAll('.halves')) {
+            const [before, after] = halves.children;
+            const page = before.querySelector('.page').cloneNode(true);
+            page.querySelectorAll('.google-button').forEach((button) => button.remove());
+            for (const chips of page.querySelectorAll('.chips')) {
+                if (!chips.children.length) {
+                    chips.remove();
+                }
+            }
+            after.append(page);
         }
 
         /**

@@ -22,6 +22,7 @@ describe('captions of the store pictures', () => {
         expect(counts).toEqual({
             hide: 2,
             optional: 1,
+            colon: 1,
             choose: 1,
         });
         expect(Object.values(pictures).flat().every((line) => line.trim() !== '')).toBe(true);

@@ -5,7 +5,10 @@
             "In Gmail, Google Drive, Docs, Sheets and Slides"
         ],
         "optional": [
-            "Calendar and YouTube only if you allow it"
+            "Only if you allow access to YouTube"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "A switch for every button"
@@ -17,7 +20,10 @@
             "В Gmail, Google Диске, Документах, Таблицах и Презентациях"
         ],
         "optional": [
-            "Календарь и YouTube — только с вашего разрешения"
+            "На YouTube — только с вашего разрешения"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "У каждой кнопки свой переключатель"
@@ -29,7 +35,10 @@
             "In Gmail, Google Drive, Docs, Sheets und Präsentationen"
         ],
         "optional": [
-            "Kalender und YouTube nur mit Ihrer Erlaubnis"
+            "Auf YouTube nur mit Ihrer Erlaubnis"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Ein Schalter für jede Schaltfläche"
@@ -41,7 +50,10 @@
             "Dans Gmail, Google Drive, Docs, Sheets et Slides"
         ],
         "optional": [
-            "Dans Agenda et sur YouTube, uniquement avec votre accord"
+            "Sur YouTube, uniquement avec votre accord"
+        ],
+        "colon": [
+            "\u00a0: "
         ],
         "choose": [
             "Un interrupteur par bouton"
@@ -53,7 +65,10 @@
             "En Gmail, Google Drive, Documentos, Hojas de cálculo y Presentaciones"
         ],
         "optional": [
-            "En Calendar y YouTube, solo con tu permiso"
+            "En YouTube, solo con tu permiso"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Un interruptor para cada botón"
@@ -65,7 +80,10 @@
             "En Gmail, Google Drive, Documentos, Hojas de cálculo y Presentaciones"
         ],
         "optional": [
-            "En Calendario y YouTube, solo con tu permiso"
+            "En YouTube, solo con tu permiso"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Un interruptor para cada botón"
@@ -77,7 +95,10 @@
             "In Gmail, Google Drive, Documenti, Fogli e Presentazioni"
         ],
         "optional": [
-            "In Calendar e su YouTube, solo con il tuo permesso"
+            "Su YouTube, solo con il tuo permesso"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Un interruttore per ogni pulsante"
@@ -89,7 +110,10 @@
             "No Gmail, Google Drive, Docs, Planilhas e Slides"
         ],
         "optional": [
-            "Agenda e YouTube, só com a sua permissão"
+            "No YouTube, só com a sua permissão"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Um interruptor para cada botão"
@@ -101,7 +125,10 @@
             "No Gmail, Google Drive, Docs, Sheets e Slides"
         ],
         "optional": [
-            "Calendário e YouTube, só com a sua autorização"
+            "No YouTube, só com a sua autorização"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Um interruptor para cada botão"
@@ -113,7 +140,10 @@
             "In Gmail, Google Drive, Documenten, Spreadsheets en Presentaties"
         ],
         "optional": [
-            "Agenda en YouTube alleen met toestemming"
+            "Op YouTube alleen met toestemming"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Voor elke knop een schakelaar"
@@ -125,7 +155,10 @@
             "I Gmail, Google Drev, Docs, Sheets og Slides"
         ],
         "optional": [
-            "Kalender og YouTube kun med din tilladelse"
+            "På YouTube kun med din tilladelse"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "En kontakt til hver knap"
@@ -137,7 +170,10 @@
             "I Gmail, Google Drive, Dokument, Kalkylark och Presentationer"
         ],
         "optional": [
-            "Kalender och YouTube bara om du tillåter det"
+            "På YouTube bara om du tillåter det"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Eget reglage för varje knapp"
@@ -149,7 +185,10 @@
             "I Gmail, Google Disk, Dokumenter, Regneark og Presentasjoner"
         ],
         "optional": [
-            "Kalender og YouTube bare hvis du tillater det"
+            "På YouTube bare hvis du tillater det"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Egen bryter for hver knapp"
@@ -161,7 +200,10 @@
             "Gmailissa, Google Drivessa, Docsissa, Sheetsissä ja Slidesissa"
         ],
         "optional": [
-            "Kalenterissa ja YouTubessa vain luvallasi"
+            "YouTubessa vain luvallasi"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Oma kytkin joka painikkeelle"
@@ -173,7 +215,10 @@
             "W Gmailu, na Dysku Google oraz w Dokumentach, Arkuszach i Prezentacjach"
         ],
         "optional": [
-            "Kalendarz i YouTube tylko za Twoją zgodą"
+            "W YouTube tylko za Twoją zgodą"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Każdy przycisk ma swój przełącznik"
@@ -185,7 +230,10 @@
             "V Gmailu, na Disku Google, v Dokumentech, Tabulkách a Prezentacích"
         ],
         "optional": [
-            "Kalendář a YouTube jen s vaším svolením"
+            "Na YouTube jen s vaším svolením"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Každé tlačítko má svůj přepínač"
@@ -197,7 +245,10 @@
             "V Gmaile, na Disku Google a v Dokumentoch, Tabuľkách a Prezentáciách"
         ],
         "optional": [
-            "Kalendár a YouTube len s vaším súhlasom"
+            "Na YouTube len s vaším súhlasom"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Každé tlačidlo má svoj prepínač"
@@ -209,7 +260,10 @@
             "Gmail, Google Drive, Dokumentumok, Táblázatok és Diák"
         ],
         "optional": [
-            "A Naptárban és a YouTube-on csak az Ön engedélyével"
+            "A YouTube-on csak az Ön engedélyével"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Külön kapcsoló minden gombhoz"
@@ -221,7 +275,10 @@
             "În Gmail, Google Drive, Documente, Foi de calcul și Prezentări"
         ],
         "optional": [
-            "În Calendar și pe YouTube, doar cu permisiunea ta"
+            "Pe YouTube, doar cu permisiunea ta"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Fiecare buton cu comutatorul lui"
@@ -233,7 +290,10 @@
             "В Gmail, Google Диск, Документи, Таблици и Презентации"
         ],
         "optional": [
-            "Календар и YouTube – само с ваше разрешение"
+            "В YouTube – само с ваше разрешение"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Превключвател за всеки бутон"
@@ -245,7 +305,10 @@
             "Σε Gmail, Google Drive, Έγγραφα, Υπολογιστικά φύλλα και Παρουσιάσεις"
         ],
         "optional": [
-            "Ημερολόγιο και YouTube μόνο με την άδειά σας"
+            "Στο YouTube μόνο με την άδειά σας"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Ένας διακόπτης για κάθε κουμπί"
@@ -257,7 +320,10 @@
             "У Gmail, Google Диску, Документах, Таблицях і Презентаціях"
         ],
         "optional": [
-            "Календар і YouTube — лише з вашого дозволу"
+            "На YouTube — лише з вашого дозволу"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Кожна кнопка має свій перемикач"
@@ -269,7 +335,10 @@
             "U Gmailu, na Google disku te u Dokumentima, Tablicama i Prezentacijama"
         ],
         "optional": [
-            "Kalendar i YouTube samo uz vaše dopuštenje"
+            "Na YouTubeu samo uz vaše dopuštenje"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Svaki gumb ima svoj prekidač"
@@ -281,7 +350,10 @@
             "V Gmailu, Google Drivu, Dokumentih, Preglednicah in Predstavitvah"
         ],
         "optional": [
-            "Koledar in YouTube le z vašim dovoljenjem"
+            "Na YouTubu le z vašim dovoljenjem"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Vsak gumb ima svoje stikalo"
@@ -293,7 +365,10 @@
             "У Gmail-у, Google диску, Документима, Табелама и Презентацијама"
         ],
         "optional": [
-            "Календар и YouTube само уз вашу дозволу"
+            "На YouTube-у само уз вашу дозволу"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Прекидач за свако дугме"
@@ -305,7 +380,10 @@
             "„Gmail“, „Google“ diskas, Dokumentai, Skaičiuoklės ir Skaidrės"
         ],
         "optional": [
-            "Kalendorius ir „YouTube“ – tik jums leidus"
+            "„YouTube“ – tik jums leidus"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Jungiklis kiekvienam mygtukui"
@@ -317,7 +395,10 @@
             "Gmail, Google Drive, Dokümanlar, E‑Tablolar ve Slaytlar’da"
         ],
         "optional": [
-            "Takvim ve YouTube’da yalnızca sizin izninizle"
+            "YouTube’da yalnızca sizin izninizle"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Her düğmeye ayrı anahtar"
@@ -329,7 +410,10 @@
             "في Gmail وGoogle Drive والمستندات وجداول البيانات والعروض التقديمية"
         ],
         "optional": [
-            "التقويم وYouTube بإذنك فقط"
+            "على YouTube بإذنك فقط"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "مفتاح لكل زر"
@@ -341,7 +425,10 @@
             "ב‑Gmail, ב‑Google Drive, ב‑Docs, ב‑Sheets וב‑Slides"
         ],
         "optional": [
-            "ביומן וב‑YouTube רק אם תאשרו"
+            "ב‑YouTube רק אם תאשרו"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "מתג לכל כפתור"
@@ -353,7 +440,10 @@
             "در Gmail،‏ Google Drive، سندنگار، کاربرگ‌نگار و اسلایدنگار"
         ],
         "optional": [
-            "تقویم و YouTube فقط با اجازهٔ شما"
+            "در YouTube فقط با اجازهٔ شما"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "برای هر دکمه یک کلید"
@@ -365,7 +455,10 @@
             "Gmail, Google Drive, Docs, Sheets और Slides में"
         ],
         "optional": [
-            "Calendar और YouTube पर सिर्फ़ आपकी अनुमति से"
+            "YouTube पर सिर्फ़ आपकी अनुमति से"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "हर बटन का अपना स्विच"
@@ -377,7 +470,10 @@
             "ใน Gmail, Google ไดรฟ์, เอกสาร, ชีต และสไลด์"
         ],
         "optional": [
-            "ปฏิทินและ YouTube เฉพาะเมื่อคุณอนุญาต"
+            "ใน YouTube เฉพาะเมื่อคุณอนุญาต"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "มีสวิตช์แยกทุกปุ่ม"
@@ -389,7 +485,10 @@
             "Di Gmail, Google Drive, Dokumen, Spreadsheet, dan Slide"
         ],
         "optional": [
-            "Kalender dan YouTube hanya dengan izin Anda"
+            "Di YouTube hanya dengan izin Anda"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Satu sakelar untuk tiap tombol"
@@ -401,7 +500,10 @@
             "Sa Gmail, Google Drive, Docs, Sheets, at Slides"
         ],
         "optional": [
-            "Sa Calendar at YouTube, kung papayagan mo lang"
+            "Sa YouTube, kung papayagan mo lang"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "May switch ang bawat button"
@@ -413,7 +515,10 @@
             "Trong Gmail, Google Drive, Tài liệu, Trang tính và Trang trình bày"
         ],
         "optional": [
-            "Chỉ ẩn trên Lịch và YouTube khi bạn cho phép"
+            "Chỉ ẩn trên YouTube khi bạn cho phép"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Mỗi nút một công tắc"
@@ -425,7 +530,10 @@
             "Gmail、Google ドライブ、ドキュメント、スプレッドシート、スライドに対応"
         ],
         "optional": [
-            "YouTube とカレンダーは、許可したときだけ"
+            "YouTube では、許可したときだけ"
+        ],
+        "colon": [
+            "："
         ],
         "choose": [
             "ボタンごとにオン・オフ"
@@ -437,7 +545,10 @@
             "Gmail, Google Drive, Docs, Sheets, Slides에서"
         ],
         "optional": [
-            "Calendar와 YouTube는 허용한 경우에만"
+            "YouTube에서는 허용한 경우에만"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "버튼마다 스위치 하나씩"
@@ -449,7 +560,10 @@
             "适用于 Gmail、Google 云端硬盘、文档、表格和幻灯片"
         ],
         "optional": [
-            "经您允许，才会在日历和 YouTube 中生效"
+            "经您允许，才会在 YouTube 中生效"
+        ],
+        "colon": [
+            "："
         ],
         "choose": [
             "每个按钮一个开关"
@@ -461,7 +575,10 @@
             "適用於 Gmail、Google 雲端硬碟、文件、試算表和簡報"
         ],
         "optional": [
-            "經您允許，才會在日曆和 YouTube 中生效"
+            "經您允許，才會在 YouTube 中生效"
+        ],
+        "colon": [
+            "："
         ],
         "choose": [
             "每個按鈕一個開關"
@@ -473,7 +590,10 @@
             "A Gmail, Google Drive, Documents, Fulls de càlcul i Presentacions"
         ],
         "optional": [
-            "A Calendar i YouTube, només amb el teu permís"
+            "A YouTube, només amb el teu permís"
+        ],
+        "colon": [
+            ": "
         ],
         "choose": [
             "Un interruptor per a cada botó"

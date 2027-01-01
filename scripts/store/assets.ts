@@ -18,7 +18,15 @@ import { promisify } from 'node:util';
 
 import sharp from 'sharp';
 
-import captions from './screenshot-captions.json';
+import {
+    createSheet,
+    MARQUEE_TILE,
+    SCREENSHOT,
+    selectLocales,
+    SMALL_TILE,
+} from './sheet';
+
+import type { Locale } from './sheet';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '../..');
 
@@ -35,13 +43,7 @@ const CHROME_PATHS = [
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
 ];
 
-const SCREENSHOT = { width: 1280, height: 800 };
-
 const SCREENSHOT_COUNT = 4;
-
-const SMALL_TILE = { width: 440, height: 280 };
-
-const MARQUEE_TILE = { width: 1400, height: 560 };
 
 /**
  * Language whose sheet the shared tiles are cut from.
@@ -63,11 +65,6 @@ const WORKERS = Math.max(1, Math.floor(os.availableParallelism() / 2));
  * skips through it instead of waiting.
  */
 const VIRTUAL_TIME_MS = 3000;
-
-/**
- * Screenshot locale code.
- */
-type Locale = keyof typeof captions;
 
 /**
  * Finds the browser that draws the pictures.
@@ -96,16 +93,10 @@ const writeSheet = (directory: string, locale: Locale): string => {
     const catalog = JSON.parse(
         fs.readFileSync(path.join(directory, '_locales', locale, 'messages.json'), 'utf8'),
     ) as Record<string, { message: string }>;
-    const picture = {
-        captions: captions[locale],
-        messages: Object.fromEntries(Object.entries(catalog).map(([key, { message }]) => [key, message])),
-        popup: fs.readFileSync(path.join(directory, 'popup.html'), 'utf8'),
-    };
-    const template = fs.readFileSync(path.join(import.meta.dirname, 'pictures.html'), 'utf8');
+    const messages = Object.fromEntries(Object.entries(catalog).map(([key, { message }]) => [key, message]));
+    const popup = fs.readFileSync(path.join(directory, 'popup.html'), 'utf8');
     const page = path.join(directory, `${locale}.html`);
-    // Escaped, no text can end the script early.
-    const data = JSON.stringify(picture).replaceAll('<', '\\u003c');
-    fs.writeFileSync(page, template.replace('<head>', () => `<head><script>window.picture = ${data};</script>`));
+    fs.writeFileSync(page, createSheet(locale, messages, popup));
     return page;
 };
 
@@ -165,15 +156,13 @@ const cut = async (
  * Draws everything.
  */
 const main = async (): Promise<void> => {
+    const locales = selectLocales(process.argv.slice(2));
     const chrome = findChrome();
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'store-assets-'));
     try {
         fs.cpSync(BUILD_DIR, directory, { recursive: true });
-        const requested = process.argv.slice(2);
-        const locales = (Object.keys(captions) as Locale[]).filter((locale) => {
-            return requested.length === 0 || requested.includes(locale);
-        });
-        await Promise.all(Array.from({ length: WORKERS }, async () => {
+        // The folder stays until every copy of Chrome is done with it, even when one language fails.
+        const workers = await Promise.allSettled(Array.from({ length: WORKERS }, async () => {
             for (let locale = locales.shift(); locale; locale = locales.shift()) {
                 const sheet = await draw(chrome, writeSheet(directory, locale));
                 for (let index = 0; index < SCREENSHOT_COUNT; index += 1) {
@@ -188,6 +177,10 @@ const main = async (): Promise<void> => {
                 console.log(`drawn: ${locale}`);
             }
         }));
+        const failed = workers.find((worker) => worker.status === 'rejected');
+        if (failed) {
+            throw failed.reason;
+        }
     } finally {
         fs.rmSync(directory, { recursive: true, force: true });
     }

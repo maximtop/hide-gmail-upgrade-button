@@ -50,8 +50,12 @@ Use `pnpm icons` to re-render icon PNGs from `assets/icon/*.svg` after changing
 the master artwork.
 
 Use `pnpm store:assets` to redraw the pictures of the store pages after changing
-the popup or its texts. An installed Chrome draws them with the built popup. Set
-`CHROME_PATH` to its executable if it is not in the usual place.
+the popup, its texts, the extension icon, the captions in
+`scripts/store/screenshot-captions.json` or the onboarding texts
+`onboarding_before`, `onboarding_after` and `onboarding_privacy_text`. To redraw
+only some languages, name their folders in `src/_locales`, for example
+`pnpm store:assets en pt_BR`. An installed Chrome draws the pictures with the
+built popup. Set `CHROME_PATH` to its executable if it is not in the usual place.
 
 ## Build output
 
