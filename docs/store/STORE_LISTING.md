@@ -13,7 +13,7 @@ drift silently from the repository.
 | Full description | [STORE_DESCRIPTIONS.md](STORE_DESCRIPTIONS.md) → `pnpm store:descriptions` → `build/store-descriptions/<store>/<locale>.txt` | Edge accepts 250–10,000 characters. The project checks 501–10,000 for all three stores. |
 | Privacy policy URL | `https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md` (public once the repo is public) | — |
 | Icon | `assets/icon/` master + `src/assets/icons/` PNGs (`pnpm icons`) | Edge: 128×128 minimum (300×300 recommended); AMO listing guidance uses 32×32 and 64×64 |
-| Screenshots | `assets/store/screenshots/<locale>/screenshot-{1..4}.png`, drawn by `pnpm store:assets` with the built popup and the captions in `scripts/store/screenshot-captions.json` (no personal data) | Edge: up to 6 at 640×480 or 1280×800; AMO: one shared set, 1280×800 recommended |
+| Screenshots | `assets/store/screenshots/<locale>/screenshot-{1..4}.png`, drawn by `pnpm store:assets` with the built popup, the captions in `scripts/store/screenshot-captions.json` and texts of the extension from `src/_locales/<locale>/messages.json` (no personal data) | Edge: up to 6 at 640×480 or 1280×800; AMO: one shared set, 1280×800 recommended |
 | Promo tiles | `assets/store/small-promo-tile.png` (440×280), `assets/store/marquee-promo-tile.png` (1400×560, optional), same generator | Edge exact sizes; not used by AMO |
 
 Edge reads the title and short description from the uploaded package, so they
@@ -98,8 +98,16 @@ independence from Google and omit the repeated brand list.
   `AMO_APPROVAL_NOTES_SUMMARY` in `scripts/deploy/constants.ts`. The release
   source archive must also contain the matching [reviewer instructions](../AMO_REVIEW.md).
 - Use the four English 1280×800 screenshots as AMO's one shared image set and
-  localize their descriptions in the listing with the captions from
-  `scripts/store/screenshot-captions.json`.
+  localize their descriptions in the listing with the text drawn on them.
+  `captions` below is `scripts/store/screenshot-captions.json` and `messages` is
+  `src/_locales/<locale>/messages.json`:
+
+  | Screenshot | Heading | Second line |
+  | --- | --- | --- |
+  | 1 | `captions`: `hide.0` | `captions`: `hide.1` |
+  | 2 | `captions`: `hide.0`, naming Ask YouTube instead of Upgrade | `captions`: `optional.0` |
+  | 3 | `captions`: `hide.0`, naming Ask Gemini instead of Upgrade | `messages`: `popup_drive`, `captions`: `colon.0`, then "Ask Gemini, Suggest file moves, Catch up" |
+  | 4 | `captions`: `choose.0` | `messages`: `onboarding_privacy_text`, without the final full stop |
 
 ## Edge Add-ons
 

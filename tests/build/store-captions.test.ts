@@ -21,14 +21,14 @@ describe('captions of the store pictures', () => {
 
         expect(counts).toEqual({
             hide: 2,
-            choose: 2,
-            places: 2,
-            private: 4,
+            optional: 1,
+            colon: 1,
+            choose: 1,
         });
         expect(Object.values(pictures).flat().every((line) => line.trim() !== '')).toBe(true);
     });
 
-    it.each(Object.entries(captions))('%s names the button that the first heading draws', (_locale, { hide }) => {
+    it.each(Object.entries(captions))('%s names the button once in the shared heading', (_locale, { hide }) => {
         expect(hide[0]?.split('Upgrade')).toHaveLength(2);
     });
 });

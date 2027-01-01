@@ -2,7 +2,11 @@
 <html>
 <!--
     The pictures of the store pages, one below the other. `pnpm store:assets` puts the texts of one language and
-    the built popup into `window.picture`, lets Chrome draw the sheet and cuts it: see assets.ts for the sizes.
+    the built popup into `window.picture`, lets Chrome draw the sheet and cuts it: the sizes come from sheet.ts.
+
+    A screenshot is a caption over a page that reaches the other three edges. The pages are invented and stay
+    in English, like the names of the buttons. Among the controls of a page, only those that the extension hides
+    have a colour of their own.
 -->
 <head>
     <meta charset="utf-8">
@@ -11,7 +15,31 @@
         :root {
             color-scheme: light;
             --stage: #0f766e;
-            --shadow: 0 2px 6px rgb(0 0 0 / .12), 0 30px 70px -20px rgb(0 0 0 / .45);
+            --page-ink: #2b323c;
+            --page-muted: #6b7583;
+            --page-rule: #e4e8ec;
+            --page-field: #edf0f3;
+        }
+
+        /* At the size of a heading the system font of macOS falls back to thin Arabic letters. Only Arabic letters
+           and the joiners between them come from here, so names in Latin letters look like everywhere else. */
+        @font-face {
+            font-family: "Arabic letters";
+            font-weight: 400;
+            src: local("Tahoma");
+            unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF;
+        }
+
+        @font-face {
+            font-family: "Arabic letters";
+            font-weight: 700;
+            src: local("Tahoma Bold"), local("Tahoma-Bold");
+            unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF;
+        }
+
+        main:lang(ar),
+        main:lang(fa) {
+            font-family: "Arabic letters", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
 
         section {
@@ -22,30 +50,36 @@
             color: #fff;
         }
 
+        /* ---------- Caption and what lies below it ---------- */
+
         .shot {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 540px;
-            align-items: center;
-            gap: 64px;
-            width: 1280px;
-            height: 800px;
-            padding-inline: 88px;
+            grid-template: 172px minmax(0, 1fr) / minmax(0, 1fr);
+            width: var(--screenshot-width);
+            height: var(--screenshot-height);
+        }
+
+        .band {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+            padding-inline: 52px;
         }
 
         h2 {
-            font-size: 60px;
-            line-height: 1.14;
+            font-size: 62px;
+            line-height: 1.2;
             font-weight: 700;
             letter-spacing: -.022em;
-            text-wrap: balance;
+            white-space: nowrap;
         }
 
         .note {
-            margin-block-start: 24px;
             font-size: 27px;
-            line-height: 38px;
+            line-height: 34px;
             color: #dff1ee;
-            text-wrap: balance;
+            white-space: nowrap;
         }
 
         /* The extension's icon with a word in it: a white button, a gap and a white slash. */
@@ -70,143 +104,426 @@
             --thickness: .31em;
         }
 
-        /* ---------- Google's top bar before and after ---------- */
+        /* ---------- Before and after ---------- */
 
-        .is-wide {
-            grid-template-columns: minmax(0, 1fr);
-            align-content: center;
-            gap: 72px;
+        .halves {
+            display: grid;
+            gap: 0 4px;
+            min-height: 0;
         }
 
-        .is-wide h2 {
-            font-size: 72px;
+        .halves.is-stacked {
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .halves.is-paired {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+
+        .half {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .label {
+            flex: none;
+            height: 48px;
+            padding-inline: 52px;
+            background: #d5dbe1;
+            color: #3c4653;
+            font-size: 26px;
+            line-height: 48px;
+            font-weight: 600;
+        }
+
+        .is-paired .label {
+            padding-inline: 28px;
+        }
+
+        .label.is-now {
+            background: #c4ebe4;
+            color: #0b5650;
+        }
+
+        /* ---------- Invented pages ---------- */
+
+        .page {
+            direction: ltr;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            background: #fff;
+            color: var(--page-ink);
+            font-size: 25px;
+            line-height: 32px;
+            text-align: left;
             white-space: nowrap;
         }
 
-        .bars {
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr);
-            align-items: center;
-            gap: 28px 36px;
-        }
-
-        .caption {
-            font-size: 27px;
-            line-height: 36px;
-            font-weight: 500;
-            color: #b9dcd7;
-        }
-
-        .caption.is-now {
-            color: #fff;
-        }
-
-        .bar {
-            display: flex;
-            align-items: center;
-            gap: 26px;
-            height: 118px;
-            padding-inline: 32px;
-            border-radius: 30px;
-            background: #fff;
-            color: #7f8a98;
-            font-size: 28px;
-        }
-
-        .bar > svg {
+        .page svg {
             flex: none;
         }
 
-        .bar .google-button {
+        .page .google-button {
             --gap: 0em;
+        }
+
+        .top,
+        .line {
+            display: flex;
+            align-items: center;
+        }
+
+        .top {
+            color: var(--page-muted);
         }
 
         .search {
             display: flex;
             flex: 1;
             align-items: center;
-            height: 64px;
-            padding-inline-start: 22px;
-            border-radius: 32px;
-            background: #edf0f3;
+            gap: 14px;
+            min-width: 0;
+            border-radius: 40px;
+            background: var(--page-field);
         }
 
         .face {
             flex: none;
-            width: 52px;
-            height: 52px;
             border-radius: 50%;
             background: #c3cad3;
         }
 
-        /* ---------- The built popup at one and a half of its size ---------- */
+        .push {
+            margin-inline-start: auto;
+        }
+
+        /* Mail */
+
+        .mail .top {
+            gap: 28px;
+            height: 108px;
+            padding-inline: 52px;
+        }
+
+        .mail .product {
+            margin-inline-end: 12px;
+            color: var(--page-ink);
+            font-size: 32px;
+        }
+
+        .mail .search {
+            height: 66px;
+            padding-inline: 24px;
+        }
+
+        .mail .google-button {
+            font-size: 28px;
+        }
+
+        .mail .face {
+            width: 54px;
+            height: 54px;
+        }
+
+        .mail .line {
+            gap: 24px;
+            height: 80px;
+            padding-inline: 52px;
+            border-block-start: 1px solid var(--page-rule);
+            color: var(--page-muted);
+        }
+
+        .mail b {
+            flex: none;
+            width: 210px;
+            color: var(--page-ink);
+            font-weight: 600;
+        }
+
+        .mail .line em {
+            color: var(--page-ink);
+            font-style: normal;
+        }
+
+        /* Video */
+
+        .video .top {
+            gap: 18px;
+            height: 92px;
+            padding-inline: 24px;
+        }
+
+        .video .search {
+            height: 60px;
+            padding-inline: 24px 0;
+            overflow: hidden;
+            background: none;
+            box-shadow: inset 0 0 0 1.5px #ccd3da;
+        }
+
+        .video .search > span:first-child {
+            color: var(--page-ink);
+        }
+
+        .video .go {
+            display: grid;
+            place-items: center;
+            width: 72px;
+            height: 60px;
+            background: var(--page-field);
+            box-shadow: inset 0 0 0 1.5px #ccd3da;
+            border-radius: 0 40px 40px 0;
+        }
+
+        .video .google-button {
+            font-size: 24px;
+        }
+
+        .video .round {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--page-field);
+            color: var(--page-ink);
+        }
+
+        .frame {
+            display: block;
+            width: 100%;
+            height: 316px;
+        }
+
+        .video h3 {
+            margin: 18px 24px 14px;
+            font-size: 30px;
+            line-height: 38px;
+            font-weight: 600;
+        }
+
+        .video .line {
+            gap: 12px;
+            padding-inline: 24px;
+        }
+
+        .video .face {
+            width: 56px;
+            height: 56px;
+            background: #8fc7bf;
+        }
+
+        .action {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            height: 56px;
+            padding-inline: 20px;
+            border-radius: 30px;
+            background: var(--page-field);
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        /* Files */
+
+        .files .top {
+            gap: 18px;
+            height: 88px;
+            padding-inline: 28px;
+        }
+
+        .files .search {
+            height: 60px;
+            padding-inline: 22px;
+        }
+
+        .files .google-button {
+            font-size: 23px;
+        }
+
+        .files .face {
+            width: 50px;
+            height: 50px;
+        }
+
+        .files h3 {
+            margin: 6px 28px 14px;
+            font-size: 32px;
+            line-height: 42px;
+            font-weight: 500;
+        }
+
+        .files .chips {
+            display: flex;
+            gap: 14px;
+            padding: 0 28px 16px;
+        }
+
+        .files .filter {
+            height: 46px;
+            padding-inline: 18px;
+            border-radius: 10px;
+            box-shadow: inset 0 0 0 1.5px #b9c1ca;
+            color: var(--page-muted);
+            font-size: 22px;
+            line-height: 46px;
+        }
+
+        .files .line {
+            gap: 18px;
+            height: 72px;
+            margin-inline: 28px;
+            border-block-start: 1px solid var(--page-rule);
+        }
+
+        .files .line > svg {
+            color: #8a95a3;
+        }
+
+        /* ---------- The popup of the build, open in a browser ---------- */
+
+        .browser {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: #fff;
+        }
+
+        .tools {
+            display: flex;
+            flex: none;
+            align-items: center;
+            gap: 26px;
+            height: 72px;
+            padding-inline: 32px;
+            background: #e6eaee;
+            color: #58626f;
+        }
+
+        .address {
+            flex: 1;
+            height: 48px;
+            padding-inline: 24px;
+            border-radius: 24px;
+            background: #fff;
+            color: var(--page-ink);
+            font-size: 24px;
+            line-height: 48px;
+        }
+
+        .pinned {
+            display: grid;
+            place-items: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #cbd2d9;
+        }
 
         .popup {
+            position: absolute;
+            inset-block-start: 64px;
+            inset-inline-end: 32px;
             overflow: hidden;
-            border-radius: 22px;
-            box-shadow: var(--shadow);
+            border-radius: 20px;
+            box-shadow: 0 0 0 1px rgb(20 24 31 / .1), 0 8px 24px rgb(20 24 31 / .16), 0 30px 70px rgb(20 24 31 / .3);
         }
 
         iframe {
             display: block;
             width: 360px;
             border: 0;
-            zoom: 1.5;
+            zoom: 1.68;
         }
 
-        /* ---------- Facts ---------- */
-
-        .facts {
-            margin: 0;
-            padding: 12px 40px;
-            border-radius: 22px;
-            background: var(--bg);
-            box-shadow: var(--shadow);
-            color: var(--ink);
-            list-style: none;
-            font-size: 28px;
-            line-height: 36px;
-            font-weight: 500;
-        }
-
-        .facts li {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            min-height: 116px;
-        }
-
-        .facts li + li {
-            border-block-start: 1px solid var(--rule);
-        }
-
-        .facts svg {
-            flex: none;
-            color: var(--teal);
+        /* Only the part of the page next to the popup is seen. */
+        :dir(rtl) > .browser .page {
+            margin-left: 636px;
         }
 
         /* ---------- Promotional tiles, one for all languages ---------- */
 
         .small-tile {
-            display: grid;
-            place-items: center;
-            width: 440px;
-            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: var(--small-tile-width);
+            height: var(--small-tile-height);
+            padding-inline: 36px;
         }
 
         .small-tile h2 {
-            font-size: 82px;
+            font-size: 55px;
+            line-height: 1.36;
         }
 
+        .small-tile p {
+            margin-block-start: 16px;
+            font-size: 31px;
+            line-height: 36px;
+            font-weight: 600;
+            letter-spacing: -.01em;
+            color: #c9f2ea;
+            white-space: nowrap;
+        }
+
+        /* The store may crop the edges: everything stays in the 1000x400 in the middle. */
         .marquee-tile {
-            width: 1400px;
-            height: 560px;
-            padding-inline: 96px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: var(--marquee-tile-width);
+            height: var(--marquee-tile-height);
+            text-align: center;
         }
 
         .marquee-tile h2 {
-            font-size: 84px;
+            font-size: 100px;
             line-height: 1.3;
+        }
+
+        .marquee-tile p {
+            margin-block-start: 14px;
+            font-size: 40px;
+            line-height: 48px;
+            font-weight: 600;
+            color: #c9f2ea;
+        }
+
+        .marquee-tile .bar {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            width: 960px;
+            height: 118px;
+            margin-block-start: 44px;
+            padding-inline: 32px;
+            border-radius: 60px;
+            background: #fff;
+            color: #7f8a98;
+            font-size: 28px;
+        }
+
+        .marquee-tile .bar .search {
+            height: 64px;
+            padding-inline: 22px;
+        }
+
+        .marquee-tile .bar .google-button {
+            --behind: #fff;
+        }
+
+        .marquee-tile .bar .face {
+            width: 52px;
+            height: 52px;
         }
     </style>
 </head>
@@ -216,141 +533,265 @@
         <symbol id="lines" viewBox="0 0 20 20"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
         <symbol id="lens" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.3 10.3 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
         <symbol id="apps" viewBox="0 0 18 18"><g fill="currentColor"><circle cx="3.5" cy="3.5" r="1.6"/><circle cx="9" cy="3.5" r="1.6"/><circle cx="14.5" cy="3.5" r="1.6"/><circle cx="3.5" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="14.5" cy="9" r="1.6"/><circle cx="3.5" cy="14.5" r="1.6"/><circle cx="9" cy="14.5" r="1.6"/><circle cx="14.5" cy="14.5" r="1.6"/></g></symbol>
-        <symbol id="tick" viewBox="0 0 20 20"><path d="m3.6 10.8 4.2 4.2 8.6-9.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="box" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2.5" fill="none" stroke="#a9b2bd" stroke-width="1.6"/></symbol>
+        <symbol id="mic" viewBox="0 0 20 20"><rect x="7.3" y="2" width="5.4" height="9.6" rx="2.7" fill="currentColor"/><path d="M4.4 9.2a5.6 5.6 0 0 0 11.2 0M10 14.8V18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+        <symbol id="share" viewBox="0 0 20 20"><path d="M11.4 3.6 18 9.6l-6.6 6v-3.5c-4.4 0-7 1.3-9 4.1.5-4.6 3.2-7.9 9-8.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+        <symbol id="more" viewBox="0 0 20 20"><g fill="currentColor"><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="16" cy="10" r="1.7"/></g></symbol>
+        <symbol id="doc" viewBox="0 0 20 20"><rect x="3.4" y="1.8" width="13.2" height="16.4" rx="2.2" fill="currentColor"/><path d="M6.6 7h6.8M6.6 10h6.8M6.6 13h4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></symbol>
+        <symbol id="sheet" viewBox="0 0 20 20"><rect x="2.4" y="2.4" width="15.2" height="15.2" rx="2.2" fill="currentColor"/><path d="M5.6 8h8.8M5.6 12h8.8M10 5.6v8.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></symbol>
+        <symbol id="folder" viewBox="0 0 20 20"><path d="M2 5.4c0-1 .8-1.8 1.8-1.8h3.5c.5 0 .9.2 1.3.5l1.2 1.2h6.4c1 0 1.8.8 1.8 1.8v7.5c0 1-.8 1.8-1.8 1.8H3.8c-1 0-1.8-.8-1.8-1.8z" fill="currentColor"/></symbol>
+        <symbol id="moves" viewBox="0 0 20 20"><path d="M2.2 5.6c0-1 .8-1.8 1.8-1.8h3.3c.5 0 .9.2 1.3.5l1.2 1.2h6.2c1 0 1.8.8 1.8 1.8v7.1c0 1-.8 1.8-1.8 1.8H4c-1 0-1.8-.8-1.8-1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.6 11h6.2M10.6 8.7l2.3 2.3-2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="back" viewBox="0 0 20 20"><path d="M16.5 10h-13M9 4.5 3.5 10 9 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="reload" viewBox="0 0 20 20"><path d="M16.2 10a6.2 6.2 0 1 1-1.9-4.5M16.4 2.6v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="lake" viewBox="0 0 638 316"><path fill="#c8e4e2" d="M0 0h638v316H0z"/><circle cx="452" cy="92" r="44" fill="#fbeec2"/><path d="m0 176 118-108 92 82 76-56 118 98 96-64 138 82v106H0z" fill="#86b8b4"/><path d="m0 214 96-46 118 60 142-74 122 70 160-62v154H0z" fill="#4a8784"/><path d="M0 240h638v76H0z" fill="#2b5d64"/><path d="M404 250h96M388 264h128M418 278h68" stroke="#fbeec2" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M24 296h590" stroke="#fff" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/><path d="M24 296h186" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="210" cy="296" r="9" fill="#fff"/></symbol>
     </svg>
 
     <main>
-        <section class="shot is-wide">
-            <div>
+        <section class="shot">
+            <div class="band">
                 <h2 data-text="hide.0"></h2>
                 <p class="note" data-text="hide.1"></p>
             </div>
-            <div class="bars">
-                <span class="caption" data-message="onboarding_before"></span>
-                <div class="bar">
-                    <svg width="40" height="40"><use href="#lines"/></svg>
-                    <span class="search"><svg width="32" height="32"><use href="#lens"/></svg></span>
-                    <span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Ask Gemini</span></span>
-                    <span class="google-button upgrade"><span>Upgrade</span></span>
-                    <svg width="36" height="36"><use href="#apps"/></svg>
-                    <i class="face"></i>
+            <div class="halves is-stacked">
+                <div class="half">
+                    <div class="label" data-message="onboarding_before"></div>
+                    <div class="page mail">
+                        <div class="top">
+                            <svg width="40" height="40"><use href="#lines"/></svg>
+                            <span class="product">Gmail</span>
+                            <span class="search"><svg width="32" height="32"><use href="#lens"/></svg><span>Search mail</span></span>
+                            <span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Ask Gemini</span></span>
+                            <span class="google-button upgrade"><span>Upgrade</span></span>
+                            <svg width="36" height="36"><use href="#apps"/></svg>
+                            <i class="face"></i>
+                        </div>
+                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>City Library</b><span><em>Your books are ready</em> – Pick them up by Friday</span><span class="push">9:41 AM</span></div>
+                        <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Corner Cinema</b><span><em>Two tickets for Saturday</em> – Show this email at the door</span><span class="push">8:15 AM</span></div>
+                    </div>
                 </div>
-                <span class="caption is-now" data-message="onboarding_after"></span>
-                <div class="bar">
-                    <svg width="40" height="40"><use href="#lines"/></svg>
-                    <span class="search"><svg width="32" height="32"><use href="#lens"/></svg></span>
-                    <svg width="36" height="36"><use href="#apps"/></svg>
-                    <i class="face"></i>
+                <div class="half">
+                    <div class="label is-now" data-message="onboarding_after"></div>
                 </div>
             </div>
         </section>
 
         <section class="shot">
-            <div>
+            <div class="band">
+                <h2 data-text="hide.0" data-button="Ask YouTube"></h2>
+                <p class="note" data-text="optional.0"></p>
+            </div>
+            <div class="halves is-paired">
+                <div class="half">
+                    <div class="label" data-message="onboarding_before"></div>
+                    <div class="page video">
+                        <div class="top">
+                            <span class="search">
+                                <span>lake sunrise</span>
+                                <i class="push"></i>
+                                <span class="google-button youtube"><svg><use href="#sparkle"/></svg><span>Ask YouTube</span></span>
+                                <span class="go"><svg width="32" height="32"><use href="#lens"/></svg></span>
+                            </span>
+                            <span class="round"><svg width="30" height="30"><use href="#mic"/></svg></span>
+                        </div>
+                        <svg class="frame" viewBox="0 0 638 316" preserveAspectRatio="xMidYMid slice"><use href="#lake"/></svg>
+                        <h3>Sunrise at the mountain lake</h3>
+                        <div class="line">
+                            <i class="face"></i>
+                            <span>Quiet Trails</span>
+                            <i class="push"></i>
+                            <span class="action"><svg width="26" height="26"><use href="#share"/></svg>Share</span>
+                            <span class="google-button youtube"><svg><use href="#sparkle"/></svg><span>Ask</span></span>
+                            <span class="round"><svg width="26" height="26"><use href="#more"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="half">
+                    <div class="label is-now" data-message="onboarding_after"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="shot">
+            <div class="band">
+                <h2 data-text="hide.0" data-button="Ask Gemini"></h2>
+                <p class="note" data-message="popup_drive" data-names="Ask Gemini, Suggest file moves, Catch up"></p>
+            </div>
+            <div class="halves is-paired">
+                <div class="half">
+                    <div class="label" data-message="onboarding_before"></div>
+                    <div class="page files">
+                        <div class="top">
+                            <span class="search"><svg width="30" height="30"><use href="#lens"/></svg><span>Search in Drive</span></span>
+                            <span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Ask Gemini</span></span>
+                            <i class="face"></i>
+                        </div>
+                        <h3>My Drive</h3>
+                        <div class="chips">
+                            <span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Ask Gemini</span></span>
+                            <span class="google-button file-moves"><svg><use href="#moves"/></svg><span>Suggest file moves</span></span>
+                        </div>
+                        <div class="chips"><span class="filter">Type</span><span class="filter">People</span><span class="filter">Modified</span></div>
+                        <div class="line"><svg width="34" height="34"><use href="#sheet"/></svg><span>Budget 2027</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
+                        <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Trip to the coast</span><i class="push"></i><span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Catch up</span></span><svg width="26" height="26"><use href="#more"/></svg></div>
+                        <div class="line"><svg width="34" height="34"><use href="#folder"/></svg><span>Recipes</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
+                        <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Floor plan</span><i class="push"></i><span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Catch up</span></span><svg width="26" height="26"><use href="#more"/></svg></div>
+                        <div class="line"><svg width="34" height="34"><use href="#doc"/></svg><span>Reading list</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
+                        <div class="line"><svg width="34" height="34"><use href="#folder"/></svg><span>Garden photos</span><i class="push"></i><svg width="26" height="26"><use href="#more"/></svg></div>
+                    </div>
+                </div>
+                <div class="half">
+                    <div class="label is-now" data-message="onboarding_after"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="shot">
+            <div class="band">
                 <h2 data-text="choose.0"></h2>
-                <p class="note" data-text="choose.1"></p>
+                <p class="note" data-message="onboarding_privacy_text"></p>
             </div>
-            <div class="popup"><iframe></iframe></div>
-        </section>
-
-        <section class="shot">
-            <div>
-                <h2 data-text="places.0"></h2>
-                <p class="note" data-text="places.1"></p>
+            <div class="browser">
+                <div class="tools">
+                    <svg width="32" height="32"><use href="#back"/></svg>
+                    <svg width="32" height="32"><use href="#reload"/></svg>
+                    <span class="address"><bdi>mail.google.com</bdi></span>
+                    <span class="pinned"><img src="assets/icons/icon-128.png" width="38" height="38" alt=""></span>
+                    <svg width="32" height="32"><use href="#more"/></svg>
+                </div>
+                <div class="page mail">
+                    <div class="top">
+                        <svg width="40" height="40"><use href="#lines"/></svg>
+                        <span class="product">Gmail</span>
+                        <span class="search"><svg width="32" height="32"><use href="#lens"/></svg><span>Search mail</span></span>
+                        <svg width="36" height="36"><use href="#apps"/></svg>
+                        <i class="face"></i>
+                    </div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>City Library</b><span><em>Your books are ready</em> – Pick them up by Friday</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Corner Cinema</b><span><em>Two tickets for Saturday</em> – Show this email at the door</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Bike Workshop</b><span><em>Your bike is ready</em> – New brakes and a clean chain</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Pottery Class</b><span><em>Spring schedule</em> – Evening groups start in March</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Green Grocer</b><span><em>Order delivered</em> – Left at the front door</span></div>
+                    <div class="line"><svg width="30" height="30"><use href="#box"/></svg><b>Train Tickets</b><span><em>Platform change</em> – Your train leaves from platform 4</span></div>
+                </div>
+                <div class="popup"><iframe></iframe></div>
             </div>
-            <div class="popup"><iframe data-access="calendar" data-press="hide-gemini-more"></iframe></div>
-        </section>
-
-        <section class="shot">
-            <h2 data-text="private.0"></h2>
-            <ul class="facts">
-                <li><svg width="40" height="40"><use href="#tick"/></svg><span data-text="private.1"></span></li>
-                <li><svg width="40" height="40"><use href="#tick"/></svg><span data-text="private.2"></span></li>
-                <li><svg width="40" height="40"><use href="#tick"/></svg><span data-text="private.3"></span></li>
-            </ul>
         </section>
     </main>
 
-    <section class="small-tile"><h2>Upgrade</h2></section>
+    <section class="small-tile">
+        <h2>Hide Upgrade<br>Button</h2>
+        <p>Gmail, Drive &amp; More</p>
+    </section>
 
-    <section class="shot marquee-tile">
+    <section class="marquee-tile">
         <h2>Hide Upgrade Button</h2>
-        <div class="popup"><iframe></iframe></div>
+        <p>Gmail, Drive &amp; More</p>
+        <div class="bar">
+            <svg width="40" height="40"><use href="#lines"/></svg>
+            <span class="search"><svg width="32" height="32"><use href="#lens"/></svg></span>
+            <span class="is-hidden"><span class="google-button gemini"><svg><use href="#sparkle"/></svg><span>Ask<i class="cut"></i> Gemini</span></span></span>
+            <span class="is-hidden"><span class="google-button upgrade"><span>Up<i class="cut"></i>grade</span></span></span>
+            <svg width="36" height="36"><use href="#apps"/></svg>
+            <i class="face"></i>
+        </div>
     </section>
 
     <script>
         const { captions, messages, popup } = window.picture;
 
+        /**
+         * What the popup on the last screenshot shows: everything is hidden except the file suggestions.
+         */
+        const SETTINGS = { hideUpgrade: true, hideGemini: true, hideFileMoves: false, hideAskYouTube: true };
+
         const main = document.querySelector('main');
         main.lang = messages.locale_code;
         main.dir = messages.locale_dir;
 
-        for (const element of document.querySelectorAll('[data-text]')) {
-            const [name, line] = element.dataset.text.split('.');
-            // No line ends inside a word: Hungarian "YouTube-on".
-            element.textContent = captions[name][line].replaceAll('-', '\u2011');
-        }
-        for (const element of document.querySelectorAll('[data-message]')) {
-            element.textContent = messages[element.dataset.message];
-        }
-
-        for (const heading of document.querySelectorAll('h2')) {
-            // The name of the button becomes the button, cut in two.
-            heading.innerHTML = heading.innerHTML.replace(
-                'Upgrade',
-                '<bdi class="is-hidden"><span class="google-button upgrade"><span>Up<i class="cut"></i>grade</span></span></bdi>',
-            );
-            // Two lines read best, with slightly smaller letters if necessary. A longer heading takes three.
-            const full = parseFloat(getComputedStyle(heading).fontSize);
-            const fit = (lines, smallest) => {
-                for (let size = full; size > smallest; size -= 1) {
-                    heading.style.fontSize = `${size}px`;
-                    if (heading.scrollWidth <= heading.clientWidth && heading.offsetHeight < (lines + 1) * size) {
-                        return true;
-                    }
-                }
-                return false;
-            };
-            if (!fit(2, full * .8)) {
-                fit(3, 0);
+        for (const element of document.querySelectorAll('[data-text], [data-message]')) {
+            const { text, message, names } = element.dataset;
+            const [name, line] = text?.split('.') ?? [];
+            // A caption has no full stop at the end, unlike the same sentence in the extension.
+            const content = (text ? captions[name][line] : messages[message]).replace(/[.。।]$/, '');
+            if (names) {
+                // Service, colon and names of the buttons are one phrase, also in a line that runs from right to left.
+                const phrase = document.createElement('bdi');
+                phrase.textContent = `${content}${captions.colon[0]}${names}`;
+                element.append(phrase);
+            } else {
+                element.textContent = content;
             }
         }
 
+        // "After" is the same page without the buttons and without a row that held only them.
+        for (const halves of document.querySelectorAll('.halves')) {
+            const [before, after] = halves.children;
+            const page = before.querySelector('.page').cloneNode(true);
+            page.querySelectorAll('.google-button').forEach((button) => button.remove());
+            for (const chips of page.querySelectorAll('.chips')) {
+                if (!chips.children.length) {
+                    chips.remove();
+                }
+            }
+            after.append(page);
+        }
+
         /**
-         * What the popup asks a browser for: everything is hidden wherever the extension has access.
+         * Shrinks a line until it fits.
          */
-        window.browserWith = (access) => {
+        const fit = (line) => {
+            const full = parseFloat(getComputedStyle(line).fontSize);
+            for (let size = full; line.scrollWidth > line.clientWidth && size > full / 2; size -= 1) {
+                line.style.fontSize = `${size}px`;
+            }
+        };
+
+        /**
+         * Where the slash cuts the name of a button.
+         */
+        const HALVES = { Upgrade: ['Up', 'grade'], 'Ask Gemini': ['Ask', ' Gemini'], 'Ask YouTube': ['Ask', ' YouTube'] };
+
+        for (const heading of document.querySelectorAll('h2')) {
+            // One translated sentence serves every button: only the name in it changes. The name of the button
+            // becomes the button, cut in two.
+            const [start, end] = HALVES[heading.dataset.button ?? 'Upgrade'];
+            heading.innerHTML = heading.innerHTML.replace(
+                'Upgrade',
+                '<bdi class="is-hidden"><span class="google-button upgrade"><span>'
+                    + `${start}<i class="cut"></i>${end}</span></span></bdi>`,
+            );
+        }
+        document.querySelectorAll('.band > *').forEach(fit);
+
+        /**
+         * What the popup asks a browser for: both optional sites are allowed.
+         */
+        window.browser = (() => {
             const event = { addListener: () => {} };
             return {
                 i18n: { getMessage: (key) => messages[key] },
-                permissions: {
-                    contains: async ({ origins }) => Boolean(access) && origins.every((origin) => origin.includes(access)),
-                    onAdded: event,
-                    onRemoved: event,
-                },
+                permissions: { contains: async () => true, onAdded: event, onRemoved: event },
                 runtime: {
                     getManifest: () => ({ version: '' }),
                     getURL: (file) => file,
                     sendMessage: async () => ({ ok: true, failure: null }),
                 },
-                storage: { local: { get: async () => ({}) }, onChanged: event },
+                storage: {
+                    local: { get: async (key) => (key === 'settings' ? { settings: SETTINGS } : {}) },
+                    onChanged: event,
+                },
             };
-        };
+        })();
 
-        for (const frame of document.querySelectorAll('iframe')) {
-            const { access = '', press } = frame.dataset;
-            frame.addEventListener('load', async () => {
-                const page = frame.contentDocument;
-                while (!page.body.classList.contains('ready')) {
-                    await new Promise(requestAnimationFrame);
-                }
-                if (press) {
-                    page.getElementById(press).click();
-                }
-                frame.style.height = `${page.querySelector('main').offsetHeight}px`;
-            });
-            frame.srcdoc = popup.replace('<head>', `<head><script>chrome = parent.browserWith('${access}');<\/script>`);
-        }
+        const frame = document.querySelector('iframe');
+        frame.addEventListener('load', async () => {
+            const page = frame.contentDocument;
+            while (!page.body.classList.contains('ready')) {
+                await new Promise(requestAnimationFrame);
+            }
+            frame.style.height = `${page.querySelector('main').offsetHeight}px`;
+        });
+        frame.srcdoc = popup.replace('<head>', '<head><script>chrome = parent.browser;<\/script>');
     </script>
 </body>
 </html>
